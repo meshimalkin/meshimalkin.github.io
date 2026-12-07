@@ -1,0 +1,22 @@
+/* Warehouse on the phone: pick list at the shelves. Builds on owner-phone.css + manager-phone.css. */
+.wh .cap .lens { color: #0E8F9A; background: rgba(14,143,154,.1); }
+.wh .cap li::before { background: #0E8F9A; }
+.wh .ph-top .av { background: #0E8F9A; }
+.tone-wh .op-ic { background: #0E8F9A; } .tone-wh .op-t em { color: #0B6F78; }
+.wp-late { color: #D62E2E; }
+.wp-pr { height: 8px; border-radius: 4px; background: rgba(20,22,58,.08); overflow: hidden; } .wp-pr i { display: block; height: 100%; background: #0E8F9A; border-radius: 4px; }
+.wp-c { margin: -4px 0 0; font-size: 14px; color: var(--ink-2); }
+.wp-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wp-r { display: grid; grid-template-columns: 54px 1fr auto 48px; gap: 10px; align-items: center; min-height: 62px; padding: 7px 8px 7px 10px; border-radius: 16px; background: #fff; box-shadow: 0 6px 14px -12px rgba(20,22,58,.4); }
+.wp-r code { font: 600 15px "IBM Plex Mono", monospace; color: #0B6F78; background: rgba(14,143,154,.1); border-radius: 9px; padding: 7px 0; text-align: center; }
+.wp-t b { display: block; font-size: 15px; line-height: 1.2; }
+.wp-q { font-size: 16px; font-weight: 650; }
+#frame .wp-x { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(20,22,58,.2); color: #fff; }
+#frame .wp-x.off { opacity: .3; cursor: not-allowed; }
+.wp-r.got { background: rgba(14,143,154,.06); box-shadow: none; }
+.wp-r.got .wp-t b, .wp-r.got .wp-q { color: var(--ink-3); }
+#frame .wp-r.got .wp-x { background: #0E8F9A; box-shadow: none; }
+.wp-nr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.wp-n { font-size: 13.5px; font-weight: 600; color: #D62E2E; } .wp-n.ok { color: #0B6F78; } .wp-n.wait { color: #C75A0C; }
+#frame .wp-a { height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13.5px; font-weight: 650; color: #0B6F78; background: rgba(14,143,154,.1); }
+#frame .ph-sub.wh { background: #0E8F9A; box-shadow: 0 12px 24px -12px rgba(14,143,154,.7); }

@@ -7,7 +7,7 @@
   const W = 1440, H = 900, BAR = 64;
   const page = location.pathname.split('/').pop() || 'index.html';
   const as = new URLSearchParams(location.search).get('as') || location.hash.slice(1);
-  const role = page === 'states.html' ? 'states' : page === 'warehouse.html' ? 'warehouse' : page === 'approvals.html' || page === 'history.html' || as === 'manager' ? 'manager' : (as === 'viewer' || page === 'phone.html') ? 'viewer' : 'owner';
+  const role = page === 'states.html' ? 'states' : page === 'warehouse.html' || page === 'warehouse-phone.html' ? 'warehouse' : page === 'approvals.html' || page === 'history.html' || page === 'manager-phone.html' || as === 'manager' ? 'manager' : (as === 'viewer' || page === 'phone.html') ? 'viewer' : 'owner';
 
   const USERS = [
     { id: 'owner', ini: 'DI', n: 'David', r: 'Work owner', c: '#3461FF', go: 'index.html' },
@@ -18,9 +18,9 @@
   // the screens each user has, so the reviewer can walk the whole lens from here too
   const SCREENS = {
     owner: [['Map', 'index.html'], ['My jobs', 'jobs.html'], ['Ask to close', 'request.html'], ['Gear', 'gear.html'], ['Alerts', 'alerts.html'], ['Phone', 'owner-phone.html']],
-    manager: [['Approvals', 'approvals.html'], ['Map', 'index.html#manager'], ['History', 'history.html']],
+    manager: [['Approvals', 'approvals.html'], ['Map', 'index.html#manager'], ['History', 'history.html'], ['Phone', 'manager-phone.html']],
     viewer: [['Desktop', 'index.html#viewer'], ['Phone', 'phone.html']],
-    warehouse: [['Orders', 'warehouse.html']],
+    warehouse: [['Orders', 'warehouse.html'], ['Phone', 'warehouse-phone.html']],
     states: []
   };
   const here = href => { const [p, q] = href.split('#'); return p.split('?')[0] === page && (q || '') === (as || ''); };

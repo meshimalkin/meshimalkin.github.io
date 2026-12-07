@@ -19,10 +19,10 @@
     a2t: 'Request #2419 was sent back', a2d: 'Your manager needs a lighting plan. Add it and send again.', a2b: 'Fix it',
     a3t: 'Pick up gear for tomorrow', a3d: '4 items are ready at Gate 3.', a3b: 'See list',
     yourJob: 'Your job', beingFixed: 'Being fixed', newReq: 'Ask to close a road', details: 'Details', back: 'Close', hideCard: 'Hide',
-    c1: 'Pipe leak near T-204', c2: 'Street lights fixed', c3: 'Road resurfacing', c4: 'Tank cleaning prep',
-    c1s: 'Closed until today 14:00', c2s: 'Opened yesterday 17:20', c3s: 'Wed 26/05 · all day', c4s: 'Today 20:00–23:00',
+    c1: 'Pipe leak near T-204', c2: 'Street lights fixed', c3: 'Road resurfacing', c4: 'Tank cleaning prep', c5: 'Gas smell near B84',
+    c1s: 'Closed until today 14:00', c2s: 'Opened yesterday 17:20', c3s: 'Wed 26/05 · all day', c4s: 'Today 20:00–23:00', c5s: 'Closed now · since 09:05',
     c1fix: 'Your team is fixing it now',
-    c2w: 'Electric · Yossi P.', c3w: 'Contractor · Gal R.', c4w: 'Tank crew · Avi C.',
+    c2w: 'Electric · Yossi P.', c3w: 'Contractor · Gal R.', c4w: 'Tank crew · Avi C.', c5w: 'Operations · Kobi L.',
     road: 'Road', closedUntil: 'Closed until', why: 'Why', crew: 'Crew', gear: 'Gear', owner: 'In charge', when: 'When',
     c1why: 'Leak on the cooling line', c1crew: 'Pipe team 2 · 4 people', c1gear: '6 items · all on site',
     steps: 'Where your job is',
@@ -71,7 +71,8 @@
     { id: 'c1', st: 'closed', path: ['B105', 'B95'], zone: 'caol', when: 'now', mine: true, s: 'c1s', w: 'c1w' },
     { id: 'c2', st: 'fixed', path: ['B103', 'B101'], zone: 'bazan', when: 'now', s: 'c2s', w: 'c2w', az: Math.PI * .75 },   // az: look from the north-east, tall FCC columns stand south of this road
     { id: 'c4', st: 'planned', path: ['B11D', 'B11E'], zone: 'caol', when: 'today', s: 'c4s', w: 'c4w' },
-    { id: 'c3', st: 'planned', path: ['B84', 'B85'], zone: 'gadiv', when: 'week', s: 'c3s', w: 'c3w' }
+    { id: 'c5', st: 'closed', path: ['B84', 'B85'], zone: 'gadiv', when: 'now', s: 'c5s', w: 'c5w' },
+    { id: 'c3', st: 'planned', path: ['B74', 'B75'], zone: 'gadiv', when: 'week', s: 'c3s', w: 'c3w' }
   ];
   const GHOST = { path: ['B104', 'B94'] };
   if (VIEWER || MANAGER) WORKS.forEach(c => { c.mine = false; });   // only the work owner has "your job"
@@ -419,7 +420,7 @@
     const sub = VIEWER && c.w ? `<div class="meta">${ic(I.clock, 14)}${t(c.s)}</div><div class="meta">${ic(I.wrench, 14)}${t(c.w)}</div>` : c.mine ? `<div class="meta">${ic(I.clock, 14)}${t('c1s')}</div><div class="meta">${ic(I.wrench, 14)}${t('c1fix')}</div>` : `<div class="meta">${ic(I.clock, 14)}${t(c.s)}</div>`;
     return `<div class="glass callout" data-for="${c.id}">
       <div class="sc-h"><span class="tag t-${c.st}">${sdot(c.st)}${t(c.st)}</span><button class="x" data-act="co-close" title="${t('hideCard')}">${ic(I.x, 14)}</button></div>
-      <h3>${t(c.id)}</h3>${sub}${c.id === 'c1' ? `<div class="meta em">${ic(I.warn, 14)}Closed as an emergency</div>` : ''}
+      <h3>${t(c.id)}</h3>${sub}${c.id === 'c1' || c.id === 'c5' ? `<div class="meta em">${ic(I.warn, 14)}Closed as an emergency</div>` : ''}
       ${S.rep === 2 ? `<div class="rep-ok">${ic(I.check, 15)}<span><b>Thanks, we got it.</b> ${c.mine && !VIEWER && !MANAGER ? 'Moran A. got it too.' : 'The work owner and the manager check the road now.'}</span></div>`
         : S.rep === 1 ? `<div class="rep"><b>What’s wrong on this road?</b>${['Barriers are there, but the map says open', 'The road is open, but the map says closed', 'Something else'].map(w => `<button class="rep-o ${S.repW === w ? 'on' : ''}" data-rep="${w}">${w}</button>`).join('')}
           <div class="rep-a"><button class="b-sec" data-act="rep-x">Cancel</button><button class="b-pri ${S.repW ? '' : 'off'}" data-act="rep-send">Send · add a photo</button></div></div>`

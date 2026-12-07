@@ -48,3 +48,8 @@
 .do ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.35; }
 .ph-b dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 2px 0 0; font-size: 13px; }
 .ph-b dt { display: flex; align-items: center; gap: 6px; color: var(--ink-3); } .ph-b dd { margin: 0; }
+
+/* "Tap → opens here": phone 2 is what phone 1 opens */
+.ph-row > .phone + .phone { position: relative; }
+.ph-row > .phone + .phone::before { content: "→"; position: absolute; left: -45px; top: 380px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--brand); font: 700 20px "Inter Tight", sans-serif; box-shadow: 0 8px 20px -10px rgba(20,22,58,.45), 0 0 0 1px rgba(20,22,58,.06); z-index: 2; }
+.ph-row > .phone + .phone::after { content: "Tap opens here"; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); white-space: nowrap; font: 600 13px "Inter Tight", sans-serif; color: var(--ink-3); letter-spacing: .02em; }

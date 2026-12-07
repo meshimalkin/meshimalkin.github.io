@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../transitions.css">
 <title>Bazan Operations Center · One map, four lenses</title>
 <meta name="description" content="Product case study: the road-closure and gear system of the Bazan refineries, Haifa. Results from the field, the decisions behind the next version, and a working prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cs.css?v=2">
+<link rel="stylesheet" href="../transitions.css">
+<link rel="stylesheet" href="cs.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topnav">
   <div class="shell nav-in">
     <a class="wordmark" href="../index.html" aria-label="Meshi Malkin, all work">meshi<span>.</span></a>
-    <nav aria-label="Sections"><a href="#results">Results</a><a href="#problem">Problem</a><a href="#lenses">Lenses</a><a href="#decisions">Decisions</a><a href="#flow">Flow</a><a href="#edges">Edge cases</a><a href="#next">Next</a></nav>
+    <nav aria-label="Sections"><a href="#results">Results</a><a href="#problem">Problem</a><a href="#lenses">Lenses</a><a href="#decisions">Decisions</a><a href="#mobile">Mobile</a><a href="#built">Prototype</a><a href="#next">Next</a></nav>
     <a class="try" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype</a>
   </div>
 </header>
@@ -28,24 +28,25 @@
   <h1>One map, four lenses.</h1>
   <p class="lede">A refinery runs on roads that open and close all day. I designed the system that closes them safely, gets the gear there on time and opens them again, then took what we learned in the field into the next version.</p>
   <dl class="meta">
-    <div><dt>Role</dt><dd>Product designer, end to end: discovery, flows, UI, rollout, iteration</dd></div>
+    <div><dt>My role</dt><dd>Product designer and builder: discovery, product decisions and spec, UI, the working prototype</dd></div>
     <div><dt>Users</dt><dd>Work owners · managers · every employee · warehouse</dd></div>
     <div><dt>Platforms</dt><dd>Desktop · phone · the employee portal</dd></div>
-    <div><dt>Status</dt><dd>v1 live, 150+ users · v2 a working prototype</dd></div>
+    <div><dt>Status</dt><dd>v1 live and measured · v2 designed and built as a working prototype</dd></div>
   </dl>
   <div class="tldr" aria-label="TL;DR">
     <div><i>Problem</i><p>Road closures and gear ran in two systems. Nobody could say which roads were closed right now, and approvals happened without the map.</p></div>
     <div><i>Constraint</i><p>A refinery: fire trucks must reach every unit in 4 minutes, crews wear gloves and lose signal, and emergencies can't wait for a form.</p></div>
     <div><i>Decision · trade-off</i><p>One live map for everyone, seen through four lenses. We gave up per-person maps and some manager judgement, for one shared truth and hard safety rules.</p></div>
-    <div><i>Result</i><p><b>87%</b> of road works in the system, <b>150+</b> users, <b>98%</b> critical faults on time, <b>−20%</b> waste, safety score <b>60 → 85</b>.</p></div>
+    <div><i>Result</i><p><b>v1, in the field:</b> <b>87%</b> of road works in the system, <b>150+</b> users, safety score <b>60 → 85</b>. <b>v2</b> builds on it, with targets for a pilot.</p></div>
   </div>
 </section>
 
 <!-- RESULTS FIRST -->
 <section id="results" class="band dark">
   <div class="shell">
-    <p class="eyebrow light">What happened after launch · measured in the field</p>
+    <p class="eyebrow light">v1 · what happened after launch · measured in the field</p>
     <h2>The first version works. People use it every day.</h2>
+    <p class="band-note">These are v1’s numbers. They told us what works and where it breaks. Everything after this section is v2: what I designed next, and why.</p>
     <div class="nums">
       <div><b>87%</b><span>of road works run through the system</span></div>
       <div><b>150+</b><span>active users in the field, management and the warehouse</span></div>
@@ -132,6 +133,7 @@
 <section id="decisions" class="shell">
   <p class="eyebrow">Key decisions</p>
   <h2 class="h2-wide">Each one fixed a problem, and each one cost something.</h2>
+  <p class="prose narrow">All of it in plain words for people who work with their hands: “Ask to close a road”, “The job is done”, “Pick up your gear at Gate 3”.</p>
 
   <article class="dec">
     <div class="dec-t"><span class="n">01</span><h3>Personal work leaves the map</h3>
@@ -196,11 +198,48 @@
     <figure><img src="assets/screens/viewer-phone.jpg" alt="The viewer on the phone: list with a small map, and road detail with What to do" loading="lazy"></figure>
   </article>
 
-  <aside class="copyrule">
-    <p class="eyebrow">Running through all of it</p>
-    <p class="big">Plain words for people who work with their hands.</p>
-    <div class="words"><span>Ask to close a road</span><span>Being fixed</span><span>Coming up</span><span>The job is done</span><span>Pick up your gear at Gate 3</span></div>
-  </aside>
+</section>
+
+<!-- MOBILE -->
+<section id="mobile" class="band">
+  <div class="shell">
+    <p class="eyebrow">On the phone</p>
+    <h2 class="h2-wide">The phone gets only what happens in the field.</h2>
+    <div class="tldr mob">
+      <div><i>Problem</i><p>The work happens on the road, not at a desk. “The job is done”, an emergency, a pick list, “can I drive there?”: all of it starts away from a computer.</p></div>
+      <div><i>Constraint</i><p>Gloves, sun, weak signal, one hand. Old phones. No time to read.</p></div>
+      <div><i>Decision</i><p>One phone app for all four roles: the same tab bar and the same live map you can drag and zoom. Each role gets only its field tasks.</p></div>
+      <div><i>Trade-off</i><p>Saying yes to a road closure stays on the computer. Without the site map and the fire check it isn’t safe, so on the phone Moran only gets a reminder.</p></div>
+    </div>
+    <div class="gal four">
+      <figure><img src="assets/screens/owner-phone-map.jpg" alt="Work owner phone: the live map with drag and zoom, a closed road and how to drive around it" loading="lazy"><figcaption><b>David, work owner:</b> My jobs · Map · Gear. Tap a road: how to drive around it.</figcaption></figure>
+      <figure><img src="assets/screens/owner-phone-emergency.jpg" alt="Emergency on the phone: what is happening, the nearest road picked, who is on site, close now" loading="lazy"><figcaption><b>Emergency in three taps.</b> The road nearest to you is picked. Undo for 2 minutes instead of a confirm.</figcaption></figure>
+      <figure><img src="assets/screens/manager-phone.jpg" alt="Manager phone: what can't wait, with one-tap answers, and the requests that wait for the computer" loading="lazy"><figcaption><b>Moran, manager:</b> only what can’t wait. Closing a road waits for her desk, on purpose.</figcaption></figure>
+      <figure><img src="assets/screens/warehouse-phone.jpg" alt="Warehouse phone: the pick list sorted by shelf, with a swap for an item out of stock" loading="lazy"><figcaption><b>Eli, warehouse:</b> the pick list walks to the shelves, sorted A to D.</figcaption></figure>
+    </div>
+    <div class="perm">
+      <table>
+        <thead><tr><th></th><th>On the phone</th><th>Stays on the computer</th></tr></thead>
+        <tbody>
+          <tr><td>Work owner</td><td class="tx">My jobs, “the job is done” + photo, more time, emergency, map, gear</td><td class="tx mute">Asking to close a road (4 steps)</td></tr>
+          <tr><td>Manager</td><td class="tx">Emergencies, more time, open a finished road, map</td><td class="tx mute">Saying yes to a road closure, History</td></tr>
+          <tr><td>Warehouse</td><td class="tx">Pick list at the shelves, short item, swap</td><td class="tx mute">The gate, counting back</td></tr>
+          <tr><td>Every employee</td><td class="tx">Map first, what to do, messages</td><td class="tx mute">Nothing: the portal is enough</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT -->
+<section id="built" class="shell split">
+  <div><p class="eyebrow">How I worked</p><h2>A working prototype, not a picture.</h2></div>
+  <div class="prose">
+    <p>I built v2 as a prototype that works: a live 3D map, four users you can switch between, real flows from the ask to the open road, and the bad days too. Every decision above can be tried, not just read.</p>
+    <p>It lets us put the product in front of crews, managers and the warehouse before development, and it is the spec developers can open and click.</p>
+    <div class="cons three"><div><b>4 roles</b><span>one map, four lenses</span></div><div><b>14 screens</b><span>desktop and phone</span></div><div><b>8 edge cases</b><span>each with its own state</span></div></div>
+    <p><a class="try big" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype · switch between the four users →</a></p>
+  </div>
 </section>
 
 <!-- ITERATION -->
@@ -243,7 +282,7 @@
 <!-- EDGE CASES -->
 <section id="edges" class="shell split">
   <div><p class="eyebrow">Edge cases</p><h2>The product is judged on its worst day.</h2>
-    <p class="prose">Before calling it done I listed every way a real day goes wrong, and gave each one a plan.</p></div>
+    <p class="prose">Before calling it done I listed every way a real day goes wrong, and gave each one a plan. Six of them:</p></div>
   <ul class="edges">
     <li><b>The map is wrong</b>Anyone can report a problem on a road. It goes to the owner and the manager.</li>
     <li><b>No signal</b>“Saved. We'll send it when you're back online.”</li>
@@ -251,9 +290,6 @@
     <li><b>Out of stock</b>The warehouse offers a swap; the owner says yes in one tap.</li>
     <li><b>Need more time</b>The owner asks; until the manager answers, the map keeps the old time.</li>
     <li><b>Manager away</b>A stand-in answers; requests over 2 h reach them too.</li>
-    <li><b>Contractor without a user</b>They report “job done” from an SMS link.</li>
-    <li><b>End of shift</b>Hand the job over in one step.</li>
-    <li><b>Cancel · old data · send failed · nothing to do</b>Each has its own state.</li>
   </ul>
   <figure class="wide"><img src="assets/screens/states.jpg" alt="A board of edge-case states: empty, old data, no signal, send failed, emergency, fire access blocked, out-of-stock swap, the map is wrong" loading="lazy"></figure>
 </section>

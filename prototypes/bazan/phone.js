@@ -13,7 +13,8 @@
     { id: 'c1', st: 'closed', t: 'Pipe leak near T-204', road: ['B105', 'B95'], zone: 'CAOL', when: 'now', s: 'Closed until today 14:00', near: 'Next to tank T-204', who: 'Pipe team 2' },
     { id: 'c2', st: 'fixed', t: 'Street lights fixed', road: ['B103', 'B101'], zone: 'BAZAN', when: 'now', s: 'Open again since yesterday 17:20', near: 'Next to the FCC unit', who: 'Electric team' },
     { id: 'c4', st: 'planned', t: 'Tank cleaning prep', road: ['B11D', 'B11E'], zone: 'CAOL', when: 'today', s: 'Closes today 20:00–23:00', near: 'North fence, by the steam cracker', who: 'Tank crew' },
-    { id: 'c3', st: 'planned', t: 'Road resurfacing', road: ['B84', 'B85'], zone: 'Gadiv', when: 'week', s: 'Closes Wed 26/05 · all day', near: 'West side, by the warehouse', who: 'Contractor' }
+    { id: 'c5', st: 'closed', t: 'Gas smell near B84', road: ['B84', 'B85'], zone: 'Gadiv', when: 'now', s: 'Closed now · since 09:05 · emergency', near: 'West side, by the warehouse', who: 'Operations' },
+    { id: 'c3', st: 'planned', t: 'Road resurfacing', road: ['B74', 'B75'], zone: 'Gadiv', when: 'week', s: 'Closes Wed 26/05 · all day', near: 'West side, by the warehouse', who: 'Contractor' }
   ];
   const LBL = { closed: 'Closed', planned: 'Coming up', fixed: 'Open again' };
   const DO = {
@@ -21,7 +22,10 @@
     planned: ['You can drive here now.', 'At that time the road is closed. Plan another way.'],
     fixed: ['The road is open. Drive as usual.', 'Drive slowly: the crew may still be packing up.']
   };
-  const S = { time: 'now', sel: 'c1', sub: false, open: false };
+  const M = window.BzMap, YOU = [15, 33];
+  const S = { tab: 'map', vb: { cx: 13, cy: 28, w: 32 }, hint: true, moved: false, time: 'now', sel: 'c5', sub: false, open: false };
+  // a road from the shared map that isn't in this list yet (e.g. tomorrow's closure)
+  const pick = id => WORKS.find(x => x.id === id) || (r => r && { id, st: r.st, t: r.t, road: r.road, s: r.s, near: '', zone: '', who: r.who })(M.road(id));
   const vis = c => S.time === 'week' || (S.time === 'today' ? c.when !== 'week' : c.when === 'now');
 
   const I = {
@@ -53,8 +57,12 @@
     return s + '</svg>';
   }
   const status = () => `<div class="sb"><b>9:42</b><span class="isl"></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>`;
+  const tabBar = () => M.tabBar([['map', 'Map', 'map'], ['list', 'List', 'list']], S.tab);
   function phoneList() {
     const L = WORKS.filter(vis), n = st => L.filter(c => c.st === st).length;
+    if (S.tab === 'map') return `<div class="phone"><div class="scr">${status()}
+      <div class="ph-top">${ic(I.menu, 20)}<b>Plant roads · live</b><span class="av pv-av">NL</span></div>
+      ${M.tab({ lens: 'viewer', sel: S.sel, you: YOU }, S)}${tabBar()}</div></div>`;
     return `<div class="phone"><div class="scr">${status()}
       <div class="ph-top">${ic(I.menu, 20)}<b>Employee portal</b><span class="av pv-av">NL</span></div>
       <div class="ph-b">
@@ -62,14 +70,17 @@
         <p class="ph-upd"><i></i>Live · updated 09:42 <button>${ic(I.refresh, 14)}</button></p>
         <div class="seg">${[['now', 'Now'], ['today', 'Today'], ['week', 'This week']].map(([v, l]) => `<button class="${S.time === v ? 'on' : ''}" data-time="${v}">${l}</button>`).join('')}</div>
         <div class="cnt"><span class="${n('closed') ? '' : 'mute'}"><b>${n('closed')}</b>Closed</span><span class="${n('planned') ? '' : 'mute'}"><b>${n('planned')}</b>Coming up</span><span class="${n('fixed') ? '' : 'mute'}"><b>${n('fixed')}</b>Open again</span></div>
-        <div class="mapw">${map()}</div>
         <div class="cards">${L.map(c => `<button class="pc ${S.sel === c.id ? 'sel' : ''}" data-id="${c.id}"><span class="pc-i k-${c.st}">${ic(I[c.st], 16)}</span><span class="pc-t"><b>${c.t}</b><span><code>${c.road[0]} → ${c.road[1]}</code> · ${c.s}</span></span>${ic(I.chev, 16)}</button>`).join('')}</div>
       </div>
       <button class="ph-sub ${S.sub ? 'on' : ''}" data-act="sub">${ic(S.sub ? I.check : I.bell, 18)}${S.sub ? 'You get a message when a road closes' : 'Tell me when a road closes'}</button>
+      ${tabBar()}
     </div></div>`;
   }
   function phoneDetail() {
-    const c = WORKS.find(x => x.id === S.sel);
+    if (S.sel === 'gate') return `<div class="phone"><div class="scr">${status()}<div class="ph-top">${ic(I.back, 20)}<b>Plant roads</b><span></span></div>
+      <div class="ph-b"><span class="tagp k-planned" style="background:#3461FF">Gate 3</span><h2>Gear pickup</h2><p class="when">${ic(I.clock, 15)}Open 06:00–18:00</p>
+      <div class="do k-planned"><b>What to do</b><ul><li>This is where work crews pick up gear.</li><li>Nothing to do here if you’re just driving.</li></ul></div></div></div></div>`;
+    const c = pick(S.sel);
     const d = DO[c.st].map(x => x.replace('{r}', `${c.road[0]} → ${c.road[1]}`));
     return `<div class="phone"><div class="scr">${status()}
       <div class="ph-top">${ic(I.back, 20)}<b>Plant roads</b><span></span></div>
@@ -79,7 +90,7 @@
         <p class="when">${ic(I.clock, 15)}${c.s}</p>
         <div class="mapw big">${map(c)}</div>
         <div class="do k-${c.st}"><b>What to do</b><ul>${d.map(x => `<li>${x}</li>`).join('')}</ul></div>
-        <dl><dt>${ic(I.pin, 15)}Where</dt><dd>${c.near} · ${c.zone}</dd><dt>${ic(I.team, 15)}Who is there</dt><dd>${c.who}</dd></dl>
+        <dl>${c.near ? `<dt>${ic(I.pin, 15)}Where</dt><dd>${c.near} · ${c.zone}</dd>` : ''}<dt>${ic(I.team, 15)}Who is there</dt><dd>${c.who}</dd></dl>
       </div>
       ${c.st === 'fixed' ? '' : `<button class="ph-sub ${S.open ? 'on' : ''}" data-act="open">${ic(S.open ? I.check : I.bell, 18)}${S.open ? 'We tell you when it opens' : (c.st === 'closed' ? 'Tell me when it opens' : 'Remind me before it closes')}</button>`}
     </div></div>`;
@@ -90,16 +101,19 @@
         <span class="lens">${ic(I.eye, 15)}Viewer lens · phone</span>
         <h1>Can I drive there?</h1>
         <p>Any employee, no permissions. Opens “Plant roads” in the portal app on the way to work.</p>
-        <ul><li><b>Read only.</b> No requests, no tasks, nothing personal.</li><li><b>Same map, same colours</b> as the desktop and the work owner.</li><li><b>Says what to do</b> in one or two plain lines.</li><li><b>Messages on demand:</b> when a road closes in your area, or when it opens.</li></ul>
+        <ul><li><b>Map first.</b> Drag, zoom, tap a road: what’s closed and how to drive around.</li><li><b>Read only.</b> No requests, no tasks, nothing personal.</li><li><b>Same map, same colours</b> as the desktop and the work owner.</li><li><b>Says what to do</b> in one or two plain lines.</li><li><b>Messages on demand:</b> when a road closes in your area, or when it opens.</li></ul>
         <a class="dk" href="index.html#viewer">See the desktop portal view ${ic(I.chev, 14)}</a>
       </section>
       <div class="ph-row">${phoneList()}${phoneDetail()}</div>`;
+    M.wire(root, S, id => { S.sel = id; S.open = false; render(); });
   }
   root.addEventListener('click', e => {
-    const el = e.target.closest('[data-id],[data-time],[data-act]');
+    const el = e.target.closest('[data-id],[data-time],[data-act],[data-tab]');
     if (!el) return;
-    if (el.dataset.id) { S.sel = el.dataset.id; S.open = false; }
-    else if (el.dataset.time) { S.time = el.dataset.time; const c = WORKS.find(x => x.id === S.sel); if (!vis(c)) S.sel = 'c1'; }
+    if (el.dataset.tab) S.tab = el.dataset.tab;
+    else if (M.act(el.dataset.act, S, YOU)) { /* map buttons */ }
+    else if (el.dataset.id) { S.sel = el.dataset.id; S.open = false; }
+    else if (el.dataset.time) { S.time = el.dataset.time; const c = WORKS.find(x => x.id === S.sel); if (!c || !vis(c)) S.sel = 'c1'; }
     else if (el.dataset.act === 'sub') S.sub = !S.sub;
     else if (el.dataset.act === 'open') S.open = !S.open;
     render();

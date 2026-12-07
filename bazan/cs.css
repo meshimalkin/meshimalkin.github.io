@@ -146,3 +146,16 @@ section.last { padding-bottom: 120px; }
 .iter li::before { content: counter(it); position: absolute; left: 20px; top: 18px; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,78,78,.1); color: #C92A2A; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; }
 .iter b { font-size: 16px; } .iter span { font-size: 15px; color: var(--ink-2); } .iter em { display: block; font-style: normal; color: #17824D; font-weight: 600; margin-top: 4px; }
 @media (max-width: 900px) { .tldr { grid-template-columns: 1fr 1fr; } }
+
+/* v3: v1/v2 note, mobile section, prototype section */
+.band-note { max-width: 760px; margin: -6px 0 28px; color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.5; }
+.tldr.mob { margin: 8px 0 40px; }
+.tldr.mob > div:last-child { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.tldr.mob > div:last-child i { color: var(--brand); }
+.tldr.mob > div:last-child p { color: var(--ink-2); }
+.gal.four figcaption b { color: var(--ink); }
+.perm td.tx { color: var(--ink-2); font-weight: 500; text-align: left; font-size: 14.5px; }
+.perm td.tx.mute { color: var(--ink-3); }
+.cons.three { grid-template-columns: repeat(3, 1fr); margin: 8px 0 20px; }
+.cons.three b { font-size: 26px; }
+.cons.three b { font-size: 24px; white-space: nowrap; }
