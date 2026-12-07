@@ -50,7 +50,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .stage{position:relative;display:grid;place-items:center;min-height:clamp(330px,48vh,520px);padding-bottom:48px;cursor:pointer;text-decoration:none;perspective:1200px;isolation:isolate}
 .ghost{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;pointer-events:none;overflow:hidden}
 .ghost span{font-weight:600;font-size:clamp(96px,19vw,300px);letter-spacing:-.06em;line-height:1;color:color-mix(in srgb,var(--ink) 7%,transparent);white-space:nowrap;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.ghost span.out{opacity:0;transform:translateY(20px)}
+.ghost span.out{opacity:0;transform:translateY(14px);transition:opacity .16s ease-in,transform .16s ease-in}
 .rig{position:relative;width:min(440px,80vw);aspect-ratio:1.15;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .obj{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;opacity:0;transform:translateY(24px) scale(.94);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .obj.on{opacity:1;transform:none}
@@ -89,7 +89,9 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 
 /* caption under the object */
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;text-align:center}
+.cap p,#cap-read{transition:opacity .45s ease-out}
 .cap p{margin:0;font-size:15px;color:var(--ink2);text-wrap:balance}
+.cap.out p,.cap.out #cap-read{opacity:0;transition:opacity .16s ease-in}
 .cap b{font-weight:600;color:var(--ink)}
 .open{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:transform .2s}
 .open{transition:transform .25s,background .25s}
@@ -101,7 +103,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .pills span:nth-child(1){left:12%;top:40%}
 .pills span:nth-child(2){right:12%;top:20%}
 .pills span:nth-child(3){right:9%;top:58%}
-.pills.out span{opacity:0;transform:translateY(8px)}
+.pills.out span{opacity:0;transform:translateY(6px);transition:opacity .16s ease-in,transform .16s ease-in}
 
 /* shelf */
 .shelf{display:grid;justify-items:center;gap:10px;padding:40px 0 56px}
@@ -146,7 +148,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
   .shelf{padding-top:44px}
   .how ol,.bring ul{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.float{animation:none}.rig,.obj,.ghost span,.pills span,.aura i,.open{transition:none}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.rig,.obj,.ghost span,.pills span,.aura i,.open,.cap p,#cap-read{transition:none!important}}
 </style>
 </head>
 <body>
@@ -249,16 +251,19 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
     objs.forEach((o) => o.classList.toggle('on', o.dataset.id === id));
     document.querySelectorAll('.aura i').forEach((a) => a.classList.toggle('on', a.dataset.id === id));
     stage.href = p.href;
-    $('#cap-name').textContent = p.name;
-    $('#cap-sub').textContent = p.sub;
-    $('#cap-read').textContent = p.read;
-    ghost.classList.add('out'); pills.classList.add('out');
+    const cap = $('.cap');
+    ghost.classList.add('out'); pills.classList.add('out'); cap.classList.add('out');
     clearTimeout(t1);
+    // swap the words only once they are fully hidden (the out fade takes 160ms), then fade back in
     t1 = setTimeout(() => {
       ghost.textContent = p.word;
       [...pills.children].forEach((s, i) => { s.textContent = p.pills[i]; });
-      ghost.classList.remove('out'); pills.classList.remove('out');
-    }, 220);
+      $('#cap-name').textContent = p.name;
+      $('#cap-sub').textContent = p.sub;
+      $('#cap-read').textContent = p.read;
+      void ghost.offsetWidth; // commit the new words while hidden, then fade them in
+      ghost.classList.remove('out'); pills.classList.remove('out'); cap.classList.remove('out');
+    }, 180);
   }
   function fill(id) {
     const p = P[id];
