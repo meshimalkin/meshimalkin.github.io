@@ -1,0 +1,44 @@
+/* States board (portfolio sheet). Builds on frame.css + jobs.css. */
+.sb-top { position: absolute; left: 60px; top: 44px; width: 900px; display: grid; gap: 8px; }
+.sb-tag { justify-self: start; font-size: 12px; font-weight: 650; color: var(--brand); background: rgba(52,97,255,.1); padding: 5px 11px; border-radius: 999px; }
+.sb-top h1 { margin: 0; font-size: 40px; font-weight: 650; letter-spacing: -.03em; line-height: 1.05; }
+.sb-top p { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 640px; line-height: 1.45; }
+.sb-grid { position: absolute; left: 60px; right: 60px; top: 220px; bottom: 40px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 26px 22px; }
+.sb-c { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.sb-c header { display: flex; align-items: baseline; gap: 8px; }
+.sb-n { font: 600 11px "IBM Plex Mono", monospace; color: var(--ink-3); } .sb-c header b { font-size: 15px; font-weight: 650; }
+.sb-w { margin: 0 0 4px; font-size: 12.5px; color: var(--ink-2); line-height: 1.35; min-height: 34px; }
+#frame .sb-k { flex: 1; padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 12px; border-radius: 18px; }
+
+#frame .sb-k .b-sec.sm, #frame .sb-k .b-pri.sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; }
+#frame .sb-k .b-pri.sm { background: var(--brand); color: #fff; } #frame .sb-k .b-pri.sm.red { background: var(--closed); }
+#frame .sb-k .b-pri.sm.off { background: rgba(20,22,58,.1); color: var(--ink-3); cursor: not-allowed; }
+#frame .sb-k .b-sec { background: #fff; box-shadow: 0 0 0 1px rgba(20,22,58,.12); }
+.st-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.st-empty { display: grid; justify-items: center; text-align: center; gap: 6px; color: var(--ok); }
+.st-empty b { font-size: 16px; color: var(--ink); } .st-empty span { font-size: 12.5px; color: var(--ink-2); } #frame .st-empty button { margin-top: 6px; color: var(--ink); }
+.st-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 14px; }
+.st-row:has(button) { grid-template-columns: auto 1fr; } .st-row button { grid-column: 2; justify-self: start; }
+.st-row b { display: block; font-size: 14px; color: var(--ink); } .st-row span { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.st-row.amber { background: rgba(255,138,61,.12); color: #C75A0C; } .st-row.red { background: #FFF4F4; color: #D62E2E; box-shadow: inset 0 0 0 1px rgba(240,78,78,.2); }
+.st-row.grey { background: rgba(124,132,160,.12); color: #6B7290; } .st-row.ok { background: rgba(34,165,101,.08); color: var(--ok); }
+.st-phone { border-radius: 22px; padding: 10px; background: #F4F6FA; box-shadow: inset 0 0 0 6px #14163A; padding: 16px; display: grid; gap: 10px; }
+.sp-bar { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.st-road { display: grid; gap: 6px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: inset 4px 0 0 var(--closed), 0 6px 16px -12px rgba(20,22,58,.4); }
+.sr-h { display: flex; justify-content: space-between; align-items: center; } .sr-h code { font-size: 12px; color: var(--ink-3); }
+.em-t { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--closed); padding: 3px 8px; border-radius: 6px; }
+.st-road > b { font-size: 16px; } .sr-l { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #C92A2A; font-weight: 600; }
+.sr-l i { width: 8px; height: 8px; border-radius: 50%; background: var(--closed); box-shadow: 0 0 0 3px rgba(240,78,78,.2); }
+.sr-m { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.st-stop { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 12px; border-radius: 14px; background: #FFF4F4; box-shadow: inset 0 0 0 1.5px rgba(240,78,78,.45); }
+.ss-i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--closed); color: #fff; }
+.st-stop b { display: block; font-size: 14px; color: #A51F1F; line-height: 1.3; } .st-stop span { font-size: 12px; color: var(--ink-2); }
+.st-swap { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.sw-i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(14,143,154,.12); color: #0E8F9A; }
+.st-swap small { display: block; font-size: 11.5px; color: var(--ink-3); } .st-swap b { font-size: 14px; line-height: 1.3; }
+.st-rep { display: grid; gap: 7px; } .rp-h { display: flex; justify-content: space-between; align-items: center; color: var(--ink-3); } .rp-h b { font-size: 14px; color: var(--ink); }
+.st-rep > code { font-size: 12px; color: var(--ink-3); margin-top: -4px; }
+#frame .rp-o { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: center; text-align: left; font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,22,58,.1); }
+.rp-o i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(20,22,58,.3); }
+#frame .rp-o.on { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; } .rp-o.on i { box-shadow: inset 0 0 0 4.5px var(--ink); }

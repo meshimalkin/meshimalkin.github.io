@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upstream case study</title>
+<meta name="description" content="Product case study: a menu-bar tool that catches silent art-pipeline breaks before the game does.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="qa.css?v=5">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="who" href="../index.html" style="text-decoration:none">Meshi Malkin <span>· Case study</span></a>
+    <nav aria-label="Sections"><a href="#results">Results</a><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#evolution">Evolution</a></nav>
+    <a class="cta" href="../prototypes/upstream/index.html" target="_blank" rel="noopener">Open full prototype</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-t">
+      <div><h1>Catch it upstream.</h1><p class="sub">A menu-bar tool that catches silent pipeline breaks before the game does.</p></div>
+      <div class="facts"><span><b>Role</b>Product owner + builder</span><span><b>Users</b>6, daily</span><span><b>Shipped</b>34 releases in 4 weeks</span><span><b>Platform</b>macOS + Unity</span></div>
+    </div>
+    <div id="mock" class="mac" aria-label="Live mockup of the product"></div>
+    <p class="hint">Live mockup. Two layers: the menu bar for daily work, the report window for details.</p>
+  </div>
+</section>
+
+<section id="results" class="sec">
+  <div class="wrap">
+    <p class="label">After launch</p>
+    <h2>Used every day, mostly for one button.</h2>
+    <div class="nums">
+      <div class="hi"><b>6</b><span>daily users</span></div>
+      <div><b>16</b><span>folders per click, 11 of them unseen</span></div>
+      <div><b>6/9</b><span>silent breaks now caught</span></div>
+      <div><b>0</b><span>changes without your click</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey">
+  <div class="wrap">
+    <h2>In short</h2>
+    <div class="story">
+      <div><i>Problem</i><p>Breaks failed silently. They showed up only in the game.</p></div>
+      <div><i>Constraint</i><p>I didn't own the broken tools. Artists won't open a dashboard.</p></div>
+      <div><i>Decision</i><p>An advisor beside the pipeline. Then cut it to one button.</p></div>
+      <div><i>Result</i><p><b>6 people, every day.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="sec">
+  <div class="wrap">
+    <p class="label">The problem</p>
+    <h2>9 breaks. Most failed silently.</h2>
+    <div class="breaks">
+      <div><b>Level too big after every macOS update</b><span class="st" style="--c:var(--good)">Caught</span></div>
+      <div><b>Update silently skipped folders</b><span class="st" style="--c:var(--good)">Caught + fixed</span></div>
+      <div><b>Working on art already replaced</b><span class="st" style="--c:var(--good)">Caught + fixed</span></div>
+      <div><b>Wrong frames on one device</b><span class="st" style="--c:var(--good)">Caught</span></div>
+      <div><b>Export stopped: scale 100× off</b><span class="st" style="--c:var(--good)">Caught</span></div>
+      <div><b>Bars cropped after an update</b><span class="st" style="--c:var(--frame)">Not yet</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions" class="sec grey">
+  <div class="wrap">
+    <p class="label">Key decisions</p>
+    <h2>Six decisions, six trade-offs.</h2>
+    <div class="decs">
+      <div class="d"><span class="n">01</span><h3>Show where the problem lives</h3><dl><div><dt>Gave up</dt><dd>Root fixes in other teams' tools</dd></div><div><dt>Got</dt><dd class="got">Value in days, not quarters</dd></div></dl></div>
+      <div class="d"><span class="n">02</span><h3>Advise. Never act alone.</h3><dl><div><dt>Gave up</dt><dd>Full automation</dd></div><div><dt>Got</dt><dd class="got">Trusted on every Mac</dd></div></dl></div>
+      <div class="d"><span class="n">03</span><h3>Red, blue, green. Notify only what's new.</h3><dl><div><dt>Gave up</dt><dd>A full list of every finding</dd></div><div><dt>Got</dt><dd class="got">One glance: can I export?</dd></div></dl></div>
+      <div class="d"><span class="n">04</span><h3>Update what the game needs, not what you see</h3><dl><div><dt>Gave up</dt><dd>Picking every folder yourself</dd></div><div><dt>Got</dt><dd class="got">16 folders per click</dd></div></dl></div>
+      <div class="d"><span class="n">05</span><h3>One owner decides “Not a problem”</h3><dl><div><dt>Gave up</dt><dd>Personal control</dd></div><div><dt>Got</dt><dd class="got">False alarms filtered once, for all</dd></div></dl></div>
+      <div class="d"><span class="n">06</span><h3>Install in two minutes</h3><dl><div><dt>Gave up</dt><dd>Setup per role</dd></div><div><dt>Got</dt><dd class="got">The whole team on it</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cut">
+    <div><p class="label">The hardest decision</p><p class="big"><s>40+ checks</s><br>1 button</p><p>The QA rounds showed what people came back for: updating.</p></div>
+    <div class="vs">
+      <div><p>Week 4</p><div class="menu old"><span class="mi">level-1 ›</span><span class="mi">level-2 ›</span><span class="mi">meta ›</span><hr><span class="mi">Check all now</span><span class="mi">Add Unity project…</span><span class="mi">Add SVN folder…</span><span class="mi">Machine size fix…</span><span class="mi">Update + export, all…</span><span class="mi">Pause notifications</span><span class="mi">Open settings folder</span><span class="mi">Software update…</span><span class="mi">Quit</span></div></div>
+      <div><p>Final</p><div class="menu"><span class="mi main"><b>Update everything</b><small>Folders, dependencies, code, export</small></span><span class="mh">Report</span><span class="mi">level-1</span><span class="mi">level-2</span><span class="mi">meta</span><hr><span class="mi">Settings…</span><span class="mi">Software update…</span><span class="mi">Quit</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="evolution" class="sec grey">
+  <div class="wrap">
+    <p class="label">Evolution</p>
+    <h2>34 releases in 4 weeks.</h2>
+    <ol class="evo">
+      <li><span>Oct 25</span><b>A checker for one</b></li>
+      <li><span>Oct 29</span><b>First Fix it button</b></li>
+      <li><span>Nov 2</span><b>Open to the team</b></li>
+      <li><span>Nov 8</span><b>The button becomes the product</b></li>
+      <li><span>Nov 20</span><b>Pulls the code too</b></li>
+      <li class="end"><span>Final</span><b>Cut to one button</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="label">What the QA rounds changed</p>
+    <h2>People trust what they see happen.</h2>
+    <div class="lessons">
+      <div><s>Fix it ran silently</s><i>→</i><b>Every fix ends in green</b></div>
+      <div><s>The update started quietly</s><i>→</i><b>“Updating” the moment you click</b></div>
+      <div><s>Updated the folders you see</s><i>→</i><b>Update what the game needs</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey">
+  <div class="wrap">
+    <div class="next">
+      <div><p class="label">Next · concept</p><h2>Find the issue.</h2><p>One door for “something isn't working”: diagnose every step, repair after you confirm.</p></div>
+      <a class="cta" href="#mock" id="try-find">Try it above</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Meshi Malkin · Studio, game and tool names left out.</span><a href="#mock">Back to top</a></div></footer>
+
+<script>
+{
+const root = document.getElementById('mock');
+const FOLDERS = [{ id: 'b1', name: 'level-1' }, { id: 'b2', name: 'level-2' }, { id: 'meta', name: 'meta' }];
+const FIND = {
+  b1: [{ id: 'a', where: 'srv', title: '2 files are newer on the server', skip: 'Your export overwrites their fix.' },
+       { id: 'b', where: 'mac', title: 'An effect is not committed', skip: 'It won’t play on anyone else’s build.' }],
+  b2: [],
+  meta: [{ id: 'c', where: 'mac', title: 'An update stopped halfway', skip: 'The launcher says a folder is missing.' }]
+};
+const ROWS = [
+  ['boss-battles/level-1', 1, 0], ['boss-battles/level-1_env', 1, 1], ['boss-battles/level-2', 1, 0], ['boss-battles/level-2_env', 1, 0], ['boss-battles/meta', 1, 0],
+  ['asset-index.json', 0, 0], ['shared/popups/exit-popup', 0, 1], ['bonus/round-bonus', 0, 0], ['bonus/round-bonus-ui', 0, 0], ['shared/state-machines/cabinet', 0, 0],
+  ['shared/state-machines/callouts', 0, 1], ['shared/high-res/casino', 0, 0], ['shared/jackpot-collection', 0, 0], ['launcher/players', 0, 0], ['launcher/outfits/1', 0, 0], ['launcher/outfits/2', 0, 0]
+];
+const DIAG = [
+  { n: 'The team server answers' }, { n: 'No conflicts in your folders' },
+  { n: 'No update stopped halfway', bad: 1, f: '2 folders locked by a stopped update' },
+  { n: 'Every folder the game needs is here' }, { n: 'The developers’ code is up to date' },
+  { n: 'The exporter runs on this Mac', bad: 1, f: 'Broke after the last macOS update' }
+];
+const S = { view: 'report', folder: 'b1', fixed: {}, menu: true, tick: ROWS.length, run: false, diag: null, dt: 0,
+  note: { c: 'bad', t: '3 things may break the game', s: 'New in level-1: files newer on the server, an effect not committed.' } };
+let timer = null;
+const ic = (k) => '<svg><use href="#i-' + k + '"/></svg>';
+const col = (k) => 'var(--' + k + ')';
+const open = (id) => FIND[id].filter((f) => !S.fixed[f.id]);
+const total = () => FOLDERS.reduce((a, f) => a + open(f.id).length, 0);
+
+function report() {
+  const live = open(S.folder), n = live.length, all = FIND[S.folder];
+  const at = (w) => live.filter((f) => f.where === w).length;
+  const st = (name, k, ok, bad) => '<div style="--c:' + col(k ? 'bad' : 'good') + '"><i>' + (k || '✓') + '</i><strong>' + name + '</strong>' + (k ? bad : ok) + '</div>';
+  return '<div class="tabs">' + FOLDERS.map((f) => '<button class="tab' + (f.id === S.folder ? ' on' : '') + '" data-act="folder:' + f.id + '"><span class="dot" style="--c:' + col(open(f.id).length ? 'bad' : 'good') + '"></span>' + f.name + '</button>').join('') + '</div>'
+    + '<div class="verdict"><div><h4>' + (n ? n + (n > 1 ? ' things may' : ' thing may') + ' break the game' : 'All clear') + '</h4><p>boss-battles / ' + FOLDERS.find((f) => f.id === S.folder).name + ' · checked just now</p></div><b style="--c:' + col(n ? 'bad' : 'good') + '">' + n + '</b></div>'
+    + '<div class="track">' + st('Your Mac', at('mac'), 'In step', 'Not shared yet') + st('Team server', at('srv'), 'Up to date', 'Ahead of you') + st('The game', n, 'Safe to test', 'May break') + '</div>'
+    + (n ? '' : '<div class="clear"><i>' + ic('ok') + '</i>Nothing here can break the game.</div>')
+    + live.map((f) => '<div class="rcard"><span class="chip">May break</span><h5>' + f.title + '</h5><p><b>If you skip it:</b> ' + f.skip + '</p><div class="btns"><button class="b" data-act="fix:' + f.id + '">Fix it</button><button class="b ghost" data-act="fix:' + f.id + '">Not a problem</button></div></div>').join('')
+    + all.filter((f) => S.fixed[f.id]).map((f) => '<div class="fixed">✓ Fixed: ' + f.title + '</div>').join('');
+}
+function update() {
+  const N = ROWS.length;
+  return '<div class="verdict"><div><h4>' + (S.run ? 'Updating ' + Math.min(S.tick + 1, N) + ' of ' + N + '…' : 'Everything the game needs is up to date') + '</h4><p>5 folders you picked · 11 the game needs that you never see</p></div></div>'
+    + '<div class="bar"><i style="width:' + Math.round(S.tick / N * 100) + '%"></i></div>'
+    + '<div class="rows">' + ROWS.map((r, i) => {
+      const done = i < S.tick, now = S.run && i === S.tick;
+      const txt = done ? (r[2] ? 'Exported' : 'Up to date') : (now ? 'Updating…' : 'Waiting');
+      const c = done ? (r[2] ? 'busy' : 'good') : 'ink3';
+      return '<div class="' + (r[1] ? 'you' : '') + '"><span class="dot" style="--c:' + (r[1] ? 'var(--busy)' : '#B4B4BB') + '"></span><span>' + r[0] + '</span><em style="--c:' + col(c) + '">' + txt + '</em></div>';
+    }).join('') + '</div>';
+}
+function diag() {
+  const d = S.diag;
+  const head = d === 'run' ? 'Looking for the issue…' : d === 'found' ? '2 issues found' : d === 'fixing' ? 'Repairing…' : 'Fixed. You can update now.';
+  return '<span class="concept">Concept, not built</span><div class="verdict"><div><h4>' + head + '</h4><p>Every step between your Mac, the server and the game.</p></div></div>'
+    + '<div class="checks">' + DIAG.map((k, i) => {
+      const done = i < S.dt, fixed = k.bad && d === 'done', bad = k.bad && done && !fixed;
+      const c = !done ? 'frame' : bad ? 'bad' : 'good';
+      const txt = !done ? (i === S.dt && d === 'run' ? 'Checking…' : '') : fixed ? 'Repaired' : bad ? 'Found' : 'OK';
+      return '<div><i style="--c:' + col(c) + '">' + (done ? (bad ? '!' : '✓') : '') + '</i><span>' + k.n + (bad ? '<small>' + k.f + '</small>' : '') + '</span><em style="--c:' + col(c === 'frame' ? 'ink3' : c) + '">' + txt + '</em></div>';
+    }).join('') + '</div>'
+    + (d === 'found' ? '<button class="b" data-act="fixall">Fix both (your files are backed up first)</button>' : '')
+    + (d === 'done' ? '<button class="b green" data-act="update">Update everything</button>' : '');
+}
+function render() {
+  const n = total();
+  const pill = S.run ? ['busy', 'up', 'Updating…'] : n ? ['bad', 'alert', n + ' may break'] : ['good', 'ok', 'All clear'];
+  const title = S.view === 'report' ? 'Report' : S.view === 'update' ? 'Update everything' : 'Find the issue';
+  const body = S.view === 'report' ? report() : S.view === 'update' ? update() : diag();
+  const note = S.note ? '<div class="notif" style="--c:' + col(S.note.c) + '"><i>' + ic(S.note.c === 'bad' ? 'alert' : S.note.c === 'busy' ? 'up' : 'ok') + '</i><small>UPSTREAM · now</small><b>' + S.note.t + '</b><span>' + S.note.s + '</span><button class="x" data-act="x" aria-label="Dismiss">×</button></div>' : '';
+  const menu = S.menu ? '<div class="menu"><button class="mi main" data-act="update"><b>Update everything</b><small>Folders, dependencies and code, then export</small></button>'
+    + '<button class="mi find" data-act="find"><b>Find the issue</b><small>Something isn’t working? Diagnose and repair</small></button>'
+    + '<span class="mh">Report</span>' + FOLDERS.map((f) => { const k = open(f.id).length; return '<button class="mi' + (S.view === 'report' && S.folder === f.id ? ' on' : '') + '" data-act="folder:' + f.id + '">' + f.name + '<span class="st" style="--c:' + col(k ? 'bad' : 'good') + '">' + (k ? k + ' may break' : 'clear') + '</span></button>'; }).join('')
+    + '<hr><span class="mi">Settings…</span><span class="mi">Software update…</span><span class="mi">Quit Upstream</span></div>' : '';
+  const drop = S.menu ? '<div class="drop">' + menu + '<p class="tag"><b>1</b>Menu bar · one click, every day</p></div>' : '';
+  root.innerHTML = '<div class="mbar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span><span>Wi-Fi</span><span class="pw"><button class="pill' + (S.menu ? ' on' : '') + '" data-act="pill" style="--c:' + col(pill[0]) + '" aria-label="Upstream status, toggle menu">' + ic(pill[1]) + pill[2] + '</button>' + drop + '</span><span>Mon 09:12</span></div>'
+    + '<div class="desk"><div><p class="tag"><b>2</b>Report window · opens from the menu, for details</p><div class="win"><div class="win-h"><i></i><i></i><i></i><span>Upstream · ' + title + '</span></div><div class="win-b">' + body + '</div></div></div>'
+    + '<div class="side">' + (S.menu ? '' : note || '<p class="hint">Click the status in the menu bar.</p>') + '</div></div>';
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function runUpdate() {
+  stop(); Object.assign(S, { menu: false, view: 'update', tick: 0, run: true, note: { c: 'busy', t: 'Updating everything', s: '16 folders and the code, then export.' } }); render();
+  timer = setInterval(() => { S.tick++; if (S.tick >= ROWS.length) { stop(); S.run = false; S.note = { c: 'good', t: 'Up to date', s: '16 folders updated, 3 exported. Ready to test.' }; } render(); }, 200);
+}
+function runDiag() {
+  stop(); Object.assign(S, { menu: false, view: 'diag', diag: 'run', dt: 0, note: null }); render();
+  timer = setInterval(() => { S.dt++; if (S.dt >= DIAG.length) { stop(); S.diag = 'found'; S.note = { c: 'bad', t: 'Found 2 issues', s: 'A stopped update and the exporter. Both fixable here.' }; } render(); }, 380);
+}
+root.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const [a, v] = el.dataset.act.split(':');
+  if (a === 'pill') { S.menu = !S.menu; }
+  else if (a === 'x') { S.note = null; }
+  else if (a === 'folder') { S.view = 'report'; S.folder = v; S.menu = false; }
+  else if (a === 'fix') { S.fixed[v] = true; const n = total(); S.note = n ? { c: 'good', t: 'Fixed', s: n + ' still may break.' } : { c: 'good', t: 'All clear', s: 'Nothing in your folders can break the game.' }; }
+  else if (a === 'update') { runUpdate(); return; }
+  else if (a === 'find') { runDiag(); return; }
+  else if (a === 'fixall') { S.diag = 'fixing'; render(); setTimeout(() => { S.diag = 'done'; S.note = { c: 'good', t: 'Repaired', s: 'Both issues fixed. Your files were backed up first.' }; render(); }, 1000); return; }
+  render();
+});
+document.getElementById('try-find').addEventListener('click', () => { setTimeout(runDiag, 400); });
+render();
+}
+</script>
+<script src="../pf-nav.js" data-current="qa" data-theme="light" defer></script>
+</body>
+</html>

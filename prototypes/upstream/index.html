@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upstream · final version</title>
+<style>
+/* the canvas the prototype was shown on: the 1280x800 board, scaled to fit, with its two notes beside it */
+html,body{margin:0;background:#f3f2ef;font-family:Inter,system-ui,sans-serif;color:#10222b}
+x-dc,script[data-dc-script]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(3vw,16px);font-size:14px}
+.top a{color:#10222b;text-decoration:none;font-weight:600}
+.top span{color:#5b6e76}
+.canvas{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding:8px max(3vw,16px) 40px}
+.fit{position:relative;width:100%;aspect-ratio:1280/800;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(16,34,43,.08),0 18px 44px rgba(16,34,43,.14)}
+#board{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+.notes{display:grid;gap:16px}
+.note{padding:18px 20px;border-radius:6px;font-size:14px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px -10px rgba(0,0,0,.25)}
+.note.orange{background:#ffe2c2}.note.blue{background:#d6e6ff}
+.note h2{margin:0 0 8px;font-size:16px}
+.note p{margin:0 0 10px}.note ul{margin:0 0 10px;padding-left:18px}
+@media(max-width:980px){.canvas{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../qa/index.html">← Upstream case study</a><span>Live prototype · click the status pill and the menu</span></div>
+<div class="canvas">
+  <div class="fit" id="fit"><div id="board"></div></div>
+  <div class="notes"><aside class="note orange"><h2>What was cut in the final version</h2><ul><li>Machine size fix</li><li>Unity and 2D tabs, most of the 40+ checks</li><li>Report shows only what may break, for one folder you choose</li></ul><p>What stayed: one button that updates everything the game needs, a trimmed report, settings, software update.</p><p>6 people used it every day, mainly to update.</p></aside><aside class="note blue"><h2>Next, not built</h2><p>Troubleshooting: &quot;Find the issue&quot;<br>Shown in the prototype as a concept: menu &gt; Find the issue.<br>Replaces Machine size fix. When an update goes wrong anywhere in the tangled cloud, one click diagnoses it (conflicts, locks, half-done update, stuck exporter, outdated code) and fixes it after confirmation, with local files backed up first.</p></aside></div>
+</div>
+<template id="dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #ff6a2b;outline-offset:2px}
+a{color:#0b4f6c}a:hover{color:#06344a}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #10222b; background: #e9e8e4">
+
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 30px; background: rgba(255,255,255,0.7); border-bottom: 1px solid #dcdad5; display: flex; align-items: center; justify-content: flex-start; gap: 18px; padding: 0 18px; font-size: 13px; font-weight: 500; box-sizing: border-box; z-index: 10">
+<b style="color: #10222b">Finder</b><span style="color: #33464f">File</span><span style="color: #33464f">Edit</span><span style="color: #33464f">View</span><span style="flex: 1"></span>
+<span style="color: #33464f">Wi-Fi</span>
+<span style="position: relative; display: inline-flex">
+<button type="button" onClick="{{toggleMenu}}" aria-label="Upstream status, open menu" style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 6px; border: 0; background: {{pillBg}}; color: #ffffff; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 3px {{pillHalo}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pillIcon}}"></path></svg>
+{{pillText}}</button>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 36px; right: -14px; width: 330px; display: flex; flex-direction: column; gap: 12px; text-align: left; font-weight: 400">
+<span aria-hidden="true" style="position: absolute; top: -6px; right: 56px; width: 12px; height: 12px; background: #f8fafb; border-left: 1px solid #dcdad5; border-top: 1px solid #dcdad5; transform: rotate(45deg)"></span>
+<nav aria-label="Upstream menu" style=" background: rgba(248,250,251,0.97); border-radius: 12px; box-shadow: 0 1px 2px rgba(16,34,43,0.1), 0 14px 36px rgba(16,34,43,0.18); border: 1px solid #dcdad5; padding: 8px; display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+<button type="button" onClick="{{runUpdate}}" style="text-align: left; border: 0; border-radius: 8px; padding: 12px 14px; background: #10222b; color: #ffffff; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 700">Update everything</span>
+<span style="font-size: 12.5px; color: #c9d6db">Folders, dependencies and code, then export what changed</span>
+</button>
+<button type="button" onClick="{{runDiag}}" style="margin-top: 4px; text-align: left; border: 1px solid {{diagBorder}}; border-radius: 8px; padding: 10px 14px; background: {{diagBg}}; color: #10222b; display: flex; align-items: center; gap: 12px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path><path d="M11 8.5v3"></path><path d="M11 14h.01"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14.5px; font-weight: 700">Find the issue</span><span style="font-size: 12.5px; color: #5b6e76">Something isn’t working? Diagnose and repair</span></span>
+</button>
+<div style="padding: 10px 14px 4px; font-size: 13px; color: #5b6e76">Report</div>
+<sc-for list="{{folderItems}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" style="text-align: left; border: 0; border-radius: 8px; padding: 0 14px; min-height: 40px; background: {{f.bg}}; color: #10222b; display: flex; align-items: center; justify-content: space-between">
+<span>{{f.name}}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #5b6e76"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{f.dot}}"></span>{{f.count}}</span>
+</button>
+</sc-for>
+<div style="height: 1px; background: #dfe5e8; margin: 6px 4px"></div>
+<button type="button" onClick="{{openSettings}}" style="text-align: left; border: 0; border-radius: 8px; padding: 0 14px; min-height: 40px; background: {{settingsBg}}; color: #10222b">Settings…</button>
+<button type="button" style="text-align: left; border: 0; border-radius: 8px; padding: 0 14px; min-height: 40px; background: transparent; color: #10222b">Software update…</button>
+<button type="button" style="text-align: left; border: 0; border-radius: 8px; padding: 0 14px; min-height: 40px; background: transparent; color: #10222b">Quit Upstream</button>
+</nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #33464f"><b style="width: 20px; height: 20px; border-radius: 10px; background: #10222b; color: #ffffff; display: inline-grid; place-items: center; font-size: 11px">1</b>Menu bar · quick, one click, every day</span>
+</div>
+</sc-if>
+</span>
+<span style="color: #33464f">Mon 09:12</span>
+</div>
+
+<section aria-label="Upstream window" style="position: absolute; left: 56px; top: 48px; width: 800px; height: 724px; background: #ffffff; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,34,43,0.08), 0 16px 40px rgba(16,34,43,0.12); display: flex; flex-direction: column; overflow: hidden">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #e3e8ea; flex: none">
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #ff5f57"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #febc2e"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: #28c840"></span>
+<span style="margin-left: 12px; font-size: 13px; font-weight: 600; color: #33464f">{{windowTitle}}</span>
+<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #33464f"><b style="width: 20px; height: 20px; border-radius: 10px; background: #10222b; color: #ffffff; display: inline-grid; place-items: center; font-size: 11px">2</b>Report window · opens from the menu, for details</span>
+</div>
+
+<sc-if value="{{isUpdate}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 28px 32px 0; display: flex; flex-direction: column; gap: 14px; flex: none">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em">{{headline}}</h1>
+<p style="margin: 0; font-size: 15px; color: #4a5d66">{{subline}}</p>
+<div style="height: 8px; border-radius: 4px; background: #e3e8ea; overflow: hidden"><div style="height: 8px; background: #1f9d6b; width: {{pct}}"></div></div>
+<div style="display: flex; gap: 22px; font-size: 13px; color: #33464f">
+<span><b style="font-size: 15px">{{picked}}</b> folders you picked</span>
+<span><b style="font-size: 15px">{{found}}</b> found as dependencies</span>
+<span><b style="font-size: 15px">{{exportedCount}}</b> exported after update</span>
+</div>
+</div>
+<div style="margin: 16px 32px 24px; border: 1px solid #e3e8ea; border-radius: 10px; overflow: auto; flex: 1">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="16">
+<div style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 200px 120px; gap: 10px; align-items: center; padding: 5px 14px; border-bottom: 1px solid #f0f3f4; font-size: 13px">
+<span style="width: 9px; height: 9px; border-radius: 5px; background: {{r.dot}}"></span>
+<span style="font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere">{{r.path}}</span>
+<span style="color: #5b6e76">{{r.why}}</span>
+<span style="text-align: right; white-space: nowrap; color: {{r.statusInk}}; font-weight: 600">{{r.status}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isReport}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; flex: 1; min-height: 0">
+<div style="padding: 20px 32px 22px; background: #f3f6f7; border-bottom: 1px solid #e3e8ea; display: flex; flex-direction: column; gap: 18px; flex: none">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.ink}}; font-size: 13px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{t.dot}}"></span>{{t.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em">{{verdict}}</h1>
+<p style="margin: 0; font-size: 14px; color: #4a5d66">{{verdictSub}}</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px; flex: none">
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 60px; font-weight: 700; line-height: 0.9; color: {{bigInk}}">{{bigNum}}</span>
+<span style="font-size: 13px; font-weight: 600; color: {{bigInk}}">{{bigLabel}}</span>
+</div>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 2px">
+<div style="position: absolute; left: 16.6%; right: 16.6%; top: 19px; height: 3px; border-radius: 2px; background: #cfd9dd"></div>
+<sc-for list="{{stations}}" as="st" hint-placeholder-count="3">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; border: 3px solid {{st.ring}}; background: {{st.fill}}; color: {{st.numInk}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{st.num}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #10222b">{{st.name}}</span>
+<span style="font-size: 12.5px; color: {{st.noteInk}}">{{st.note}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 20px 32px 24px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{allClear}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 18px; padding: 26px 24px; border-radius: 14px; background: #e8f6ef">
+<span style="width: 52px; height: 52px; border-radius: 26px; background: #1f9d6b; display: flex; align-items: center; justify-content: center; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; color: #12573c">Nothing in this folder can break the game</b><span style="font-size: 14px; color: #2f6b52">Checked right after your last update. You can export and test.</span></span>
+</div>
+</sc-if>
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<article style="border: 1px solid #e3e8ea; border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 8px 20px; background: #ffffff; box-shadow: 0 1px 2px rgba(16,34,43,0.06)">
+<div style="display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: #fdeceb; color: #b42318; font-size: 12.5px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: #e0402a"></span>May break</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #eef2f3; color: #33464f; font-size: 12.5px; font-weight: 600">Lives on: {{c.where}}</span>
+</div>
+<h2 style="margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em">{{c.title}}</h2>
+<p style="margin: 0; font-size: 14px; color: #4a5d66">{{c.why}}</p>
+<p style="margin: 0; font-size: 14px; color: #10222b"><b>If you skip it:</b> {{c.skip}}</p>
+<sc-if value="{{c.showDetail}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 12px; border-radius: 8px; background: #f3f6f7; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #33464f; overflow-wrap: anywhere">{{c.detail}}</div>
+<p style="margin: 0; font-size: 13px; color: #5b6e76">{{c.fixNote}}</p>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button type="button" onClick="{{c.doFix}}" style="height: 44px; border-radius: 10px; border: 0; background: #10222b; color: #ffffff; font-weight: 700">Fix it</button>
+<button type="button" onClick="{{c.doHide}}" style="height: 40px; border-radius: 10px; border: 1px solid #cfd9dd; background: #ffffff; color: #33464f; font-weight: 600">Not a problem</button>
+<button type="button" onClick="{{c.doDetail}}" style="height: 32px; border: 0; background: transparent; color: #0b4f6c; font-size: 13px; font-weight: 600">{{c.detailLabel}}</button>
+</div>
+</article>
+</sc-for>
+<sc-for list="{{fixedRows}}" as="x" hint-placeholder-count="0">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #e8f6ef; font-size: 14px; color: #12573c">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+<span style="flex: 1"><b>Fixed:</b> {{x.title}}</span><span style="color: #2f6b52">09:14</span>
+</div>
+</sc-for>
+<sc-if value="{{hasHidden}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #5b6e76; padding: 4px 2px">{{hiddenText}}<button type="button" onClick="{{showHidden}}" style="height: 36px; padding: 0 10px; border: 0; background: transparent; color: #0b4f6c; font-weight: 600">Show again</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDiag}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 26px 32px; display: flex; flex-direction: column; gap: 16px; overflow: auto">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em">{{diagHead}}</h1>
+<p style="margin: 0; font-size: 14px; color: #4a5d66">{{diagSub}}</p>
+</div>
+<span style="flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: #fff1e8; color: #9a3412; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center">Concept, not built</span>
+</div>
+<div style="border: 1px solid #e3e8ea; border-radius: 12px; overflow: hidden">
+<sc-for list="{{checks}}" as="k" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) 110px; gap: 12px; align-items: center; padding: 11px 16px; border-bottom: 1px solid #f0f3f4; font-size: 14px; background: {{k.bg}}">
+<span style="width: 20px; height: 20px; border-radius: 10px; background: {{k.dot}}; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{k.mark}}</span>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 600">{{k.name}}</span><span style="font-size: 12.5px; color: #5b6e76">{{k.note}}</span></span>
+<span style="text-align: right; font-size: 13px; font-weight: 700; color: {{k.ink}}; white-space: nowrap">{{k.status}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{showFixBox}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 12px; background: #f3f6f7">
+<span style="flex: 1; font-size: 14px; color: #33464f">Upstream backs up your own files first, then repairs. It never commits.</span>
+<button type="button" onClick="{{fixAll}}" style="height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #10222b; color: #ffffff; font-weight: 700">Fix both</button>
+</div>
+</sc-if>
+<sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 12px; background: #e8f6ef">
+<span style="flex: 1; font-size: 14px; color: #12573c"><b>Repaired.</b> Backup saved in Upstream › Backups. Run an update to finish.</span>
+<button type="button" onClick="{{runUpdate}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #1f7a55; color: #ffffff; font-weight: 700">Update everything</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em">Settings</h1>
+<p style="margin: 0; font-size: 15px; color: #4a5d66">Pick your feature folders once. Upstream finds everything else the game needs by itself.</p>
+<sc-for list="{{folders}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #e3e8ea; border-radius: 10px; font-size: 14px"><span style="font-family: ui-monospace, Menlo, monospace">{{f.path}}</span><span style="color: #5b6e76">picked</span></div>
+</sc-for>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 44px"><input type="checkbox" checked style="width: 18px; height: 18px"> Pull the developers' code before every update</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 44px"><input type="checkbox" checked style="width: 18px; height: 18px"> Export what the update changed</label>
+</div>
+</sc-if>
+</section>
+
+
+
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ true }}">
+<aside aria-live="polite" style="position: absolute; right: 14px; top: 40px; width: 370px; box-sizing: border-box; background: rgba(255,255,255,0.97); border: 1px solid #dcdad5; border-radius: 16px; box-shadow: 0 1px 2px rgba(16,34,43,0.08), 0 14px 34px rgba(16,34,43,0.16); padding: 14px 14px 14px 16px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 28px; gap: 4px 12px">
+<span style="grid-row: span 3; width: 38px; height: 38px; border-radius: 10px; background: {{noteColor}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{noteIcon}}"></path></svg></span>
+<span style="font-size: 12.5px; color: #5b6e76; display: flex; justify-content: space-between"><span>UPSTREAM</span><span>now</span></span>
+<button type="button" onClick="{{closeNote}}" aria-label="Dismiss notification" style="grid-row: span 3; width: 28px; height: 28px; border: 0; border-radius: 14px; background: #eef2f3; color: #33464f; font-size: 15px; line-height: 1">×</button>
+<b style="font-size: 14.5px; color: #10222b">{{noteTitle}}</b>
+<span style="font-size: 13.5px; color: #33464f">{{noteBody}}</span>
+<sc-if value="{{noteHasAction}}" hint-placeholder-val="{{ true }}">
+<span></span>
+<button type="button" onClick="{{noteDo}}" style="justify-self: start; margin-top: 6px; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #cfd9dd; background: #ffffff; color: #10222b; font-size: 13px; font-weight: 600">{{noteAction}}</button>
+</sc-if>
+</aside>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'report', tick: 16, running: false, folder: 'b1', fixed: {}, hidden: {}, detail: {}, menuOpen: true, note: { tone: 'bad', title: '3 things may break the game', body: 'New in boss-battles / level-1: files are newer on the server, and an effect is not committed.', action: 'Open report', go: 'b1' } };
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); if (this.dtimer) clearInterval(this.dtimer); }
+  renderVals() {
+    const s = this.state;
+    const ROWS = [
+      ['features/boss-battles/level-1', 'you picked', true, false],
+      ['features/boss-battles/level-1_env', 'you picked', true, true],
+      ['features/boss-battles/level-2', 'you picked', true, false],
+      ['features/boss-battles/level-2_env', 'you picked', true, false],
+      ['features/boss-battles/meta', 'you picked', true, false],
+      ['asset-index.json', 'the list of asset folders', false, false],
+      ['shared/popups/exit-popup', 'level-2 env uses it', false, true],
+      ['bonus/round-bonus', 'the level’s bonus', false, false],
+      ['bonus/round-bonus-ui', 'the bonus uses it', false, false],
+      ['shared/state-machines/cabinet', 'the level uses it', false, false],
+      ['shared/state-machines/callouts', 'the level uses it', false, true],
+      ['shared/high-res/casino', 'the level uses it', false, false],
+      ['shared/jackpot-collection', 'the level uses it', false, false],
+      ['launcher/players', 'the launcher needs it', false, false],
+      ['launcher/outfits/1', 'the launcher needs it', false, false],
+      ['launcher/outfits/2', 'the launcher needs it', false, false]
+    ];
+    const n = ROWS.length;
+    const rows = ROWS.map((r, i) => {
+      const done = i < s.tick;
+      const now = i === s.tick && s.running;
+      return {
+        path: r[0], why: r[1],
+        dot: r[2] ? '#0b4f6c' : '#9aa9b0',
+        status: done ? (r[3] ? 'Updated, exported' : 'Up to date') : (now ? 'Updating…' : 'Waiting'),
+        statusInk: done ? (r[3] ? '#c2410c' : '#1f7a55') : '#7b8b92'
+      };
+    });
+    const FOLDERS = [
+      { id: 'b1', name: 'boss-battles / level-1', path: 'features/boss-battles/level-1' },
+      { id: 'b2', name: 'boss-battles / level-2', path: 'features/boss-battles/level-2' },
+      { id: 'meta', name: 'boss-battles / meta', path: 'features/boss-battles/meta' }
+    ];
+    const FIND = {
+      b1: [
+        { id: 'b1a', where: 'Team server', title: '2 files are newer on the server', why: 'Someone committed after your last update, so you are working on top of old art.', skip: 'your export overwrites their fix, and nobody notices until the game.', fix: 'Fix it runs Update everything. Your own changes are kept.', detail: 'features/boss-battles/level-1/anims/boss_hit.anim, boss_idle.anim (r297790, 08:52)' },
+        { id: 'b1b', where: 'Your Mac', title: 'An effect the game plays is not committed', why: 'spark_hit.eff exists only on your Mac.', skip: 'the hit effect won’t play on anyone else’s build.', fix: 'Fix it adds the file. You commit it yourself.', detail: 'features/boss-battles/level-1/effects/spark_hit.eff (not added)' }
+      ],
+      b2: [],
+      meta: [
+        { id: 'm1', where: 'Your Mac', title: 'An update stopped halfway', why: 'One folder is still locked from an interrupted update.', skip: 'the launcher stops with “you are missing a folder”.', fix: 'Fix it cleans up and finishes the update.', detail: 'features/boss-battles/meta (working copy locked)' }
+      ]
+    };
+    const open = (id) => (FIND[id] || []).filter((f) => !s.fixed[f.id] && !s.hidden[f.id]).length;
+    const totalOpen = FOLDERS.reduce((a, f) => a + open(f.id), 0);
+    const cur = FOLDERS.find((f) => f.id === s.folder) || FOLDERS[0];
+    const list = FIND[cur.id] || [];
+    const live = list.filter((f) => !s.fixed[f.id] && !s.hidden[f.id]);
+    const cards = live.map((f) => ({
+      title: f.title, why: f.why, skip: f.skip, where: f.where, detail: f.detail, fixNote: f.fix,
+      showDetail: !!s.detail[f.id], detailLabel: s.detail[f.id] ? 'Hide details' : 'Details',
+      doFix: () => { const left = totalOpen - 1; this.setState({ fixed: { ...this.state.fixed, [f.id]: true }, note: left ? { tone: 'good', title: 'Fixed', body: f.title + '. ' + left + ' still may break.' } : { tone: 'good', title: 'All clear', body: 'Nothing in your folders can break the game.' } }); },
+      doHide: () => this.setState({ hidden: { ...this.state.hidden, [f.id]: true } }),
+      doDetail: () => this.setState({ detail: { ...this.state.detail, [f.id]: !this.state.detail[f.id] } })
+    }));
+    const fixedRows = list.filter((f) => s.fixed[f.id]).map((f) => ({ title: f.title.charAt(0).toLowerCase() + f.title.slice(1) }));
+    const hiddenN = list.filter((f) => s.hidden[f.id]).length;
+    const at = (w) => live.filter((f) => f.where === w).length;
+    const mk = (name, k, okNote, badNote) => ({ name, num: k ? String(k) : '✓', ring: k ? '#e0402a' : '#1f9d6b', fill: k ? '#fdeceb' : '#e8f6ef', numInk: k ? '#b42318' : '#1f7a55', note: k ? badNote : okNote, noteInk: k ? '#b42318' : '#5b6e76' });
+    const stations = [
+      mk('Your Mac', at('Your Mac'), 'In step', 'Not shared yet'),
+      mk('Team server', at('Team server'), 'Up to date', 'Ahead of you'),
+      mk('The game', live.length, 'Safe to test', 'May break')
+    ];
+    const n0 = live.length;
+    const DIAG = [
+      { name: 'The team server answers', note: 'Connected through the VPN' },
+      { name: 'No conflicts anywhere in your folders', note: 'One conflict makes every update skip folders' },
+      { name: 'No update stopped halfway', note: 'Locked folders, interrupted updates', bad: true, found: '2 folders are locked from an update that stopped', fixed: 'Unlocked, and the update finished' },
+      { name: 'Every folder the game needs is on this Mac', note: '16 folders, including 11 hidden dependencies' },
+      { name: 'The developers\u2019 code is up to date', note: 'Game code and the launcher' },
+      { name: 'The exporter runs on this Mac', note: 'Breaks after some macOS updates', bad: true, found: 'Since the last macOS update its last step fails, so levels show too big', fixed: 'Pointed to a working Python; scenes repaired' }
+    ];
+    return {
+      isUpdate: s.view === 'update', isReport: s.view === 'report', isSettings: s.view === 'settings',
+      windowTitle: s.view === 'diag' ? 'Upstream \u00b7 Find the issue' : s.view === 'update' ? 'Upstream · Update everything' : (s.view === 'report' ? 'Upstream · Report' : 'Upstream · Settings'),
+      headline: s.running ? 'Updating ' + Math.min(s.tick + 1, n) + ' of ' + n + ' folders…' : 'Everything the game needs is up to date',
+      subline: s.running ? 'Following every dependency the game and the launcher use, not only the folders you see.' : 'Last update 09:10 · took 1 min 40 s · nothing for you to do.',
+      pct: Math.round((s.tick / n) * 100) + '%',
+      picked: ROWS.filter((r) => r[2]).length, found: ROWS.filter((r) => !r[2]).length,
+      exportedCount: ROWS.filter((r, i) => r[3] && i < s.tick).length,
+      rows,
+      cards, fixedRows, allClear: n0 === 0, stations,
+      verdict: n0 ? (n0 === 1 ? '1 thing may break the game' : n0 + ' things may break the game') : 'All clear',
+      verdictSub: cur.name + ' \u00b7 checked 09:12, after your update',
+      bigNum: String(n0), bigLabel: 'may break', bigInk: n0 ? '#b42318' : '#1f7a55',
+      hasHidden: hiddenN > 0, hiddenText: hiddenN + ' hidden as not a problem.',
+      showHidden: () => this.setState({ hidden: {} }),
+      tabs: FOLDERS.map((f) => { const k = open(f.id); const on = f.id === cur.id; return { name: f.name, dot: k ? '#e0402a' : '#1f9d6b', bg: on ? '#10222b' : '#ffffff', ink: on ? '#ffffff' : '#10222b', border: on ? '#10222b' : '#cfd9dd', pick: () => this.setState({ view: 'report', folder: f.id, menuOpen: false }) }; }),
+      folders: FOLDERS,
+      folderItems: FOLDERS.map((f) => {
+        const k = open(f.id);
+        return {
+          name: f.name, count: k ? k + ' may break' : 'clear', dot: k ? '#e0402a' : '#1f9d6b',
+          bg: s.view === 'report' && s.folder === f.id ? '#dbe6ea' : 'transparent',
+          pick: () => this.setState({ view: 'report', folder: f.id, menuOpen: false })
+        };
+      }),
+      settingsBg: s.view === 'settings' ? '#dbe6ea' : 'transparent',
+      openSettings: () => this.setState({ view: 'settings', menuOpen: false }),
+      pillText: s.running ? 'Updating\u2026' : (totalOpen ? totalOpen + ' may break' : 'All clear'),
+      pillBg: s.running ? '#0b4f6c' : (totalOpen ? '#d92d20' : '#1a8f5f'),
+      pillHalo: s.menuOpen ? 'rgba(16,34,43,0.45)' : s.running ? 'rgba(11,79,108,0.18)' : (totalOpen ? 'rgba(217,45,32,0.18)' : 'rgba(26,143,95,0.18)'),
+      pillIcon: s.running ? 'M12 19V5M5 12l7-7 7 7' : (totalOpen ? 'M12 7v6M12 17h.01' : 'M5 12.5l4.5 4.5L19 7.5'),
+      menuOpen: !!s.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      hasNote: !!s.note && !s.menuOpen,
+      noteTitle: s.note ? s.note.title : '', noteBody: s.note ? s.note.body : '',
+      noteColor: !s.note ? '#1a8f5f' : (s.note.tone === 'bad' ? '#d92d20' : (s.note.tone === 'busy' ? '#0b4f6c' : '#1a8f5f')),
+      noteIcon: !s.note ? '' : (s.note.tone === 'bad' ? 'M12 7v6M12 17h.01' : (s.note.tone === 'busy' ? 'M12 19V5M5 12l7-7 7 7' : 'M5 12.5l4.5 4.5L19 7.5')),
+      noteHasAction: !!(s.note && s.note.action), noteAction: s.note && s.note.action ? s.note.action : '',
+      noteDo: () => this.setState({ view: 'report', folder: (this.state.note && this.state.note.go) || 'b1', note: null }),
+      closeNote: () => this.setState({ note: null }),
+      isDiag: s.view === 'diag',
+      checks: DIAG.map((d, i) => {
+        const done = i < (s.dtick || 0), now = i === (s.dtick || 0) && s.diag === 'running';
+        const fixed = d.bad && (s.diag === 'done');
+        const bad = d.bad && done && !fixed;
+        return {
+          name: d.name, note: bad ? d.found : (fixed ? d.fixed : d.note),
+          status: !done ? (now ? 'Checking\u2026' : 'Waiting') : (fixed ? 'Repaired' : (s.diag === 'fixing' && d.bad ? 'Repairing\u2026' : (bad ? 'Found' : 'OK'))),
+          ink: !done ? '#7b8b92' : (bad ? '#b42318' : '#1f7a55'),
+          dot: !done ? '#cfd9dd' : (bad ? '#e0402a' : '#1f9d6b'),
+          mark: !done ? '' : (bad ? '!' : '\u2713'),
+          bg: bad ? '#fff7f6' : '#ffffff'
+        };
+      }),
+      diagHead: s.diag === 'running' ? 'Looking for the issue\u2026' : (s.diag === 'done' ? 'Fixed. Your update can finish now' : (s.diag === 'fixing' ? 'Repairing\u2026' : '2 issues found, both fixable here')),
+      diagSub: s.diag === 'running' ? 'Checking every step between your Mac, the team server and the game.' : (s.diag === 'done' ? 'Both issues are repaired. Nothing of yours was lost.' : 'This is why your update kept failing.'),
+      showFixBox: s.diag === 'found', showDone: s.diag === 'done',
+      diagBg: s.view === 'diag' ? '#fff1e8' : '#ffffff', diagBorder: s.view === 'diag' ? '#f3c3a5' : '#dcdad5',
+      runDiag: () => {
+        if (this.dtimer) clearInterval(this.dtimer);
+        this.setState({ view: 'diag', diag: 'running', dtick: 0, menuOpen: false, note: null });
+        this.dtimer = setInterval(() => {
+          const t = (this.state.dtick || 0) + 1;
+          if (t >= DIAG.length) { clearInterval(this.dtimer); this.dtimer = null; this.setState({ dtick: DIAG.length, diag: 'found', note: { tone: 'bad', title: 'Found 2 issues', body: 'A stopped update and the exporter. Both can be fixed here.' } }); }
+          else this.setState({ dtick: t });
+        }, 420);
+      },
+      fixAll: () => {
+        this.setState({ diag: 'fixing' });
+        this.dtimer = setTimeout(() => { this.dtimer = null; this.setState({ diag: 'done', note: { tone: 'good', title: 'Repaired', body: 'Both issues are fixed. Your files were backed up first.' } }); }, 1200);
+      },
+      runUpdate: () => {
+        if (this.timer) clearInterval(this.timer);
+        this.setState({ view: 'update', tick: 0, running: true, menuOpen: false, note: { tone: 'busy', title: 'Updating everything', body: '16 folders, the developers\u2019 code, then export.' } });
+        this.timer = setInterval(() => {
+          const t = this.state.tick + 1;
+          if (t >= n) { clearInterval(this.timer); this.timer = null; this.setState({ tick: n, running: false, note: { tone: 'good', title: 'Up to date', body: '16 folders updated, 3 exported. Ready to test.' } }); }
+          else this.setState({ tick: t });
+        }, 260);
+      }
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script>
+{
+  const fit = document.getElementById('fit'), board = document.getElementById('board');
+  const size = () => { board.style.transform = 'scale(' + (fit.clientWidth / 1280) + ')'; };
+  new ResizeObserver(size).observe(fit);
+  size();
+}
+</script>
+</body>
+</html>

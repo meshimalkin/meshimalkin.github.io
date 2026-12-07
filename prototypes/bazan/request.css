@@ -1,0 +1,104 @@
+/* "Ask to close a road": steps 1, 2 and 4 (step 3 is gear.html?step=3). Builds on frame.css + jobs.css + gear.css
+   (.flow step bar, .finder = left panel, .cart = right panel, .pick, .okbig, .drop). */
+#frame .flow ol a { display: flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; }
+#frame .flow.emg { background: rgba(255,241,241,.95); box-shadow: inset 0 0 0 1px rgba(240,78,78,.3), 0 8px 22px -12px rgba(20,22,58,.22); }
+.flow.emg .f-t { display: inline-flex; align-items: center; gap: 8px; color: #C92A2A; font-weight: 700; }
+#frame .lnk { text-decoration: none; cursor: pointer; }
+
+.rq { gap: 14px; }
+.rq h1 { margin: 0 0 2px; font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+.rq h4, .rq-side h4 { margin: 4px 0 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+
+/* search with results */
+.srch.in { position: relative; background: #fff; }
+.srch.in input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 13.5px; color: var(--ink); width: 100%; }
+.sr { display: none; position: absolute; left: 0; right: 0; top: 44px; z-index: 5; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 14px 30px -14px rgba(20,22,58,.4), 0 0 0 1px rgba(20,22,58,.06); }
+.sr.on { display: grid; gap: 2px; }
+#frame .sr button { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 9px; font: 600 13px "IBM Plex Mono", monospace; text-align: left; }
+#frame .sr button:hover { background: rgba(52,97,255,.08); }
+.sr small { font: 500 11.5px "Inter Tight", sans-serif; color: var(--ink-3); }
+
+/* the map */
+.map-w { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,22,58,.07); background: #F4F6FA; }
+.rmap { display: block; width: 100%; height: 100%; }
+.rmap .zl { font: 700 1.5px "Inter Tight", sans-serif; fill: #9AA0B8; text-anchor: middle; letter-spacing: .35px; }
+.rmap .mn { font: 600 1.15px "IBM Plex Mono", monospace; fill: #8A8EA8; pointer-events: none; }
+.rmap .mn.on { fill: #14163A; font-size: 1.4px; }
+.rmap .nd { cursor: pointer; }
+.rmap .nd:hover circle:nth-child(2) { stroke: #3461FF; stroke-width: .5; }
+.rmap .fst text { font: 600 1px "Inter Tight", sans-serif; fill: #C92A2A; text-anchor: middle; }
+.rmap .ctag text { font: 650 1.05px "Inter Tight", sans-serif; }
+.m-leg { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 14px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.92); box-shadow: 0 6px 16px -10px rgba(20,22,58,.35); font-size: 12px; color: var(--ink-2); }
+.m-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.m-leg i { width: 16px; height: 4px; border-radius: 2px; }
+.l-cl { background: #F04E4E; } .l-pl { background: repeating-linear-gradient(90deg, #8E7CF6 0 5px, transparent 5px 8px); } .l-fire { height: 0 !important; border-top: 2px dotted #22A565; }
+#frame .m-clear { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: #fff; font-size: 12.5px; font-weight: 600; box-shadow: 0 6px 16px -10px rgba(20,22,58,.35); }
+.rq-emg .rmap .nd:hover circle:nth-child(2) { stroke: #F04E4E; }
+
+/* right side */
+#frame .rq-side { gap: 12px; overflow: auto; }
+.pick-road { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(52,97,255,.07); box-shadow: inset 0 0 0 1px rgba(52,97,255,.2); }
+.pick-road > .ic { width: 36px; height: 36px; padding: 8px; border-radius: 11px; background: #fff; color: var(--brand); }
+.pick-road.emg { background: #FFF4F4; box-shadow: inset 0 0 0 1px rgba(240,78,78,.25); } .pick-road.emg > .ic { color: #D62E2E; }
+.pick-road small { display: block; font-size: 11.5px; color: var(--ink-3); } .pick-road b { font-size: 14.5px; } .pick-road code { font-size: 14px; }
+.chks { display: grid; gap: 8px; } .chks.wide { grid-template-columns: 1fr 1fr; }
+.chk { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(20,22,58,.06); }
+.chk b { display: block; font-size: 13.5px; } .chk span { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.chk.ok > .ic { color: var(--ok); } .chk.warn > .ic { color: #E5670E; } .chk.info > .ic { color: var(--brand); }
+.chk.warn { background: #FFF8F1; box-shadow: inset 0 0 0 1px rgba(255,138,61,.25); }
+#frame .rq-side .d-a a, #frame .rq-side .d-a button, #frame .ok-row a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; color: inherit; }
+#frame .rq-side .d-a .b-pri.big { color: #fff; }
+#frame .b-pri.off { opacity: .35; pointer-events: auto; cursor: not-allowed; box-shadow: none; }
+#frame .b-pri.danger { background: #E23B3B !important; box-shadow: 0 12px 24px -12px rgba(226,59,59,.7) !important; }
+
+.emg-card { margin-top: auto; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px; border-radius: 16px; background: #FFF4F4; box-shadow: inset 0 0 0 1px rgba(240,78,78,.22); }
+.e-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: #F04E4E; color: #fff; }
+.emg-card b { display: block; font-size: 14.5px; color: #B52222; } .emg-card span { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+#frame .b-red { grid-column: 2; justify-self: start; padding: 9px 16px; border-radius: 11px; background: #fff; color: #C92A2A; font-size: 13px; font-weight: 650; box-shadow: inset 0 0 0 1.5px rgba(240,78,78,.5); }
+#frame .b-red:hover { background: #F04E4E; color: #fff; }
+
+/* big choice chips (gloves) */
+.big-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#frame .bc { min-width: 88px; height: 48px; padding: 0 16px; border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,22,58,.14); font-size: 14.5px; font-weight: 600; display: inline-grid; place-items: center; line-height: 1.1; }
+#frame .bc small { font-size: 11px; font-weight: 500; color: var(--ink-3); }
+#frame .bc.on { background: var(--ink); color: #fff; box-shadow: none; } #frame .bc.on small { color: rgba(255,255,255,.7); }
+.rq-emg #frame .bc.on, #frame.rq-emg .bc.on { background: #E23B3B; }
+#frame .bc.dim { opacity: .35; }
+.big-chips.t .bc { min-width: 70px; font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 13px; background: rgba(20,22,58,.06); }
+#frame .seg3 button { height: 42px; border-radius: 11px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+#frame .seg3 button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -3px rgba(20,22,58,.3); }
+
+/* step 2 form */
+#frame .rq.form { overflow: auto; gap: 16px; }
+.rq.form section { display: grid; gap: 8px; } .rq.form section.two { grid-template-columns: 1fr 1fr; gap: 20px; }
+.rq h4 em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: 6px; } .rq h4 em.req { color: #C75A0C; font-weight: 650; }
+.txt { height: 48px; padding: 0 14px; border-radius: 13px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,22,58,.14); font: 500 15px "Inter Tight", sans-serif; color: var(--ink); outline: 0; }
+.txt:focus { box-shadow: inset 0 0 0 2px var(--brand); }
+.cnote { margin: 0 !important; display: flex; align-items: center; gap: 8px; font-size: 13px !important; color: var(--ink-2); }
+#frame .rq .drop, #frame .rq-side .drop { width: 100%; }
+
+/* step 4 */
+.sums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sumc { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.8); box-shadow: inset 0 0 0 1px rgba(20,22,58,.07); }
+.s-h { display: flex; justify-content: space-between; align-items: baseline; } .s-h b { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.sumc p { margin: 8px 0 0 !important; font-size: 14px !important; color: var(--ink) !important; line-height: 1.5; }
+.mini-r { height: 210px; flex: none; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,22,58,.07); pointer-events: none; }
+#frame .resp { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,22,58,.14); }
+#frame .resp.on { box-shadow: inset 0 0 0 2px var(--ok); background: rgba(34,165,101,.05); }
+.rb { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(20,22,58,.22); color: #fff; }
+.resp.on .rb { background: var(--ok); box-shadow: none; }
+.resp b { display: block; font-size: 14.5px; } .resp small { font-size: 12px; color: var(--ink-3); }
+.ok-row { display: flex; gap: 10px; margin-top: 8px; }
+#frame .ok-row .b-pri.big { background: var(--brand); color: #fff; padding: 12px 20px; }
+#frame .ok-row .b-sec.big { padding: 12px 20px; }
+.okbig.red { color: #E23B3B; }
+#frame .okbig .lnk { margin-top: 4px; }
+#frame .okbig > a.b-pri.big { margin-top: 8px; display: inline-flex; padding: 12px 18px; border-radius: 12px; background: #E23B3B; color: #fff; text-decoration: none; font-weight: 600; }
+.nxt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.nxt li { position: relative; display: grid; gap: 3px; padding: 12px 10px 10px; border-radius: 12px; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(20,22,58,.06); }
+.nxt i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: rgba(52,97,255,.1); color: var(--brand); margin-bottom: 4px; }
+.nxt b { font-size: 12.5px; line-height: 1.25; } .nxt span { font-size: 11.5px; color: var(--ink-3); line-height: 1.3; }
+#frame .finder.sentv { width: auto; right: 20px; }
+#frame .sentv .okbig { max-width: 560px; justify-self: center; align-self: center; margin: auto; }
+#frame .ok-row .b-sec.big { background: #fff; box-shadow: inset 0 0 0 1px rgba(20,22,58,.14); color: var(--ink); }

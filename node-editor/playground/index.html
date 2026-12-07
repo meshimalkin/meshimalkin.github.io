@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Node Editor · sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- editor.css is the real Node Editor's stylesheet; playground.css adds the sandbox parts (game window, task, errors) -->
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10 16.5 18h-9Z" fill="currentColor"/></svg>
+    <b>Node Editor</b>
+    <span class="crumbs">Flows · <b>chestRush</b> · Treasure room · Chest tapped</span>
+  </div>
+  <nav class="tabs" aria-label="Pages">
+    <button type="button" id="tabFlow" class="on">Flow</button>
+    <button type="button" id="tabReview">Review <span id="reviewCount" class="pillcount" hidden></span></button>
+  </nav>
+  <div class="viewas"><span>View as</span>
+    <div class="seg role" role="group" aria-label="View as">
+      <button type="button" id="viewAnimator" class="on">Animator</button>
+      <button type="button" id="viewProgrammer">Programmer</button>
+    </div>
+  </div>
+  <button type="button" id="play" class="play" title="Start the game and watch this flow light up as it plays">▶ Play</button>
+  <div class="spacer"></div>
+  <label class="branch"><span>Branch</span><select id="branchSel" aria-label="Branch"></select></label>
+  <button type="button" id="newBranch" class="ghost" title="Add a branch for separate work (up to 4)">+ Branch</button>
+  <button type="button" id="bell" class="bell" aria-label="Notifications">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+    <span id="bellCount" hidden></span>
+  </button>
+  <div id="me" class="me"></div>
+</header>
+
+<main class="layout">
+  <aside class="left" aria-label="Machine and building blocks">
+    <section class="sec">
+      <button type="button" class="sechead static"><span>Machine moments</span><i>▾</i></button>
+      <div class="secbody">
+        <ol class="stepper">
+          <li><i></i><span>Room opens</span></li>
+          <li class="active"><i></i><span>Chest tapped</span><span class="muted" style="margin-left:auto;font-size:11px">this flow</span></li>
+          <li><i></i><span>Reward collected</span></li>
+          <li><i></i><span>Back to map</span></li>
+        </ol>
+        <ul class="list"><li class="feature">Treasure room <span class="sub">· yours</span></li></ul>
+      </div>
+    </section>
+    <div class="anim-only">
+      <section class="sec">
+        <button type="button" class="sechead static"><span>Add a step</span><i>▾</i></button>
+        <div class="secbody">
+          <div class="addhint" id="addHint">Select a node. New steps start after it. Or drag a step onto the canvas.</div>
+          <div id="blocks"></div>
+        </div>
+      </section>
+    </div>
+    <div class="prog-only" id="inbox"></div>
+  </aside>
+
+  <section class="center">
+    <div class="stage" id="stageWrap">
+      <div class="canvas" id="canvas" aria-label="Flow canvas" tabindex="0">
+        <div class="world" id="world">
+          <svg class="wires" id="wires" width="6000" height="6000" aria-hidden="true"></svg>
+          <div id="nodes"></div>
+        </div>
+        <div class="livebar" id="livebar" hidden>
+          <span class="dot"></span>
+          <div class="livetext"><b id="liveStatus">Starting the game…</b><span id="liveSteps" class="muted"></span></div>
+          <button type="button" id="liveAgain" hidden>▶ Play again</button>
+          <button type="button" id="liveStop">Stop watching</button>
+        </div>
+        <div class="hint" id="hint">Drag to move the canvas or a node · wheel to zoom · right-click (or Tab) to add a step or search · ⌘Z undo</div>
+        <div class="zoom">
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" id="zoomFit" aria-label="Fit">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+        <div class="groupbtns">
+          <button type="button" id="tidy" class="ghost" title="Put every node in its automatic place">Tidy</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="search" id="search" hidden>
+          <label for="searchInput" class="sr">Search</label>
+          <input id="searchInput" type="text" placeholder="Add a step or find a node: wait, chest, open, coin…" autocomplete="off">
+          <ul id="searchResults"></ul>
+        </div>
+        <div class="ctxmenu" id="ctxmenu" role="menu" hidden></div>
+
+        <!-- the game, as Hydra would show it -->
+        <div class="gamewin" id="gamewin" hidden>
+          <div class="gw-head"><span class="gw-dot"></span><b>Chest Rush</b><span class="muted">· game · sandbox</span><span class="spacer"></span><button type="button" id="gameClose" aria-label="Close the game">×</button></div>
+          <div class="gw-stage" id="gstage">
+            <div class="floor"></div>
+            <div class="chest" id="chest"><div class="lid"></div><div class="glow"></div><div class="base"></div><div class="lock"></div></div>
+            <div class="key" id="key"></div>
+            <div class="fx" id="fx"></div>
+            <div class="callout" id="callout">BIG WIN!</div>
+            <div class="gw-err" id="gerr" hidden></div>
+          </div>
+          <div class="gw-report" id="greport"></div>
+        </div>
+      </div>
+      <section class="codepane" id="codepane" aria-label="Code" hidden>
+        <div class="codehead">
+          <select aria-label="Code file"><option>chestRush.flow</option></select>
+          <span id="codeWhere" class="muted"></span>
+        </div>
+        <div class="codebody" id="codeBody"></div>
+      </section>
+    </div>
+
+    <div class="review" id="review" hidden></div>
+
+    <section class="timeline" id="timeline">
+      <div class="tlhead">
+        <button type="button" class="tab" id="timelineTab" aria-expanded="true"><span class="chev">▾</span> Timeline</button>
+        <span class="muted" id="timelineSub"></span>
+        <div class="spacer"></div>
+        <div class="seg light" role="group" aria-label="Units">
+          <button type="button" id="unitSec" class="on">Seconds</button>
+          <button type="button" id="unitFrames">Frames</button>
+        </div>
+      </div>
+      <div class="tlbody" id="timelineBody">
+        <div id="timelineRows"></div>
+        <div class="muted tlnote">24 fps · what you built, in time · click a bar to find its node</div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="right" aria-label="Details and changes">
+    <div id="who" class="who"></div>
+    <div id="task" class="task"></div>
+    <div id="changes" class="changes"></div>
+  </aside>
+</main>
+
+<datalist id="dl-3d"></datalist>
+<datalist id="dl-2d"></datalist>
+<datalist id="dl-sound"></datalist>
+<div class="toast" id="toast" hidden></div>
+<div class="narrow" id="narrow">
+  <p><b>Node Editor</b> is built for a mouse and a big screen.</p>
+  <p class="muted">Open this page on a computer to build a flow.</p>
+</div>
+<script src="playground.js"></script>
+</body>
+</html>
