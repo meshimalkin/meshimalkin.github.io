@@ -51,8 +51,8 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .ghost{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;pointer-events:none;overflow:hidden}
 .ghost span{font-weight:600;font-size:clamp(96px,19vw,300px);letter-spacing:-.06em;line-height:1;color:color-mix(in srgb,var(--ink) 7%,transparent);white-space:nowrap;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .ghost span.out{opacity:0;transform:translateY(14px);transition:opacity .16s ease-in,transform .16s ease-in}
-.rig{position:relative;width:min(440px,80vw);aspect-ratio:1.15;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.obj{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;opacity:0;transform:translateY(24px) scale(.94);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.rig{position:relative;width:min(440px,80vw);aspect-ratio:1.15;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.obj{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px;opacity:0;transform:translateY(24px) scale(.94);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .obj.on{opacity:1;transform:none}
 .float{transform-style:preserve-3d;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
