@@ -1,0 +1,14 @@
+/* Soft page-to-page transitions (home ↔ case studies), done by the browser.
+   The old page fades and sinks a little while the new one rises in, so moving between
+   projects never jumps. Browsers without view transitions simply change page as before. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: pf-out .32s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: pf-in .55s cubic-bezier(.2, .7, .2, 1) .08s both; }
+
+@keyframes pf-out { to { opacity: 0; transform: translateY(-10px) scale(.985); } }
+@keyframes pf-in { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
