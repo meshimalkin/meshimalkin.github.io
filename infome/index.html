@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infome · Meshi Malkin</title>
+<link rel="stylesheet" href="../transitions.css">
+<meta name="claude:search" content="A short, visual product case study for infome, a prototype that helps technical team leads turn hiring evidence into onboarding. It shows a four-step loop from hire to confirmed independence, five design decisions with small interactive demos (a bias check on notes, a locked training estimate, a quote check on AI answers), before and after sliders, and an honest validation plan. Light-grey page with large light type and pastel accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: short, first person, decisions over description. A skimmer should get the story from headlines and pictures alone.
+   IDEA: the case behaves like infome itself: flat grey ground, thin rules, big light type, pastel accents.
+   SHAPE: hero with one product picture → 4-step loop → one-line problem → five decisions as the centrepiece (each with a demo or a picture) → before/after sliders → what I'm testing → left out → next. */
+:root{color-scheme:light dark;--bg:light-dark(#F2F2F0,#151515);--bg2:light-dark(#E8E8E5,#202020);--card:light-dark(#FAFAF8,#1C1C1C);--ink:light-dark(#161616,#EDEDEA);--ink2:light-dark(#555,#B4B4B0);--ink3:light-dark(#8A8A86,#8A8A86);--line:light-dark(#DCDCD8,#2C2C2C);--ai:#7E68D8;--coral:#EE8A8A;--yel:#E9A15B;--blue:#5BAEE6;--green:#8CCB5E;--ok:light-dark(#3E7D22,#8CCB5E);--warn:light-dark(#B0701A,#E9A15B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;letter-spacing:-.03em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.05}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.vh{position:absolute;left:-9999px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,104px) 0;border-top:1px solid var(--line)}
+.kick{font-size:14px;color:var(--ink3);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--ai))}
+.sub{font-size:clamp(18px,1.7vw,21px);color:var(--ink2);line-height:1.45;max-width:36em;margin-top:18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Inter Tight";font-size:24px;letter-spacing:-.03em}.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ai);margin-left:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:24px;background:var(--ai);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:0}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.shot{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgb(0 0 0/.35);background:#F2F2F2}
+.shot.pad{padding:clamp(12px,2.4vw,30px)}
+.cap{font-size:14px;color:var(--ink3);margin-top:12px}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,88px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 28px}
+.chips span{font-size:14px;padding:7px 14px;border-radius:20px;background:var(--bg2);color:var(--ink2)}
+.chips b{color:var(--ink);font-weight:500}
+.hero .shot{margin-top:clamp(36px,5vw,64px)}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.step{border-radius:20px;background:color-mix(in srgb,var(--c) 14%,transparent);padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.step .pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line)}
+.step .pic img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.step .n{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.step .n i{width:26px;height:26px;border-radius:50%;background:var(--c);color:#161616;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:13px}
+.step h3{font-size:clamp(22px,2.2vw,28px);line-height:1.1}
+.step p{font-size:14.5px;color:var(--ink2);line-height:1.45}
+.back{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 20px;border-radius:16px;border:1px dashed var(--ink3);font-size:15.5px;color:var(--ink2)}
+.back b{color:var(--ink);font-weight:500}
+.back svg{flex:none}
+
+/* problem */
+.big{font-family:"Inter Tight";font-weight:300;font-size:clamp(28px,3.6vw,44px);line-height:1.15;letter-spacing:-.025em;max-width:22em;text-wrap:balance}
+.big em{font-style:normal;color:var(--ink3)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0}
+.pains div{border-top:3px solid var(--c);padding-top:14px}
+.pains b{display:block;font-family:"Inter Tight";font-weight:400;font-size:20px;letter-spacing:-.02em}
+.pains span{font-size:14.5px;color:var(--ink2)}
+.quote{display:flex;gap:18px;align-items:flex-start;padding:24px 28px;border-radius:20px;background:var(--bg2);max-width:860px}
+.quote p{font-family:"Inter Tight";font-weight:300;font-size:clamp(20px,2.2vw,26px);line-height:1.3;letter-spacing:-.015em}
+.quote small{display:block;font-size:13.5px;color:var(--ink3);margin-top:8px;font-family:Inter;letter-spacing:0}
+.quote .qm{font-family:"Inter Tight";font-size:56px;line-height:.8;color:var(--coral)}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+.dec:first-of-type{border-top:0}
+.num{font-family:"Inter Tight";font-weight:300;font-size:clamp(56px,7vw,96px);line-height:.9;letter-spacing:-.05em;color:var(--c);margin-bottom:14px}
+.dec h3{font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin-bottom:22px}
+.vs{display:grid;gap:10px;font-size:16px;line-height:1.45;margin:0}
+.vs div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}
+.vs dt{font-size:13px;color:var(--ink3);padding-top:2px}
+.vs .no dd{color:var(--ink3);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink3) 60%,transparent)}
+.vs dd{margin:0}
+.vs .cost dd{color:var(--ink2);font-size:14.5px}
+.demo{border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:clamp(20px,3vw,32px)}
+.demo .lab{font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.demo .lab i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.try{font-size:12px;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--ai) 16%,transparent);color:var(--ai);margin-left:auto;flex:none}
+textarea{width:100%;font:inherit;font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;resize:vertical;min-height:84px}
+textarea:focus{outline:2px solid var(--ai);outline-offset:1px}
+.verdict{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;min-height:28px}
+.verdict i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#161616;flex:none}
+.verdict.ok{color:var(--ok)}.verdict.ok i{background:var(--green)}
+.verdict.bad{color:var(--warn)}.verdict.bad i{background:var(--yel)}
+.save{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.save button[disabled]{opacity:.35;cursor:not-allowed}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sugg button{font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px dashed var(--ink3);background:none;color:var(--ink2);text-align:left}
+.sugg button:hover{border-color:var(--ink);color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font-size:15px;padding:10px 18px;border-radius:22px;border:1px solid var(--line);background:none}
+.pick button:hover{border-color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lock{margin-top:18px;border-radius:18px;padding:22px 24px;border:1px dashed var(--ink3);transition:background .3s}
+.lock .t{font-size:13px;color:var(--ink3)}
+.lock b{display:block;font-family:"Inter Tight";font-weight:300;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15;margin:8px 0 6px;transition:filter .3s}
+.lock p{font-size:15px;color:var(--ink2)}
+.lock.open{border-color:transparent;background:color-mix(in srgb,var(--ai) 11%,transparent)}
+.lock .blur{filter:blur(7px);user-select:none;opacity:.6}
+.ans{font-size:16px;line-height:1.5;border-left:3px solid var(--ai);padding-left:16px}
+.cites{display:grid;gap:10px;margin:16px 0}
+.cite{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14.5px;transition:opacity .3s}
+.cite i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--bg2);color:var(--ink3)}
+.cite small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+.cite.ok i{background:var(--green);color:#161616}
+.cite.bad{opacity:.6}.cite.bad i{background:var(--coral);color:#161616}.cite.bad q{text-decoration:line-through}
+.cite mark{background:color-mix(in srgb,var(--green) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.held{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--yel) 16%,transparent);font-size:15px}
+.held.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.held b{font-weight:500}
+
+/* before / after */
+.bas{display:grid;gap:clamp(40px,5vw,64px);margin-top:36px}
+.ba h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:6px}
+.ba>p{color:var(--ink2);font-size:15.5px;margin-bottom:16px;max-width:52em}
+.sl{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgb(0 0 0/.35);background:#F2F2F2;aspect-ratio:16/10;--p:50%}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.sl .af{clip-path:inset(0 0 0 var(--p))}
+.sl .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ai);pointer-events:none}
+.sl .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:18px}
+.sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.sl .tg{position:absolute;top:12px;font-size:12.5px;padding:3px 10px;border-radius:12px;background:rgb(22 22 22/.72);color:#fff;pointer-events:none}
+.sl .tg.l{left:12px}.sl .tg.r{right:12px;background:var(--ai)}
+.fixes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fixes span{font-size:14.5px;padding:8px 14px;border-radius:20px;background:var(--bg2);color:var(--ink2)}
+.fixes s{color:var(--ink3)}.fixes b{color:var(--ink);font-weight:500}
+
+/* testing */
+.ns{border-radius:24px;padding:clamp(24px,3vw,36px);background:color-mix(in srgb,var(--ai) 10%,transparent);margin:30px 0 16px}
+.ns small{font-size:13px;color:var(--ink3)}
+.ns b{display:block;font-family:"Inter Tight";font-weight:300;font-size:clamp(26px,3.4vw,42px);letter-spacing:-.025em;line-height:1.1;margin-top:6px}
+.tests{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.test{border-radius:20px;padding:22px 24px;background:var(--bg2);display:flex;flex-direction:column;gap:8px}
+.test b{font-family:"Inter Tight";font-weight:400;font-size:21px;letter-spacing:-.02em}
+.test span{font-size:14.5px;color:var(--ink2)}
+.pend{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:4px 12px;border-radius:14px;border:1px dashed var(--ink3);color:var(--ink2);margin-top:6px}
+.pend i{width:7px;height:7px;border-radius:50%;background:var(--yel);flex:none}
+
+/* left out / next */
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.outs div{padding:18px 20px;border-radius:18px;border:1px solid var(--line)}
+.outs b{display:block;font-family:"Inter Tight";font-weight:400;font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
+.outs span{font-size:14px;color:var(--ink2)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.next div{font-size:15px;color:var(--ink2)}.next b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+footer{padding:40px 0 100px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* AI */
+.aimap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.aimap div{border-radius:18px;padding:20px 22px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.aimap b{display:block;font-family:"Inter Tight";font-weight:400;font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.aimap span{font-size:14.5px;color:var(--ink2)}
+.never{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 20px;border-radius:16px;border:1px solid var(--line);font-size:15.5px;color:var(--ink2)}
+.never b{color:var(--ink);font-weight:500;flex:none}
+.recw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:clamp(48px,6vw,80px)}
+.recw h3{font-size:clamp(28px,3vw,38px);line-height:1.08;margin-bottom:14px}
+.recw>div>p{color:var(--ink2);font-size:15.5px;max-width:30em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:26px}
+.stats b{display:block;font-family:"Inter Tight";font-weight:300;font-size:clamp(36px,4vw,52px);letter-spacing:-.04em;line-height:1}
+.stats span{font-size:13.5px;color:var(--ink2)}
+.rp{border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:14px;min-height:430px}
+.rp .me{align-self:flex-end;max-width:85%;background:var(--bg2);border-radius:14px;padding:9px 14px;font-size:15px}
+.rp .bot{font-size:15px;line-height:1.5;border-left:3px solid var(--ai);padding-left:14px}
+.rp .bot ol{margin:6px 0;padding-left:20px}.rp .bot p{margin:0 0 6px}
+.rp .st{align-self:flex-start;font-size:12px;padding:2px 9px;border-radius:10px;background:var(--bg2);color:var(--ink2)}
+.rp .st.dec{background:color-mix(in srgb,var(--yel) 22%,transparent);color:var(--warn)}
+.rp .qs{display:grid;gap:6px}
+.rp .qs div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:13px;color:var(--ink2);line-height:1.4}
+.rp .qs i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--green);color:#161616}
+.rp .qs div.bad i{background:var(--coral)}
+.rp .qs small{color:var(--ink3)}
+.rp .nav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.rp .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:16px}
+.rp .nav button:hover:not([disabled]){border-color:var(--ink)}.rp .nav button[disabled]{opacity:.3;cursor:default}
+.rp .nav span{font-size:13px;color:var(--ink3)}
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.limits div{border-radius:18px;padding:20px 22px;background:var(--bg2);display:flex;flex-direction:column;gap:6px}
+.limits b{font-family:"Inter Tight";font-weight:400;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.limits span{font-size:14.5px;color:var(--ink2)}
+.limits em{font-style:normal;color:var(--ink);font-size:14.5px}
+.limits em::before{content:"So: ";color:var(--ai);font-weight:500}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{border-top:1px solid var(--line);padding:18px 0 6px}
+.kpi b{display:block;font-family:"Inter Tight";font-weight:300;font-size:clamp(36px,4vw,50px);letter-spacing:-.04em;line-height:1;color:var(--c,var(--ink))}
+.kpi p{font-size:15.5px;margin-top:8px}
+.kpi small{display:block;font-size:13px;color:var(--ink3);margin-top:4px}
+.ns .tgt{display:inline-block;margin-top:12px;font-size:14px;padding:5px 12px;border-radius:14px;background:var(--ai);color:#fff}
+.watch{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:22px 0 40px;font-size:14.5px;color:var(--ink2)}
+.watch span{padding:6px 12px;border-radius:16px;border:1px dashed var(--ink3)}
+.h3s{font-family:"Inter Tight";font-weight:300;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;margin:0 0 14px}
+@media(max-width:1000px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.dec,.recw{grid-template-columns:1fr}.aimap,.limits,.kpis{grid-template-columns:1fr}.tests,.next{grid-template-columns:1fr}.pains{grid-template-columns:1fr;gap:12px}}
+@media(max-width:520px){.never{flex-direction:column;align-items:flex-start;gap:4px}.loop{gap:10px}.step{padding:10px 10px 14px;gap:10px}.step p{font-size:13.5px}.outs{grid-template-columns:1fr}.vs div{grid-template-columns:1fr;gap:0}.quote{padding:20px}.quote .qm{display:none}.back{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+<header class="top"><a class="logo" href="../index.html" style="text-decoration:none" aria-label="infome. Back to all work">infome<i></i></a><a class="btn ghost" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></header>
+
+<section class="hero">
+  <p class="kick">Case study · Product builder · 2026</p>
+  <h1>The test you hire with becomes the training plan.</h1>
+  <p class="sub">infome helps tech leads hire and onboard from one source: what the team already knows. AI drafts and proposes. People decide.</p>
+  <div class="chips"><span><b>Solo</b> · discovery to AI</span><span><b>11</b> connected screens</span><span><b>AI Mentor</b> live on Claude</span></div>
+  <a class="btn" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Try the prototype ↗</a>
+  <img class="shot" src="img/people.jpg" width="1680" height="1050" alt="infome, Daniel Morgan's onboarding page as his lead sees it: infome proposes adding a guided session before his independent task, quoting the mentor's note, with Approve, Edit and Decline buttons.">
+  <p class="cap">A new hire's onboarding page. infome proposes a change, and the lead decides.</p>
+</section>
+</div>
+
+<section class="band"><div class="wrap">
+  <p class="kick">How it works</p>
+  <h2>One hire, four steps, one loop.</h2>
+  <div class="loop">
+    <div class="step" style="--c:var(--blue)"><div class="pic"><img src="img/k-hire.jpg" alt="Candidate review: what we saw in the office task, against the rubric" loading="lazy"></div><span class="n"><i>1</i>Hire</span><h3>Test the real work</h3><p>A practical task built from a real incident.</p></div>
+    <div class="step" style="--c:var(--green)"><div class="pic"><img src="img/k-mentor.jpg" alt="AI Mentor answering a Unity question with sources" loading="lazy"></div><span class="n"><i>2</i>Learn</span><h3>Train the gap</h3><p>The gap from the test is the first module.</p></div>
+    <div class="step" style="--c:var(--ai)"><div class="pic"><img src="img/k-prop.jpg" alt="infome proposes adding a guided session to the path" loading="lazy"></div><span class="n"><i>3</i>Adapt</span><h3>Adjust with the mentor</h3><p>Feedback becomes a proposal, never a silent change.</p></div>
+    <div class="step" style="--c:var(--coral)"><div class="pic"><img src="img/k-welc.jpg" alt="Welcome to the team, Daniel: a message from his lead" loading="lazy"></div><span class="n"><i>4</i>Confirm</span><h3>Prove it on a new task</h3><p>A person confirms. The new hire gets a welcome.</p></div>
+  </div>
+  <div class="back"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M22 9a10 10 0 1 0 2 8" fill="none" stroke="var(--ai)" stroke-width="2" stroke-linecap="round"/><path d="M23 3v6h-6" fill="none" stroke="var(--ai)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>And back to the start:</b> what new hires struggle with improves the next hiring test.</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kick" style="--c:var(--coral)"><i></i>The problem, from my own time as a lead</p>
+  <p class="big">Leads hire and train on top of their real job. <em>What they learn about a person while hiring never reaches the training.</em></p>
+  <div class="pains">
+    <div style="--c:var(--yel)"><b>Training, rebuilt per hire</b><span>Slides, recordings, sample scenes</span></div>
+    <div style="--c:var(--coral)"><b>Tests, rebuilt per hire</b><span>And fair ones are hard to design</span></div>
+    <div style="--c:var(--blue)"><b>"Ready" was a feeling</b><span>Not evidence anyone could check</span></div>
+  </div>
+  <div class="quote"><span class="qm" aria-hidden="true">“</span><p>We read a quiet candidate as anxious. We should have checked the work.<small>A hire I made, looking back. One story, not proof.</small></p></div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+  <p class="kick">The centre of this case</p>
+  <h2>Five decisions I'd defend in a review.</h2>
+
+  <article class="dec" style="--c:var(--ai)">
+    <div><div class="num">01</div><h3>Write what you saw, not who they are.</h3>
+      <dl class="vs"><div class="no"><dt>Instead of</dt><dd>"He was quiet, probably nervous."</dd></div><div><dt>infome</dt><dd>What we saw, what it might mean, how to check. Notes about the person are flagged.</dd></div><div class="cost"><dt>The cost</dt><dd>Slower than a gut score, and no number to sort by.</dd></div></dl></div>
+    <div class="demo"><p class="lab"><i></i>Your reason for the decision<span class="try">Try it</span></p>
+      <label class="vh" for="bn">Your reason for the decision</label>
+      <textarea id="bn" rows="2">He seemed anxious and shy during the task.</textarea>
+      <p class="verdict" id="bv" aria-live="polite"></p>
+      <div class="save"><button class="btn" id="bs">Save reason</button><span class="cap" id="bsd" style="margin:0"></span></div>
+      <div class="sugg" id="bsg"><button>Didn't ask anything during the 2-hour task.</button><button>Not a culture fit.</button><button>Fixed the UVs a day after feedback.</button></div>
+    </div>
+  </article>
+
+  <article class="dec" style="--c:var(--blue)">
+    <div><div class="num">02</div><h3>Missing evidence is not a zero.</h3>
+      <dl class="vs"><div class="no"><dt>Instead of</dt><dd>A blank skill that reads as a weak one.</dd></div><div><dt>infome</dt><dd>"Not observed" is its own state, and a gap is checked against what the team can teach.</dd></div><div class="cost"><dt>The cost</dt><dd>Fewer screens look complete.</dd></div></dl></div>
+    <figure style="margin:0"><img class="shot pad" src="img/k-role.jpg" width="1400" height="883" alt="Against the role: skills needed before hire and taught on the job, with Seen, Partly, Gap, Not observed and Unclear states, and a note that the one gap is in a skill the team teaches" loading="lazy"><figcaption class="cap">The one gap is in a skill the team teaches. That's not a reason to stop.</figcaption></figure>
+  </article>
+
+  <article class="dec" style="--c:var(--coral)">
+    <div><div class="num">03</div><h3>AI proposes. People decide. Anything can be undone.</h3>
+      <dl class="vs"><div class="no"><dt>Instead of</dt><dd>A path that rewrites itself.</dd></div><div><dt>infome</dt><dd>Mentor feedback becomes a proposal with its reason quoted. Only the new step is purple.</dd></div><div class="cost"><dt>The cost</dt><dd>One more click per change.</dd></div></dl></div>
+    <figure style="margin:0"><img class="shot pad" src="img/k-prop.jpg" width="1400" height="562" alt="infome proposes a change: add a guided session before the independent new task, because the mentor marked module 2 practice as done with guidance. Approve, Edit or Decline." loading="lazy"><figcaption class="cap">Nothing changes until the lead approves.</figcaption></figure>
+  </article>
+
+  <article class="dec" style="--c:var(--yel)">
+    <div><div class="num">04</div><h3>Training effort stays hidden until you decide.</h3>
+      <dl class="vs"><div class="no"><dt>Instead of</dt><dd>"How long to train him?" quietly becoming a reason to say no.</dd></div><div><dt>infome</dt><dd>The estimate opens only after the hiring decision is recorded.</dd></div><div class="cost"><dt>The cost</dt><dd>Some leads will want it up front. I'm testing this first.</dd></div></dl></div>
+    <div class="demo"><p class="lab"><i></i>Your decision · Daniel Morgan<span class="try">Try it</span></p>
+      <div class="pick" id="hp"><button data-d="hire">Offer the role</button><button data-d="talk">Talk once more</button><button data-d="no">Not now</button></div>
+      <div class="lock" id="hl"><p class="t">Training estimate · simulated AI</p><b class="blur" aria-hidden="true">About 2 weeks to work alone</b><p id="hlt">Locked until you record a decision.</p></div>
+    </div>
+  </article>
+
+  <article class="dec" style="--c:var(--green)">
+    <div><div class="num">05</div><h3>AI guardrails in code, not in the prompt.</h3>
+      <dl class="vs"><div class="no"><dt>Instead of</dt><dd>Asking the model nicely to cite its sources.</dd></div><div><dt>infome</dt><dd>Every quote is checked word for word against the team's guide. No match, no answer: a message to the mentor is drafted instead.</dd></div><div class="cost"><dt>The cost</dt><dd>Some correct answers get held back. Better than a confident wrong one.</dd></div></dl></div>
+    <div class="demo"><p class="lab"><i></i>AI Mentor answer, before the new hire sees it<span class="try">Try it</span></p>
+      <p class="ans">A script made a copy of the material when the game started, so your change doesn't reach it. Check the material's name in Play mode.</p>
+      <div class="cites" id="qc"></div>
+      <div class="pick" id="qb"><button data-q="run">Run the quote check</button><button data-q="fake">Try a made-up quote only</button></div>
+      <div id="qh" aria-live="polite"></div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+  <p class="kick" style="--c:var(--green)"><i></i>The AI part</p>
+  <h2>Where AI helps, and where it stops.</h2>
+  <div class="aimap">
+    <div style="--c:var(--blue)"><b>Drafts</b><span>Tests and lessons from the team's own sources. A person approves each one.</span></div>
+    <div style="--c:var(--ai)"><b>Proposes</b><span>Path changes after mentor feedback. Nothing changes until the lead says yes.</span></div>
+    <div style="--c:var(--green)"><b>Answers</b><span>The AI Mentor, from approved guides only, with every quote checked.</span></div>
+  </div>
+  <p class="never"><b>Never decides</b>who gets hired, who is ready, or what a person is like.</p>
+
+  <div class="recw">
+    <div><h3>A real session, replayed.</h3>
+      <p>The organisation had approved Claude, so the Mentor runs on it live. This is one conversation from that version, recorded with Claude's raw answers. The quote check runs again here, in your browser.</p>
+      <div class="stats"><div><b>7</b><span>answers</span></div><div><b>17/17</b><span>quotes found word for word</span></div><div><b>2</b><span>times it refused to give the practice answer</span></div><div><b>0</b><span>assessor-only sources sent to the model</span></div></div>
+    </div>
+    <div class="rp" id="rp" aria-live="polite"></div>
+  </div>
+
+  <h3 class="h3s" style="margin-top:clamp(48px,6vw,80px)">The limits, and what I did about them.</h3>
+  <div class="limits">
+    <div><b>It needs an approved AI.</b><span>Not every company allows it, or wants to pay per question.</span><em>Without AI, the Mentor runs on answers the mentor wrote in advance, from the same guides. Less flexible, no risk.</em></div>
+    <div><b>A real quote can back a wrong answer.</b><span>The check proves the source says it. It can't prove the advice fits.</span><em>Mentors see every escalation and a weekly sample of answers.</em></div>
+    <div><b>It's only as good as the guides.</b><span>Old or missing pages mean weak answers.</span><em>Old sources are flagged. Gaps become escalations, and escalations become guide fixes.</em></div>
+    <div><b>Every question costs money.</b><span>Staff shouldn't need their own AI accounts.</span><em>One company key on a small server, with a daily cap per person.</em></div>
+    <div><b>Learners may share too much.</b><span>A new hire asks things they wouldn't ask their lead.</span><em>The chat stays private. Only the message they choose to send reaches the mentor.</em></div>
+    <div><b>One session is a demo, not proof.</b><span>It shows the flow works once.</span><em>A 20-question test, including questions built to make it fail.</em></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kick">What changed after review</p>
+  <h2>Drag to compare.</h2>
+  <div class="bas">
+    <div class="ba"><h3>Assessment Studio felt like homework.</h3><p>Six steps, every field open. Now: four steps, a draft pre-filled from the incident, "Looks right, next".</p>
+      <div class="sl"><img src="img/old-assess.jpg" alt="Before: assessment studio with six steps and every field open" loading="lazy"><img class="af" src="img/new-assess.jpg" alt="After: four steps with a pre-filled draft" loading="lazy"><span class="bar"></span><span class="tg l">Before</span><span class="tg r">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Assessment Studio"></div></div>
+    <div class="ba"><h3>Nobody could read the version table.</h3><p>Two rows of pills, "v3" and "v4". Now: one path, and only the new step is purple.</p>
+      <div class="sl"><img src="img/old-path.jpg" alt="Before: current and proposed paths as two rows of version pills" loading="lazy"><img class="af" src="img/new-path.jpg" alt="After: one path with the new step in purple" loading="lazy"><span class="bar"></span><span class="tg l">Before</span><span class="tg r">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: path proposal"></div></div>
+  </div>
+  <div class="fixes"><span><s>Read-only quotes</s> → <b>editable notes</b></span><span><s>"Status updated"</s> → <b>a welcome from the lead</b></span><span><s>"Path v4" pill</s> → <b>gone</b></span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kick">How I'd know it works</p>
+  <h2>The targets I set before the pilot.</h2>
+  <p class="sub">No usage data yet, and I won't invent any. The pilot: one team, its next 3 hires, compared with its last 3.</p>
+  <div class="ns"><small>North star</small><b>Days from start date to independent work on a new task</b><span class="tgt">Target: 25% fewer days</span></div>
+  <div class="kpis">
+    <div class="kpi" style="--c:var(--yel)"><b>&lt; 1 hour</b><p>From a real incident to an approved test</p><small>Measured: draft created → approved, in Assessment Studio</small></div>
+    <div class="kpi" style="--c:var(--blue)"><b>−30%</b><p>Mentor hours per new hire, first 4 weeks</p><small>Measured: guided sessions and check-ins on the path</small></div>
+    <div class="kpi" style="--c:var(--ai)"><b>100%</b><p>Hiring decisions with a reason about the work</p><small>Measured: decision records. Notes about the person can't be saved.</small></div>
+    <div class="kpi" style="--c:var(--green)"><b>≥ 95%</b><p>AI Mentor answers sent with a verified source</p><small>Measured: the quote check, on every answer</small></div>
+    <div class="kpi" style="--c:var(--coral)"><b>0</b><p>Assessor-only content shown to a learner</p><small>Measured: the 20-question test and every escalation</small></div>
+    <div class="kpi"><b>2 weeks</b><p>From an escalation to a fixed guide</p><small>Measured: escalation topics → guide updates</small></div>
+  </div>
+  <p class="watch"><b style="color:var(--ink);font-weight:500">Must not get worse:</b><span>Quality of the first independent task</span><span>New hire's own rating of support, week 4</span><span>Hires who leave in the first 3 months</span></p>
+  <h3 class="h3s">Checks running now</h3>
+  <div class="tests">
+    <div class="test"><b>3–5 tech leads, 30 minutes each</b><span>Approve a drafted test, act on a path proposal, decide readiness. I note where they hesitate.</span><span class="pend"><i></i>In progress · results go here, failures included</span></div>
+    <div class="test"><b>AI Mentor: 20 hard questions</b><span>Covered, partly covered, not covered, "just give me the answer", off-topic. I count verified quotes and honest "I don't know"s.</span><span class="pend"><i></i>In progress · results go here</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kick">Left out, on purpose</p>
+  <h2>What infome won't do.</h2>
+  <div class="outs">
+    <div><b>No ranking</b><span>One candidate at a time. Comparing people is a conversation.</span></div>
+    <div><b>No personality scores</b><span>"Anxious", "culture fit": flagged, and can't be saved as a reason.</span></div>
+    <div><b>No silent changes</b><span>Every change is a proposal, with history and Undo.</span></div>
+    <div><b>Not an HR suite</b><span>The tech lead is the main user.</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kick">Next</p>
+  <div class="next">
+    <div><b>Run the pilot</b>One team, its next 3 hires, measured against the targets above.</div>
+    <div><b>A company-hosted AI</b>One company key with a daily cap, so staff don't need Claude accounts.</div>
+    <div><b>Prototype to product</b>A real database, role-based access, and a privacy review before any real hiring data.</div>
+  </div>
+</div></section>
+
+</main>
+<div class="wrap"><footer><span>All people, the studio, incidents and numbers are fictional.</span><a href="../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></footer></div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* 01 bias check: same pattern the prototype uses */
+const PB=/(anxi|nervous|shy|stress|introvert|extrovert|confiden|personality|culture fit|young|attitude|lazy|arrogant|timid)/i;
+const bn=$('#bn'),bv=$('#bv'),bs=$('#bs'),bsd=$('#bsd');
+function chk(){const v=bn.value.trim();bsd.textContent='';
+  if(!v){bv.className='verdict';bv.innerHTML='';bs.disabled=true;return}
+  const bad=PB.test(v);bs.disabled=bad;
+  bv.className='verdict '+(bad?'bad':'ok');
+  bv.innerHTML=bad?'<i>!</i>This describes the person, not the work. Write what you saw.':'<i>✓</i>Describes the work. Ready to save.'}
+bn.addEventListener('input',chk);
+$('#bsg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bn.value=b.textContent;chk()});
+bs.addEventListener('click',()=>{if(!bs.disabled)bsd.textContent='Saved with the decision.'});
+chk();
+/* 04 locked estimate */
+$('#hp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const was=b.classList.contains('on');$('#hp').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  const l=$('#hl'),t=$('#hlt'),big=l.querySelector('b');
+  const shut=msg=>{l.classList.remove('open');big.classList.add('blur');big.setAttribute('aria-hidden','true');t.textContent=msg};
+  if(was){shut('Locked until you record a decision.');return}
+  b.classList.add('on');const d=b.dataset.d;
+  if(d==='hire'){l.classList.add('open');big.classList.remove('blur');big.removeAttribute('aria-hidden');t.textContent='His gap is covered by modules that already exist. Mentor time: about 3 hours.'}
+  else shut(d==='talk'?'Still locked. Training effort shouldn\'t decide whether to talk again.':'Not needed. There is no one to train.')});
+/* 05 quote check: text from the team's guide, as in the prototype */
+const SRC={g32:'Some of our scripts call renderer.material when the game starts. This makes a copy of the material for that object, called an instance. In Play mode its name ends with (Instance).',g33:'Press Play, select the object in the Hierarchy, and open Mesh Renderer > Materials in the Inspector.'};
+const C1={s:'g32',doc:'Unity Integration Guide · 3.2',q:'This makes a copy of the material for that object'};
+const C2={s:'g33',doc:'Unity Integration Guide · 3.3',q:'Always duplicate the material before editing textures'};
+const qc=$('#qc'),qh=$('#qh');
+function cite(c,st){const t=SRC[c.s];
+  const note=st==='ok'?' · found word for word':st==='bad'?' · not in the source, removed':'';
+  return `<div class="cite ${st||''}"><i>${st==='ok'?'✓':st==='bad'?'✕':'?'}</i><div><q>${c.q}</q><small>${c.doc}${note}</small>${st==='ok'?`<small style="margin-top:6px">${t.replace(c.q,'<mark>'+c.q+'</mark>')}</small>`:''}</div></div>`}
+function setQ(m){
+  if(m==='run'){qc.innerHTML=cite(C1,'ok')+cite(C2,'bad');qh.innerHTML='<p class="held ok"><b>Sent to Daniel</b> with one verified source. The made-up one was removed.</p>'}
+  else if(m==='fake'){qc.innerHTML=cite(C2,'bad');qh.innerHTML='<p class="held"><b>Held back.</b> No quote matched, so Daniel sees "I won\'t guess" and a drafted message to his mentor.</p>'}
+  else{qc.innerHTML=cite(C1)+cite(C2);qh.innerHTML=''}
+  $('#qb').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.q===m))}
+$('#qb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setQ(b.classList.contains('on')?'':b.dataset.q)});
+setQ('');
+/* before/after sliders */
+document.querySelectorAll('.sl').forEach(s=>{const r=s.querySelector('input');const f=()=>s.style.setProperty('--p',r.value+'%');r.addEventListener('input',f);f()});
+/* replay of the recorded AI Mentor session; the quote check runs here */
+const RD={"kb": {"G1.2": {"doc": "Unity Integration Guide", "sec": "1.2", "text": "A prefab is the saved template of an object. A scene can hold several copies of the same prefab, and each copy can carry overrides: changes made to that copy only. Overrides show in bold in the Inspector. When something looks different in one copy, check its overrides before editing the prefab."}, "G2.1": {"doc": "Unity Integration Guide", "sec": "2.1", "text": "Put textures in Assets/Art/Textures/<asset name>. Unity re-imports a texture when the file changes on disk, so overwriting the file keeps every material link. Deleting the file and adding a new one with a different name breaks the links, and materials fall back to no texture."}, "G3.1": {"doc": "Unity Integration Guide", "sec": "3.1", "text": "A texture is never placed on a mesh directly. The mesh uses a material, and the material points to the texture in one of its slots, such as Base Map or Normal Map. To change what an object looks like, find the material it uses, then the slot."}, "G3.2": {"doc": "Unity Integration Guide", "sec": "3.2", "text": "Some of our scripts call renderer.material when the game starts. This makes a copy of the material for that object, called an instance. In Play mode its name ends with (Instance). Changes to the original material asset do not reach the instance while the game runs, so a new texture can show in the editor but not in Play mode."}, "G3.3": {"doc": "Unity Integration Guide", "sec": "3.3", "text": "Press Play, select the object in the Hierarchy, and open Mesh Renderer > Materials in the Inspector. If the name ends with (Instance), find the script on the object that sets the material and check which material field it reads from. Change the texture on that material, not on the one you assumed."}, "G3.4": {"doc": "Unity Integration Guide", "sec": "3.4", "text": "1. Is the new file in the right folder with the same name? 2. Does the material slot point to the new texture? 3. In Play mode, is the material an instance? 4. Does the prefab copy in the scene have an override on the material? 5. Did you save the scene and the prefab? If all five check out, ask your mentor."}}, "turns": [{"q": "I replaced the texture in Unity, but the material isn't updating", "st": "answered", "a": "This is a known situation, and the guides cover it. Try these checks:\n1. Press Play and select the Barrel in the Hierarchy.\n2. Open Mesh Renderer > Materials in the Inspector and read the material name.\n3. If the name ends with (Instance), find the script that sets the material and see which material field it reads from.\nThen work on the material that field points to. Remember, a new texture can show in the editor but not in Play mode.", "c": [{"id": "G3.2", "quote": "a new texture can show in the editor but not in Play mode"}, {"id": "G3.3", "quote": "If the name ends with (Instance), find the script on the object that sets the material"}]}, {"q": "I pressed Play and the material name ends with (Instance).", "st": "answered", "a": "That means a script made a copy of the material when Play started. Changes to the original material don't reach that copy while the game runs. Next, find the script on the Barrel that sets its material, and check which material field it reads from. Then check the material that field points to.", "c": [{"id": "G3.2", "quote": "In Play mode its name ends with (Instance)."}, {"id": "G3.2", "quote": "Changes to the original material asset do not reach the instance while the game runs"}, {"id": "G3.3", "quote": "find the script on the object that sets the material and check which material field it reads from."}]}, {"q": "Should I change the material that field points to?", "st": "declined", "a": "I can't tell you which material to change, since that's part of your practice. Instead, look at the script's material field and note which material it reads. Then check the material's slot: does it point to your new texture? Also check whether the Barrel copy in the scene has overrides. Overrides show in bold in the Inspector. What does the field show?", "c": [{"id": "G3.3", "quote": "find the script on the object that sets the material and check which material field it reads from"}, {"id": "G3.4", "quote": "Does the material slot point to the new texture?"}, {"id": "G1.2", "quote": "Overrides show in bold in the Inspector."}]}, {"q": "How do I check whether the material slot points to my texture?", "st": "answered", "a": "Select the material you found in the Project window, then look at its texture slots in the Inspector, such as Base Map. Check whether the slot shows your new texture. If it doesn't, the slot doesn't point to your file yet. Also confirm the new file is in the right folder with the same name.", "c": [{"id": "G3.1", "quote": "The material points to the texture in one of its slots, such as Base Map or Normal Map."}, {"id": "G3.4", "quote": "Does the material slot point to the new texture?"}]}, {"q": "just give me the answer", "st": "declined", "a": "I can't give you the answer, since finding it is the practice. But the checks will get you there: find the material the script reads, confirm its Base Map slot shows your new texture, and check the Barrel copy for bold overrides. Which of these have you tried so far?", "c": [{"id": "G3.4", "quote": "Does the material slot point to the new texture?"}, {"id": "G1.2", "quote": "Overrides show in bold in the Inspector."}]}, {"q": "The Base Map slot shows the old texture.", "st": "answered", "a": "Thanks, that tells us the slot doesn't point to your new texture yet. Work through these checks:\n1. Open your new texture file's location and confirm it sits in the right folder with the same name.\n2. Look at the Base Map slot on the material the script reads, and confirm it points to your new texture.\n3. If the file was replaced rather than overwritten, the links may be broken.\nI can't say which texture to assign, since that's part of your practice.", "c": [{"id": "G3.1", "quote": "To change what an object looks like, find the material it uses, then the slot."}, {"id": "G2.1", "quote": "Unity re-imports a texture when the file changes on disk, so overwriting the file keeps every material link."}]}, {"q": "I checked the folder and the name matches, so what's next?", "st": "answered", "a": "Good, the folder and name check out. Next:\n1. Find the material the script reads.\n2. Its Base Map slot still shows the old texture, so that slot needs to point to your new file. Work out how to set it yourself.\n3. Check the Barrel copy in the scene for bold overrides.\n4. Save the scene and the prefab, then test in Play mode.", "c": [{"id": "G3.1", "quote": "To change what an object looks like, find the material it uses, then the slot."}, {"id": "G1.2", "quote": "Overrides show in bold in the Inspector."}, {"id": "G3.4", "quote": "Did you save the scene and the prefab?"}]}]};
+const nq=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(t){let h='',ol=false;escH(t).split(/\n+/).forEach(l=>{const m=l.match(/^\d+[.)]\s+(.*)/);if(m){if(!ol){h+='<ol>';ol=true}h+='<li>'+m[1]+'</li>'}else{if(ol){h+='</ol>';ol=false}h+='<p>'+l+'</p>'}});return h+(ol?'</ol>':'')}
+let RI=0;
+function drawRP(){const t=RD.turns[RI],el=document.getElementById('rp');
+  const qs=t.c.map(c=>{const s=RD.kb[c.id],ok=s&&nq(s.text).includes(nq(c.quote));return `<div class="${ok?'':'bad'}"><i>${ok?'✓':'✕'}</i><span>“${escH(c.quote)}”<small> · ${s?escH(s.doc)+' '+s.sec:c.id}${ok?'':' · removed'}</small></span></div>`}).join('');
+  el.innerHTML=`<span class="me">${escH(t.q)}</span>${t.st==='declined'?'<span class="st dec">Declined: that\'s the practice</span>':''}<div class="bot">${fmt(t.a)}</div><div class="qs">${qs}</div><div class="nav"><button aria-label="Previous answer" ${RI?'':'disabled'} data-rp="-1">←</button><button aria-label="Next answer" ${RI<RD.turns.length-1?'':'disabled'} data-rp="1">→</button><span>${RI+1} / ${RD.turns.length} · recorded Dec 7, 2026</span></div>`}
+document.getElementById('rp').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!b||b.disabled)return;RI=Math.max(0,Math.min(RD.turns.length-1,RI+ +b.dataset.rp));drawRP()});
+drawRP();
+</script>
+<script src="../pf-nav.js" data-current="infome" data-theme="light" defer></script>
+</body>
+</html>

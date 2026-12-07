@@ -1,5 +1,5 @@
 // Portfolio navigation for every case study: a small floating bar (previous · all work · next)
-// and a "next project" card at the end of the page. Order matches the home shelf: Node Editor, Bazan, Upstream.
+// and a "next project" card at the end of the page. Order matches the home shelf: Node Editor, Bazan, Upstream, infome.
 // Usage: <script src="../pf-nav.js" data-current="bazan" data-theme="light|dark" defer></script>
 {
   const me = document.currentScript;
@@ -8,7 +8,8 @@
   const list = [
     { id: 'node',  name: 'Node Editor', short: 'Node Editor', read: '4 min read + film', line: 'Animators build what plays; developers get code to review.', href: '../node-editor/index.html', acc: '#c2ff60' },
     { id: 'bazan', name: 'Bazan Operations Center', short: 'Bazan', read: '9 min read', line: 'Road closures and gear for an oil refinery, on one live map.', href: '../bazan/index.html', acc: '#3461ff' },
-    { id: 'qa',    name: 'Upstream', short: 'Upstream', read: '3 min read', line: 'A menu-bar tool that catches pipeline breaks before the game does.', href: '../qa/index.html', acc: '#1a8f5f' }
+    { id: 'qa',    name: 'Upstream', short: 'Upstream', read: '3 min read', line: 'A menu-bar tool that catches pipeline breaks before the game does.', href: '../qa/index.html', acc: '#1a8f5f' },
+    { id: 'infome', name: 'infome', short: 'infome', read: '6 min read', line: 'The test you hire with becomes the training plan.', href: '../infome/index.html', acc: '#7E68D8' }
   ];
   const i = list.findIndex((p) => p.id === cur);
   const prev = list[(i + list.length - 1) % list.length], next = list[(i + 1) % list.length];

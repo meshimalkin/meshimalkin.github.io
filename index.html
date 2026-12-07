@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="transitions.css">
 <title>Meshi Malkin</title>
-<meta name="description" content="Meshi Malkin, product designer who builds. Case studies: Bazan Operations Center, Node Editor, Upstream.">
+<meta name="description" content="Meshi Malkin, product designer who builds. Case studies: Bazan Operations Center, Node Editor, Upstream, infome.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@ a{color:inherit}
 .aura i[data-id=bazan]{background:radial-gradient(40% 45% at 18% 30%,rgba(52,97,255,.20),transparent 70%),radial-gradient(38% 42% at 82% 64%,rgba(140,240,150,.30),transparent 70%),radial-gradient(50% 40% at 60% 0%,rgba(255,255,255,.7),transparent 70%)}
 .aura i[data-id=node]{background:radial-gradient(40% 45% at 80% 26%,rgba(194,255,96,.34),transparent 70%),radial-gradient(42% 46% at 16% 72%,rgba(201,186,255,.36),transparent 70%),radial-gradient(50% 40% at 50% 0%,rgba(255,255,255,.6),transparent 70%)}
 .aura i[data-id=qa]{background:radial-gradient(40% 45% at 82% 28%,rgba(26,143,95,.16),transparent 70%),radial-gradient(42% 46% at 14% 70%,rgba(11,79,108,.14),transparent 70%),radial-gradient(50% 40% at 50% 0%,rgba(255,255,255,.75),transparent 70%)}
+.aura i[data-id=infome]{background:radial-gradient(40% 45% at 80% 28%,rgba(126,104,216,.24),transparent 70%),radial-gradient(42% 46% at 16% 70%,rgba(238,138,138,.22),transparent 70%),radial-gradient(50% 40% at 50% 0%,rgba(255,255,255,.75),transparent 70%)}
 .aura:after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* top: two columns that mirror each other, same sizes, same rows, same edges */
@@ -87,6 +88,32 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .badge{position:absolute;left:28px;top:70px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3fcf8e,#1a8f5f 70%);display:grid;place-items:center;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),0 20px 30px -8px rgba(26,143,95,.55);transform:translateZ(90px)}
 .badge svg{width:36px;height:36px}
 
+/* infome: a small version of the product itself. A new hire's onboarding page (path + AI proposal for the lead),
+   with the AI Mentor chat floating in front: one answer, its source checked */
+.ifm{position:relative;width:390px;left:-60px;top:-14px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-20deg) rotateZ(1deg) scale(calc(var(--k,1) * 1.12));font-family:"Inter Tight",system-ui,sans-serif;color:#161616}
+.ifm .win{display:grid;grid-template-columns:70px 1fr;border-radius:14px;overflow:hidden;background:#f2f2f0;border:1px solid #dcdcd8;box-shadow:0 1px 2px rgba(10,10,10,.06),0 34px 56px -22px rgba(60,40,140,.38)}
+.ifm .sd{padding:12px 9px;background:#ebebe8;display:grid;align-content:start;gap:7px}
+.ifm .sd b{font-size:12px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px}.ifm .sd b i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#7E68D8;margin-left:1px}
+.ifm .sd span{height:6px;border-radius:3px;background:#d6d6d2}.ifm .sd span.on{background:#161616;width:80%}
+.ifm .mn{padding:13px 14px 14px}
+.ifm .who{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ifm .av{width:24px;height:24px;border-radius:50%;background:#EE8A8A;color:#fff;font-size:9px;display:grid;place-items:center;font-weight:600}
+.ifm .who strong{font-size:19px;font-weight:400;letter-spacing:-.03em;line-height:1}
+.ifm .who small{display:block;font-size:8px;color:#8a8a86;margin-top:2px}
+.ifm .pp{border-radius:10px;padding:10px;background:color-mix(in srgb,#7E68D8 13%,#f2f2f0)}
+.ifm .pp small{display:flex;align-items:center;gap:4px;font-size:9px;color:#555}.ifm .pp small:before{content:"";width:5px;height:5px;border-radius:50%;background:#7E68D8}
+.ifm .pp b{display:block;font-size:13px;font-weight:400;letter-spacing:-.02em;margin:3px 0 9px}
+.ifm .path{display:flex;align-items:center;margin-bottom:9px}
+.ifm .path i{width:13px;height:13px;border-radius:50%;border:1.3px solid #b9b9b4;background:#f7f7f5;flex:none}
+.ifm .path i.d1{background:#5BAEE6;border-color:#5BAEE6}.ifm .path i.d2{background:#EE8A8A;border-color:#EE8A8A}.ifm .path i.nw{background:#7E68D8;border-color:#7E68D8;box-shadow:0 0 0 3px rgba(126,104,216,.25)}
+.ifm .path u{flex:1;height:1px;background:#c9c9c4}
+.ifm .btns{display:flex;gap:5px}.ifm .btns span{font-size:8.5px;padding:4px 10px;border-radius:9px;border:1px solid #d6d6d2}.ifm .btns span:first-child{background:#161616;color:#fff;border-color:#161616}
+.ifm .chat{position:absolute;right:-92px;bottom:-96px;width:178px;padding:10px;border-radius:12px;background:#fff;border:1px solid #e4e2ec;box-shadow:0 24px 40px -14px rgba(60,40,140,.45);transform:translateZ(80px);display:grid;gap:6px}
+.ifm .chat em{font:500 10px/1 "Inter Tight",sans-serif;font-style:normal;color:#161616}.ifm .chat em span{color:#5FA83A;font-weight:400}
+.ifm .chat .me{justify-self:end;font-size:9.5px;background:#ebebe8;border-radius:8px;padding:4px 7px;max-width:88%}
+.ifm .chat .bot{font-size:9.5px;line-height:1.35;border-left:2px solid #7E68D8;padding-left:6px}
+.ifm .chat .src{display:flex;align-items:center;gap:4px;font-size:8.5px;color:#555}.ifm .chat .src i{width:10px;height:10px;border-radius:50%;background:#8CCB5E;display:grid;place-items:center;color:#161616;font-size:7px;font-style:normal}
+
 /* caption under the object */
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;text-align:center}
 .cap p,#cap-read{transition:opacity .45s ease-out}
@@ -142,17 +169,18 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
   .r{text-align:left}
   .pills span:nth-child(1){left:2%;top:6%}.pills span:nth-child(2){right:2%;top:16%}.pills span:nth-child(3){display:none}
   .rig{width:min(340px,86vw)}
-  .plane,.mac{--k:.78}
+  .plane,.mac,.ifm{--k:.78}
   .stage{min-height:420px;padding-bottom:70px}
   .arrow{display:none}
   .shelf{padding-top:44px}
   .how ol,.bring ul{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:760px){.ifm{--k:.62;left:-36px;top:-4px}.row{gap:12px}.tile{width:clamp(64px,19vw,84px)}}
 @media(prefers-reduced-motion:reduce){.float{animation:none}.rig,.obj,.ghost span,.pills span,.aura i,.open,.cap p,#cap-read{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i data-id="node"></i><i data-id="bazan" class="on"></i><i data-id="qa"></i></div>
+<div class="aura" aria-hidden="true"><i data-id="node"></i><i data-id="bazan" class="on"></i><i data-id="qa"></i><i data-id="infome"></i></div>
 <div class="page">
   <header class="top">
     <p class="big"><a href="index.html"><span>Meshi</span> <em>Malkin</em></a></p>
@@ -183,6 +211,20 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
             <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           </div>
         </div></div>
+        <div class="obj o-infome" data-id="infome"><div class="float">
+          <div class="ifm">
+            <div class="win">
+              <div class="sd"><b>infome<i></i></b><span></span><span></span><span class="on"></span><span></span><span></span></div>
+              <div class="mn">
+                <div class="who"><span class="av">DM</span><div><strong>Daniel Morgan</strong><small>3D Generalist · day 3 of 14</small></div></div>
+                <div class="pp"><small>infome proposes a change</small><b>Add a guided session before the new task</b>
+                  <div class="path"><i class="d1"></i><u></u><i class="d2"></i><u></u><i></i><u></u><i class="nw"></i><u></u><i></i></div>
+                  <div class="btns"><span>Approve</span><span>Edit</span></div></div>
+              </div>
+            </div>
+            <div class="chat"><em>AI Mentor <span>· live</span></em><span class="me">Why isn't my texture updating?</span><span class="bot">A script made a copy of the material in Play mode. Check its name first.</span><span class="src"><i>✓</i>Unity Guide 3.2 · quote checked</span></div>
+          </div>
+        </div></div>
       </div>
       <div class="pills" id="pills" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="cap"><p id="cap-text"><b id="cap-name">Bazan Operations Center</b> · <span id="cap-sub"></span></p><span class="open">Open case study · <span id="cap-read">9 min read</span> <span aria-hidden="true">→</span></span></div>
@@ -195,6 +237,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
       <a class="tile" data-id="node" href="node-editor/index.html" aria-label="Node Editor case study"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24303a"/><stop offset="1" stop-color="#070a0d"/></linearGradient></defs><rect width="100" height="100" fill="url(#gn)"/><path d="M44 31 C56 31 50 51 58 51" fill="none" stroke="#c2ff60" stroke-width="3"/><path d="M58 59 C50 59 56 73 46 73" fill="none" stroke="#c9baff" stroke-width="3"/><rect x="16" y="23" width="28" height="16" rx="3" fill="#0d1317" stroke="#c2ff60" stroke-width="2.5"/><rect x="21" y="28" width="6" height="6" fill="#c2ff60"/><rect x="58" y="43" width="28" height="16" rx="3" fill="#0d1317" stroke="#c9baff" stroke-width="2.5"/><rect x="63" y="48" width="6" height="6" fill="#c9baff"/><rect x="18" y="65" width="28" height="16" rx="3" fill="#0d1317" stroke="#c2ff60" stroke-width="2.5"/><rect x="23" y="70" width="6" height="6" fill="#c2ff60"/></svg></a>
       <a class="tile on" data-id="bazan" href="bazan/index.html" aria-current="true" aria-label="Bazan Operations Center case study"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d7bff"/><stop offset="1" stop-color="#1f45e6"/></linearGradient></defs><rect width="100" height="100" fill="url(#gb)"/><path d="M12 84 C34 76 34 56 52 52 S80 40 90 16" fill="none" stroke="#b9f7ad" stroke-width="8" stroke-linecap="round"/><path d="M12 84 C34 76 34 56 52 52 S80 40 90 16" fill="none" stroke="#1f45e6" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M52 18c-9.4 0-17 7.4-17 16.6C35 47 52 62 52 62s17-15 17-27.4C69 25.4 61.4 18 52 18z" fill="#fff"/><circle cx="52" cy="34.5" r="6.5" fill="#2f5bff"/></svg></a>
       <a class="tile" data-id="qa" href="qa/index.html" aria-label="Upstream case study"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fc07f"/><stop offset="1" stop-color="#0e7248"/></linearGradient></defs><rect width="100" height="100" fill="url(#gq)"/><circle cx="50" cy="48" r="27" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><path d="M50 62V34M38 45l12-12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 84h40" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/></svg></a>
+      <a class="tile" data-id="infome" href="infome/index.html" aria-label="infome case study"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a08ef0"/><stop offset="1" stop-color="#5a43c2"/></linearGradient></defs><rect width="100" height="100" fill="url(#gi)"/><path d="M18 78h64" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round"/><rect x="22" y="58" width="14" height="18" rx="4" fill="#fff" opacity=".45"/><rect x="43" y="44" width="14" height="32" rx="4" fill="#fff" opacity=".72"/><rect x="64" y="28" width="14" height="48" rx="4" fill="#ee8a8a"/><path d="M30 16c.5 3.6 2.3 5.4 5.9 5.9-3.6.5-5.4 2.3-5.9 5.9-.5-3.6-2.3-5.4-5.9-5.9 3.6-.5 5.4-2.3 5.9-5.9z" fill="#fff"/></svg></a>
       <button class="arrow" id="next" type="button" aria-label="Next project">›</button>
     </div>
   </nav>
@@ -233,9 +276,11 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
     bazan: { word: 'Bazan',  name: 'Bazan Operations Center', sub: 'Road closures and gear for an oil refinery, on one live map.', href: 'bazan/index.html', read: '9 min read',
              bg: '#ebeef5', acc: '#3461ff', pills: ['150+ users', '87% of road works', 'Safety 60 → 85'] },
     qa:    { word: 'Upstream', name: 'Upstream', sub: 'A menu-bar tool that catches pipeline breaks before the game does.', href: 'qa/index.html', read: '3 min read',
-             bg: '#f0f0f1', acc: '#1a8f5f', pills: ['6 daily users', '34 releases in 4 weeks', 'macOS + Unity'] }
+             bg: '#f0f0f1', acc: '#1a8f5f', pills: ['6 daily users', '34 releases in 4 weeks', 'macOS + Unity'] },
+    infome: { word: 'infome', name: 'infome', sub: 'The test you hire with becomes the training plan. AI drafts, people decide.', href: 'infome/index.html', read: '6 min read',
+             bg: '#efedf5', acc: '#7E68D8', pills: ['Hiring → onboarding', 'AI quotes checked in code', 'KPI targets before the pilot'] }
   };
-  const order = ['node', 'bazan', 'qa'];
+  const order = ['node', 'bazan', 'qa', 'infome'];
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage'), rig = $('#rig'), ghost = $('#ghost'), pills = $('#pills');
   const tiles = [...document.querySelectorAll('.tile')], objs = [...document.querySelectorAll('.obj')];
