@@ -44,7 +44,7 @@ body.programmer-view .task h4, body.programmer-view .task h4 button { color: #c9
 .codebody .ln.bad { background: rgba(229,72,77,.14); color: #ffb3b5; }
 .codebody .k { color: #c9baff; } .codebody .s { color: #b9e58f; } .codebody .c { color: #6f7399; } .codebody .nm { color: #ffb38a; }
 
-/* the game window, as Hydra shows the game */
+/* the game window, as the launcher shows the game */
 .gamewin { position: absolute; right: 14px; top: 52px; width: 340px; z-index: 7; background: #111318; border: 1px solid #3b3b44; border-radius: 12px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
 .gw-head { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: #1b1d23; border-bottom: 1px solid #2b2d35; font-size: 12px; }
 .gw-head .gw-dot { width: 8px; height: 8px; border-radius: 2px; background: #3fd16b; }
