@@ -246,3 +246,12 @@ h1{font-size:clamp(72px,10.5vw,160px);letter-spacing:-.055em;line-height:.88}
 .decisions .lineDemo{align-self:center}
 @media (max-width:900px){.decisions .rulegrid{grid-template-columns:1fr}.decisions .rule,.decisions .rule:nth-child(5),.decisions .rule:nth-child(6){grid-column:auto}}
 @media (max-width:900px){.run li:last-child{grid-column:1/-1}.rule{padding:22px}.verdict>div{padding:22px}.rule h3{font-size:26px}}
+
+/* hero: the design system button */
+.ds-btn{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:10px 20px 10px 10px;border:1px solid #2b353c;background:var(--bg2);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.ds-btn:hover{border-color:var(--lime);transform:translateY(-2px)}
+.ds-btn b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.ds-btn small{display:block;font:12px var(--mono);color:var(--mute);margin-top:3px}
+.ds-btn em{font-style:normal;font-size:22px;color:var(--lime);margin-left:4px}
+.ds-sw{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:44px;height:44px;padding:5px;background:#1a1a1e}
+.ds-sw i:nth-child(1){background:#e8735a}.ds-sw i:nth-child(2){background:#4c7df0}.ds-sw i:nth-child(3){background:#8ee79b}.ds-sw i:nth-child(4){background:#8b7cf6}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../transitions.css">
+<title>Design system · Node Editor · Meshi Malkin</title>
+<meta name="description" content="The design system of Node Editor, taken from the editor as it is built: one rule, type, colour by meaning, the two views, icons and the live components.">
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+.ds-hero{padding:140px 0 40px}
+.ds-hero h1{font-size:clamp(56px,8vw,120px);line-height:.92;letter-spacing:-.045em;margin:0}
+.ds-hero .lede{max-width:52ch}
+.ds-s{padding:56px 0}
+.ds-h{font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.03em;margin:0;max-width:none}
+.ds-sub{color:#c4ccc5;font-size:19px;margin:16px 0 26px;max-width:60ch}
+.board{margin:0;border:1px solid var(--line);background:#111}
+.board img{width:100%;height:auto}
+.dsg{font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:40px 0 14px}
+.dsc{border:1px solid var(--line);background:var(--bg2);margin:0 0 14px}
+.dsc header{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dsc header b{font:600 15px var(--mono);color:var(--ink)}
+.dsc header span{font-size:15px;color:var(--mute)}
+.dsc iframe{display:block;width:100%;border:0;background:#1a1a1e}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.rules li{border:1px solid var(--line);background:var(--bg2);padding:22px}
+.rules b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.rules span{color:#c4ccc5;font-size:16px;line-height:1.45}
+.rules i{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:1px}
+.ds-foot{display:flex;justify-content:space-between;gap:20px;padding:40px 0 100px;font:13px var(--mono);color:var(--mute)}
+.ds-foot a{color:var(--lime);text-decoration:none}
+.ds-back{font:13px var(--mono);color:var(--mute);text-decoration:none;letter-spacing:.06em;text-transform:uppercase}
+.ds-back:hover{color:var(--lime)}
+@media (max-width:820px){.rules{grid-template-columns:1fr}.dsc header{flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../index.html" aria-label="Meshi Malkin, all work">meshi<span>.</span></a>
+  <a class="ds-back" href="index.html">← Case study</a>
+</header>
+<main id="main">
+<section class="ds-hero"><div class="wrap">
+  <p class="eyebrow">Design system · Node Editor</p>
+  <h1>One line.<br>One meaning.</h1>
+  <p class="lede">The system comes from the editor as it is built: its own stylesheet, its nodes and its two views. Look first, read later.</p>
+</div></section>
+<section class="ds-s" id="rule"><div class="wrap">
+  <p class="eyebrow">The rule</p><h2 class="ds-h">Left is in. Right is out.</h2><p class="ds-sub">A grey line always means <em>then</em>. Timing and conditions live inside the nodes, never on the line.</p>
+  <figure class="board"><img src="assets/ds/1-rule.jpg" width="1600" height="900" alt="The first rule: a Machine moment pill wired to node cards. Left is in, right is out, a line means then." loading="lazy"></figure>
+</div></section>
+
+<section class="ds-s" id="type"><div class="wrap">
+  <p class="eyebrow">Type</p><h2 class="ds-h">One sans for the UI, mono for code.</h2><p class="ds-sub">Inter at small, clear sizes. Values are bold, labels are muted. Code is in monospace.</p>
+  <figure class="board"><img src="assets/ds/2-type.jpg" width="1600" height="900" alt="Type: Inter for the interface, monospace for the code the flow writes." loading="lazy"></figure>
+</div></section>
+
+<section class="ds-s" id="color"><div class="wrap">
+  <p class="eyebrow">Colour</p><h2 class="ds-h">Colour carries meaning, never decoration.</h2><p class="ds-sub">Two views: grey for the Animator, navy for the Programmer. Node colours follow the legend. Orange is changed, yellow is selected, red is an error.</p>
+  <figure class="board"><img src="assets/ds/3-color.jpg" width="1600" height="900" alt="Colour: the grey Animator view, the navy Programmer view, the node type colours and the signals." loading="lazy"></figure>
+</div></section>
+
+<section class="ds-s" id="image"><div class="wrap">
+  <p class="eyebrow">Image</p><h2 class="ds-h">Same flow, two readings.</h2><p class="ds-sub">The Animator builds the flow. The Programmer reads the same flow as code.</p>
+  <figure class="board"><img src="assets/ds/4-image.jpg" width="1600" height="900" alt="The two real screens of the editor: the Animator view and the Programmer view." loading="lazy"></figure>
+</div></section>
+
+<section class="ds-s" id="icons"><div class="wrap">
+  <p class="eyebrow">Icons</p><h2 class="ds-h">Few icons, from the editor itself.</h2><p class="ds-sub">The logo, notifications and fit. Words do the rest.</p>
+  <figure class="board"><img src="assets/ds/5-icons.jpg" width="1600" height="900" alt="The editor's icons: the logo, the notifications bell and fit to screen." loading="lazy"></figure>
+</div></section>
+
+<section class="ds-s" id="components"><div class="wrap">
+  <p class="eyebrow">Components</p><h2 class="ds-h">Built with the editor’s own CSS.</h2>
+  <p class="ds-sub">Every part below is live HTML on the editor’s real stylesheet, taken from the working sandbox.</p>
+  <h3 class="dsg">The canvas</h3><article class="dsc"><header><b>MachineMoment</b><span>The pill a flow starts from, set by the game.</span></header><iframe src="ds/c/MachineMoment.html" title="MachineMoment, live" loading="lazy" style="height:120px"></iframe></article>
+<article class="dsc"><header><b>NodeCard</b><span>One step of the flow: a white card with a head in the node type&#x27;s color.</span></header><iframe src="ds/c/NodeCard.html" title="NodeCard, live" loading="lazy" style="height:250px"></iframe></article>
+<article class="dsc"><header><b>Legend</b><span>The node types and the one line rule, bottom-left of the canvas.</span></header><iframe src="ds/c/Legend.html" title="Legend, live" loading="lazy" style="height:90px"></iframe></article>
+<h3 class="dsg">Top bar and actions</h3><article class="dsc"><header><b>RoleSwitch</b><span>View as Animator / Programmer: the same flow, two readings.</span></header><iframe src="ds/c/RoleSwitch.html" title="RoleSwitch, live" loading="lazy" style="height:124px"></iframe></article>
+<article class="dsc"><header><b>Buttons</b><span>Play, the primary action, review actions, plain.</span></header><iframe src="ds/c/Buttons.html" title="Buttons, live" loading="lazy" style="height:120px"></iframe></article>
+<h3 class="dsg">What you built</h3><article class="dsc"><header><b>ChangesPanel</b><span>What you built, before you commit it.</span></header><iframe src="ds/c/ChangesPanel.html" title="ChangesPanel, live" loading="lazy" style="height:360px"></iframe></article>
+<article class="dsc"><header><b>Timeline</b><span>What you built, in time, a white card under the canvas.</span></header><iframe src="ds/c/Timeline.html" title="Timeline, live" loading="lazy" style="height:170px"></iframe></article>
+<article class="dsc"><header><b>CodeLines</b><span>The code the flow writes, in the Programmer view.</span></header><iframe src="ds/c/CodeLines.html" title="CodeLines, live" loading="lazy" style="height:200px"></iframe></article>
+<h3 class="dsg">Sandbox only</h3><article class="dsc"><header><b>TaskCard</b><span>The sandbox&#x27;s guided steps (sandbox only, not in the real editor).</span></header><iframe src="ds/c/TaskCard.html" title="TaskCard, live" loading="lazy" style="height:230px"></iframe></article>
+
+</div></section>
+<section class="ds-s" id="use"><div class="wrap">
+  <p class="eyebrow">How to use it</p><h2 class="ds-h">The words come last.</h2>
+  <ul class="rules" style="margin-top:26px">
+    <li><b><i style="background:#8ee79b"></i>Green is the Animator</b><span>The role switch and the guided task. Purple is the Programmer and the primary action, Commit.</span></li>
+    <li><b><i style="background:#f5a524"></i>One signal, one meaning</b><span>Orange is changed, with the old value struck through. Yellow is selected. Bright green is running. Red is an error.</span></li>
+    <li><b><i style="background:#e5484d"></i>Say why it can’t be done</b><span>A blocked button names the fix: “Fix 2 problems to commit”. Short labels, sentence case.</span></li>
+  </ul>
+  <p class="ds-sub" style="margin-top:22px;font-size:15px">Flagged, kept as the product does: white on purple, on Play green and on the Machine moment is 3.0–3.3:1, so it is used bold at 13px and up.</p>
+  <div class="ds-foot"><a href="index.html">← Back to the case study</a><span>Design system · Node Editor</span></div>
+</div></section>
+</main>
+<script src="../pf-nav.js" data-current="node" data-theme="dark" defer></script>
+</body>
+</html>
