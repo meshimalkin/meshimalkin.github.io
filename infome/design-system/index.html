@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>infome design system · Meshi Malkin</title>
+<meta name="description" content="The infome design system: the first rule, colour, type, icons and twelve live React components from the infome prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0}
+.top .bk{text-decoration:none;color:var(--ink-2);font-size:15px}.top .bk:hover{color:var(--ink)}
+.logo{font-size:24px;letter-spacing:-.03em;text-decoration:none}.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ai);margin-left:2px}
+.pill{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:14.5px}
+.pill.ai{background:var(--ai);color:#fff;border-color:var(--ai)}
+img.pn{display:block;width:100%;height:auto;border-radius:22px}
+.cover{margin:8px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.band{padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--line)}
+.k{font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:8px;margin:0 0 12px}.k:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--ai))}
+h2{font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0 0 28px}
+.shot{box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgb(0 0 0/.35);border-radius:16px}
+.cap{font-size:14px;color:var(--ink-3);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cmp{border-radius:22px;background:var(--lift);box-shadow:0 0 0 1px var(--line);padding:24px 26px 28px}
+.cmp.wide{grid-column:1/-1}
+.cmp header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cmp h3{font-weight:400;font-size:22px;letter-spacing:-.02em;margin:0}
+.cmp header span{font-size:12.5px;color:var(--ink-3)}
+.cmp>p{font-size:14.5px;color:var(--ink-2);margin:6px 0 22px;max-width:44em}
+.live .if-pad{padding:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rules div{border-radius:18px;padding:20px 22px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.rules b{display:block;font-weight:500;margin-bottom:6px}.rules p{margin:0;font-size:14.5px;color:var(--ink-2)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+@media (max-width:760px){.grid,.rules{grid-template-columns:1fr}.cmp{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="bk" href="../index.html">← Back to the infome case</a><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="../../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></span></header>
+<h1 class="vh" style="position:absolute;left:-9999px">infome design system</h1>
+<div class="cover"><img class="pn" style="border-radius:0" src="img/cover.jpg" width="1920" height="576" alt="infome design system. Rising skill bars in blue, yellow and coral, a lavender AI slab, and the path of steps above them. The test you hire with becomes the training plan."></div>
+</div>
+
+<section class="band" style="border-top:0;padding-top:clamp(28px,4vw,48px)"><div class="wrap">
+<img class="pn" src="img/rule.jpg" width="1920" height="840" alt="The first rule: Show it before you say it. Colour, big light type and a clear picture carry every screen. Words come second, and only to say what the picture can't.">
+</div></section>
+
+<section class="band"><div class="wrap">
+<img class="pn" src="img/palette.jpg" width="1920" height="1120" alt="Colour. Five pastels carry the work, lavender is only AI: ai #7B63E8, coral #EE8A8A for gaps, yellow #EBC93A for mentor time, blue #5BAEE6 for readiness, green #8CCB5E for done, orange #E9A15B for partly, ink #161616, ai-bg #E9E4FF, bg #F2F2F2.">
+</div></section>
+
+<section class="band"><div class="wrap">
+<img class="pn" src="img/type.jpg" width="1920" height="940" alt="Type. Inter Tight: 300 for display, 400 for text, 500 for buttons. Display 68, decision 38, section 26, quote 20, body 15, meta 12.5 pixels.">
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="k" style="--c:var(--blue)">A clear picture</p>
+<h2>The palette as fields, not dots.</h2>
+<img class="pn shot" src="img/screen.jpg" width="1440" height="900" alt="infome Overview: three questions about the team on blue, coral and yellow panels with solid bars, and navigation icons on pastel tiles.">
+<p class="cap">The Overview after the colour pass: each question owns a colour, and every icon sits on its area's tile.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<img class="pn" src="img/icons.jpg" width="1920" height="660" alt="Icons. One line, 1.6 stroke, on a pastel tile: Overview, Role Builder, Knowledge Hub, Assessment, Onboarding, Mentors, Candidate, and the lavender AI sparkle.">
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="k">Components · live React</p>
+<h2>Twelve components, running here.</h2>
+<div class="grid">
+<article class="cmp"><header><h3>Button</h3><span>Actions</span></header><p>The plain action. Quiet is the default; one primary per view, for the step that moves work forward. Danger is a text-weight button for removing things.</p><div class="live if-root" id="c0"></div></article>
+<article class="cmp"><header><h3>TextLink</h3><span>Actions</span></header><p>A text button for secondary or undoing actions: Decline, Cancel, Show the evidence.</p><div class="live if-root" id="c1"></div></article>
+<article class="cmp"><header><h3>AskButton</h3><span>AI</span></header><p>The only door to the AI Mentor. Lavender, with a sparkle and a soft shadow; it turns ink when the panel is open.</p><div class="live if-root" id="c2"></div></article>
+<article class="cmp"><header><h3>AIBadge</h3><span>AI</span></header><p>Says where an AI output came from. Every AI output carries one.</p><div class="live if-root" id="c3"></div></article>
+<article class="cmp wide"><header><h3>Proposal</h3><span>AI</span></header><p>infome proposes one change to the plan. A person approves, edits or declines it; nothing changes until they do.</p><div class="live if-root" id="c4"></div></article>
+<article class="cmp wide"><header><h3>MentorAnswer</h3><span>AI</span></header><p>An AI Mentor reply. Each answer shows its sources and &#x27;How I answered&#x27;. When a quote can&#x27;t be matched to an approved source, the answer is held and a message to the mentor is drafted instead.</p><div class="live if-root" id="c5"></div></article>
+<article class="cmp wide"><header><h3>PathStepper</h3><span>Path</span></header><p>The learning path as steps. Done steps take their skill colour; a step infome proposes is lavender with a +.</p><div class="live if-root" id="c6"></div></article>
+<article class="cmp wide"><header><h3>LevelBars</h3><span>Path</span></header><p>One skill followed over time: hiring test, week 2, week 6. Bar height is the level; the word under it says it in plain language.</p><div class="live if-root" id="c7"></div></article>
+<article class="cmp wide"><header><h3>EvidenceRow</h3><span>Evidence</span></header><p>One skill and what the hiring test showed for it. The words carry the state; the dot only repeats it.</p><div class="live if-root" id="c8"></div></article>
+<article class="cmp"><header><h3>EditableNote</h3><span>Notes</span></header><p>A reviewer&#x27;s note about the work. Writing about the person (nervous, shy, culture fit) is flagged and can&#x27;t be saved.</p><div class="live if-root" id="c9"></div></article>
+<article class="cmp"><header><h3>Callout</h3><span>Feedback</span></header><p>A short note in the flow of a page. Orange for something to watch, green for done, lavender for an AI note.</p><div class="live if-root" id="c10"></div></article>
+<article class="cmp"><header><h3>Toast</h3><span>Feedback</span></header><p>Confirms an action that just happened and offers Undo.</p><div class="live if-root" id="c11"></div></article>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="k">How to use it</p>
+<h2>The rules behind the pictures.</h2>
+<div class="rules">
+<div style="--c:var(--ai)"><b>Graphics first</b><p>Colour, big light type, a clear picture and icons lead. Text says only what the picture can't.</p></div>
+<div style="--c:var(--blue)"><b>One flat ground</b><p>Everything sits on the grey ground. No white cards; hairlines and colour fields separate.</p></div>
+<div style="--c:var(--yellow)"><b>Each area owns a pastel</b><p>Gaps coral, mentor time yellow, readiness blue, done green, partly orange. Used big, never as text.</p></div>
+<div style="--c:var(--ai)"><b>Lavender is only AI</b><p>Ask infome, proposals, the mentor's answers, the one new step. If it isn't AI, it isn't lavender.</p></div>
+<div style="--c:var(--green)"><b>AI proposes, people decide</b><p>Every AI change quotes its reason and waits for Approve, Edit or Decline. Everything has Undo.</p></div>
+<div style="--c:var(--coral)"><b>About the work, not the person</b><p>Notes say what was seen. Words about the person are flagged and can't be saved.</p></div>
+</div>
+</div></section>
+
+<div class="wrap"><footer><span>Built from the infome prototype. All people and numbers are fictional.</span><a href="../index.html">Back to the case</a></footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="bundle.js"></script>
+<script>
+(function(){var h=React.createElement,I=window.Infome;
+try{ReactDOM.createRoot(document.getElementById("c0")).render(h('div',{className:'if-row'},h(I.Button,{variant:'primary'},'Approve'),h(I.Button,null,'Edit'),h(I.Button,{variant:'danger'},'Remove step'),h(I.Button,{variant:'primary','aria-disabled':true},'Save')))}catch(e){console.error("Button",e)}
+try{ReactDOM.createRoot(document.getElementById("c1")).render(h('div',{className:'if-row'},h(I.TextLink,null,'Show the evidence'),h(I.TextLink,{muted:true},'Decline')))}catch(e){console.error("TextLink",e)}
+try{ReactDOM.createRoot(document.getElementById("c2")).render(h('div',{className:'if-row'},h(I.AskButton,null),h(I.AskButton,{open:true})))}catch(e){console.error("AskButton",e)}
+try{ReactDOM.createRoot(document.getElementById("c3")).render(h('div',{className:'if-row'},h(I.AIBadge,null),h(I.AIBadge,{kind:'live'}),h(I.AIBadge,{kind:'recorded'})))}catch(e){console.error("AIBadge",e)}
+try{ReactDOM.createRoot(document.getElementById("c4")).render(h(I.Proposal,{title:'Add a Profiler session before the first bug fix',reason:h('span',null,'The hiring test showed ',h('b',null,'no profiling'),' when the frame rate dropped.'),cost:'+2 days',steps:[{title:'Unity basics',state:'done',color:'blue'},{title:'Profiler tour',state:'new'},{title:'First bug fix'}]}))}catch(e){console.error("Proposal",e)}
+try{ReactDOM.createRoot(document.getElementById("c5")).render(h('div',{className:'if-row',style:{alignItems:'flex-start',gap:48}},h(I.MentorAnswer,{question:'How do I find what drops the frame rate?',tag:'AI Mentor · recorded',answer:['Open the Profiler before you change code, then look for the tallest spike in the CPU view.'],sources:['Unity Guide 3.2'],how:[{text:'Searched the approved guides'},{text:'1 quote matched word for word'}]}),h(I.MentorAnswer,{question:'Can I skip code review this week?',tag:'AI Mentor · recorded',held:true,how:[{text:'1 quote not found in the source',bad:true}]})))}catch(e){console.error("MentorAnswer",e)}
+try{ReactDOM.createRoot(document.getElementById("c6")).render(h(I.PathStepper,{steps:[{title:'Unity basics',note:'Week 1',state:'done',color:'blue'},{title:'Profiler tour',note:'Proposed',state:'new'},{title:'First bug fix',note:'Week 2'},{title:'Own a ticket',note:'Week 4'}]}))}catch(e){console.error("PathStepper",e)}
+try{ReactDOM.createRoot(document.getElementById("c7")).render(h(I.LevelBars,{levels:[{when:'Hiring test',word:'Gap',value:22,color:'coral',quote:'Changed code before measuring.'},{when:'Week 2',word:'Partly',value:55,color:'yellow'},{when:'Week 6',word:'Seen',value:88,color:'green',quote:'Opened the Profiler first.'}]}))}catch(e){console.error("LevelBars",e)}
+try{ReactDOM.createRoot(document.getElementById("c8")).render(h('div',null,h(I.EvidenceRow,{skill:'Reads a stack trace',state:'seen',note:'Found the null ref in 4 min.'}),h(I.EvidenceRow,{skill:'Profiles before optimising',state:'gap',note:'Changed code before measuring.'}),h(I.EvidenceRow,{skill:'Writes a clear PR',state:'partly'}),h(I.EvidenceRow,{skill:'Shader basics',state:'none'})))}catch(e){console.error("EvidenceRow",e)}
+try{ReactDOM.createRoot(document.getElementById("c9")).render(h('div',{className:'if-col',style:{maxWidth:520}},h(I.EditableNote,{text:'Opened the Profiler first and found the spike in two minutes.',by:'Lena Ortiz, week 6'}),h(I.EditableNote,{by:'Try writing "seemed nervous"'})))}catch(e){console.error("EditableNote",e)}
+try{ReactDOM.createRoot(document.getElementById("c10")).render(h('div',{className:'if-col'},h(I.Callout,{title:'Ari is away this week.'},'Questions go to Lena.'),h(I.Callout,{tone:'ok',title:'Approved.'},'The plan now has 5 steps.'),h(I.Callout,{tone:'ai',title:'Drafted by infome.'},'Edit it before you send.')))}catch(e){console.error("Callout",e)}
+try{ReactDOM.createRoot(document.getElementById("c11")).render(h(I.Toast,{onUndo:function(){}},'Step added to the plan'))}catch(e){console.error("Toast",e)}
+})();
+</script>
+</body>
+</html>

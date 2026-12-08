@@ -89,6 +89,17 @@ section{border-top:1px solid var(--line);padding:40px 0 48px}
 .cols>div{position:relative}
 .cols>div+div{border-left:1px solid var(--line);padding-left:28px}
 .cols>div>.rz{left:-6px}
+/* colour pass: the palette as fields, not dots */
+#cols{gap:14px}
+#cols>div{background:color-mix(in srgb,var(--cc) 14%,transparent);border-radius:22px;padding:28px 28px 24px}
+#cols>div+div{border-left:0;padding-left:28px}
+#cols>div>.rz{left:-13px}
+#cols .trk{background:color-mix(in srgb,var(--cc) 26%,var(--bg))}
+#cols h3{display:flex;gap:12px;align-items:flex-start}
+#cols h3 .cti{width:34px;height:34px;border-radius:10px;background:var(--cc);display:grid;place-items:center;flex:none;color:#161616}
+.nav .nti{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--ink)}
+.nav .nti.ai{background:var(--ai-bg);color:var(--ai)}
+.nav a{padding-top:5px;padding-bottom:5px}
 .cols h3{margin:0 0 34px;font-size:19px;font-weight:400;line-height:1.3;letter-spacing:-.01em;max-width:15em;min-height:2.6em}
 .met{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:16px;align-items:end;margin-bottom:24px}
 .met span{display:block;font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1000,11 +1011,12 @@ const P={home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',layers:'M12 3 2 8l10 5 10-5zM
 const ic=(n,s=17)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 let tt;const toast=(t,undo)=>{const e=$('#toast');e.textContent=t;e.classList.toggle('act',!!undo);if(undo){const b=document.createElement('button');b.className='undo';b.textContent='Undo';b.onclick=()=>{undo();e.classList.remove('show','act')};e.append(b)}e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show','act'),undo?6000:2600)};
 
+const NAVC_={home:'var(--blue)',layers:'#E9A15B',book:'#8CCB5E',clip:'var(--coral)',route:'var(--blue)',users:'var(--yellow)',user:'var(--coral)'};
 const NAV=[['',[['Overview','home','overview']]],['Build',[['Role Builder','layers','roles'],['Knowledge Hub','book','hub'],['Presentations','','decks',0,0,1],['Assessment Studio','clip','assess'],['Learning Studio','spark','learn']]],['People',[['Onboarding','route','people','4'],['Mentors & check-ins','users'],['Candidate review','user','cand']]]];
 let NAVC=false;
 function renderNav(){
   const nav=(EMP?NAVE:NAV).map(([h,it])=>[h,it.flatMap(x=>x[2]==='decks'?[x,...COLL.map(c=>[c.name,'','c-'+c.id,0,0,1])]:[x])]);
-  $('#nav').innerHTML=nav.map(([h,it])=>(h?`<h6>${h}</h6>`:'')+it.map(([t,i,go,n,p1,sub])=>(go==='hub'?'<div class="nvw">':'')+`<a ${sub?'class="sub" ':''}${typeof go==='string'?`data-go="${go}" href="#${go}"`:`data-soon="${t}"`} tabindex="0"${go==='hub'?' title="Right-click to add a section"':''}>${i?ic(i):''}${esc(t)}${go==='overview'?'<span class="n" id="navN"></span>':n?`<span class="n">${n}</span>`:''}${p1?'<span class="p1">P1</span>':''}</a>`+(go==='hub'?`<button class="nvt" data-navt aria-label="${NAVC?'Show':'Hide'} Knowledge Hub sections" aria-expanded="${!NAVC}" title="${NAVC?'Show':'Hide'} sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>`:'')).join('')).join('');
+  $('#nav').innerHTML=nav.map(([h,it])=>(h?`<h6>${h}</h6>`:'')+it.map(([t,i,go,n,p1,sub])=>(go==='hub'?'<div class="nvw">':'')+`<a ${sub?'class="sub" ':''}${typeof go==='string'?`data-go="${go}" href="#${go}"`:`data-soon="${t}"`} tabindex="0"${go==='hub'?' title="Right-click to add a section"':''}>${i?`<span class="nti${i==='spark'?' ai':''}" style="--c:${NAVC_[i]||'var(--ink3)'}">${ic(i,15)}</span>`:''}${esc(t)}${go==='overview'?'<span class="n" id="navN"></span>':n?`<span class="n">${n}</span>`:''}${p1?'<span class="p1">P1</span>':''}</a>`+(go==='hub'?`<button class="nvt" data-navt aria-label="${NAVC?'Show':'Hide'} Knowledge Hub sections" aria-expanded="${!NAVC}" title="${NAVC?'Show':'Hide'} sections"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>`:'')).join('')).join('');
   $('#nav').classList.toggle('ncl',NAVC);
   markNav();if(typeof Q!=='undefined'&&$('#navN'))$('#navN').textContent=Q.length||'';
 }
@@ -1012,11 +1024,11 @@ function markNav(){const cur=typeof R==='undefined'?'overview':R==='col'?'c-'+CC
 
 /* insights: three questions, figures, hatched bars */
 const COLS=[
- {q:'Who is closest to working on their own?',c:'var(--blue)',rows:[['Sofia Brandt',3,5,'of 5'],['Priya Raman',2,5,'of 5'],['Daniel Morgan',1,5,'of 5']],fn:'Readiness milestones confirmed by a person'},
- {q:'Where is the team getting stuck?',c:'var(--coral)',rows:[['Material instances',3,4,'questions'],['File locking',2,4,'questions'],['Lightmap UVs',1,4,'question']],fn:'AI Mentor questions no lesson fully answered'},
- {q:'How much mentor time is already booked?',c:'var(--yellow)',rows:[['Ari Novak',88,100,'%'],['Maya Chen',63,100,'%'],['You',50,100,'%']],fn:'Of each mentor\'s weekly onboarding hours'}
+ {q:'Who is closest to working on their own?',c:'var(--blue)',i:'route',rows:[['Sofia Brandt',3,5,'of 5'],['Priya Raman',2,5,'of 5'],['Daniel Morgan',1,5,'of 5']],fn:'Readiness milestones confirmed by a person'},
+ {q:'Where is the team getting stuck?',c:'var(--coral)',i:'clip',rows:[['Material instances',3,4,'questions'],['File locking',2,4,'questions'],['Lightmap UVs',1,4,'question']],fn:'AI Mentor questions no lesson fully answered'},
+ {q:'How much mentor time is already booked?',c:'var(--yellow)',i:'users',rows:[['Ari Novak',88,100,'%'],['Maya Chen',63,100,'%'],['You',50,100,'%']],fn:'Of each mentor\'s weekly onboarding hours'}
 ];
-function renderCols(){$('#cols').innerHTML=COLS.map((c,ci)=>`<div>${ci?`<span class="rz" data-rz="cols:${ci}" aria-hidden="true"></span>`:''}<h3>${c.q}</h3>${c.rows.map(([l,v,max,u])=>`<div class="met"><div><span>${l}</span><b>${v}<small>${u}</small></b></div><div class="trk"><i style="--c:${c.c}" data-w="${Math.round(v/max*100)}"></i></div></div>`).join('')}<div class="fn">${c.fn}</div></div>`).join('');
+function renderCols(){$('#cols').innerHTML=COLS.map((c,ci)=>`<div style="--cc:${c.c}">${ci?`<span class="rz" data-rz="cols:${ci}" aria-hidden="true"></span>`:''}<h3><span class="cti">${ic(c.i,18)}</span><span>${c.q}</span></h3>${c.rows.map(([l,v,max,u])=>`<div class="met"><div><span>${l}</span><b>${v}<small>${u}</small></b></div><div class="trk"><i style="--c:${c.c}" data-w="${Math.round(v/max*100)}"></i></div></div>`).join('')}<div class="fn">${c.fn}</div></div>`).join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#cols .trk i,.trk i').forEach(e=>{if(e.dataset.w)e.style.width=e.dataset.w+'%'})))}
 renderCols();
 function syncCols(){const r=COLS[0].rows.find(x=>x[0]==='Daniel Morgan');r[1]=DP.ready?5:1;COLS[0].rows.sort((a,b)=>b[1]-a[1]);renderCols()}
