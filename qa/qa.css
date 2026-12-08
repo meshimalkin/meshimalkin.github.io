@@ -165,3 +165,12 @@ h3 { font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
 .drop .tag { margin: 12px 0 0 4px; }
 .desk { grid-template-columns: minmax(0, 1fr) 400px; min-height: 580px; }
 @media (max-width: 900px) { .desk { grid-template-columns: 1fr; } .mbar > span:not(.pw):not(.sp), .mbar > b { display: none; } .mbar { justify-content: flex-end; } .drop { right: -8px; width: min(330px, 86vw); } }
+
+/* design system button, as in the other case studies */
+.ds-btn { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 10px 20px 10px 10px; border-radius: 18px; background: var(--ink); color: #fff; text-decoration: none; box-shadow: 0 10px 28px -12px rgba(10,10,10,.55); transition: transform .15s, box-shadow .15s; }
+.ds-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -14px rgba(10,10,10,.6); }
+.ds-btn b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.ds-btn small { display: block; font-size: 13px; opacity: .75; }
+.ds-btn em { font-style: normal; font-size: 22px; margin-left: 4px; }
+.ds-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 44px; height: 44px; padding: 5px; border-radius: 12px; background: #fff; }
+.ds-sw i { border-radius: 4px; } .ds-sw i:nth-child(1) { background: #D92D20; } .ds-sw i:nth-child(2) { background: #0B4F6C; } .ds-sw i:nth-child(3) { background: #1A8F5F; } .ds-sw i:nth-child(4) { background: #10222B; }

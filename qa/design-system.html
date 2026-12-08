@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../transitions.css">
+<title>Design system · Upstream · Meshi Malkin</title>
+<meta name="description" content="The design system of Upstream, taken from the menu-bar tool as it is built: three signals, the two layers, type, icons and the live components.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="qa.css?v=6">
+<style>
+/* Page chrome comes from qa.css (white, black, grey). Everything prefixed u- is the product, copied from the prototype's own styles. */
+.top .who { text-decoration: none; }
+.ds-hero { padding: 72px 0 80px; background: var(--grey); }
+.ds-hero h1 { font-size: clamp(64px, 11vw, 168px); line-height: .88; letter-spacing: -.055em; }
+.ds-hero .sub { max-width: 40ch; }
+.ds-sub { font-size: 19px; color: var(--ink2); margin: 14px 0 32px; max-width: 58ch; }
+.stage { background: #fff; border: 1px solid var(--frame); border-radius: 18px; box-shadow: var(--lift); }
+
+/* hero: the three states, big */
+.states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+.state { padding: 34px 28px 28px; display: grid; gap: 18px; justify-items: start; }
+.state .u-pill { transform: scale(2); transform-origin: left center; margin: 12px 0 14px; }
+.state b { font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
+.state > span:last-child { color: var(--ink2); font-size: 15px; }
+
+/* colour */
+.sig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sig article { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--frame); }
+.sig .field { height: 220px; padding: 22px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; background: var(--c); }
+.sig .field b { font-size: 30px; letter-spacing: -.03em; line-height: 1; }
+.sig .field code { font: 500 14px "IBM Plex Mono", monospace; opacity: .9; }
+.sig ul { list-style: none; margin: 0; padding: 8px 10px; }
+.sig li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; font-size: 14px; }
+.sig li i { width: 30px; height: 30px; border-radius: 8px; background: var(--s); box-shadow: inset 0 0 0 1px rgba(16,34,43,.08); }
+.sig li code, .ramp code { font: 500 12.5px "IBM Plex Mono", monospace; color: var(--ink3); }
+.ramps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ramp { background: #fff; border: 1px solid var(--frame); border-radius: 18px; padding: 18px; }
+.ramp h3 { font-size: 15px; margin-bottom: 12px; }
+.ramp .row { display: flex; gap: 6px; }
+.ramp .row div { flex: 1; display: grid; gap: 6px; }
+.ramp .row i { height: 64px; border-radius: 10px; background: var(--s); box-shadow: inset 0 0 0 1px rgba(16,34,43,.08); }
+.ramp .row span { font-size: 12px; color: var(--ink2); line-height: 1.25; }
+
+/* type */
+.type { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 44px; align-items: end; padding: 40px; }
+.type .big3 { font: 700 clamp(150px, 20vw, 260px)/.8 "Space Grotesk", Inter, sans-serif; color: #B42318; letter-spacing: -.04em; }
+.type .verd { font: 700 clamp(36px, 4.6vw, 64px)/1 "Space Grotesk", Inter, sans-serif; letter-spacing: -.025em; color: #10222B; }
+.type .verd small { display: block; font: 400 17px Inter, sans-serif; color: #4A5D66; letter-spacing: 0; margin-top: 14px; }
+.scale { margin-top: 16px; display: grid; }
+.scale div { display: grid; grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 20px; align-items: baseline; padding: 14px 4px; border-top: 1px solid var(--hair); color: #10222B; }
+.scale div > span:first-child { font-size: 13px; color: var(--ink3); }
+.scale code { font: 500 12.5px "IBM Plex Mono", monospace; color: var(--ink3); text-align: right; }
+
+/* icons */
+.icons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.icons figure { margin: 0; background: #fff; border: 1px solid var(--frame); border-radius: 18px; padding: 26px 20px 20px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.icons .t { width: 112px; height: 112px; border-radius: 26px; display: grid; place-items: center; background: var(--c); }
+.icons .t svg { width: 60px; height: 60px; }
+.icons b { font-size: 16px; } .icons span { display: block; font-size: 13.5px; color: var(--ink2); margin-top: 2px; }
+
+/* components */
+.grp { font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); margin: 44px 0 14px; }
+.grp:first-of-type { margin-top: 8px; }
+.dsc { background: #fff; border: 1px solid var(--frame); border-radius: 18px; margin: 0 0 14px; overflow: hidden; }
+.dsc header { display: flex; gap: 16px; align-items: baseline; padding: 14px 20px; border-bottom: 1px solid var(--hair); }
+.dsc header b { font: 500 14px "IBM Plex Mono", monospace; }
+.dsc header span { font-size: 15px; color: var(--ink2); }
+.dsc .live { padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; background: #F3F6F7; }
+.dsc .live.dk { background: #E9E8E4; }
+
+/* rules */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.rules li { list-style: none; background: #fff; border: 1px solid var(--frame); border-radius: 18px; padding: 24px; }
+.rules { padding: 0; }
+.rules b { display: block; font-size: 20px; letter-spacing: -.02em; margin-bottom: 8px; }
+.rules span { color: var(--ink2); font-size: 16px; }
+.rules i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+.flag { margin-top: 18px; border: 1px dashed var(--frame); border-radius: 18px; padding: 20px 24px; font-size: 15px; color: var(--ink2); background: #fff; }
+.flag b { color: var(--ink); }
+.flag ul { margin: 8px 0 0; padding-left: 20px; } .flag li { margin: 4px 0; }
+
+/* ---------- product: Upstream ---------- */
+.u { font-family: Inter, system-ui, sans-serif; color: #10222B; font-size: 14px; line-height: 1.4; }
+.u button { font: inherit; cursor: pointer; }
+.u-pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 6px; border: 0; background: var(--c); color: #fff; font: 700 13px Inter, sans-serif; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); white-space: nowrap; }
+.u-pill.on { box-shadow: 0 0 0 3px rgba(16,34,43,.45); }
+.u-pill svg { width: 14px; height: 14px; }
+.u-bar { height: 30px; background: rgba(255,255,255,.7); border-bottom: 1px solid #DCDAD5; display: flex; align-items: center; gap: 18px; padding: 0 18px; font-size: 13px; font-weight: 500; color: #33464F; }
+.u-bar > b { color: #10222B; } .u-bar .sp { flex: 1; }
+.u-menu { width: 330px; max-width: 100%; background: rgba(248,250,251,.97); border: 1px solid #DCDAD5; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,34,43,.1), 0 14px 36px rgba(16,34,43,.18); padding: 8px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.u-mi { text-align: left; border: 0; border-radius: 8px; padding: 0 14px; min-height: 40px; background: transparent; color: #10222B; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.u-mi.on { background: #DBE6EA; }
+.u-mi small { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #5B6E76; }
+.u-main { text-align: left; border: 0; border-radius: 8px; padding: 12px 14px; background: #10222B; color: #fff; display: flex; flex-direction: column; gap: 3px; }
+.u-main b { font-size: 15px; } .u-main small { font-size: 12.5px; color: #C9D6DB; }
+.u-find { margin-top: 4px; text-align: left; border: 1px solid #DCDAD5; border-radius: 8px; padding: 10px 14px; background: #fff; color: #10222B; display: flex; align-items: center; gap: 12px; }
+.u-find.on { background: #FFF1E8; border-color: #F3C3A5; }
+.u-find svg { width: 20px; height: 20px; flex: none; }
+.u-find b { display: block; font-size: 14.5px; } .u-find small { font-size: 12.5px; color: #5B6E76; }
+.u-mh { padding: 10px 14px 4px; font-size: 13px; color: #5B6E76; }
+.u-sep { height: 1px; background: #DFE5E8; margin: 6px 4px; }
+.u-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; display: inline-block; }
+.u-note { width: 370px; max-width: 100%; background: rgba(255,255,255,.97); border: 1px solid #DCDAD5; border-radius: 16px; box-shadow: 0 1px 2px rgba(16,34,43,.08), 0 14px 34px rgba(16,34,43,.16); padding: 14px 14px 14px 16px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 28px; gap: 4px 12px; }
+.u-note > i { grid-row: span 3; width: 38px; height: 38px; border-radius: 10px; background: var(--c); display: grid; place-items: center; }
+.u-note > i svg { width: 20px; height: 20px; }
+.u-note small { font-size: 12.5px; color: #5B6E76; display: flex; justify-content: space-between; }
+.u-note .x { grid-row: span 3; width: 28px; height: 28px; border: 0; border-radius: 14px; background: #EEF2F3; color: #33464F; font-size: 15px; line-height: 1; }
+.u-note b { font-size: 14.5px; grid-column: 2; } .u-note span { font-size: 13.5px; color: #33464F; grid-column: 2; }
+.u-win { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,34,43,.08), 0 16px 40px rgba(16,34,43,.12); overflow: hidden; }
+.u-wh { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #E3E8EA; }
+.u-wh i { width: 12px; height: 12px; border-radius: 6px; } .u-wh i:nth-child(1) { background: #FF5F57; } .u-wh i:nth-child(2) { background: #FEBC2E; } .u-wh i:nth-child(3) { background: #28C840; }
+.u-wh span { margin-left: 12px; font-size: 13px; font-weight: 600; color: #33464F; }
+.u-head { padding: 20px 28px 22px; background: #F3F6F7; border-bottom: 1px solid #E3E8EA; display: grid; gap: 18px; }
+.u-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.u-tab { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #CFD9DD; background: #fff; color: #10222B; font-size: 13px; font-weight: 600; }
+.u-tab.on { background: #10222B; border-color: #10222B; color: #fff; }
+.u-verdict { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.u-verdict h4 { margin: 0; font: 700 32px/1.05 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; }
+.u-verdict p { margin: 6px 0 0; font-size: 14px; color: #4A5D66; }
+.u-big { display: flex; align-items: baseline; gap: 8px; flex: none; color: var(--c); }
+.u-big b { font: 700 60px/.9 "Space Grotesk", Inter, sans-serif; } .u-big span { font-size: 13px; font-weight: 600; }
+.u-track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.u-track::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 19px; height: 3px; border-radius: 2px; background: #CFD9DD; }
+.u-track div { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.u-track i { width: 40px; height: 40px; border-radius: 20px; border: 3px solid var(--r); background: var(--f); color: var(--n); display: grid; place-items: center; font: 700 15px Inter, sans-serif; font-style: normal; }
+.u-track b { font-size: 13px; } .u-track small { font-size: 12.5px; color: var(--t, #5B6E76); }
+.u-card { border: 1px solid #E3E8EA; border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 8px 20px; background: #fff; box-shadow: 0 1px 2px rgba(16,34,43,.06); width: 100%; }
+.u-card .l { display: flex; flex-direction: column; gap: 7px; } .u-card .r { display: flex; flex-direction: column; gap: 8px; }
+.u-card h5 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; }
+.u-card p { margin: 0; font-size: 14px; color: #4A5D66; } .u-card p.k { color: #10222B; }
+.u-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.u-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12.5px; font-weight: 600; background: #EEF2F3; color: #33464F; white-space: nowrap; }
+.u-chip.bad { background: #FDECEB; color: #B42318; font-weight: 700; }
+.u-chip.concept { height: 26px; border-radius: 13px; background: #FFF1E8; color: #9A3412; font-weight: 700; }
+.u-btn { height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #10222B; color: #fff; font-weight: 700; }
+.u-btn.sec { height: 40px; border: 1px solid #CFD9DD; background: #fff; color: #33464F; font-weight: 600; }
+.u-btn.link { height: 32px; padding: 0 10px; background: transparent; color: #0B4F6C; font-size: 13px; font-weight: 600; }
+.u-btn.go { background: #1F7A55; }
+.u-clear { display: flex; align-items: center; gap: 18px; padding: 26px 24px; border-radius: 14px; background: #E8F6EF; width: 100%; }
+.u-clear > i { width: 52px; height: 52px; border-radius: 26px; background: #1F9D6B; display: grid; place-items: center; flex: none; } .u-clear > i svg { width: 26px; height: 26px; }
+.u-clear b { display: block; font-size: 18px; color: #12573C; } .u-clear span { font-size: 14px; color: #2F6B52; }
+.u-fixed { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #E8F6EF; font-size: 14px; color: #12573C; width: 100%; }
+.u-fixed svg { width: 18px; height: 18px; } .u-fixed span { flex: 1; } .u-fixed em { font-style: normal; color: #2F6B52; }
+.u-up { width: 100%; display: grid; gap: 14px; }
+.u-up h4 { margin: 0; font: 700 34px/1.05 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; }
+.u-prog { height: 8px; border-radius: 4px; background: #E3E8EA; overflow: hidden; } .u-prog i { display: block; height: 8px; background: #1F9D6B; }
+.u-counts { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: #33464F; } .u-counts b { font-size: 15px; color: #10222B; }
+.u-rows { border: 1px solid #E3E8EA; border-radius: 10px; background: #fff; overflow: hidden; }
+.u-rows div { display: grid; grid-template-columns: 18px minmax(0, 1fr) 200px 110px; gap: 10px; align-items: center; padding: 6px 14px; border-bottom: 1px solid #F0F3F4; font-size: 13px; }
+.u-rows div:last-child { border-bottom: 0; }
+.u-rows code { font: 12.5px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.u-rows span { color: #5B6E76; } .u-rows em { font-style: normal; text-align: right; font-weight: 600; color: var(--c); white-space: nowrap; }
+.u-checks { border: 1px solid #E3E8EA; border-radius: 12px; background: #fff; overflow: hidden; width: 100%; }
+.u-checks div { display: grid; grid-template-columns: 24px minmax(0, 1fr) 110px; gap: 12px; align-items: center; padding: 11px 16px; border-bottom: 1px solid #F0F3F4; font-size: 14px; background: var(--bg, #fff); }
+.u-checks div:last-child { border-bottom: 0; }
+.u-checks i { width: 20px; height: 20px; border-radius: 10px; background: var(--d); color: #fff; font: 700 12px Inter, sans-serif; display: grid; place-items: center; font-style: normal; }
+.u-checks b { font-weight: 600; display: block; } .u-checks small { font-size: 12.5px; color: #5B6E76; }
+.u-checks em { font-style: normal; text-align: right; font-size: 13px; font-weight: 700; color: var(--k); }
+.u-tag { display: inline-flex; align-items: center; gap: 8px; font: 12px ui-monospace, Menlo, monospace; color: #33464F; }
+.u-tag b { width: 20px; height: 20px; border-radius: 10px; background: #10222B; color: #fff; display: inline-grid; place-items: center; font-size: 11px; }
+
+/* the two layers, composed */
+.layers { position: relative; background: #E9E8E4; border-radius: 18px; overflow: hidden; border: 1px solid var(--frame); box-shadow: var(--lift); }
+.layers .u-bar { position: relative; z-index: 3; }
+.layers .pw { position: relative; display: inline-flex; }
+.layers .drop { position: absolute; top: 36px; right: -14px; display: grid; gap: 12px; text-align: left; font-weight: 400; }
+.layers .drop::before { content: ""; position: absolute; top: -6px; right: 56px; width: 12px; height: 12px; background: #F8FAFB; border-left: 1px solid #DCDAD5; border-top: 1px solid #DCDAD5; transform: rotate(45deg); z-index: 1; }
+.layers .desk { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; padding: 22px 28px 32px; min-height: 560px; }
+.layers .desk > div { display: grid; gap: 10px; align-content: start; }
+
+@media (max-width: 1000px) {
+  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .layers .desk { grid-template-columns: 1fr; padding-top: 470px; }
+  .layers .u-bar > b, .layers .u-bar > span:not(.pw):not(.sp) { display: none; }
+}
+@media (max-width: 820px) {
+  .states, .sig, .ramps, .rules { grid-template-columns: 1fr; }
+  .type { grid-template-columns: 1fr; padding: 26px; }
+  .scale div { grid-template-columns: 1fr; gap: 4px; } .scale code { text-align: left; }
+  .u-card { grid-template-columns: 1fr; } .u-rows div { grid-template-columns: 18px minmax(0, 1fr) 90px; } .u-rows span { display: none; }
+  .dsc header { flex-direction: column; gap: 4px; }
+  .u-verdict { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) { .top .who span { display: none; } .top .aw { margin-left: 14px !important; } .top .cta { padding: 0 12px; } }
+@media (max-width: 560px) { .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-alert" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-find" viewBox="0 0 24 24"><g fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v3M11 14h.01"/></g></symbol>
+  <symbol id="g-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#33464F" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <span style="display:flex;align-items:center"><a class="who" href="../index.html">Meshi Malkin <span>· Design system</span></a><a class="aw" href="../index.html" style="font-size:14px;text-decoration:none;color:inherit;opacity:.7;white-space:nowrap;margin-left:18px">← All work</a></span>
+    <nav aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layers">Layers</a><a href="#components">Components</a></nav>
+    <a class="cta" href="index.html">← Case study</a>
+  </div>
+</header>
+
+<main>
+<section class="ds-hero">
+  <div class="wrap">
+    <p class="label">Design system · Upstream</p>
+    <h1><span style="color:#D92D20">Red.</span><br><span style="color:#0B4F6C">Blue.</span><br><span style="color:#1A8F5F">Green.</span></h1>
+    <p class="sub">Taken from the menu-bar tool as it is built. Look first, read later.</p>
+    <div class="states">
+      <div class="stage state u"><span class="u-pill" style="--c:#D92D20"><svg><use href="#g-alert"/></svg>3 may break</span><b>Something may break the game.</b><span>Red, with a count. Open the menu to see where.</span></div>
+      <div class="stage state u"><span class="u-pill" style="--c:#0B4F6C"><svg><use href="#g-up"/></svg>Updating…</span><b>Working. Wait.</b><span>Blue, from the moment you click.</span></div>
+      <div class="stage state u"><span class="u-pill" style="--c:#1A8F5F"><svg><use href="#g-ok"/></svg>All clear</span><b>Safe to export and test.</b><span>Green. Nothing to do.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rule">
+  <div class="wrap">
+    <p class="label">The rule</p>
+    <h2>Every event gets a signal.<br>Only new ones get a notification.</h2>
+    <p class="ds-sub">One glance answers one question: can I export?</p>
+    <div class="u" style="display:flex;flex-wrap:wrap;gap:16px">
+      <div class="u-note" style="--c:#D92D20"><i><svg><use href="#g-alert"/></svg></i><small><span>UPSTREAM</span><span>now</span></small><button class="x" aria-label="Dismiss"><svg width="14" height="14"><use href="#g-x"/></svg></button><b>3 things may break the game</b><span>New in level-1: files newer on the server.</span></div>
+      <div class="u-note" style="--c:#0B4F6C"><i><svg><use href="#g-up"/></svg></i><small><span>UPSTREAM</span><span>now</span></small><button class="x" aria-label="Dismiss"><svg width="14" height="14"><use href="#g-x"/></svg></button><b>Updating everything</b><span>16 folders and the code, then export.</span></div>
+      <div class="u-note" style="--c:#1A8F5F"><i><svg><use href="#g-ok"/></svg></i><small><span>UPSTREAM</span><span>now</span></small><button class="x" aria-label="Dismiss"><svg width="14" height="14"><use href="#g-x"/></svg></button><b>Up to date</b><span>16 folders updated, 3 exported.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey" id="colour">
+  <div class="wrap">
+    <p class="label">Colour</p>
+    <h2>Colour means status.<br>Nothing else is coloured.</h2>
+    <p class="ds-sub">Each signal has one hue in four jobs: the fill, the dot, the text and the tint behind it.</p>
+    <div class="sig">
+      <article><div class="field" style="--c:#D92D20"><b>May break</b><code>#D92D20</code></div><ul>
+        <li><i style="--s:#D92D20"></i>Fill · status pill<code>#D92D20</code></li>
+        <li><i style="--s:#E0402A"></i>Dot · tabs, menu, track<code>#E0402A</code></li>
+        <li><i style="--s:#B42318"></i>Text · count, chip<code>#B42318</code></li>
+        <li><i style="--s:#FDECEB"></i>Tint · chip, station<code>#FDECEB</code></li></ul></article>
+      <article><div class="field" style="--c:#0B4F6C"><b>Working</b><code>#0B4F6C</code></div><ul>
+        <li><i style="--s:#0B4F6C"></i>Fill · status pill<code>#0B4F6C</code></li>
+        <li><i style="--s:#0B4F6C"></i>Text · links, Show details<code>#0B4F6C</code></li>
+        <li><i style="--s:#DBE6EA"></i>Selected · menu row<code>#DBE6EA</code></li>
+        <li><i style="--s:#F3F6F7"></i>Band · report head<code>#F3F6F7</code></li></ul></article>
+      <article><div class="field" style="--c:#1A8F5F"><b>All clear</b><code>#1A8F5F</code></div><ul>
+        <li><i style="--s:#1A8F5F"></i>Fill · status pill<code>#1A8F5F</code></li>
+        <li><i style="--s:#1F9D6B"></i>Dot · progress, ticks<code>#1F9D6B</code></li>
+        <li><i style="--s:#1F7A55"></i>Text · Up to date, button<code>#1F7A55</code></li>
+        <li><i style="--s:#E8F6EF"></i>Tint · all clear, fixed<code>#E8F6EF</code></li></ul></article>
+    </div>
+    <div class="ramps">
+      <div class="ramp"><h3>Ink</h3><div class="row">
+        <div><i style="--s:#10222B"></i><span>Text, primary button<br><code>#10222B</code></span></div>
+        <div><i style="--s:#33464F"></i><span>Secondary<br><code>#33464F</code></span></div>
+        <div><i style="--s:#5B6E76"></i><span>Muted<br><code>#5B6E76</code></span></div>
+        <div><i style="--s:#7B8B92"></i><span>Waiting<br><code>#7B8B92</code></span></div></div></div>
+      <div class="ramp"><h3>Surface and line</h3><div class="row">
+        <div><i style="--s:#E9E8E4"></i><span>Desktop<br><code>#E9E8E4</code></span></div>
+        <div><i style="--s:#F8FAFB"></i><span>Menu<br><code>#F8FAFB</code></span></div>
+        <div><i style="--s:#E3E8EA"></i><span>Line<br><code>#E3E8EA</code></span></div>
+        <div><i style="--s:#CFD9DD"></i><span>Border, track<br><code>#CFD9DD</code></span></div></div></div>
+      <div class="ramp"><h3>Find the issue · concept</h3><div class="row">
+        <div><i style="--s:#C2410C"></i><span>Icon<br><code>#C2410C</code></span></div>
+        <div><i style="--s:#9A3412"></i><span>Text<br><code>#9A3412</code></span></div>
+        <div><i style="--s:#F3C3A5"></i><span>Border<br><code>#F3C3A5</code></span></div>
+        <div><i style="--s:#FFF1E8"></i><span>Tint<br><code>#FFF1E8</code></span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="type">
+  <div class="wrap">
+    <p class="label">Type</p>
+    <h2>Space Grotesk for the verdict.<br>Inter for everything else.</h2>
+    <p class="ds-sub">The answer is the biggest thing on screen. Paths are in monospace.</p>
+    <div class="stage type">
+      <span class="big3">2</span>
+      <p class="verd">things may break<br>the game<small>boss-battles / level-1 · checked just now</small></p>
+    </div>
+    <div class="scale">
+      <div><span>Big number</span><span style="font:700 60px/1 'Space Grotesk',Inter,sans-serif;color:#B42318">3</span><code>Space Grotesk 700 · 60</code></div>
+      <div><span>Verdict</span><span style="font:700 32px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em">All clear</span><code>Space Grotesk 700 · 32–34</code></div>
+      <div><span>Card title</span><span style="font:600 19px/1.25 Inter,sans-serif">2 files are newer on the server</span><code>Inter 600 · 19</code></div>
+      <div><span>Menu action</span><span style="font:700 15px Inter,sans-serif">Update everything</span><code>Inter 700 · 15</code></div>
+      <div><span>Body</span><span style="font:400 14px Inter,sans-serif;color:#4A5D66">Your export overwrites their fix.</span><code>Inter 400 · 14</code></div>
+      <div><span>Label</span><span style="font:600 12.5px Inter,sans-serif;color:#5B6E76">2 may break</span><code>Inter 600 · 12.5</code></div>
+      <div><span>Path</span><span style="font:12.5px ui-monospace,Menlo,monospace">boss-battles/level-1_env</span><code>Mono · 12.5</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey" id="layers">
+  <div class="wrap">
+    <p class="label">Image</p>
+    <h2>Two layers. The menu bar for every day.<br>The window for details.</h2>
+    <p class="ds-sub">The menu drops from the status. The report window opens only from the menu.</p>
+    <div class="layers u">
+      <div class="u-bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span><span>Wi-Fi</span>
+        <span class="pw"><span class="u-pill on" style="--c:#D92D20"><svg><use href="#g-alert"/></svg>3 may break</span>
+          <div class="drop">
+            <div class="u-menu">
+              <button class="u-main"><b>Update everything</b><small>Folders, dependencies and code, then export what changed</small></button>
+              <button class="u-find"><svg><use href="#g-find"/></svg><span><b>Find the issue</b><small>Something isn’t working? Diagnose and repair</small></span></button>
+              <div class="u-mh">Report</div>
+              <button class="u-mi on">boss-battles / level-1<small><i class="u-dot" style="--c:#E0402A"></i>2 may break</small></button>
+              <button class="u-mi">boss-battles / level-2<small><i class="u-dot" style="--c:#1F9D6B"></i>clear</small></button>
+              <button class="u-mi">boss-battles / meta<small><i class="u-dot" style="--c:#E0402A"></i>1 may break</small></button>
+              <div class="u-sep"></div>
+              <button class="u-mi">Settings…</button><button class="u-mi">Software update…</button><button class="u-mi">Quit Upstream</button>
+            </div>
+            <span class="u-tag"><b>1</b>Menu bar · quick, one click, every day</span>
+          </div>
+        </span><span>Mon 09:12</span></div>
+      <div class="desk">
+        <div>
+          <span class="u-tag"><b>2</b>Report window · opens from the menu, for details</span>
+          <div class="u-win">
+            <div class="u-wh"><i></i><i></i><i></i><span>Upstream · Report</span></div>
+            <div class="u-head">
+              <div class="u-tabs"><span class="u-tab on"><i class="u-dot" style="--c:#E0402A"></i>level-1</span><span class="u-tab"><i class="u-dot" style="--c:#1F9D6B"></i>level-2</span><span class="u-tab"><i class="u-dot" style="--c:#E0402A"></i>meta</span></div>
+              <div class="u-verdict"><div><h4>2 things may break the game</h4><p>boss-battles / level-1 · checked just now</p></div><div class="u-big" style="--c:#B42318"><b>2</b><span>may break</span></div></div>
+              <div class="u-track">
+                <div style="--r:#E0402A;--f:#FDECEB;--n:#B42318;--t:#B42318"><i>1</i><b>Your Mac</b><small>Not shared yet</small></div>
+                <div style="--r:#E0402A;--f:#FDECEB;--n:#B42318;--t:#B42318"><i>1</i><b>Team server</b><small>Ahead of you</small></div>
+                <div style="--r:#E0402A;--f:#FDECEB;--n:#B42318;--t:#B42318"><i>2</i><b>The game</b><small>May break</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="icons">
+  <div class="wrap">
+    <p class="label">Icons</p>
+    <h2>Five icons. Each one is a status.</h2>
+    <p class="ds-sub">Thick round strokes, white on the signal colour. Words do the rest.</p>
+    <div class="icons">
+      <figure><span class="t" style="--c:#D92D20"><svg><use href="#g-alert"/></svg></span><figcaption><b>May break</b><span>Pill, notification</span></figcaption></figure>
+      <figure><span class="t" style="--c:#0B4F6C"><svg><use href="#g-up"/></svg></span><figcaption><b>Updating</b><span>Pill, notification</span></figcaption></figure>
+      <figure><span class="t" style="--c:#1A8F5F"><svg><use href="#g-ok"/></svg></span><figcaption><b>All clear</b><span>Pill, fixed, check rows</span></figcaption></figure>
+      <figure><span class="t" style="--c:#FFF1E8;box-shadow:inset 0 0 0 1px #F3C3A5"><svg><use href="#g-find"/></svg></span><figcaption><b>Find the issue</b><span>Menu, concept</span></figcaption></figure>
+      <figure><span class="t" style="--c:#EEF2F3"><svg><use href="#g-x"/></svg></span><figcaption><b>Dismiss</b><span>Notification</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec grey" id="components">
+  <div class="wrap">
+    <p class="label">Components</p>
+    <h2>Built with the product’s own styles.</h2>
+    <p class="ds-sub">Every part below is live HTML, copied from the working prototype.</p>
+
+    <h3 class="grp">Menu bar</h3>
+    <article class="dsc"><header><b>StatusPill</b><span>The whole product in one glance. Red with a count, blue while working, green when clear.</span></header>
+      <div class="live dk u"><span class="u-pill" style="--c:#D92D20"><svg><use href="#g-alert"/></svg>3 may break</span><span class="u-pill" style="--c:#0B4F6C"><svg><use href="#g-up"/></svg>Updating…</span><span class="u-pill" style="--c:#1A8F5F"><svg><use href="#g-ok"/></svg>All clear</span><span class="u-pill on" style="--c:#D92D20"><svg><use href="#g-alert"/></svg>3 may break</span><span class="u-tag" style="align-self:center">← open (menu showing)</span></div></article>
+    <article class="dsc"><header><b>MenuActions</b><span>One dark primary action. Find the issue is the second door, in orange.</span></header>
+      <div class="live u"><div class="u-menu" style="box-shadow:none"><button class="u-main"><b>Update everything</b><small>Folders, dependencies and code, then export what changed</small></button><button class="u-find"><svg><use href="#g-find"/></svg><span><b>Find the issue</b><small>Something isn’t working? Diagnose and repair</small></span></button></div>
+      <div class="u-menu" style="box-shadow:none"><button class="u-main"><b>Update everything</b><small>Folders, dependencies and code, then export what changed</small></button><button class="u-find on"><svg><use href="#g-find"/></svg><span><b>Find the issue</b><small>Open: diagnosing</small></span></button></div></div></article>
+    <article class="dsc"><header><b>FolderRow</b><span>A report folder in the menu: name left, status right, selected in grey-blue.</span></header>
+      <div class="live u"><div class="u-menu" style="box-shadow:none"><div class="u-mh">Report</div><button class="u-mi on">boss-battles / level-1<small><i class="u-dot" style="--c:#E0402A"></i>2 may break</small></button><button class="u-mi">boss-battles / level-2<small><i class="u-dot" style="--c:#1F9D6B"></i>clear</small></button><div class="u-sep"></div><button class="u-mi">Settings…</button></div></div></article>
+    <article class="dsc"><header><b>Notification</b><span>Only for what is new. Same icon and colour as the pill.</span></header>
+      <div class="live dk u"><div class="u-note" style="--c:#D92D20"><i><svg><use href="#g-alert"/></svg></i><small><span>UPSTREAM</span><span>now</span></small><button class="x" aria-label="Dismiss"><svg width="14" height="14"><use href="#g-x"/></svg></button><b>3 things may break the game</b><span>New in level-1: files newer on the server.</span></div><div class="u-note" style="--c:#1A8F5F"><i><svg><use href="#g-ok"/></svg></i><small><span>UPSTREAM</span><span>now</span></small><button class="x" aria-label="Dismiss"><svg width="14" height="14"><use href="#g-x"/></svg></button><b>Fixed</b><span>1 still may break.</span></div></div></article>
+
+    <h3 class="grp">Report window</h3>
+    <article class="dsc"><header><b>FolderTabs</b><span>One tab per folder you picked, each with its own dot.</span></header>
+      <div class="live u"><div class="u-tabs"><span class="u-tab on"><i class="u-dot" style="--c:#E0402A"></i>level-1</span><span class="u-tab"><i class="u-dot" style="--c:#1F9D6B"></i>level-2</span><span class="u-tab"><i class="u-dot" style="--c:#E0402A"></i>meta</span></div></div></article>
+    <article class="dsc"><header><b>Verdict + Track</b><span>The answer first, then where the problem lives: your Mac, the server, the game.</span></header>
+      <div class="live u" style="display:block"><div class="u-head" style="background:transparent;border:0;padding:0"><div class="u-verdict"><div><h4>2 things may break the game</h4><p>boss-battles / level-1 · checked just now</p></div><div class="u-big" style="--c:#B42318"><b>2</b><span>may break</span></div></div>
+        <div class="u-track"><div style="--r:#E0402A;--f:#FDECEB;--n:#B42318;--t:#B42318"><i>1</i><b>Your Mac</b><small>Not shared yet</small></div><div style="--r:#1F9D6B;--f:#E8F6EF;--n:#1F7A55"><i>✓</i><b>Team server</b><small>Up to date</small></div><div style="--r:#E0402A;--f:#FDECEB;--n:#B42318;--t:#B42318"><i>1</i><b>The game</b><small>May break</small></div></div></div></div></article>
+    <article class="dsc"><header><b>IssueCard</b><span>What, why, and what happens if you skip it. One clear fix, one way out.</span></header>
+      <div class="live u"><div class="u-card"><div class="l"><div class="u-chips"><span class="u-chip bad"><i class="u-dot" style="--c:#E0402A;width:7px;height:7px"></i>May break</span><span class="u-chip">Lives on: Team server</span></div><h5>2 files are newer on the server</h5><p>Someone fixed them after your last update.</p><p class="k"><b>If you skip it:</b> your export overwrites their fix.</p></div><div class="r"><button class="u-btn">Fix it</button><button class="u-btn sec">Not a problem</button><button class="u-btn link">Show details</button></div></div></div></article>
+    <article class="dsc"><header><b>AllClear + Fixed</b><span>Every fix ends in green, so people see it worked.</span></header>
+      <div class="live u"><div class="u-clear"><i><svg><use href="#g-ok"/></svg></i><span><b>Nothing in this folder can break the game</b><span>Checked right after your last update. You can export and test.</span></span></div><div class="u-fixed"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F9D6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fixed:</b> 2 files are newer on the server</span><em>09:14</em></div></div></article>
+
+    <h3 class="grp">Update and Find the issue</h3>
+    <article class="dsc"><header><b>UpdateProgress</b><span>What you picked, what the game also needs, and what was exported.</span></header>
+      <div class="live u"><div class="u-up"><h4>Updating 9 of 16…</h4><div class="u-prog"><i style="width:56%"></i></div><div class="u-counts"><span><b>5</b> folders you picked</span><span><b>11</b> found as dependencies</span><span><b>3</b> exported after update</span></div>
+        <div class="u-rows"><div><i class="u-dot" style="--c:#1F9D6B"></i><code>boss-battles/level-1</code><span>You picked it</span><em style="--c:#1F7A55">Up to date</em></div><div><i class="u-dot" style="--c:#1F9D6B"></i><code>shared/popups/exit-popup</code><span>The game needs it</span><em style="--c:#C2410C">Exported</em></div><div><i class="u-dot" style="--c:#0B4F6C"></i><code>bonus/round-bonus</code><span>The game needs it</span><em style="--c:#0B4F6C">Updating…</em></div><div><i class="u-dot" style="--c:#CFD9DD"></i><code>launcher/players</code><span>The launcher needs it</span><em style="--c:#7B8B92">Waiting</em></div></div></div></div></article>
+    <article class="dsc"><header><b>DiagnosisChecks</b><span>Concept. Every step checked in order; a found problem gets a red row and its reason.</span></header>
+      <div class="live u" style="display:grid;gap:14px"><span class="u-chip concept" style="justify-self:start">Concept, not built</span><div class="u-checks"><div style="--d:#1F9D6B;--k:#1F7A55"><i>✓</i><span><b>The team server answers</b></span><em>OK</em></div><div style="--d:#E0402A;--k:#B42318;--bg:#FFF7F6"><i>!</i><span><b>No update stopped halfway</b><small>2 folders locked by a stopped update</small></span><em>Found</em></div><div style="--d:#CFD9DD;--k:#7B8B92"><i></i><span><b>The exporter runs on this Mac</b></span><em>Checking…</em></div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="u-btn">Fix both</button><button class="u-btn go">Update everything</button></div></div></article>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <div class="wrap">
+    <p class="label">How to use it</p>
+    <h2>The words come last.</h2>
+    <ul class="rules">
+      <li><b><i style="background:#D92D20"></i>Colour is status</b><span>Red, blue and green appear only for may break, working and clear. Everything else is ink and grey.</span></li>
+      <li><b><i style="background:#10222B"></i>One dark button</b><span>Each place has one primary action in ink: Update everything, Fix it. Everything else is outlined or a link.</span></li>
+      <li><b><i style="background:#1A8F5F"></i>Always say how it ended</b><span>Every action ends in a signal: the pill changes, a notification appears, a green row confirms.</span></li>
+    </ul>
+    <div class="flag"><b>Flagged, kept as the product does:</b>
+      <ul>
+        <li>White on the green pill (#1A8F5F) is 4.1:1, a little under 4.5:1. It is bold 13px; #1F7A55 (5.3:1) would pass.</li>
+        <li>“Waiting” grey #7B8B92 on white is 3.5:1. It is a quiet state by design.</li>
+        <li>While updating, the pill is blue but the progress bar is green. Blue for the running bar would match the pill.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><a href="index.html">← Back to the case study</a><span>Design system · Upstream</span></div></footer>
+<script src="../pf-nav.js" data-current="qa" data-theme="light" defer></script>
+</body>
+</html>
