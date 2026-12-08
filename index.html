@@ -154,6 +154,8 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .how ol li{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:22px;border-radius:18px;background:var(--pill)}
 .how b{white-space:nowrap;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .how ol span{color:var(--ink2);text-wrap:balance}
+.how .ai{grid-column:2;margin:8px 0 0;max-width:58ch;font-size:clamp(17px,1.45vw,20px);line-height:1.45;color:var(--ink2);text-wrap:balance}
+.how .ai em{color:var(--ink);font-size:1.15em}
 .how small,.bring small{font-size:13px;color:var(--ink);font-weight:500}
 .bring{padding-top:8px}
 .bring ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
@@ -163,7 +165,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .bring p{margin:0;color:var(--ink2);text-wrap:balance}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px) 22px;font-size:13px;color:var(--ink2)}
 
-@media(max-width:1000px){.how,.bring{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.how,.bring{grid-template-columns:minmax(0,1fr)}.how .ai{grid-column:auto}}
 @media(max-width:760px){
   .top{grid-template-columns:minmax(0,1fr)}
   .r{text-align:left}
@@ -256,6 +258,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
     <li><b>MVP, then iterate</b><span>I build a working prototype with AI, put it in users’ hands, and ship small releases.</span><small>34 releases in 4 weeks · Upstream</small></li>
     <li><b>KPIs up front</b><span>I set adoption and speed targets before I build. The numbers decide what ships next.</span><small>87% of road works · Bazan</small></li>
   </ol>
+  <p class="ai"><em>AI is my build partner.</em> I set the problem, the rules and the KPIs. AI helps me turn them into the working tool my team needed, not just a mockup.</p>
 </section>
 
 <section class="bring" aria-labelledby="bring-t">
