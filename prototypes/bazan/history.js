@@ -81,7 +81,7 @@
   function topbar() {
     return `<header class="top">
       <div class="brand"><img src="assets/app-logo.png" alt=""><div><b>Operations Center</b><span>Bazan Group</span></div></div>
-      <nav class="glass nav"><a href="index.html#manager">${ic(I.map)}<span>Map</span></a><a href="approvals.html">${ic(I.inbox)}<span>Approvals</span><em class="work">7</em></a><a class="on">${ic(I.hist)}<span>History</span></a><a>${ic(I.bell)}<span>Alerts</span><em>1</em></a></nav>
+      <nav class="glass nav"><a href="index.html#manager">${ic(I.map)}<span>Map</span></a><a href="approvals.html">${ic(I.inbox)}<span>Approvals</span><em class="work">7</em></a><a href="plan.html">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<span>Week plan</span><em>3</em></a><a class="on">${ic(I.hist)}<span>History</span></a><a>${ic(I.bell)}<span>Alerts</span><em>1</em></a></nav>
       <span class="grow"></span>
       <button class="glass user"><span class="av mgr-av">MA</span><span class="u-t"><b>Moran A.</b><span>Manager · CAOL + Gadiv</span></span>${ic(I.chev, 14)}</button>
     </header>`;

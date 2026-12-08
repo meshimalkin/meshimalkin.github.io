@@ -16,7 +16,7 @@ window.BzMap = (function () {
     { id: 'c2', st: 'fixed', road: ['B103', 'B101'], t: 'Street lights fixed', s: 'Open again since yesterday 17:20', go: 'Open. Drive slowly, the crew may still be there.', who: 'Electric team' },
     { id: 'c4', st: 'planned', road: ['B11D', 'B11E'], t: 'Tank cleaning prep', s: 'Closes today 20:00–23:00', go: 'Open now. After 20:00, use B10C → B10D.', who: 'Tank crew' },
     { id: 'j3', st: 'planned', road: ['B10D', 'B914'], t: 'Valve swap at polymer silos', s: 'Closes tomorrow 07:00–12:00', go: 'Open today. Tomorrow, use B10C → B913.', who: 'Pipe team 2 · David I.' },
-    { id: 'c3', st: 'planned', road: ['B74', 'B75'], t: 'Road resurfacing', s: 'Closes Wed 26/05 · all day', go: 'Open now. On Wednesday, use B73 → B83.', who: 'Contractor' },
+    { id: 'c3', st: 'planned', road: ['B74', 'B75'], t: 'Road resurfacing', s: 'Closes Tue 28/05 · all day', go: 'Open now. On Tuesday, use B73 → B83.', who: 'Contractor' },
     { id: 'j2', st: 'ghost', road: ['B104', 'B94'], t: 'Lighting check, west gate road', s: 'Sent back · not on everyone’s map yet', go: 'Open. Nothing changes until Moran says yes.', who: 'David I.', only: ['owner', 'manager'] }
   ];
   const GATE = [34.4, 34];

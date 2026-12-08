@@ -25,7 +25,7 @@
       by: 'Tomorrow 05:30', t: '05:30', day: 'Tomorrow', state: 'wait', bay: 'Yard',
       items: [['crane', 1, 'Yard', { heavy: true }], ['bar', 6, 'A-01'], ['sign', 2, 'A-04']] },
     { id: 'w4', no: '2435', title: 'Scaffolding at control room', who: 'Yossi P.', ini: 'YP', team: 'Electric team', zone: 'BAZAN', road: 'B11B → B11C',
-      by: 'Sun 25/05 07:30', t: '07:30', day: 'Sun', state: 'wait', bay: 'Bay 1',
+      by: 'Sun 26/05 07:30', t: '07:30', day: 'Sun', state: 'wait', bay: 'Bay 1',
       items: [['bar', 4, 'A-01'], ['sign', 2, 'A-04']] },
     { id: 'w5', no: '2431', title: 'Valve swap at polymer silos', who: 'David I.', ini: 'DI', team: 'Pipe team 2', zone: 'CAOL', road: 'B10D → B914',
       by: 'Tomorrow 07:00', t: '07:00', day: 'Tomorrow', state: 'gate', bay: 'Bay 3', since: 'Ready since 07:58', ok: 'Moran A. · Sun 14:30',

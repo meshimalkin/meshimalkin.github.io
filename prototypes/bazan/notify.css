@@ -1,0 +1,31 @@
+/* Shared by Week plan and Approvals: a person with call / message, the plant-wide message dialog, the toast. */
+/* round 2: who to talk to · emergency to the whole plant */
+.cd h5 { margin: 2px 0 -4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.pps { display: grid; gap: 6px; }
+.pp { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 8px 8px 8px 10px; border-radius: 12px; background: rgba(20,22,58,.03); }
+.av.sm.pp-av { width: 30px; height: 30px; border-radius: 9px; font-size: 10.5px; background: #E7EAF3; color: var(--ink-2); }
+.pp-av::after { display: none; }
+.pp-t { display: grid; gap: 1px; min-width: 0; } .pp-t b { font-size: 13px; font-weight: 600; } .pp-t b i { font-style: normal; font-weight: 600; font-size: 11px; color: #17824D; background: rgba(34,165,101,.1); padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.pp-t > span { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#frame .pp-b { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #fff; color: var(--brand); box-shadow: inset 0 0 0 1px rgba(20,22,58,.1); }
+#frame .pp-b:hover { background: var(--brand); color: #fff; box-shadow: none; }
+
+.emb { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 10px 10px 12px; margin: -4px 0 -4px; border-radius: 14px; background: rgba(240,78,78,.08); box-shadow: inset 0 0 0 1px rgba(214,46,46,.18); }
+.emb-i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #D62E2E; color: #fff; }
+.emb-t { display: grid; gap: 2px; } .emb-t b { font-size: 13.5px; color: #B42323; } .emb-t > span { font-size: 12px; color: var(--ink-2); } .emb-t code { font-size: 11.5px; }
+#frame .emb-b { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 11px; background: #D62E2E; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 20px -10px rgba(214,46,46,.7); }
+.emb.told { background: rgba(34,165,101,.07); box-shadow: inset 0 0 0 1px rgba(34,165,101,.2); } .emb.told .emb-i { background: var(--ok); } .emb.told .emb-t b { color: #17824D; }
+#frame .emb-l { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; }
+
+.scrim { position: absolute; inset: 0; background: rgba(20,22,58,.28); backdrop-filter: blur(2px); z-index: 20; }
+.mail { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 620px; z-index: 21; padding: 20px 22px; border-radius: 20px; background: #fff; box-shadow: 0 40px 80px -30px rgba(20,22,58,.45); display: grid; gap: 14px; }
+.mail-h { display: flex; justify-content: space-between; align-items: center; } .mail-h b { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #B42323; } .mail-h button { color: var(--ink-3); }
+.mail-f { display: grid; grid-template-columns: 70px 1fr; gap: 9px 12px; margin: 0; font-size: 13px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.mail-f dt { color: var(--ink-3); } .mail-f dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.to { padding: 2px 9px; border-radius: 999px; background: rgba(52,97,255,.08); color: var(--brand); font-weight: 600; font-size: 12.5px; }
+.ch { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(20,22,58,.12); }
+.ch.on { color: var(--ink); background: rgba(20,22,58,.05); box-shadow: none; }
+.mail-b { display: grid; gap: 6px; font-size: 14px; line-height: 1.45; } .mail-b p { margin: 0; } .mail-b .sig { color: var(--ink-3); font-size: 12.5px; margin-top: 4px; }
+.mail-n { margin: 0; font-size: 12px; color: var(--ink-3); }
+.toast { position: absolute; left: 50%; bottom: 34px; translate: -50% 0; z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 20px 40px -20px rgba(20,22,58,.6); }
+#frame .mail-f button.ch { padding: 3px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(20,22,58,.12); } #frame .mail-f button.ch.on { color: var(--ink); background: rgba(20,22,58,.05); box-shadow: none; }

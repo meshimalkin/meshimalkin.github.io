@@ -20,7 +20,7 @@
     a3t: 'Pick up gear for tomorrow', a3d: '4 items are ready at Gate 3.', a3b: 'See list',
     yourJob: 'Your job', beingFixed: 'Being fixed', newReq: 'Ask to close a road', details: 'Details', back: 'Close', hideCard: 'Hide',
     c1: 'Pipe leak near T-204', c2: 'Street lights fixed', c3: 'Road resurfacing', c4: 'Tank cleaning prep', c5: 'Gas smell near B84',
-    c1s: 'Closed until today 14:00', c2s: 'Opened yesterday 17:20', c3s: 'Wed 26/05 · all day', c4s: 'Today 20:00–23:00', c5s: 'Closed now · since 09:05',
+    c1s: 'Closed until today 14:00', c2s: 'Opened yesterday 17:20', c3s: 'Tue 28/05 · all day', c4s: 'Today 20:00–23:00', c5s: 'Closed now · since 09:05',
     c1fix: 'Your team is fixing it now',
     c2w: 'Electric · Yossi P.', c3w: 'Contractor · Gal R.', c4w: 'Tank crew · Avi C.', c5w: 'Operations · Kobi L.',
     road: 'Road', closedUntil: 'Closed until', why: 'Why', crew: 'Crew', gear: 'Gear', owner: 'In charge', when: 'When',
@@ -350,7 +350,7 @@
     </header>`;
     if (MANAGER) return `<header class="top">
       <div class="brand"><img src="assets/app-logo.png" alt=""><div><b>${t('app')}</b><span>${t('org')}</span></div></div>
-      <nav class="glass nav"><a class="on">${ic(I.map)}<span>${t('navMap')}</span></a><a href="approvals.html">${ic(I.jobs)}<span>Approvals</span><em class="work">7</em></a><a href="history.html">${ic(I.hist)}<span>History</span></a><a>${ic(I.bell)}<span>${t('navAlerts')}</span><em>1</em></a></nav>
+      <nav class="glass nav"><a class="on">${ic(I.map)}<span>${t('navMap')}</span></a><a href="approvals.html">${ic(I.jobs)}<span>Approvals</span><em class="work">7</em></a><a href="plan.html">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<span>Week plan</span><em>3</em></a><a href="history.html">${ic(I.hist)}<span>History</span></a><a>${ic(I.bell)}<span>${t('navAlerts')}</span><em>1</em></a></nav>
       <span class="grow"></span>
       <button class="glass user"><span class="av mgr-av">MA</span><span class="u-t"><b>Moran A.</b><span>Manager · CAOL + Gadiv</span></span>${ic(I.chev, 14)}</button>
     </header>`;

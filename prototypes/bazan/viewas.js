@@ -7,18 +7,18 @@
   const W = 1440, H = 900, BAR = 64;
   const page = location.pathname.split('/').pop() || 'index.html';
   const as = new URLSearchParams(location.search).get('as') || location.hash.slice(1);
-  const role = page === 'states.html' ? 'states' : page === 'warehouse.html' || page === 'warehouse-phone.html' ? 'warehouse' : page === 'approvals.html' || page === 'history.html' || page === 'manager-phone.html' || as === 'manager' ? 'manager' : (as === 'viewer' || page === 'phone.html') ? 'viewer' : 'owner';
+  const role = page === 'states.html' ? 'states' : page === 'warehouse.html' || page === 'warehouse-phone.html' ? 'warehouse' : page === 'approvals.html' || page === 'history.html' || page === 'plan.html' || page === 'manager-phone.html' || as === 'manager' ? 'manager' : (as === 'viewer' || page === 'phone.html') ? 'viewer' : 'owner';
 
   const USERS = [
-    { id: 'owner', ini: 'DI', n: 'David', r: 'Work owner', c: '#3461FF', go: 'index.html' },
-    { id: 'manager', ini: 'MA', n: 'Moran', r: 'Manager', c: '#5B45D6', go: 'approvals.html' },
-    { id: 'viewer', ini: 'NL', n: 'Noa', r: 'Viewer', c: '#22A565', go: 'index.html#viewer' },
-    { id: 'warehouse', ini: 'EM', n: 'Eli', r: 'Warehouse', c: '#0E8F9A', go: 'warehouse.html' }
+    { id: 'owner', ini: 'WO', n: 'David', r: 'Work owner', c: '#3461FF', go: 'index.html' },
+    { id: 'manager', ini: 'MG', n: 'Moran', r: 'Manager', c: '#5B45D6', go: 'approvals.html' },
+    { id: 'viewer', ini: 'EM', n: 'Noa', r: 'Employee', c: '#22A565', go: 'index.html#viewer' },
+    { id: 'warehouse', ini: 'WH', n: 'Eli', r: 'Warehouse', c: '#0E8F9A', go: 'warehouse.html' }
   ];
   // the screens each user has, so the reviewer can walk the whole lens from here too
   const SCREENS = {
     owner: [['Map', 'index.html'], ['My jobs', 'jobs.html'], ['Ask to close', 'request.html'], ['Gear', 'gear.html'], ['Alerts', 'alerts.html'], ['Phone', 'owner-phone.html']],
-    manager: [['Approvals', 'approvals.html'], ['Map', 'index.html#manager'], ['History', 'history.html'], ['Phone', 'manager-phone.html']],
+    manager: [['Approvals', 'approvals.html'], ['Map', 'index.html#manager'], ['Week plan', 'plan.html'], ['History', 'history.html'], ['Phone', 'manager-phone.html']],
     viewer: [['Desktop', 'index.html#viewer'], ['Phone', 'phone.html']],
     warehouse: [['Orders', 'warehouse.html'], ['Phone', 'warehouse-phone.html']],
     states: []
@@ -46,7 +46,7 @@
 
   const bar = document.createElement('div'); bar.id = 'viewas';
   bar.innerHTML = `<span class="va-l">View as</span>`
-    + USERS.map(u => `<a class="va-u ${u.id === role ? 'on' : ''}" href="${u.go}"><i style="background:${u.c}">${u.ini}</i><b>${u.n}</b><span>${u.r}</span></a>`).join('')
+    + USERS.map(u => `<a class="va-u ${u.id === role ? 'on' : ''}" href="${u.go}"><i style="background:${u.c}">${u.ini}</i><b>${u.r}</b></a>`).join('')
     + `<span class="va-sep"></span>`
     + SCREENS[role].map(([l, h]) => `<a class="va-s ${here(h) ? 'on' : ''}" href="${h}">${l}</a>`).join('')
     + `<span class="va-sep"></span><a class="va-s ${role === 'states' ? 'on' : ''}" href="states.html">Edge cases</a>`;

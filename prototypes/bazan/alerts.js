@@ -16,7 +16,7 @@
     { id: 'a5', day: 'Today', time: '06:02', kind: 'ok', t: 'Moran A. approved #2406', d: 'You can close the road and start the job.', b: 'Open job', go: 'jobs.html?job=j1' },
     { id: 'a6', day: 'Yesterday', time: '17:20', kind: 'open', t: 'A road is open again', d: 'Street lights fixed · <code>B103 → B101</code>', b: 'See on the map', go: 'index.html?sel=c2' },
     { id: 'a7', day: 'Yesterday', time: '14:30', kind: 'ok', t: 'Moran A. approved #2431', d: 'Valve swap at polymer silos · tomorrow 07:00–12:00', b: 'Open job', go: 'jobs.html?job=j3' },
-    { id: 'a8', day: 'Yesterday', time: '10:05', kind: 'road', t: 'A road in Gadiv closes on Wednesday', d: 'Road resurfacing · <code>B74 → B75</code> · all day', b: 'See on the map', go: 'index.html?sel=c3' }
+    { id: 'a8', day: 'Yesterday', time: '10:05', kind: 'road', t: 'A road in Gadiv closes on Tuesday', d: 'Road resurfacing · <code>B74 → B75</code> · all day', b: 'See on the map', go: 'index.html?sel=c3' }
   ];
   const KIND = {
     road: { c: 'planned', l: 'Roads' }, closed: { c: 'closed', l: 'Roads' }, open: { c: 'reopen', l: 'Roads' },

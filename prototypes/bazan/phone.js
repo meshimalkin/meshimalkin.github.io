@@ -14,7 +14,7 @@
     { id: 'c2', st: 'fixed', t: 'Street lights fixed', road: ['B103', 'B101'], zone: 'BAZAN', when: 'now', s: 'Open again since yesterday 17:20', near: 'Next to the FCC unit', who: 'Electric team' },
     { id: 'c4', st: 'planned', t: 'Tank cleaning prep', road: ['B11D', 'B11E'], zone: 'CAOL', when: 'today', s: 'Closes today 20:00–23:00', near: 'North fence, by the steam cracker', who: 'Tank crew' },
     { id: 'c5', st: 'closed', t: 'Gas smell near B84', road: ['B84', 'B85'], zone: 'Gadiv', when: 'now', s: 'Closed now · since 09:05 · emergency', near: 'West side, by the warehouse', who: 'Operations' },
-    { id: 'c3', st: 'planned', t: 'Road resurfacing', road: ['B74', 'B75'], zone: 'Gadiv', when: 'week', s: 'Closes Wed 26/05 · all day', near: 'West side, by the warehouse', who: 'Contractor' }
+    { id: 'c3', st: 'planned', t: 'Road resurfacing', road: ['B74', 'B75'], zone: 'Gadiv', when: 'week', s: 'Closes Tue 28/05 · all day', near: 'West side, by the warehouse', who: 'Contractor' }
   ];
   const LBL = { closed: 'Closed', planned: 'Coming up', fixed: 'Open again' };
   const DO = {

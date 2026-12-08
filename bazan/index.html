@@ -110,7 +110,7 @@
     <p class="prose narrow">The same truth, the same colours, the same roads. What changes per person is only the nav, the next action and the device. That's what made four very different jobs fit in one product.</p>
     <div class="lenses">
       <article><img src="assets/screens/jobs.jpg" alt="My jobs: Do-now cards and every job with its 6 steps" loading="lazy"><div><i class="dot" style="--c:#3461FF">DI</i><h3>Work owner</h3><p>“What do I need to do next?”</p><span>Map · My jobs · Ask to close · Gear · Alerts · Phone</span></div></article>
-      <article><img src="assets/screens/approvals.jpg" alt="Approvals: the queue, a site map with the fire-truck way around, and the safety check" loading="lazy"><div><i class="dot" style="--c:#5B45D6">MA</i><h3>Manager</h3><p>“Is it safe to say yes?”</p><span>Approvals · Map · History</span></div></article>
+      <article><img src="assets/screens/approvals.jpg" alt="Approvals: the queue, a site map with the fire-truck way around, and the safety check" loading="lazy"><div><i class="dot" style="--c:#5B45D6">MA</i><h3>Manager</h3><p>“Is it safe to say yes?”</p><span>Approvals · Week plan · Map · History</span></div></article>
       <article><img src="assets/screens/map-viewer.jpg" alt="The viewer lens inside the employee portal: read only, with How to drive" loading="lazy"><div><i class="dot" style="--c:#22A565">NL</i><h3>Every employee</h3><p>“What's closed, can I drive there?”</p><span>Inside the portal · desktop + phone</span></div></article>
       <article><img src="assets/screens/warehouse.jpg" alt="Warehouse orders sorted by Ready by, with a pick list and shelf numbers" loading="lazy"><div><i class="dot" style="--c:#0E8F9A">EM</i><h3>Warehouse</h3><p>“What do I prepare, for when?”</p><span>Orders · ready · picked up · back in stock</span></div></article>
     </div>
@@ -121,6 +121,7 @@
           <tr><td>See the live map</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
           <tr><td>Ask to close a road · emergency</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
           <tr><td>Approve · open the road</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>Plan the week · fix clashes</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
           <tr><td>Prepare and count gear</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
           <tr><td>Report a problem on a road</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
         </tbody>
@@ -156,14 +157,23 @@
   <article class="dec">
     <div class="dec-t"><span class="n">03</span><h3>The manager decides with the map, and some answers are “no”</h3>
       <dl><dt>Problem</dt><dd>Approvals happened without seeing what else was closed, or where the fire trucks would go.</dd>
-      <dt>Decision</dt><dd>Each request opens on a site map with the fire-truck way around and other closures at the same time, plus a safety check. If both ways north are shut, <b>Approve is switched off</b>. The way out is “send back: pick another time”.</dd>
+      <dt>Decision</dt><dd>Each request shows who asked, with one tap to call or message them, and opens on a site map with the fire-truck way around and other closures at the same time, plus a safety check. If both ways north are shut, <b>Approve is switched off</b>. The way out is “send back: pick another time”.</dd>
       <dt>Trade-off</dt><dd>A hard rule takes judgement away from the manager, and risky requests take longer.</dd>
       <dt>Result</dt><dd>Target: 100% of approvals with fire access checked.</dd></dl></div>
     <figure><img src="assets/screens/approvals-blocked.jpg" alt="A request the manager can't approve: fire trucks would need 6 minutes, the limit is 4" loading="lazy"></figure>
   </article>
 
   <article class="dec">
-    <div class="dec-t"><span class="n">04</span><h3>Gear is a step of the request, not a shop</h3>
+    <div class="dec-t"><span class="n">04</span><h3>The manager plans the week by its clashes, not by a calendar</h3>
+      <dl><dt>Problem</dt><dd>Moran approved one request at a time. Two closures that were each fine on their own could shut both ways north on the same morning, or book one crew in two places.</dd>
+      <dt>Decision</dt><dd>A <b>Week plan</b>: one line per job, by the hour, and the chosen day on the map. On top, only what clashes, in three kinds: fire trucks, the same crew, gear that waits for her OK. Each clash has one fix, like “Ask Dana to start at 10:00”, and shows <b>who asked and how to reach them</b>: name, role, extension, call or message.</dd>
+      <dt>Trade-off</dt><dd>No KPIs, no charts, no month view. A calendar hides two closures at the same hour, and numbers don't tell her what to do.</dd>
+      <dt>Result</dt><dd>Target: no clash found on the day itself. Every clash is fixed before the day comes.</dd></dl></div>
+    <figure><img src="assets/screens/week-plan.jpg" alt="Week plan: three clashes on top, every closure of the week by the hour, and tomorrow on the map with the fire-truck problem" loading="lazy"></figure>
+  </article>
+
+  <article class="dec">
+    <div class="dec-t"><span class="n">05</span><h3>Gear is a step of the request, not a shop</h3>
       <dl><dt>Problem</dt><dd>Crews ordered the same barriers and cones item by item, set a priority per item, and arrived at the gate to find things missing.</dd>
       <dt>Decision</dt><dd>A <b>road closure kit</b> in one tap, stock on every item, heavy machines locked to the manager, and one “Ready by” time for the whole order. The warehouse got its own lens to prepare, hand over and count back.</dd>
       <dt>Trade-off</dt><dd>No priority per item. The warehouse needs “when”, not “how urgent”.</dd>
@@ -172,16 +182,17 @@
   </article>
 
   <article class="dec">
-    <div class="dec-t"><span class="n">05</span><h3>Emergencies close first and ask after</h3>
+    <div class="dec-t"><span class="n">06</span><h3>Emergencies close first and ask after</h3>
       <dl><dt>Problem</dt><dd>Most real closures in a refinery are urgent. A form that waits for approval gets skipped, and then the map is wrong.</dd>
       <dt>Decision</dt><dd>A red “It's an emergency, close it now” card: what happened, who's on site, close. The road turns red at once, and the manager gets it at the top of her queue: keep it closed, or it's not needed.</dd>
       <dt>Trade-off</dt><dd>It skips the control step, on purpose. Every emergency is visible to the manager and in History.</dd>
-      <dt>Result</dt><dd>The map stays true even in the worst hour.</dd></dl></div>
-    <figure><img src="assets/screens/approvals-emergency.jpg" alt="Approvals with an emergency closure on top of the queue" loading="lazy"></figure>
+      <dt>Result</dt><dd>The map stays true even in the worst hour.</dd>
+      <dt>Then</dt><dd>One tap tells <b>the whole plant</b>: a message written for her from the report, by Outlook and by SMS, because crews in the field don't read email. A dangerous closure, like a crane over the road, gets the same message ahead of time, when the manager approves it. Everything else goes only to the one person who asked, so a plant-wide message stays rare and gets read.</dd></dl></div>
+    <figure><img src="assets/screens/week-plan-tell.jpg" alt="The message to the whole plant: keep away from B84, drive around by B83 → B73, sent by Outlook and SMS" loading="lazy"></figure>
   </article>
 
   <article class="dec">
-    <div class="dec-t"><span class="n">06</span><h3>One sentence instead of a signature</h3>
+    <div class="dec-t"><span class="n">07</span><h3>One sentence instead of a signature</h3>
       <dl><dt>Problem</dt><dd>The old flow asked to “sign and continue”, then confirmed the signature in a pop-up: two confirms for one act.</dd>
       <dt>Decision</dt><dd>One tick at the end: <b>“I'm responsible for this road while it's closed.”</b> We save the name and the time. Above it, a plain “what happens next” in 6 steps.</dd>
       <dt>Trade-off</dt><dd>A weaker legal artefact than a drawn signature.</dd>
@@ -190,7 +201,7 @@
   </article>
 
   <article class="dec">
-    <div class="dec-t"><span class="n">07</span><h3>Every employee, inside the portal they already use</h3>
+    <div class="dec-t"><span class="n">08</span><h3>Every employee, inside the portal they already use</h3>
       <dl><dt>Problem</dt><dd>Most people only want to know if they can drive somewhere. They won't install an app for that.</dd>
       <dt>Decision</dt><dd>A read-only lens inside the employee portal, desktop and phone: what's closed, and in one or two lines, <b>what to do</b>. “Tell me when a road closes” in the areas you pick.</dd>
       <dt>Trade-off</dt><dd>Less control over the frame and no app of our own.</dd>
@@ -237,7 +248,7 @@
   <div class="prose">
     <p>I built v2 as a prototype that works: a live 3D map, four users you can switch between, real flows from the ask to the open road, and the bad days too. Every decision above can be tried, not just read.</p>
     <p>It lets us put the product in front of crews, managers and the warehouse before development, and it is the spec developers can open and click.</p>
-    <div class="cons three"><div><b>4 roles</b><span>one map, four lenses</span></div><div><b>14 screens</b><span>desktop and phone</span></div><div><b>8 edge cases</b><span>each with its own state</span></div></div>
+    <div class="cons three"><div><b>4 roles</b><span>one map, four lenses</span></div><div><b>15 screens</b><span>desktop and phone</span></div><div><b>8 edge cases</b><span>each with its own state</span></div></div>
     <p><a class="try big" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype · switch between the four users →</a></p>
   </div>
 </section>

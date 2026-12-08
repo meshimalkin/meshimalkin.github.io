@@ -36,7 +36,7 @@
   // asks to close a road: decided on the computer, with the site map and the fire check
   const DESK = [
     { id: 'q1', no: '2433', t: 'Crane lift at aromatics unit', who: 'Avi C.', road: ['B81', 'B91'], when: 'Tomorrow 06:00–10:00', note: 'Waiting 2 h 05 min · Yaron L. sees it too' },
-    { id: 'q3', no: '2435', t: 'Scaffolding at control room', who: 'Yossi P.', road: ['B11B', 'B11C'], when: 'Sun 25/05 · 08:00–16:00', note: 'Waiting 40 min' },
+    { id: 'q3', no: '2435', t: 'Scaffolding at control room', who: 'Yossi P.', road: ['B11B', 'B11C'], when: 'Sun 26/05 · 08:00–16:00', note: 'Waiting 40 min' },
     { id: 'q6', no: '2439', t: 'Pipe rack repair, west', who: 'Dana K.', road: ['B83', 'B92'], when: 'Tomorrow 07:00–11:00', note: 'Fire trucks would be blocked', blk: true },
     { id: 'q4', no: '2437', t: 'Pump check near solvent tanks', who: 'Ronen S.', road: ['B913', 'B813'], when: 'Today 13:00–15:00', note: 'Waiting 15 min' }
   ];
