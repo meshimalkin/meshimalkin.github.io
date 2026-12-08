@@ -159,6 +159,9 @@ section.last { padding-bottom: 120px; }
 .cons.three { grid-template-columns: repeat(3, 1fr); margin: 8px 0 20px; }
 .cons.three b { font-size: 26px; }
 .cons.three b { font-size: 24px; white-space: nowrap; }
+@media (max-width: 600px) { .cons.three { grid-template-columns: 1fr; } .cons.three b { white-space: normal; } }
+@media (max-width: 420px) { .cons { grid-template-columns: 1fr; } .nav-in { gap: 14px; } .topnav .aw { margin-left: 0 !important; } .topnav .try { padding: 8px 12px; white-space: nowrap; } }
+@media (max-width: 360px) { .topnav .try { display: none; } }
 
 /* hero: the design system button */
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 6px; }
