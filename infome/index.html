@@ -31,8 +31,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
 .logo{font-family:"Inter Tight";font-size:24px;letter-spacing:-.03em}.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ai);margin-left:2px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:24px;background:var(--ai);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:0}
-.tbtn{display:flex;gap:10px;flex-wrap:wrap}
-.btn.ds{background:var(--ink);color:var(--bg)}
+.tbtn{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hl{display:flex;align-items:center;gap:22px}
+.home{font-size:15px;color:var(--ink2);text-decoration:none}.home:hover{color:var(--ink)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:18px;background:#161616;color:#fff;text-decoration:none;box-shadow:0 10px 28px -12px rgb(22 22 22/.55);transition:transform .15s,box-shadow .15s}
+.ds-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgb(22 22 22/.6)}
+.ds-btn b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.ds-btn small{display:block;font-size:13px;opacity:.75}
+.ds-btn em{font-style:normal;font-size:22px;margin-left:4px}
+.ds-sw{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:44px;height:44px;padding:5px;border-radius:12px;background:#fff}
+.ds-sw i{border-radius:4px}.ds-sw i:nth-child(1){background:#5BAEE6}.ds-sw i:nth-child(2){background:#EBC93A}.ds-sw i:nth-child(3){background:#EE8A8A}.ds-sw i:nth-child(4){background:#7B63E8}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 .shot{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgb(0 0 0/.35);background:#F2F2F2}
@@ -208,14 +216,14 @@ footer{padding:40px 0 100px;border-top:1px solid var(--line);font-size:14px;colo
 <body>
 <main>
 <div class="wrap">
-<header class="top"><a class="logo" href="../index.html" style="text-decoration:none" aria-label="infome. Back to all work">infome<i></i></a><span class="tbtn"><a class="btn ds" href="design-system/">Design system</a><a class="btn ghost" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></span></header>
+<header class="top"><span class="hl"><a class="home" href="../index.html">← All work</a><a class="logo" href="../index.html" style="text-decoration:none" aria-label="infome. Back to all work">infome<i></i></a></span><a class="btn ghost" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></header>
 
 <section class="hero">
   <p class="kick">Case study · Product builder · 2026</p>
   <h1>The test you hire with becomes the training plan.</h1>
   <p class="sub">infome helps tech leads hire and onboard from one source: what the team already knows. AI drafts and proposes. People decide.</p>
   <div class="chips"><span><b>Solo</b> · discovery to AI</span><span><b>11</b> connected screens</span><span><b>AI Mentor</b> live on Claude</span></div>
-  <div class="tbtn"><a class="btn" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Try the prototype ↗</a><a class="btn ds" href="design-system/">Design system</a></div>
+  <div class="tbtn"><a class="ds-btn" href="design-system/"><span class="ds-sw" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Design system</b><small>Colour, type, icons, live components</small></span><em aria-hidden="true">→</em></a><a class="btn" href="../prototypes/infome/index.html" target="_blank" rel="noopener">Try the prototype ↗</a></div>
   <img class="shot" src="img/people.jpg" width="1680" height="1050" alt="infome, Daniel Morgan's onboarding page as his lead sees it: infome proposes adding a guided session before his independent task, quoting the mentor's note, with Approve, Edit and Decline buttons.">
   <p class="cap">A new hire's onboarding page. infome proposes a change, and the lead decides.</p>
 </section>
