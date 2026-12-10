@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Meshi Malkin · Handoff sketch</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="sketches.css">
+  <script src="handoff.js" defer></script>
+</head>
+<body class="handoff">
+<header class="topline">
+  <a href="../../index.html">Meshi Malkin</a>
+  <nav aria-label="Portfolio"><a href="../../index.html#work">Work</a><a href="mailto:silkmbi@gmail.com">Contact ↗</a></nav>
+</header>
+<main class="handoff-hero">
+  <div class="handoff-title">
+    <h1>One flow. Two ways to work.</h1>
+    <p>Product design · UX · Creative development</p>
+  </div>
+  <section class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-toolbar">
+      <h2 id="viewer-title">Node Editor</h2>
+      <div class="view-switch" role="group" aria-label="View the same flow as">
+        <button type="button" data-view="animator" aria-pressed="true">Animator</button>
+        <button type="button" data-view="developer" aria-pressed="false">Developer</button>
+      </div>
+    </div>
+    <div class="screens">
+      <img data-screen="animator" src="../../node-editor/assets/animator-screen.jpg" width="2400" height="1350" alt="Animator view of the Node Editor. A graph lays out the game flow and a panel lists the animator’s changes.">
+      <img data-screen="developer" src="../../node-editor/assets/programmer-screen.jpg" width="2400" height="1350" alt="Developer view of the same Node Editor flow, with the selected node linked to Lua code." hidden>
+    </div>
+    <div class="viewer-footer">
+      <a href="../../node-editor/index.html">Case study ↗</a>
+      <a href="../../node-editor/playground/index.html">Open sandbox ↗</a>
+    </div>
+  </section>
+  <a class="other" href="timing.html">See the other sketch ↗</a>
+</main>
+</body>
+</html>

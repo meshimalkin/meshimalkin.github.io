@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Meshi Malkin · Timing sketch</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="sketches.css">
+  <script src="timing.js" defer></script>
+</head>
+<body class="timing">
+<header class="topline">
+  <a href="../../index.html">Meshi Malkin</a>
+  <nav aria-label="Portfolio"><a href="../../index.html#work">Work</a><a href="mailto:silkmbi@gmail.com">Contact ↗</a></nav>
+</header>
+<main class="timing-hero">
+  <div class="timing-title">
+    <h1>Product designer<br><em>who builds.</em></h1>
+    <a class="case-link" href="../../node-editor/index.html">Node Editor case study <span aria-hidden="true">↗</span></a>
+  </div>
+  <section class="experiment" aria-labelledby="demo-title">
+    <div class="experiment-heading"><h2 id="demo-title">Node Editor</h2><span>Interactive sketch</span></div>
+    <div class="flight" aria-hidden="true">
+      <div class="trajectory"></div>
+      <span class="origin"></span><span class="destination"></span>
+      <span class="balloon"></span>
+    </div>
+    <div class="timing-controls">
+      <div class="range">
+        <div><label for="duration">Flight time</label><output for="duration" id="readout">0.9 s</output></div>
+        <input type="range" id="duration" min="0.3" max="2" step="0.1" value="0.9">
+      </div>
+      <button type="button" id="run">▶ <span>Play</span></button>
+    </div>
+    <p id="flight-status" class="sr-only" role="status"></p>
+  </section>
+  <a class="other" href="handoff.html">See the other sketch ↗</a>
+</main>
+</body>
+</html>
