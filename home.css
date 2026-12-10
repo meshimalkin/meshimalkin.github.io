@@ -405,9 +405,104 @@
   .project-fan { --tile: 67px; }
   .portrait-back { padding: 8px; font-size: 11px; }
 }
-.homepage .practice { padding-top: clamp(48px, 7vw, 115px); }
-.approach-intro { max-width: 36ch; margin-top: 18px; }
-.homepage .how ol li { padding-bottom: 7px; }
+/* The approach reads as a small collection of working artifacts. */
+.strengths {
+  max-width: var(--measure);
+  margin: clamp(42px, 6vw, 98px) auto;
+  padding: clamp(30px, 3.4vw, 58px) var(--gutter);
+  background: #efede5;
+}
+.strengths-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 22px);
+  align-items: start;
+}
+.strengths-intro { grid-column: 1 / 7; align-self: center; padding: 6px 10px 12px 0; }
+.strengths-intro h2 {
+  font: 400 clamp(76px, 11vw, 178px)/.82 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.052em;
+  margin-left: -.025em;
+}
+.strengths-intro em { font-weight: 400; }
+.strengths-intro p { margin-top: 17px; max-width: 38ch; font-size: clamp(16px, 1.65vw, 23px); }
+.strength {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(13px, 1.45vw, 24px);
+  background: #fbfaf5;
+  color: #231f28;
+  border: 1px solid #342c401f;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform .26s cubic-bezier(.2,.65,.25,1), box-shadow .26s ease;
+}
+.strength:focus-visible {
+  z-index: 2;
+  transform: translateY(-5px) scale(1.035);
+  box-shadow: 0 14px 34px #26203624;
+}
+@media (hover: hover) and (pointer: fine) {
+  .strength:hover {
+    z-index: 2;
+    transform: translateY(-5px) scale(1.035);
+    box-shadow: 0 14px 34px #26203624;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strength:is(:hover, :focus-visible) { transform: none; }
+}
+.strength h3 { font-size: clamp(21px, 2.3vw, 38px); font-weight: 600; letter-spacing: -.042em; line-height: 1; }
+.strength p { font-size: clamp(14px, 1.3vw, 18px); line-height: 1.35; }
+.strength-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 9px;
+  padding-top: 8px;
+  border-top: 1px solid currentColor;
+  font-size: 13px;
+  font-weight: 600;
+}
+.strength-link span { font-size: 16px; }
+.strength-research { grid-column: 7 / 10; }
+.research-methods { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.research-methods li { padding: 4px 7px; background: #e2d9ff; border-radius: 3px; font-size: 12px; line-height: 1.25; }
+.research-methods li:nth-child(2) { background: #daf39c; }
+.research-methods li:nth-child(3) { background: #f9d4af; }
+.strength-strategy { grid-column: 10 / 13; margin-top: 27px; background: #f5bf88; }
+.strength-art { grid-column: 1 / 5; padding: 0; overflow: hidden; }
+.strength-art img { width: 100%; aspect-ratio: 2.14; height: auto; object-fit: cover; }
+.strength-art > div { display: grid; gap: 9px; padding: clamp(15px, 1.65vw, 26px); }
+.strength-build { grid-column: 5 / 9; background: #e1d9fa; }
+.strength-lead { grid-column: 9 / 13; margin-top: 11px; background: #fdf9f1; }
+.handoff-labels { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; font-size: 12px; font-weight: 600; }
+.handoff-labels span:first-child, .handoff-labels span:last-child { padding: 4px 7px; border-radius: 3px; background: #240c3a; color: #fff; }
+.handoff-labels span:last-child { background: #ded3fb; color: #28173c; }
+.strength-results {
+  grid-column: 5 / 9;
+  grid-row: 2;
+  background: #d9efaa;
+}
+.strength-build { grid-row: 3; }
+.strength-results .strength-metric { display: flex; align-items: baseline; gap: 8px; }
+.strength-metric strong { font: 400 clamp(52px, 6vw, 95px)/.74 "Instrument Serif", Georgia, serif; letter-spacing: -.07em; }
+.strength-metric span { font-weight: 600; }
+@media (min-width: 901px) {
+  .strength-art { grid-row: 2 / 4; }
+  .strength-lead { grid-row: 2 / 4; }
+}
+@media (max-width: 900px) {
+  .strengths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strengths-intro { grid-column: 1 / -1; }
+  .strengths-grid .strength { grid-column: auto; grid-row: auto; margin-top: 0; }
+}
+@media (max-width: 530px) {
+  .strengths-grid { grid-template-columns: 1fr; }
+  .strengths-intro h2 { font-size: clamp(60px, 16vw, 84px); }
+}
 
 @media (max-width: 540px) {
   .homepage .site-header { min-height: 54px; }

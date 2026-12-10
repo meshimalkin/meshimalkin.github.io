@@ -7,7 +7,7 @@
   <meta name="description" content="Meshi Malkin designs and builds tools for people doing complex work, from game animators to refinery teams.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css">
   <script src="project-menu.js" defer></script>
@@ -100,31 +100,58 @@
   </nav>
   </div>
 
-  <div class="practice">
-    <section class="how" id="approach" aria-labelledby="how-title">
-      <div>
-        <h2 id="how-title">How I work</h2>
-        <p class="approach-intro">My background is in 3D and animation. I bring art direction to product work, using motion and visual hierarchy to make complex workflows easier to follow.</p>
-      </div>
-      <ol>
-        <li>
-          <b>Start with the work people do.</b>
-          <span>I observe and interview users, then map the workflow before designing the interface.</span>
-          <a class="action" href="bazan/index.html">See the four roles in Bazan <span aria-hidden="true">↗</span></a>
-        </li>
-        <li>
-          <b>Prototype the hardest handoff.</b>
-          <span>In Node Editor, I built two views of one game flow so animators could work visually and developers could review the Lua.</span>
-          <a class="action" href="node-editor/index.html#roles">See both views <span aria-hidden="true">↗</span></a>
-        </li>
-        <li>
-          <b>Set a target and ship in small steps.</b>
-          <span>I pick adoption and speed measures early. I use AI to build and iterate, and put working versions in users’ hands to decide what ships next.</span>
-          <a class="action" href="qa/index.html#results">See Upstream’s results <span aria-hidden="true">↗</span></a>
-        </li>
-      </ol>
-    </section>
-  </div>
+  <section class="strengths" id="approach" aria-labelledby="strengths-title">
+    <div class="strengths-grid">
+      <header class="strengths-intro">
+        <h2 id="strengths-title">How I <em>work.</em></h2>
+        <p>I figure out what people need, make it clear, and build something they can try.</p>
+      </header>
+
+      <a class="strength strength-research" href="bazan/index.html">
+        <h3>UX research</h3>
+        <ul class="research-methods" aria-label="Research methods">
+          <li>Field observation</li><li>User interviews</li><li>Workflow mapping</li>
+        </ul>
+        <p>Four roles shaped one shared map.</p>
+        <span class="strength-link">Bazan <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="strength strength-strategy" href="qa/index.html#problem">
+        <h3>Product strategy</h3>
+        <p>I find what’s breaking the workflow and scope the smallest change that fixes it.</p>
+        <span class="strength-link">Upstream <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="strength strength-art" href="node-editor/index.html">
+        <img src="node-editor/assets/04-build.jpg" width="1920" height="1080" loading="lazy" alt="">
+        <div>
+          <h3>Art direction</h3>
+          <p>I use motion and visual hierarchy to make complex systems easier to follow.</p>
+          <span class="strength-link">Node Editor film <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+
+      <a class="strength strength-results" href="qa/index.html#results">
+        <h3>Iteration &amp; adoption</h3>
+        <p class="strength-metric"><strong>34</strong><span>releases in 4 weeks</span></p>
+        <p>I use real usage and feedback to decide what ships next.</p>
+        <span class="strength-link">Upstream results <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="strength strength-lead" href="node-editor/index.html#roles">
+        <h3>Creative leadership</h3>
+        <span class="handoff-labels" aria-label="Animator to developer"><span>Animator</span><span aria-hidden="true">→</span><span>Developer</span></span>
+        <p>I design the handoff between art and engineering so both teams can work in a way that makes sense to them.</p>
+        <span class="strength-link">See both views <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="strength strength-build" href="node-editor/playground/index.html">
+        <h3>Prototyping &amp; code</h3>
+        <p>I build working prototypes so teams can try a decision before committing to it.</p>
+        <span class="strength-link">Try the Node Editor <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer class="contact" id="contact">
