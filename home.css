@@ -203,39 +203,56 @@
   transform: rotate(-29deg);
 }
 
-.art-bazan { --art-paper: #f5faff; --pigment: #8eaef0; }
+.art-bazan { --art-paper: #f5faff; --pigment: #a8c2ef; }
 .art-bazan::before {
-  inset: 15% -20% -20% 7%;
-  background: linear-gradient(137deg, #dceafa, #95c8e9 61%, #9eafdf);
-  filter: blur(4px);
-  clip-path: polygon(5% 43%, 48% 5%, 78% 26%, 99% 22%, 99% 95%, 41% 100%, 6% 74%);
+  inset: 25% -10% -17% 11%;
+  border-radius: 58% 48% 0 0;
+  background: linear-gradient(136deg, #d9ebf8 8%, #a7c3ec 79%);
+  filter: blur(5px);
+  transform: rotate(-23deg);
 }
 .art-bazan i:first-child {
-  inset: 33% -12% 3% 15%;
-  background: linear-gradient(154deg, #b7cff2 13%, #88a0df 56%, #647bcb);
-  clip-path: polygon(0 59%, 39% 3%, 73% 17%, 100% 43%, 100% 100%, 34% 100%);
+  inset: 48% 7% 9% 22%;
+  border-radius: 48% 60% 52% 44%;
+  background: #e6f0fc91;
+  transform: rotate(-16deg);
 }
 .art-bazan i:nth-child(2) {
-  inset: 30% -7% 0 13%;
-  background: linear-gradient(134deg, #5a95df, #305bbd 54%, #213785);
-  clip-path: polygon(0 77%, 24% 58%, 41% 63%, 66% 20%, 89% 7%, 100% 25%, 77% 33%, 46% 88%, 26% 78%, 7% 96%);
+  --route-width: clamp(3px, .43vw, 6px);
+  left: 24%;
+  top: 50%;
+  width: 35%;
+  height: 23%;
+  border: solid #537bc8;
+  border-width: 0 var(--route-width) var(--route-width) 0;
+  border-bottom-right-radius: 58% 75%;
+}
+.art-bazan i:nth-child(2)::before {
+  content: "";
+  position: absolute;
+  bottom: calc(-1 * var(--route-width) - 2px);
+  left: -5px;
+  width: calc(var(--route-width) + 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #537bc8;
 }
 .art-bazan i:nth-child(3) {
   left: 45%;
-  top: 19%;
+  top: 24%;
   width: 26%;
   aspect-ratio: 1;
-  border-radius: 50% 50% 50% 2px;
-  background: linear-gradient(135deg, #4b7ee9, #162d80);
+  border-radius: 50% 50% 50% 4px;
+  background: linear-gradient(138deg, #608ee8, #24459c);
   transform: rotate(-45deg);
 }
 .art-bazan::after {
   width: 9%;
   aspect-ratio: 1;
   left: 53.5%;
-  top: 27.5%;
+  top: 32.5%;
   border-radius: 50%;
-  background: var(--art-paper);
+  background: #f5faff;
 }
 
 .art-upstream { --art-paper: #f4faf4; --pigment: #a4d1b1; }
