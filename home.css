@@ -148,7 +148,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.portrait-front { background: var(--pass-color) url("assets/project-portraits.jpg") var(--avatar)/200% 200%; }
+.portrait-front { background: var(--pass-color) url("assets/project-portraits-human.jpg") var(--avatar)/200% 200%; }
 .portrait-back {
   transform: rotateY(180deg);
   padding: clamp(11px, 1.4vw, 23px);
