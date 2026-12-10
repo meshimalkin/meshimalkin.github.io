@@ -7,12 +7,12 @@
   <meta name="description" content="Meshi Malkin designs and builds tools for people doing complex work, from game animators to refinery teams.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css">
   <script src="directions/screening.js" defer></script>
 </head>
-<body class="folio homepage">
+<body class="homepage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="identity" href="index.html">Meshi Malkin</a>
@@ -24,39 +24,37 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="folio-intro" aria-labelledby="intro-title">
-    <h1 id="intro-title">Meshi Malkin<span>.</span></h1>
-    <div class="folio-deck">
-      <p>Product designer <em>who builds.</em></p>
-      <p>I design and build tools for people doing complex work, from game animators to refinery teams.</p>
-    </div>
+  <section class="home-intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Product designer<br><span>who builds.</span></h1>
+    <p>I design and build tools for people doing complex work, from game animators to refinery teams.</p>
   </section>
 
   <section class="work home-work" id="work" aria-labelledby="work-title">
-    <div class="section-rule"><h2 class="label" id="work-title">Selected work</h2></div>
+    <h2 class="label work-heading" id="work-title">Selected work</h2>
     <article class="node-feature" aria-labelledby="node-title">
-      <div class="feature-copy">
-        <p class="label">Node Editor</p>
-        <h3 id="node-title">One game flow.<br><em>Two ways to work.</em></h3>
-        <p>I built a visual editor so animators could change timing and see it play in-game. Developers review the generated Lua.</p>
-        <nav class="project-actions" aria-label="Node Editor">
-          <a class="home-button" href="node-editor/index.html">Read the case study <span aria-hidden="true">↗</span></a>
-          <a class="action" href="node-editor/playground/index.html">Try the editor <span aria-hidden="true">↗</span></a>
-        </nav>
-        <p class="proof">Tested on a live machine · Team pilot next</p>
-      </div>
       <figure class="feature-film" id="film">
         <div class="media film-media">
-          <button class="play-film" type="button" hidden><span class="play-icon" aria-hidden="true"></span> Watch the film</button>
-          <video controls playsinline preload="none" poster="node-editor/assets/03-animator-view.jpg" src="node-editor/assets/node-editor-film.mp4" aria-label="Node Editor film" aria-describedby="film-caption"></video>
+          <img class="film-poster" src="node-editor/assets/animator-screen.jpg" alt="" decoding="async">
+          <button class="play-film" type="button" hidden><span class="play-icon" aria-hidden="true"></span> Watch film</button>
+          <video controls playsinline preload="none" poster="node-editor/assets/animator-screen.jpg" src="node-editor/assets/node-editor-film.mp4" aria-label="Node Editor film" aria-describedby="film-caption"></video>
         </div>
-        <figcaption id="film-caption">Node Editor film <span>Animator view · Node graph and change list</span></figcaption>
+        <figcaption id="film-caption">Animator view <span>Game events · Flow graph · Change list</span></figcaption>
       </figure>
+      <div class="feature-copy">
+        <p class="label">Creative tools · Product, UX &amp; build</p>
+        <h3 id="node-title">Node Editor</h3>
+        <p>I built a visual editor so animators could change timing and see it play in-game. Developers review the generated Lua.</p>
+        <p class="proof">Tested on a live machine · Team pilot next</p>
+        <nav class="project-actions" aria-label="Node Editor">
+          <a class="home-button" href="node-editor/index.html">Read case study <span aria-hidden="true">↗</span></a>
+          <a class="action" href="node-editor/playground/index.html">Try the editor <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
     </article>
 
     <article class="story bazan-feature" aria-labelledby="bazan-title">
       <div class="bazan-heading">
-        <div><p class="label">Bazan Operations Center</p><h3 id="bazan-title">One map.<br><em>Four roles.</em></h3></div>
+        <div><p class="label">Bazan Operations Center</p><h3 id="bazan-title">One map.<br>Four roles.</h3></div>
         <div class="project-summary">
           <p>Road closures and equipment lived in separate systems. I designed and prototyped one live map with different views for field crews, managers, employees, and the warehouse.</p>
           <p class="proof"><strong>V1 in the field</strong> · 150+ active users · 87% of road works in the system</p>
@@ -71,7 +69,7 @@
       </a>
     </article>
 
-    <div class="folio-pair other-work">
+    <div class="other-work">
       <article class="story story-qa" aria-labelledby="upstream-title">
         <a class="media story-image" href="qa/index.html" aria-label="Open Upstream case study">
           <div class="upstream-art" role="img" aria-label="Illustration of the Upstream menu bar and folder report">
@@ -120,7 +118,7 @@
   <div class="practice">
     <section class="how" id="approach" aria-labelledby="how-title">
       <div>
-        <h2 id="how-title">How I <em>work</em></h2>
+        <h2 id="how-title">How I work</h2>
         <p class="approach-intro">My background is in 3D and animation. I bring art direction to product work, using motion and visual hierarchy to make complex workflows easier to follow.</p>
       </div>
       <ol>
