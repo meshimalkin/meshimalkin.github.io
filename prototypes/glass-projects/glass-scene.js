@@ -14,8 +14,8 @@ const INTERFACE_MODELS = [createNodeInterface, createBazanInterface, createUpstr
 function orbitAngle(phase) {
   return phase - .73 * Math.sin(phase);
 }
-const BRIGHT_CARD = new THREE.Color(0x3f73ef);
-const SIDE_CARD = new THREE.Color(0x254cc7);
+const BRIGHT_CARD = new THREE.Color(0xb2d7f7);
+const SIDE_CARD = new THREE.Color(0x8cbee6);
 
 function tabbedOutline(width, height, tab = 0, tabLeft = .08) {
   const left = -width / 2;
@@ -81,11 +81,11 @@ function cardPrint(article, index) {
     const x = 274;
     const maxWidth = width - x - 48;
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#c9ddff';
+    ctx.fillStyle = '#eaf6ff';
     ctx.beginPath();
     ctx.arc(154, 172, 101, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#13263f';
     ctx.font = '700 71px Arial';
 
     const title = article.querySelector('h2').textContent;
@@ -94,7 +94,7 @@ function cardPrint(article, index) {
     const firstLine = wraps ? words.slice(0, 2).join(' ') : title;
     ctx.fillText(firstLine, x, wraps ? 55 : 94, maxWidth);
     if (wraps) ctx.fillText(words.slice(2).join(' '), x, 133, maxWidth);
-    ctx.fillStyle = '#eff5ff';
+    ctx.fillStyle = '#284e71';
     ctx.font = '400 42px Arial';
     ctx.fillText(view.caption, x, wraps ? 231 : 189, maxWidth);
   });
@@ -118,14 +118,15 @@ export function createGlassScene(frame, articles) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.06;
+  renderer.transmissionResolutionScale = .5;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 80);
   const environment = canvasTexture(512, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#687c9f';
+    ctx.fillStyle = '#b7c9df';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#f2f7ff';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(35, 32, 113, 52);
     ctx.fillRect(285, 45, 114, 21);
     ctx.fillStyle = '#c1dbff';
@@ -140,7 +141,7 @@ export function createGlassScene(frame, articles) {
   scene.add(key);
 
   const paleEdge = new THREE.MeshPhysicalMaterial({
-    color: 0x78a9da, roughness: .2, metalness: .1, clearcoat: 1,
+    color: 0x5897ce, roughness: .19, metalness: .09, clearcoat: 1,
   });
   const orbit = new THREE.Group();
   orbit.rotation.x = -.065;
@@ -148,8 +149,9 @@ export function createGlassScene(frame, articles) {
 
   const files = articles.map((article, index) => {
     const face = new THREE.MeshPhysicalMaterial({
-      color: SIDE_CARD, roughness: .21, clearcoat: 1, clearcoatRoughness: .16,
-      transparent: true, opacity: .87,
+      color: SIDE_CARD, roughness: .26, clearcoat: 1, clearcoatRoughness: .16,
+      transmission: .23, thickness: .18, ior: 1.46,
+      attenuationColor: new THREE.Color(0x87bdef), attenuationDistance: .72,
     });
     const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT), CARD_DEPTH, face, paleEdge);
     const print = new THREE.Mesh(
@@ -169,8 +171,9 @@ export function createGlassScene(frame, articles) {
 
   // Empty sleeves make the rear arc visible without adding project entries.
   const sleeveMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x315dc6, roughness: .20, clearcoat: 1, metalness: .16,
-    transparent: true, opacity: .77,
+    color: 0x83b8e7, roughness: .24, clearcoat: 1,
+    transmission: .38, thickness: .16, ior: 1.46,
+    attenuationColor: new THREE.Color(0x80b5e7), attenuationDistance: .74,
   });
   const sleeves = files.map(() => {
     const panel = acrylic(tabbedOutline(2.08, 1.24), .073, sleeveMaterial, paleEdge);

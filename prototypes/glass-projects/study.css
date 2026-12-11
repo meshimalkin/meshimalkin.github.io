@@ -16,8 +16,8 @@
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(18vh) scale(.24);
-  transform-origin: 50% 67%;
+  transform: scale(.24);
+  transform-origin: var(--reveal-x, 50%) var(--reveal-y, 67%);
   transition: opacity .42s ease, visibility .64s, transform .64s cubic-bezier(.22,.76,.24,1);
 }
 .frame-close {
@@ -51,10 +51,7 @@
   place-items: center;
   overflow: hidden;
   perspective: 1500px;
-  background:
-    radial-gradient(ellipse at 15% 110%, #234fdd 0%, transparent 58%),
-    radial-gradient(ellipse at 91% 104%, #5124c4 0%, transparent 47%),
-    linear-gradient(115deg, #071b46, #161447 67%, #1b1761);
+  background: var(--paper);
 }
 .project-world {
   position: relative;
@@ -146,7 +143,7 @@
   bottom: clamp(12px, 2vw, 28px);
   font-size: 13px;
 }
-.project-position { color: #eaf1ff; }
+.project-position { color: #294869; }
 .project-controls button { width: 44px; height: 44px; border: 0; background: #ffffffb0; }
 .project-controls button:disabled { opacity: .38; cursor: default; }
 @media (max-width: 600px) {
@@ -177,15 +174,24 @@
 
 .scroll-cue {
   padding-right: 5px;
-  color: #d9e5ff;
+  color: #51647a;
 }
 @media (hover: none), (max-width: 540px) {
   .scroll-cue { display: none; }
 }
 
 .frame-close, .project-controls button, .scene-case-link, .scene-project-info {
-  border: 1px solid #9eafff51;
-  background: #17244de6;
-  color: #f1f5ff;
+  border: 1px solid #bed0e2;
+  background: #f7fbffe8;
+  color: #193451;
 }
-.project-frame :focus-visible { outline-color: #b5c9ff; }
+.project-frame :focus-visible { outline-color: #32699b; }
+
+.glass-study .work-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.glass-study .work-trigger:hover { text-decoration: underline; }

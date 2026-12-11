@@ -3,17 +3,27 @@ const cover = document.querySelector('.intro-cover');
 const folder = document.querySelector('.folder-trigger');
 const frame = document.querySelector('.project-frame');
 const close = document.querySelector('.frame-close');
+const header = document.querySelector('.site-header');
+const work = document.querySelector('.work-trigger');
+let opener = folder;
 const info = frame.querySelector('.scene-project-info');
 const caseLink = frame.querySelector('.scene-case-link');
 let scene;
 
-function openFrame(moveFocus) {
+function openFrame(moveFocus, trigger = folder) {
+  if (!frame.inert) return;
+  opener = trigger;
+  const bounds = folder.getBoundingClientRect();
+  frame.style.setProperty('--reveal-x', (bounds.left + bounds.width / 2) + 'px');
+  frame.style.setProperty('--reveal-y', (bounds.top + bounds.height / 2) + 'px');
   frame.inert = false;
   stage.classList.add('frame-open');
   scene?.open();
   folder.setAttribute('aria-expanded', 'true');
+  work.setAttribute('aria-expanded', 'true');
   if (moveFocus) close.focus();
   cover.inert = true;
+  header.inert = true;
 }
 
 function closeFrame() {
@@ -21,7 +31,9 @@ function closeFrame() {
   cover.inert = false;
   stage.classList.remove('frame-open');
   folder.setAttribute('aria-expanded', 'false');
-  folder.focus();
+  work.setAttribute('aria-expanded', 'false');
+  header.inert = false;
+  opener.focus();
   frame.inert = true;
   scene?.close();
 }
@@ -30,6 +42,7 @@ folder.addEventListener('pointerenter', (event) => {
   if (event.pointerType === 'mouse') openFrame(false);
 });
 folder.addEventListener('click', () => openFrame(true));
+work.addEventListener('click', () => openFrame(true, work));
 close.addEventListener('click', closeFrame);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !frame.inert) closeFrame();
@@ -80,7 +93,7 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-import('./glass-scene.js?v=gallery-frame').then(({ createGlassScene }) => {
+import('./glass-scene.js?v=home-glass').then(({ createGlassScene }) => {
   scene = createGlassScene(frame, sheets);
   scene.select(current);
   if (!frame.inert) scene.open();
