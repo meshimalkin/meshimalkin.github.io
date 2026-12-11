@@ -80,7 +80,7 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-import('./glass-scene.js?v=layered-cases').then(({ createGlassScene }) => {
+import('./glass-scene.js?v=node-model').then(({ createGlassScene }) => {
   scene = createGlassScene(frame, sheets);
   scene.select(current);
   if (!frame.inert) scene.open();

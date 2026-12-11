@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
+import { createNodeInterface } from './node-model.js';
 
 const CARD_WIDTH = 2.98;
 const CARD_HEIGHT = 1.06;
@@ -189,11 +190,24 @@ export function createGlassScene(frame, articles) {
     orbit.add(panel);
 
     const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view, 7.32, 4.16, interfaceRim, paleEdge);
+    const screen = index === 0
+      ? createNodeInterface({ acrylic, tabbedOutline, canvasTexture, edge: paleEdge })
+      : interfacePanel(loader, view, 7.32, 4.16, interfaceRim, paleEdge);
     screen.rotation.set(-.07, .23, -.09);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen, azimuth: RING_SLOTS[index] };
+  });
+
+  // Empty sleeves make the rear arc visible without adding project entries.
+  const sleeveMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x315dc6, roughness: .27, clearcoat: .86, metalness: .1,
+    transparent: true, opacity: .72,
+  });
+  const sleeves = [-2.44, -1.66, 1.66, 2.44].map((azimuth) => {
+    const panel = acrylic(tabbedOutline(1.72, .97), .075, sleeveMaterial, paleEdge);
+    orbit.add(panel);
+    return { panel, azimuth };
   });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -302,6 +316,13 @@ export function createGlassScene(frame, articles) {
     const radiusX = narrow ? 2.78 : 3.40;
     const radiusZ = narrow ? 2.03 : 2.48;
     orbit.position.set(0, .1, (narrow ? 1.71 : 2.07) - radiusZ);
+    for (const { panel, azimuth } of sleeves) {
+      const sin = Math.sin(azimuth);
+      const cos = Math.cos(azimuth);
+      panel.position.set((radiusX + .15) * sin * opening, -1.35 * (1 - opening), radiusZ * cos * opening);
+      panel.rotation.y = Math.atan2(radiusZ * sin, radiusX * cos);
+      panel.scale.setScalar(opening);
+    }
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
       const targetAngle = RING_SLOTS[slot];
