@@ -1,13 +1,12 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const CARD_WIDTH = 2.28;
+const CARD_WIDTH = 2.58;
 const CARD_HEIGHT = .88;
 const CARD_DEPTH = .075;
-const FOLDER_WIDTH = 5.12;
-const FOLDER_HINGE = -2.16;
+const FLOOR_HEIGHT = -2.15;
 const LOOK_HEIGHT = -.16;
 // Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, .96, 2.27, -.96];
+const RING_SLOTS = [0, .77, 2.13, -.77];
 const BRIGHT_CARD = new THREE.Color(0x254ec9);
 const SIDE_CARD = new THREE.Color(0x3959a2);
 
@@ -128,53 +127,9 @@ export function createGlassScene(frame, articles) {
   key.position.set(-4, 8, 5);
   scene.add(key);
 
-  const blueEdge = new THREE.MeshPhysicalMaterial({
-    color: 0x3f77bb, roughness: .16, metalness: .22, clearcoat: 1,
-  });
   const paleEdge = new THREE.MeshPhysicalMaterial({
     color: 0x78a9da, roughness: .2, metalness: .1, clearcoat: 1,
   });
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xa2ccf2, roughness: .21, transmission: .66, thickness: .19,
-    ior: 1.46, attenuationColor: new THREE.Color(0x7eb0e7), attenuationDistance: 1.8,
-    clearcoat: 1, side: THREE.DoubleSide,
-  });
-  const folder = new THREE.Group();
-  folder.position.set(.32, FOLDER_HINGE, -.16);
-  scene.add(folder);
-
-  const back = acrylic(tabbedOutline(FOLDER_WIDTH, 1.55, .28, .11), .085, glass, blueEdge);
-  back.position.set(0, .76, -.54);
-  back.rotation.x = -.20;
-  folder.add(back);
-
-  const base = new THREE.Mesh(new THREE.BoxGeometry(FOLDER_WIDTH, .12, 1.18), blueEdge);
-  base.position.z = .03;
-  folder.add(base);
-
-  const frontPivot = new THREE.Group();
-  frontPivot.position.set(0, .035, .57);
-  folder.add(frontPivot);
-  const front = acrylic(tabbedOutline(FOLDER_WIDTH, 1.1), .075, glass, blueEdge);
-  front.position.y = .55;
-  frontPivot.add(front);
-
-  // Folded side panels join the front flap to the upright back.
-  const fold = new THREE.Shape();
-  fold.moveTo(-.65, .04);
-  fold.lineTo(.55, .04);
-  fold.lineTo(.47, .88);
-  fold.quadraticCurveTo(.03, .56, -.43, .46);
-  fold.lineTo(-1.11, .69);
-  fold.closePath();
-  const side = acrylic(fold, .05, glass, paleEdge);
-  side.rotation.y = Math.PI / 2;
-  side.position.x = FOLDER_WIDTH / 2 - .065;
-  folder.add(side);
-  const oppositeSide = side.clone();
-  oppositeSide.position.x = -FOLDER_WIDTH / 2 + .015;
-  folder.add(oppositeSide);
-
   const shadowMap = canvasTexture(128, 128, (ctx) => {
     const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
     gradient.addColorStop(0, '#29497568');
@@ -187,7 +142,7 @@ export function createGlassScene(frame, articles) {
     map: shadowMap, transparent: true, depthWrite: false, toneMapped: false,
   }));
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.set(0, FOLDER_HINGE - .09, -.15);
+  shadow.position.set(0, FLOOR_HEIGHT, -.15);
   scene.add(shadow);
 
   const loader = new THREE.TextureLoader();
@@ -208,19 +163,21 @@ export function createGlassScene(frame, articles) {
     scene.add(panel);
 
     const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view.screen, view.ratio, 5.12, 2.93, interfaceRim, paleEdge);
-    screen.rotation.set(-.035, -.16, .025);
+    const screen = interfacePanel(loader, view.screen, view.ratio, 6.45, 3.6, interfaceRim, paleEdge);
+    screen.rotation.set(-.05, -.16, .025);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen, azimuth: RING_SLOTS[index] };
   });
 
   const carouselRim = new THREE.Mesh(
-    new THREE.TorusGeometry(1, .012, 8, 96),
-    new THREE.MeshPhysicalMaterial({ color: 0x5e8fe0, metalness: .16, roughness: .28, clearcoat: .9 }),
+    new THREE.CylinderGeometry(1, 1, .31, 96, 1, true),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x4873dc, roughness: .28, clearcoat: .85,
+      transparent: true, opacity: .24, side: THREE.DoubleSide, depthWrite: false,
+    }),
   );
-  carouselRim.rotation.x = Math.PI / 2;
-  carouselRim.position.set(0, -.36, .29);
+  carouselRim.position.set(0, -.40, .29);
   scene.add(carouselRim);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -281,20 +238,19 @@ export function createGlassScene(frame, articles) {
       distance * Math.cos(pitch) * Math.cos(yaw),
     );
     camera.lookAt(target);
-    frontPivot.rotation.x = THREE.MathUtils.lerp(.16, .92, opening);
 
     screenReveal = THREE.MathUtils.lerp(screenReveal, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 7));
     const activeScreen = files[active].screen;
     activeScreen.position.set(
       .06,
-      THREE.MathUtils.lerp(-1.25, .91, opening) - (1 - screenReveal) * .19,
+      THREE.MathUtils.lerp(-1.25, .96, opening) - (1 - screenReveal) * .19,
       -.44,
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
     const radiusX = narrow ? 2.55 : 3.23;
-    carouselRim.scale.set(radiusX * opening, 1.53 * opening, .72);
-    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, -.36, opening);
+    carouselRim.scale.set(radiusX * .985 * opening, 1, 1.50 * opening);
+    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, -.40, opening);
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
       const targetAngle = RING_SLOTS[slot];
@@ -305,12 +261,12 @@ export function createGlassScene(frame, articles) {
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
         radiusX * Math.sin(file.azimuth),
-        -.38 + (1 - cos) * .15,
+        -.40 + (1 - cos) * .05,
         1.53 * cos + .29,
       );
       panel.position.copy(startPosition.lerp(destination, opening));
       panel.rotation.set(.02, Math.sin(file.azimuth) * .66 * opening, 0);
-      panel.scale.setScalar(.82 + .18 * Math.max(0, cos));
+      panel.scale.setScalar(.91 + .09 * Math.max(0, cos));
       face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
     }
     renderer.render(scene, camera);
