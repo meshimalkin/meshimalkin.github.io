@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D ring · reference study</title>
+  <link rel="stylesheet" href="study.css">
+  <script type="module" src="scene.js?v=orbit"></script>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="Agentforce composition study">
+      <canvas aria-hidden="true"></canvas>
+      <img class="reference" src="reference.png" alt="Original reference showing the Agentforce Command Center framed by a circular band of blue cards" hidden>
+      <p class="fallback" hidden>WebGL is unavailable. The original reference is available below.</p>
+    </section>
+    <nav aria-label="Study controls">
+      <div class="views">
+        <button type="button" data-view="model" aria-pressed="true">3D study</button>
+        <button type="button" data-view="reference" aria-pressed="false">Original reference</button>
+      </div>
+      <div class="rotation">
+        <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+        <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+      </div>
+    </nav>
+  </main>
+</body>
+</html>
