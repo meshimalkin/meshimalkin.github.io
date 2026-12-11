@@ -60,7 +60,7 @@ function modelKit({ acrylic, tabbedOutline, canvasTexture, edge }) {
 
 export function createBazanInterface(options) {
   const { group, slab, round, label, line, dot } = modelKit(options);
-  round(7.18, 4.02, 0xf8fafc, 0, 0, 0);
+  round(7.18, 5.85, 0xf8fafc, 0, -.915, 0);
   boxMap();
   round(6.94, .42, 0xffffff, 0, 1.73, .21);
   label('Operations Center', -3.32, 1.73, 2.2, { size: .16, z: .32 });
@@ -89,19 +89,27 @@ export function createBazanInterface(options) {
   dot(2.03, -1.07, .65, 0xde584e, .046);
   label('Pipe leak near T-204', 2.13, -1.07, 1.07, { size: .085, z: .67 });
   label('Closed road', 2.13, -1.28, 1.03, { size: .088, color: '#946052', z: .67 });
+  round(3.15, .37, 0xffffff, -.10, -3.37, .42);
+  const legend = [['Closed', 0xde584e, -1.46], ['Upcoming', 0xd49a43, -.50], ['Reopened', 0x249a6a, .52]];
+  for (const [name, color, x] of legend) {
+    dot(x, -3.37, .54, color, .038);
+    label(name, x + .10, -3.37, .81, { size: .091, z: .55 });
+  }
   return group;
 
   function boxMap() {
-    slab(7.03, 3.00, 0xe4e9ee, 0, -.19, .105);
+    slab(7.03, 4.84, 0xe4e9ee, 0, -1.11, .105);
     const roads = [
       [[-3.45, -1.08], [-1.4, -1.12], [-.77, -.40], [2.8, -.40], [3.47, .10]],
       [[-1.60, -1.62], [-1.60, .72], [-.74, 1.32], [3.46, 1.31]],
       [[.49, -1.65], [.49, .02], [1.18, .96], [3.53, .97]],
-      [[1.63, -1.68], [1.64, .27], [2.58, .62], [3.48, .62]],
+      [[1.63, -3.43], [1.64, .27], [2.58, .62], [3.48, .62]],
+      [[-3.45,-2.74],[-1.82,-2.74],[-1.41,-2.31],[1.63,-2.31],[2.32,-2.85],[3.40,-2.85]],
+      [[-.72,-3.45],[-.72,-1.68],[.48,-1.16]],
       [[-1.52, .27], [-.42, .28], [.1, .62], [1.64, .64]],
     ];
     for (const road of roads) line(road, 0xffffff, .052, .16);
-    for (const [x, y, w, h] of [[-.99,.68,.47,.25],[-.12,.96,.49,.24],[.97,.58,.64,.24],[.05,-.15,.56,.31],[.89,-.94,.45,.44],[2.11,.1,.42,.27],[2.95,.22,.49,.32],[2.14,-.80,.43,.55],[-.86,-.80,.36,.31]]) {
+    for (const [x, y, w, h] of [[-.99,.68,.47,.25],[-.12,.96,.49,.24],[.97,.58,.64,.24],[.05,-.15,.56,.31],[.89,-.94,.45,.44],[2.11,.1,.42,.27],[2.95,.22,.49,.32],[2.14,-.80,.43,.55],[-.86,-.80,.36,.31],[-2.17,-2.03,.55,.47],[-1.14,-2.01,.39,.31],[.30,-2.77,.55,.37],[1.0,-2.78,.38,.51],[2.30,-2.04,.55,.37],[2.96,-2.21,.41,.28]]) {
       slab(w, h, 0xbac8da, x, y, .22, .22);
       slab(w * .9, h * .85, 0xd4deeb, x, y, .34, .055);
     }
@@ -121,7 +129,7 @@ export function createBazanInterface(options) {
 
 export function createUpstreamInterface(options) {
   const { group, round, slab, label, dot } = modelKit(options);
-  round(6.90, 4.02, 0xffffff, 0, 0, 0);
+  round(6.90, 5.85, 0xffffff, 0, -.915, 0);
   round(6.66, .42, 0xf0f4f6, 0, 1.74, .16);
   [0xfa6d62, 0xefbb43, 0x52bd77].forEach((c, i) => dot(-3.16 + i * .17, 1.74, .29, c));
   label('Upstream · Report', -2.54, 1.74, 2.0, { size: .16 });
@@ -148,12 +156,21 @@ export function createUpstreamInterface(options) {
     round(.80, .30, 0x122934, 2.69, y, .30);
     label('Fix it', 2.48, y, .52, { size: .103, color: '#ffffff', z: .42 });
   }
+  round(6.48, 1.49, 0xeef3f5, 0, -2.63, .18);
+  label('Report path', -3.01, -2.15, 2.10, { size: .14 });
+  for (const [index, title, status] of [[0, 'Your Mac', 'Not shared yet'], [1, 'Team server', 'Ahead of you'], [2, 'The game', 'May break']]) {
+    const x = -2.10 + index * 2.10;
+    round(1.87, .62, 0xffffff, x, -2.76, .29);
+    dot(x - .70, -2.69, .40, index === 2 ? 0xd95a43 : 0x6c899f, .042);
+    label(title, x - .55, -2.68, 1.33, { size: .112, z: .44 });
+    label(status, x - .72, -2.91, 1.49, { size: .096, color: '#516b7a', z: .44 });
+  }
   return group;
 }
 
 export function createInfomeInterface(options) {
   const { group, round, slab, label, dot } = modelKit(options);
-  round(7.16, 4.02, 0xf9fafc, 0, 0, 0);
+  round(7.16, 5.85, 0xf9fafc, 0, -.915, 0);
   round(6.91, .45, 0xffffff, 0, 1.73, .16);
   dot(-3.23, 1.73, .29, 0x7b63e8, .075);
   label('infome', -3.06, 1.73, 1.31, { size: .164 });
@@ -180,9 +197,17 @@ export function createInfomeInterface(options) {
     round(.87, .235, result === 'Met' ? 0xe4f4de : 0xf9edcd, 2.65, y, .28, .07);
     label(result, 2.34, y, .67, { size: .094, color: result === 'Met' ? '#367447' : '#876427', z: .40 });
   });
-  round(6.84, .73, 0xf0edfb, 0, -1.29, .25);
-  label('What it might mean', -3.21, -1.13, 2.34, { size: .13 });
-  label('How to check', -3.21, -1.43, 1.48, { size: .116, color: '#624da9' });
-  label('Ask what they would have tried next', -1.61, -1.43, 4.35, { size: .112, weight: 400 });
+  round(6.84, 1.12, 0xf0edfb, 0, -1.47, .22);
+  label('What it might mean', -3.21, -1.12, 2.38, { size: .15 });
+  for (const [index, value] of ['A gap in Unity runtime knowledge', 'Is asking for help clear?', 'The task setting itself'].entries()) {
+    const x = -2.19 + index * 2.17;
+    round(2.03, .30, 0xffffff, x, -1.63, .33);
+    label(value, x - .87, -1.63, 1.73, { size: .088, color: '#624da9', z: .44 });
+  }
+  round(6.84, 1.26, 0xffffff, 0, -2.78, .21);
+  label('How to check', -3.22, -2.31, 2.00, { size: .15, color: '#624da9' });
+  label('Ask what they would have tried next', -3.20, -2.64, 5.19, { size: .136, weight: 400 });
+  label('Tell them asking is okay', -3.20, -2.94, 4.24, { size: .136, weight: 400 });
+  label('Check what happens on a second pass', -3.20, -3.21, 5.24, { size: .125, weight: 400 });
   return group;
 }

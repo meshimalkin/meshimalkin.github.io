@@ -41,7 +41,8 @@ export function createNodeInterface({ acrylic, tabbedOutline, canvasTexture, edg
     parent.add(line);
   }
 
-  const shell = acrylic(tabbedOutline(7.18, 4.02), .1, material(colors.shell), edge);
+  const shell = acrylic(tabbedOutline(7.18, 5.85), .1, material(colors.shell), edge);
+  shell.position.y = -.915;
   model.add(shell);
   box(model, 6.97, .40, .105, 0x262d3e, 0, 1.71, .16);
   label(model, 'Node Editor', -3.36, 1.71, .222, 1.27);
@@ -107,11 +108,21 @@ export function createNodeInterface({ acrylic, tabbedOutline, canvasTexture, edg
     model.add(component);
   }
 
-  box(model, 6.91, .49, .16, 0x222839, 0, -1.66, .26);
-  label(model, 'Timeline', -3.26, -1.58, .35, 1.06);
-  label(model, 'Seconds', 2.70, -1.58, .35, .67, { color: colors.muted });
-  for (const [x, width, color] of [[-1.16, .9, 0x78a4ff], [-.25, .78, 0x74ded6], [.46, .55, 0xd9deec], [1.16, .78, 0x92e9a9]]) {
-    box(model, width, .062, .043, color, x, -1.75, .36);
+  box(model, 6.91, 2.27, .12, 0x222839, 0, -2.57, .24);
+  box(model, 6.78, .36, .055, 0x2d374c, 0, -1.67, .32);
+  label(model, 'Timeline', -3.25, -1.67, .36, 1.06);
+  label(model, 'Seconds  /  Frames', 1.98, -1.67, .36, 1.34, { color: colors.muted });
+  const tracks = [
+    ['chest', -2.12, -1.36, .95, 0x78a4ff],
+    ['chest_open', -2.47, -.97, .83, 0x74ded6],
+    ['Wait 0.3s', -2.82, -.41, .66, 0xd9deec],
+    ['Coin effect', -3.17, .23, .96, 0x92e9a9],
+  ];
+  for (const [name, y, x, width, color] of tracks) {
+    box(model, 6.62, .013, .04, 0x3a4356, 0, y - .17, .35);
+    label(model, name, -3.23, y, .37, 1.10, { color: colors.muted });
+    box(model, width, .095, .055, color, x, y, .38);
   }
+  label(model, '24 fps', -3.23, -3.49, .36, .75, { color: colors.muted });
   return model;
 }

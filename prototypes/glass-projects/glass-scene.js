@@ -161,7 +161,7 @@ export function createGlassScene(frame, articles) {
     orbit.add(panel);
 
     const screen = INTERFACE_MODELS[index]({ acrylic, tabbedOutline, canvasTexture, edge: paleEdge });
-    screen.rotation.set(-.07, .23, -.09);
+    screen.rotation.set(-.07, .26, -.148);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen };
@@ -278,14 +278,15 @@ export function createGlassScene(frame, articles) {
     const activeScreen = files[active].screen;
     activeScreen.position.set(
       -.04,
-      THREE.MathUtils.lerp(-1.25, -.06, opening) - (1 - screenReveal) * .19,
-      -.92,
+      THREE.MathUtils.lerp(-1.25, narrow ? .30 : .46, opening) - (1 - screenReveal) * .19,
+      -1.95,
     );
-    activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
+    const screenScale = narrow ? 1.15 : 1.24;
+    activeScreen.scale.setScalar(screenScale * opening * (.96 + .04 * screenReveal));
 
     const radiusX = narrow ? 2.92 : 3.77;
     const radiusZ = narrow ? 2.36 : 3.03;
-    orbit.position.set(0, .1, (narrow ? 1.71 : 2.07) - radiusZ);
+    orbit.position.set(0, .27, (narrow ? 1.71 : 2.07) - radiusZ);
     ringPhase = THREE.MathUtils.lerp(ringPhase, targetPhase, follow);
     for (const [index, panel] of sleeves.entries()) {
       const azimuth = orbitAngle(ringPhase + (index + .5) * PROJECT_STEP);
@@ -293,7 +294,7 @@ export function createGlassScene(frame, articles) {
       const cos = Math.cos(azimuth);
       const reveal = THREE.MathUtils.smoothstep(-cos, .05, .50);
       panel.visible = reveal > .01;
-      panel.position.set(radiusX * .97 * sin * opening, -1.35 * (1 - opening), radiusZ * .97 * cos * opening);
+      panel.position.set(radiusX * .97 * sin * opening, -1.35 * (1 - opening), (radiusZ * .97 * cos - .95 * reveal) * opening);
       panel.rotation.y = Math.atan2(radiusZ * sin, radiusX * cos);
       panel.scale.set(reveal * opening, opening, opening);
     }
@@ -305,7 +306,7 @@ export function createGlassScene(frame, articles) {
       destination.set(
         radiusX * sin,
         0,
-        radiusZ * cos,
+        radiusZ * cos + .65 * Math.abs(sin) * THREE.MathUtils.smoothstep(cos, .12, .55),
       );
       panel.position.copy(startPosition.lerp(destination, opening));
       // Follow the ellipse normal so the cards turn edge-on at its sides.
