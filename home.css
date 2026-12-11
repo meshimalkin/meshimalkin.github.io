@@ -34,11 +34,32 @@
 .home-intro h1 {
   position: absolute;
   z-index: 1;
-  inset: 21% 0 auto;
+  inset: 19% 0 auto;
   color: #211917;
-  font: 700 18.5cqw/.88 var(--display);
+  font: 700 20.5cqw/.88 var(--display);
   letter-spacing: -.062em;
   text-align: center;
+}
+.intro-cut-f { position: relative; }
+.intro-cut-f::before, .intro-cut-f::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.intro-cut-f::before {
+  left: -.02em;
+  right: .015em;
+  top: .54em;
+  height: .2em;
+  background: #fff;
+}
+.intro-cut-f::after {
+  left: .115em;
+  top: .58em;
+  width: .115em;
+  height: .115em;
+  background: #7da7cf;
+  clip-path: polygon(50% 0, 69% 31%, 100% 50%, 68% 69%, 50% 100%, 31% 70%, 0 50%, 32% 30%);
 }
 .intro-dotted-i { position: relative; color: transparent; }
 .intro-dotted-i::after {
@@ -61,9 +82,9 @@
 }
 .intro-orbit {
   position: absolute;
-  inset: 39% -4% auto;
-  height: 22%;
-  border: 1px solid #dee7ef;
+  inset: 38% -17% auto;
+  height: 25%;
+  border: 1px solid #d9dadd;
   border-radius: 50%;
   transform: rotate(-15deg);
   pointer-events: none;
