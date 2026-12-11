@@ -5,7 +5,7 @@ const CARD_HEIGHT = 1.06;
 const CARD_DEPTH = .075;
 const LOOK_HEIGHT = .09;
 // Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, .80, Math.PI, -.80];
+const RING_SLOTS = [0, 1.06, Math.PI, -1.06];
 const BRIGHT_CARD = new THREE.Color(0x3f73ef);
 const SIDE_CARD = new THREE.Color(0x254cc7);
 
@@ -104,16 +104,6 @@ function cardPrint(article, index) {
   return texture;
 }
 
-function sparkleOutline() {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, .58);
-  shape.quadraticCurveTo(.08, .14, .56, 0);
-  shape.quadraticCurveTo(.1, -.11, 0, -.58);
-  shape.quadraticCurveTo(-.11, -.13, -.56, 0);
-  shape.quadraticCurveTo(-.1, .14, 0, .58);
-  return shape;
-}
-
 function interfacePanel(loader, path, ratio, maxWidth, maxHeight, rim, edge) {
   const width = Math.min(maxWidth, maxHeight * ratio);
   const height = width / ratio;
@@ -164,6 +154,10 @@ export function createGlassScene(frame, articles) {
   const interfaceRim = new THREE.MeshPhysicalMaterial({
     color: 0xdcecff, roughness: .22, clearcoat: .85,
   });
+  const orbit = new THREE.Group();
+  orbit.rotation.x = .18;
+  scene.add(orbit);
+
   const files = articles.map((article, index) => {
     const face = new THREE.MeshPhysicalMaterial({
       color: SIDE_CARD, roughness: .21, clearcoat: 1, clearcoatRoughness: .16,
@@ -176,7 +170,7 @@ export function createGlassScene(frame, articles) {
     );
     print.position.z = CARD_DEPTH + .034;
     panel.add(print);
-    scene.add(panel);
+    orbit.add(panel);
 
     const view = INTERFACE_VIEWS[index];
     const screen = interfacePanel(loader, view.screen, view.ratio, 7.32, 4.16, interfaceRim, paleEdge);
@@ -193,17 +187,7 @@ export function createGlassScene(frame, articles) {
       transparent: true, opacity: .43, side: THREE.DoubleSide, depthWrite: false,
     }),
   );
-  carouselRim.position.set(0, .1, .29);
-  scene.add(carouselRim);
-
-  const sparkleMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x85acff, roughness: .31, clearcoat: .83, emissive: 0x214890, emissiveIntensity: .3,
-  });
-  const sparkle = acrylic(sparkleOutline(), .09, sparkleMaterial, paleEdge);
-  const smallSparkle = sparkle.clone();
-  sparkle.position.set(3.66, 2.26, -.55);
-  smallSparkle.position.set(4.37, 2.73, -.72);
-  scene.add(sparkle, smallSparkle);
+  orbit.add(carouselRim);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouseLook = matchMedia('(hover: hover) and (pointer: fine)');
@@ -274,12 +258,11 @@ export function createGlassScene(frame, articles) {
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
-    const radiusX = narrow ? 3.03 : 3.72;
-    const radiusZ = narrow ? 1.42 : 1.78;
-    sparkle.scale.setScalar(narrow ? 0 : .63 * opening);
-    smallSparkle.scale.setScalar(narrow ? 0 : .34 * opening);
-    carouselRim.scale.set(radiusX * 1.13 * opening, 1, radiusZ * .985 * opening);
-    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, .1, opening);
+    const radiusX = narrow ? 3.03 : 3.65;
+    const radiusZ = narrow ? 2.03 : 2.48;
+    orbit.position.set(0, .1, (narrow ? 1.71 : 2.07) - radiusZ);
+    carouselRim.scale.set(radiusX * 1.035 * opening, 1, radiusZ * .985 * opening);
+    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, 0, opening);
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
       const targetAngle = RING_SLOTS[slot];
@@ -287,14 +270,17 @@ export function createGlassScene(frame, articles) {
       file.azimuth += turn * follow;
       const { panel, face } = file;
       const cos = Math.cos(file.azimuth);
+      const sin = Math.sin(file.azimuth);
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
-        radiusX * Math.sin(file.azimuth),
-        .10,
-        radiusZ * cos + .29,
+        radiusX * sin,
+        0,
+        radiusZ * cos,
       );
       panel.position.copy(startPosition.lerp(destination, opening));
-      panel.rotation.set(.02, Math.sin(file.azimuth) * .8 * opening, -Math.sin(file.azimuth) * .075 * opening);
+      // Follow the ellipse normal so the cards turn edge-on at its sides.
+      const outward = Math.atan2(radiusZ * sin, radiusX * cos);
+      panel.rotation.set(0, outward * opening, 0);
       panel.scale.setScalar(.91 + .09 * Math.max(0, cos));
       face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
     }
