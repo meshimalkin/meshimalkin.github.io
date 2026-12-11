@@ -21,37 +21,50 @@ for (const button of document.querySelectorAll('[data-turn]')) {
   button.addEventListener('click', () => { direction += Number(button.dataset.turn); });
 }
 
-function rounded(w, h, r) {
+function rounded(w, h, r, segments = 1) {
   const x = -w / 2;
   const y = -h / 2;
   const path = new THREE.Shape();
   path.moveTo(x + r, y);
-  path.lineTo(-x - r, y);
+  for (let i = 1; i <= segments; i++) path.lineTo(x + r + (w - 2 * r) * i / segments, y);
   path.quadraticCurveTo(-x, y, -x, y + r);
   path.lineTo(-x, -y - r);
   path.quadraticCurveTo(-x, -y, -x - r, -y);
-  path.lineTo(x + r, -y);
+  for (let i = 1; i <= segments; i++) path.lineTo(-x - r - (w - 2 * r) * i / segments, -y);
   path.quadraticCurveTo(x, -y, x, -y - r);
   path.lineTo(x, y + r);
   path.quadraticCurveTo(x, y, x + r, y);
   return path;
 }
 
-function plate(w, h, thickness, surface, edge, radius = .15) {
-  const geometry = new THREE.ExtrudeGeometry(rounded(w, h, radius), {
+function plate(w, h, thickness, surface, edge, radius = .15, curve = 0) {
+  const geometry = new THREE.ExtrudeGeometry(rounded(w, h, radius, curve ? 20 : 1), {
     depth: thickness, bevelSize: .035, bevelThickness: .035, bevelSegments: 3, curveSegments: 9,
   });
+  if (curve) bend(geometry, curve);
   return new THREE.Mesh(geometry, [surface, edge]);
 }
 
-function print(w, h, draw) {
+function bend(geometry, amount) {
+  const positions = geometry.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i);
+    positions.setZ(i, positions.getZ(i) - x * x * amount);
+  }
+  positions.needsUpdate = true;
+  geometry.computeVertexNormals();
+}
+
+function print(w, h, draw, curve = 0) {
   const textureCanvas = document.createElement('canvas');
   textureCanvas.width = 780;
   textureCanvas.height = Math.ceil(780 * h / w);
   draw(textureCanvas.getContext('2d'), textureCanvas.width, textureCanvas.height);
   const map = new THREE.CanvasTexture(textureCanvas);
   map.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({
+  const geometry = new THREE.PlaneGeometry(w, h, curve ? 24 : 1, 1);
+  if (curve) bend(geometry, curve);
+  return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
     map, transparent: true, depthWrite: false, toneMapped: false,
   }));
 }
@@ -74,7 +87,8 @@ function makeScene() {
   const edge = new THREE.MeshPhysicalMaterial({ color: 0x8baada, metalness: .12, roughness: .24, clearcoat: 1 });
   const screen = new THREE.Group();
   scene.add(screen);
-  screen.position.set(.04, -.53, -.88);
+  screen.position.set(-.12, -.68, -1.02);
+  screen.scale.set(1.25, 1.13, 1);
   screen.rotation.set(-.045, .23, -.137);
   screen.add(plate(6.44, 6.0, .12, white, edge));
 
@@ -97,7 +111,7 @@ function makeScene() {
   title.position.set(0, 2.52, .17);
   screen.add(title);
 
-  const metrics = [['Total Sessions', '2,037', 0xdbe7ff], ['Total Users', '1,810', 0xe8e1ff], ['Interactions per Session', '2.68', 0xe2f5f0]];
+  const metrics = [['Total Sessions', '2,037', 0xf5f8ff], ['Total Users', '1,810', 0xf0edff], ['Interactions per Session', '2.68', 0xedf8f6]];
   metrics.forEach(([label, value, tint], index) => {
     block(-2.0 + index * 2, 1.72, 1.79, .95, .21, (ctx, w, h) => {
       ctx.fillStyle = '#405b8f'; ctx.font = '500 56px Arial'; ctx.fillText(label, 46, 113, w - 85);
@@ -124,30 +138,54 @@ function makeScene() {
   });
 
   const ring = new THREE.Group();
-  ring.position.set(0, -.13, .14);
+  ring.position.set(0, -.53, .14);
   ring.rotation.x = -.105;
   scene.add(ring);
   const names = [['Automotive', 'Agent'], ['MCP', 'Servers'], [], [], [], [], [], ['Operations', 'Agent']];
   const face = new THREE.MeshPhysicalMaterial({
-    color: 0x1855e5, roughness: .24, metalness: .12, clearcoat: 1, transparent: true, opacity: .88,
+    color: 0x3674f5, emissive: 0x1644bf, emissiveIntensity: .23, roughness: .22,
+    metalness: .08, clearcoat: 1, transparent: true, opacity: .80,
   });
   const glass = new THREE.MeshPhysicalMaterial({
-    color: 0x4e91f4, roughness: .27, metalness: .12, clearcoat: 1, transparent: true, opacity: .78,
+    color: 0x3d86f4, emissive: 0x163596, emissiveIntensity: .18, roughness: .27,
+    metalness: .12, clearcoat: 1, transparent: true, opacity: .76,
   });
-  const rims = new THREE.MeshPhysicalMaterial({ color: 0x66adff, metalness: .22, roughness: .25, clearcoat: 1 });
+  const rims = new THREE.MeshPhysicalMaterial({ color: 0x76b8ff, metalness: .12, roughness: .21, clearcoat: 1 });
   const cards = names.map((name, index) => {
-    const card = plate(name.length ? 2.65 : 2.18, 1.12, .11, name.length ? face : glass, rims);
+    const curvature = .072;
+    const card = plate(name.length ? 2.67 : 2.22, 1.12, .09, name.length ? face : glass, rims, .15, curvature);
     if (name.length) {
       const ink = print(2.60, 1.07, (ctx) => {
         const badgeColors = { 0: '#ffab85', 1: '#172649', 7: '#8edeea' };
         ctx.fillStyle = badgeColors[index];
         ctx.beginPath(); ctx.arc(129, 160, 83, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#f2fbff'; ctx.lineWidth = 15;
-        ctx.beginPath(); ctx.moveTo(93, 179); ctx.lineTo(126, 123); ctx.lineTo(168, 177); ctx.stroke();
+        ctx.strokeStyle = index === 0 ? '#183c6d' : '#f2fbff';
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (index === 0) {
+          ctx.beginPath();
+          ctx.roundRect(70, 132, 118, 58, 16);
+          ctx.moveTo(90, 132); ctx.lineTo(109, 104); ctx.lineTo(158, 104); ctx.lineTo(176, 132);
+          ctx.stroke();
+          for (const x of [92, 167]) {
+            ctx.beginPath(); ctx.arc(x, 195, 13, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (index === 1) {
+          for (const y of [116, 148, 180]) {
+            ctx.beginPath(); ctx.roundRect(82, y, 93, 22, 8); ctx.stroke();
+          }
+        } else {
+          ctx.beginPath();
+          ctx.arc(129, 160, 48, 0, Math.PI * 2);
+          ctx.moveTo(100, 164); ctx.lineTo(122, 185); ctx.lineTo(159, 136);
+          ctx.stroke();
+        }
         ctx.fillStyle = '#ffffff'; ctx.font = '700 70px Arial';
         name.forEach((word, row) => ctx.fillText(word, 255, 143 + row * 78));
-      });
-      ink.position.z = .153;
+      }, curvature);
+      ink.position.z = .135;
       card.add(ink);
     }
     ring.add(card);
@@ -212,8 +250,9 @@ function makeScene() {
       const angle = nominal - .10 * Math.sin(nominal);
       const sin = Math.sin(angle);
       const cos = Math.cos(angle);
-      card.position.set(4.72 * sin, -.11 * (1 - cos), 2.47 * cos);
-      card.rotation.set(0, Math.atan2(2.47 * sin, 4.72 * cos), -.10 * sin);
+      const radius = names[index].length ? 4.73 : 5.13;
+      card.position.set(radius * sin, -.19 * (1 - cos), 2.52 * cos);
+      card.rotation.set(0, Math.atan2(2.52 * sin, radius * cos), -.10 * sin);
     }
     renderer.render(scene, camera);
   }
