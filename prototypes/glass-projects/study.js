@@ -3,10 +3,13 @@ const cover = document.querySelector('.intro-cover');
 const folder = document.querySelector('.folder-trigger');
 const frame = document.querySelector('.project-frame');
 const close = document.querySelector('.frame-close');
+const caseLink = frame.querySelector('.scene-case-link');
+let scene;
 
 function openFrame(moveFocus) {
   frame.inert = false;
   stage.classList.add('frame-open');
+  scene?.open();
   folder.setAttribute('aria-expanded', 'true');
   if (moveFocus) close.focus();
   cover.inert = true;
@@ -18,6 +21,7 @@ function closeFrame() {
   folder.setAttribute('aria-expanded', 'false');
   folder.focus();
   frame.inert = true;
+  scene?.close();
 }
 
 folder.addEventListener('pointerenter', (event) => {
@@ -44,6 +48,9 @@ function showProject(index) {
     sheet.dataset.depth = (i - current + sheets.length) % sheets.length;
     sheet.inert = i !== current;
   });
+  caseLink.href = sheets[current].querySelector('a').href;
+  caseLink.setAttribute('aria-label', 'Read case study: ' + sheets[current].getAttribute('aria-label'));
+  scene?.select(current);
   position.textContent = (current + 1) + ' / ' + sheets.length;
   previous.disabled = current === 0;
   next.disabled = current === sheets.length - 1;
@@ -72,22 +79,9 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-const world = frame.querySelector('.project-world');
-const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-
-function resetView() {
-  world.style.removeProperty('--view-pitch');
-  world.style.removeProperty('--view-yaw');
-}
-
-frame.addEventListener('pointermove', (event) => {
-  if (!canTilt.matches || event.pointerType !== 'mouse') return;
-  const bounds = frame.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - .5;
-  const y = (event.clientY - bounds.top) / bounds.height - .5;
-  world.style.setProperty('--view-pitch', (-y * 16).toFixed(2) + 'deg');
-  world.style.setProperty('--view-yaw', (x * 13).toFixed(2) + 'deg');
-});
-frame.addEventListener('pointerleave', resetView);
-close.addEventListener('click', resetView);
-canTilt.addEventListener('change', resetView);
+import('./glass-scene.js?v=folder').then(({ createGlassScene }) => {
+  scene = createGlassScene(frame, sheets);
+  scene.select(current);
+  if (!frame.inert) scene.open();
+  frame.classList.add('has-3d');
+}).catch((error) => console.warn('The project scene is using its HTML fallback.', error));
