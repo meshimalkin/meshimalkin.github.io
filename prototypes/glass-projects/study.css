@@ -11,14 +11,12 @@
   transition: opacity .42s ease, visibility .42s;
 }
 .project-frame {
-  position: absolute;
+  position: fixed;
   z-index: 3;
-  top: 50%;
-  left: 50%;
-  width: min(100%, calc((100svh - 76px) * 1.6), 1100px);
+  inset: 0;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -36%) scale(.24);
+  transform: translateY(18vh) scale(.24);
   transform-origin: 50% 67%;
   transition: opacity .42s ease, visibility .64s, transform .64s cubic-bezier(.22,.76,.24,1);
 }
@@ -42,18 +40,29 @@
 .frame-open .project-frame {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-cover, .project-frame { transition: none; }
 }
 
 .project-frame {
-  aspect-ratio: 736 / 460;
-  background:
-    linear-gradient(0deg, #d1d4de, #edeef4 15%, #d2d5e0 16%, #c8cbd8 100%);
+  display: grid;
+  place-items: center;
   overflow: hidden;
+  perspective: 1500px;
+  background:
+    radial-gradient(ellipse at 56% 68%, #f3f5fa80, transparent 66%),
+    linear-gradient(#c8ccd8, #d6dae5 79%, #e9ecf2 80%, #ced2de);
+}
+.project-world {
+  position: relative;
+  width: min(100%, 182svh);
+  height: 100%;
   container-type: inline-size;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--view-pitch, 0deg)) rotateY(var(--view-yaw, 0deg));
+  transition: transform .42s cubic-bezier(.18,.7,.25,1);
 }
 .scene-wire {
   position: absolute;
@@ -62,7 +71,7 @@
   display: grid;
   grid-template-columns: repeat(2, 6cqw);
   align-items: end;
-  transform: rotate(4deg);
+  transform: translateZ(-48px) rotate(4deg);
   opacity: .62;
 }
 .scene-wire i {
@@ -74,25 +83,25 @@
 }
 .scene-wire i:first-child { transform: translateY(100%); }
 .scene-wire i:last-child { grid-column: 2; transform: translateY(100%); }
-.project-stack { position: absolute; inset: 0; }
+.project-stack { position: absolute; inset: 0; transform-style: preserve-3d; }
 .project-sheet {
   --tint: #719bd5;
   position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  inset: 0 auto 15% 19%;
-  width: 48%;
-  padding: 4.1cqw 2.5cqw 3cqw;
+  inset: 5% auto 13% 23%;
+  width: 51%;
+  padding: clamp(20px, 4cqw, 50px) clamp(16px, 2.8cqw, 36px) clamp(18px, 2.5cqw, 32px);
   overflow: hidden;
   background: linear-gradient(135deg, #f2f3f7, #dce0e9);
   box-shadow: 0 0 50px #33394d24;
   transition: transform .62s cubic-bezier(.22,.76,.24,1), opacity .5s ease;
 }
-.project-sheet[data-depth="0"] { z-index: 4; }
-.project-sheet[data-depth="1"] { z-index: 3; transform: translate(-47%, 8%) scale(.86); opacity: .83; }
-.project-sheet[data-depth="2"] { z-index: 2; transform: translate(-74%, 15%) scale(.73); opacity: .62; }
-.project-sheet[data-depth="3"] { z-index: 1; transform: translate(-92%, 21%) scale(.63); opacity: .42; }
+.project-sheet[data-depth="0"] { z-index: 4; transform: translateZ(30px); }
+.project-sheet[data-depth="1"] { z-index: 3; transform: translate3d(-33%, 4%, -42px) scale(.93); opacity: .92; }
+.project-sheet[data-depth="2"] { z-index: 2; transform: translate3d(-53%, 9%, -92px) scale(.84); opacity: .76; }
+.project-sheet[data-depth="3"] { z-index: 1; transform: translate3d(-70%, 16%, -142px) scale(.73); opacity: .64; }
 .sheet-node { --tint: #476cce; }
 .sheet-bazan { --tint: #2e83dc; }
 .sheet-upstream { --tint: #58a592; }
@@ -117,10 +126,11 @@
 .sheet-content dt { font-weight: 700; }
 .sheet-content dd { margin: 0; }
 .sheet-content a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: clamp(12px, 1.25cqw, 16px); font-weight: 600; }
-.project-frame > .glass-object {
+.project-world > .glass-object {
   position: absolute;
   z-index: 5;
-  inset: 0;
+  inset: auto 0 0;
+  transform: translate3d(11%, 1%, 82px);
   pointer-events: none;
   clip-path: polygon(64% 42%, 66% 46%, 69% 48%, 72% 55%, 73% 76%, 72% 84%, 72% 86.5%, 54.8% 86.5%, 55.4% 81%, 56.7% 77%, 55.6% 72%, 56% 65%, 57.7% 59%, 57.3% 54%, 56% 47%, 59% 46%, 62% 46%);
 }
@@ -131,19 +141,18 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  right: 1.5cqw;
-  bottom: 1cqw;
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
   font-size: 13px;
 }
 .project-controls button { width: 44px; height: 44px; border: 0; background: #ffffffb0; }
 .project-controls button:disabled { opacity: .38; cursor: default; }
 @media (max-width: 600px) {
-  .project-frame { min-height: min(580px, 88svh); }
-  .project-sheet { left: 13%; width: 74%; padding: 20px 14px 12px; }
+  .project-sheet { inset: 8% auto 16% 14%; width: 75%; padding: 20px 14px 12px; }
   .sheet-content { width: 100%; }
   .sheet-content dl div + div { margin-top: 6px; }
-  .project-frame > .glass-object { top: auto; object-fit: contain; transform: translate(12%, 18%) scale(.76); }
+  .project-world > .glass-object { bottom: 11%; transform: translate3d(20%, 5%, 42px) scale(.86); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-sheet { transition: none; }
+  .project-sheet, .project-world { transition: none; }
 }

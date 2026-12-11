@@ -71,3 +71,23 @@ stage.addEventListener('wheel', (event) => {
   lastAdvance = now;
 }, { passive: false });
 showProject(0);
+
+const world = frame.querySelector('.project-world');
+const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function resetView() {
+  world.style.removeProperty('--view-pitch');
+  world.style.removeProperty('--view-yaw');
+}
+
+frame.addEventListener('pointermove', (event) => {
+  if (!canTilt.matches || event.pointerType !== 'mouse') return;
+  const bounds = frame.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  world.style.setProperty('--view-pitch', (-y * 16).toFixed(2) + 'deg');
+  world.style.setProperty('--view-yaw', (x * 13).toFixed(2) + 'deg');
+});
+frame.addEventListener('pointerleave', resetView);
+close.addEventListener('click', resetView);
+canTilt.addEventListener('change', resetView);
