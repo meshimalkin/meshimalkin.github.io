@@ -28,3 +28,46 @@ close.addEventListener('click', closeFrame);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !frame.inert) closeFrame();
 });
+
+const sheets = [...frame.querySelectorAll('.project-sheet')];
+const previous = frame.querySelector('.previous-project');
+const next = frame.querySelector('.next-project');
+const position = frame.querySelector('.project-position');
+let current = 0;
+let wheelDistance = 0;
+let lastWheel = -Infinity;
+let lastAdvance = -Infinity;
+
+function showProject(index) {
+  current = Math.min(sheets.length - 1, Math.max(0, index));
+  sheets.forEach((sheet, i) => {
+    sheet.dataset.depth = (i - current + sheets.length) % sheets.length;
+    sheet.inert = i !== current;
+  });
+  position.textContent = (current + 1) + ' / ' + sheets.length;
+  previous.disabled = current === 0;
+  next.disabled = current === sheets.length - 1;
+}
+
+previous.addEventListener('click', () => showProject(current - 1));
+next.addEventListener('click', () => showProject(current + 1));
+frame.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  showProject(current + (event.key === 'ArrowRight' ? 1 : -1));
+});
+stage.addEventListener('wheel', (event) => {
+  if (frame.inert || event.ctrlKey) return;
+  event.preventDefault();
+  const now = performance.now();
+  const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+  if (now - lastWheel > 170 || Math.sign(wheelDistance) !== Math.sign(delta)) wheelDistance = 0;
+  lastWheel = now;
+  if (now - lastAdvance < 520) return;
+  wheelDistance += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+  if (Math.abs(wheelDistance) < 32) return;
+  showProject(current + Math.sign(wheelDistance));
+  wheelDistance = 0;
+  lastAdvance = now;
+}, { passive: false });
+showProject(0);

@@ -22,7 +22,6 @@
   transform-origin: 50% 67%;
   transition: opacity .42s ease, visibility .64s, transform .64s cubic-bezier(.22,.76,.24,1);
 }
-.project-frame > img { aspect-ratio: 736 / 460; }
 .frame-close {
   position: absolute;
   top: 8px;
@@ -47,4 +46,104 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-cover, .project-frame { transition: none; }
+}
+
+.project-frame {
+  aspect-ratio: 736 / 460;
+  background:
+    linear-gradient(0deg, #d1d4de, #edeef4 15%, #d2d5e0 16%, #c8cbd8 100%);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.scene-wire {
+  position: absolute;
+  top: 24%;
+  left: 67%;
+  display: grid;
+  grid-template-columns: repeat(2, 6cqw);
+  align-items: end;
+  transform: rotate(4deg);
+  opacity: .62;
+}
+.scene-wire i {
+  aspect-ratio: 1;
+  border: 1px solid #303644;
+  background:
+    linear-gradient(45deg, transparent 49%, #303644 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, #303644 50%, transparent 51%);
+}
+.scene-wire i:first-child { transform: translateY(100%); }
+.scene-wire i:last-child { grid-column: 2; transform: translateY(100%); }
+.project-stack { position: absolute; inset: 0; }
+.project-sheet {
+  --tint: #719bd5;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  inset: 0 auto 15% 19%;
+  width: 48%;
+  padding: 4.1cqw 2.5cqw 3cqw;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f2f3f7, #dce0e9);
+  box-shadow: 0 0 50px #33394d24;
+  transition: transform .62s cubic-bezier(.22,.76,.24,1), opacity .5s ease;
+}
+.project-sheet[data-depth="0"] { z-index: 4; }
+.project-sheet[data-depth="1"] { z-index: 3; transform: translate(-47%, 8%) scale(.86); opacity: .83; }
+.project-sheet[data-depth="2"] { z-index: 2; transform: translate(-74%, 15%) scale(.73); opacity: .62; }
+.project-sheet[data-depth="3"] { z-index: 1; transform: translate(-92%, 21%) scale(.63); opacity: .42; }
+.sheet-node { --tint: #476cce; }
+.sheet-bazan { --tint: #2e83dc; }
+.sheet-upstream { --tint: #58a592; }
+.sheet-infome { --tint: #cc81a0; }
+.sheet-tint {
+  position: absolute;
+  top: 12%;
+  right: 7%;
+  width: 40%;
+  height: 42%;
+  background: radial-gradient(ellipse at 66% 25%, var(--tint), transparent 59%), radial-gradient(ellipse at 34% 72%, var(--tint), transparent 64%);
+  filter: blur(1.2cqw);
+  transform: rotate(21deg);
+  opacity: .72;
+}
+.sheet-meta, .sheet-content { position: relative; }
+.sheet-meta { display: flex; justify-content: space-between; font-size: clamp(11px, 1.25cqw, 16px); font-weight: 600; }
+.sheet-content { width: 75%; }
+.sheet-content h2 { font-size: clamp(22px, 3.8cqw, 50px); line-height: .98; letter-spacing: -.055em; }
+.sheet-content dl { margin-block: 1.4cqw 1cqw; font-size: clamp(12px, 1.35cqw, 16px); line-height: 1.24; }
+.sheet-content dl div + div { margin-top: .6cqw; }
+.sheet-content dt { font-weight: 700; }
+.sheet-content dd { margin: 0; }
+.sheet-content a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: clamp(12px, 1.25cqw, 16px); font-weight: 600; }
+.project-frame > .glass-object {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(64% 42%, 66% 46%, 69% 48%, 72% 55%, 73% 76%, 72% 84%, 72% 86.5%, 54.8% 86.5%, 55.4% 81%, 56.7% 77%, 55.6% 72%, 56% 65%, 57.7% 59%, 57.3% 54%, 56% 47%, 59% 46%, 62% 46%);
+}
+.frame-close { z-index: 6; }
+.project-controls {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  right: 1.5cqw;
+  bottom: 1cqw;
+  font-size: 13px;
+}
+.project-controls button { width: 44px; height: 44px; border: 0; background: #ffffffb0; }
+.project-controls button:disabled { opacity: .38; cursor: default; }
+@media (max-width: 600px) {
+  .project-frame { min-height: min(580px, 88svh); }
+  .project-sheet { left: 13%; width: 74%; padding: 20px 14px 12px; }
+  .sheet-content { width: 100%; }
+  .sheet-content dl div + div { margin-top: 6px; }
+  .project-frame > .glass-object { top: auto; object-fit: contain; transform: translate(12%, 18%) scale(.76); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-sheet { transition: none; }
 }

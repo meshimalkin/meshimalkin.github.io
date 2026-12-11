@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="../../directions/directions.css">
   <link rel="stylesheet" href="../../home.css?v=wordmark">
-  <link rel="stylesheet" href="study.css">
-  <script src="study.js" defer></script>
+  <link rel="stylesheet" href="study.css?v=stack">
+  <script src="study.js?v=stack" defer></script>
 </head>
 <body class="homepage glass-study">
 <header class="site-header">
@@ -24,9 +24,69 @@
       </button>
       <p class="intro-caption">Product &amp; UX Designer</p>
     </div>
-    <section class="project-frame" id="project-frame" aria-label="Project frame reference" inert>
-      <img src="reference.png" alt="B-Design editorial composition with layered project sheets, fine wireframe geometry and an amorphous glass sculpture">
-      <button class="frame-close" type="button" aria-label="Close project frame">×</button>
+    <section class="project-frame" id="project-frame" aria-label="Selected projects" inert>
+      <div class="scene-wire" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="project-stack">
+        <article class="project-sheet sheet-node" data-depth="0" aria-label="Node Editor">
+          <div class="sheet-tint" aria-hidden="true"></div>
+          <div class="sheet-meta"><span>Creative tooling</span><span>01 / 04</span></div>
+          <div class="sheet-content">
+            <h2>Node Editor</h2>
+            <dl>
+              <div><dt>My role</dt><dd>Product owner, UX designer &amp; builder</dd></div>
+              <div><dt>What I built</dt><dd>A visual game-flow editor with generated Lua for developer review.</dd></div>
+              <div><dt>Outcome</dt><dd>Tested in-game on a live machine. Team pilot next.</dd></div>
+            </dl>
+            <a href="../../node-editor/index.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-sheet sheet-bazan" data-depth="1" aria-label="Bazan Operations Center" inert>
+          <div class="sheet-tint" aria-hidden="true"></div>
+          <div class="sheet-meta"><span>Operations UX</span><span>02 / 04</span></div>
+          <div class="sheet-content">
+            <h2>Bazan Operations Center</h2>
+            <dl>
+              <div><dt>My role</dt><dd>Product designer &amp; builder</dd></div>
+              <div><dt>What I built</dt><dd>A working v2 prototype with one refinery map for four roles.</dd></div>
+              <div><dt>Outcome</dt><dd>Live v1: 150+ active users, 87% of road works in the system.</dd></div>
+            </dl>
+            <a href="../../bazan/index.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-sheet sheet-upstream" data-depth="2" aria-label="Upstream" inert>
+          <div class="sheet-tint" aria-hidden="true"></div>
+          <div class="sheet-meta"><span>Pipeline tooling</span><span>03 / 04</span></div>
+          <div class="sheet-content">
+            <h2>Upstream</h2>
+            <dl>
+              <div><dt>My role</dt><dd>Product owner &amp; builder</dd></div>
+              <div><dt>What I built</dt><dd>A macOS menu-bar tool that flags pipeline breaks.</dd></div>
+              <div><dt>Outcome</dt><dd>6 daily users. 34 releases in 4 weeks.</dd></div>
+            </dl>
+            <a href="../../qa/index.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-sheet sheet-infome" data-depth="3" aria-label="infome" inert>
+          <div class="sheet-tint" aria-hidden="true"></div>
+          <div class="sheet-meta"><span>Hiring and onboarding</span><span>04 / 04</span></div>
+          <div class="sheet-content">
+            <h2>infome</h2>
+            <dl>
+              <div><dt>My role</dt><dd>Solo product designer &amp; builder</dd></div>
+              <div><dt>What I built</dt><dd>An AI-assisted workflow that turns hiring evidence into onboarding.</dd></div>
+              <div><dt>Outcome</dt><dd>Working prototype with 11 connected screens.</dd></div>
+            </dl>
+            <a href="../../infome/index.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <img class="glass-object" src="reference.png" alt="">
+      <button class="frame-close" type="button" aria-label="Close projects">×</button>
+      <div class="project-controls">
+        <button class="previous-project" type="button" aria-label="Previous project">←</button>
+        <span class="project-position" role="status" aria-atomic="true">1 / 4</span>
+        <button class="next-project" type="button" aria-label="Next project">→</button>
+      </div>
     </section>
   </section>
 
