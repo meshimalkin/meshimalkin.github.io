@@ -2,9 +2,9 @@ import * as THREE from './vendor/three.module.min.js';
 import { createNodeInterface } from './node-model.js';
 import { createBazanInterface, createUpstreamInterface, createInfomeInterface } from './project-models.js';
 
-const CARD_WIDTH = 3.05;
-const CARD_HEIGHT = 1.06;
-const CARD_DEPTH = .075;
+const CARD_WIDTH = 3.72;
+const CARD_HEIGHT = 1.43;
+const CARD_DEPTH = .058;
 const LOOK_HEIGHT = .09;
 const PROJECT_STEP = Math.PI / 2;
 const INTERFACE_MODELS = [createNodeInterface, createBazanInterface, createUpstreamInterface, createInfomeInterface];
@@ -12,7 +12,7 @@ const INTERFACE_MODELS = [createNodeInterface, createBazanInterface, createUpstr
 // The front of the ellipse is compressed for legibility. This monotonic mapping
 // gives every file and sleeve the same ordered path, even as the ring turns.
 function orbitAngle(phase) {
-  return phase - .55 * Math.sin(phase);
+  return phase - .73 * Math.sin(phase);
 }
 const BRIGHT_CARD = new THREE.Color(0x3f73ef);
 const SIDE_CARD = new THREE.Color(0x254cc7);
@@ -143,13 +143,13 @@ export function createGlassScene(frame, articles) {
     color: 0x78a9da, roughness: .2, metalness: .1, clearcoat: 1,
   });
   const orbit = new THREE.Group();
-  orbit.rotation.x = .18;
+  orbit.rotation.x = -.065;
   scene.add(orbit);
 
   const files = articles.map((article, index) => {
     const face = new THREE.MeshPhysicalMaterial({
       color: SIDE_CARD, roughness: .21, clearcoat: 1, clearcoatRoughness: .16,
-      transparent: true, opacity: .93,
+      transparent: true, opacity: .87,
     });
     const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT), CARD_DEPTH, face, paleEdge);
     const print = new THREE.Mesh(
@@ -161,7 +161,7 @@ export function createGlassScene(frame, articles) {
     orbit.add(panel);
 
     const screen = INTERFACE_MODELS[index]({ acrylic, tabbedOutline, canvasTexture, edge: paleEdge });
-    screen.rotation.set(-.07, .26, -.148);
+    screen.rotation.set(-.035, .26, -.145);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen };
@@ -169,11 +169,11 @@ export function createGlassScene(frame, articles) {
 
   // Empty sleeves make the rear arc visible without adding project entries.
   const sleeveMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x315dc6, roughness: .27, clearcoat: .86, metalness: .1,
-    transparent: true, opacity: .72,
+    color: 0x315dc6, roughness: .20, clearcoat: 1, metalness: .16,
+    transparent: true, opacity: .77,
   });
   const sleeves = files.map(() => {
-    const panel = acrylic(tabbedOutline(1.43, .97), .073, sleeveMaterial, paleEdge);
+    const panel = acrylic(tabbedOutline(2.08, 1.24), .073, sleeveMaterial, paleEdge);
     orbit.add(panel);
     return panel;
   });
@@ -235,7 +235,7 @@ export function createGlassScene(frame, articles) {
     if (!width || !height) return;
     camera.aspect = width / height;
     narrow = camera.aspect < .96;
-    const widthForRing = narrow ? 15.4 : 17.2;
+    const widthForRing = narrow ? 15.8 : 22.5;
     distance = Math.max(13.3, widthForRing / camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -278,23 +278,24 @@ export function createGlassScene(frame, articles) {
     const activeScreen = files[active].screen;
     activeScreen.position.set(
       -.04,
-      THREE.MathUtils.lerp(-1.25, narrow ? .30 : .46, opening) - (1 - screenReveal) * .19,
+      THREE.MathUtils.lerp(-1.25, narrow ? .30 : .36, opening) - (1 - screenReveal) * .19,
       -1.95,
     );
     const screenScale = narrow ? 1.15 : 1.24;
-    activeScreen.scale.setScalar(screenScale * opening * (.96 + .04 * screenReveal));
+    const screenSize = screenScale * opening * (.96 + .04 * screenReveal);
+    activeScreen.scale.set(screenSize * (narrow ? 1 : 1.07), screenSize * (narrow ? 1 : 1.06), screenSize);
 
-    const radiusX = narrow ? 2.92 : 3.77;
-    const radiusZ = narrow ? 2.36 : 3.03;
-    orbit.position.set(0, .27, (narrow ? 1.71 : 2.07) - radiusZ);
+    const radiusX = narrow ? 3.02 : 5.11;
+    const radiusZ = narrow ? 2.36 : 3.48;
+    orbit.position.set(0, narrow ? .18 : -.38, (narrow ? 1.71 : 2.07) - radiusZ);
     ringPhase = THREE.MathUtils.lerp(ringPhase, targetPhase, follow);
     for (const [index, panel] of sleeves.entries()) {
       const azimuth = orbitAngle(ringPhase + (index + .5) * PROJECT_STEP);
       const sin = Math.sin(azimuth);
       const cos = Math.cos(azimuth);
-      const reveal = THREE.MathUtils.smoothstep(-cos, .05, .50);
+      const reveal = THREE.MathUtils.smoothstep(-cos, -.15, .50);
       panel.visible = reveal > .01;
-      panel.position.set(radiusX * .97 * sin * opening, -1.35 * (1 - opening), (radiusZ * .97 * cos - .95 * reveal) * opening);
+      panel.position.set((radiusX + (narrow ? .16 : 1.05) * reveal) * sin * opening, -.39 * reveal - 1.35 * (1 - opening), (radiusZ * .97 * cos - .95 * reveal) * opening);
       panel.rotation.y = Math.atan2(radiusZ * sin, radiusX * cos);
       panel.scale.set(reveal * opening, opening, opening);
     }
@@ -305,15 +306,16 @@ export function createGlassScene(frame, articles) {
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
         radiusX * sin,
-        0,
+        -.13 * (1 - cos),
         radiusZ * cos + .65 * Math.abs(sin) * THREE.MathUtils.smoothstep(cos, .12, .55),
       );
       panel.position.copy(startPosition.lerp(destination, opening));
       // Follow the ellipse normal so the cards turn edge-on at its sides.
       const outward = Math.atan2(radiusZ * sin, radiusX * cos);
-      panel.rotation.set(0, outward * opening, 0);
+      panel.rotation.set(0, outward * opening * (cos > 0 ? .72 : 1), -.175 * sin * opening);
       const scale = .91 + .09 * Math.max(0, cos);
-      panel.scale.set(scale * (narrow ? .81 : 1), scale, scale);
+      const turnFit = 1 - .18 * Math.sin(2 * ringPhase) ** 2;
+      panel.scale.set(scale * turnFit * (narrow ? .67 : 1), scale * (narrow ? .76 : 1), scale);
       face.color.lerp(index === active ? BRIGHT_CARD : SIDE_CARD, follow);
     }
     renderer.render(scene, camera);

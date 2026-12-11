@@ -52,9 +52,9 @@
   overflow: hidden;
   perspective: 1500px;
   background:
-    radial-gradient(ellipse at 15% 110%, #234bc2 0%, transparent 58%),
-    radial-gradient(ellipse at 91% 104%, #4d24b3 0%, transparent 47%),
-    linear-gradient(115deg, #071836, #161440 67%, #1b1759);
+    radial-gradient(ellipse at 15% 110%, #234fdd 0%, transparent 58%),
+    radial-gradient(ellipse at 91% 104%, #5124c4 0%, transparent 47%),
+    linear-gradient(115deg, #071b46, #161447 67%, #1b1761);
 }
 .project-world {
   position: relative;
