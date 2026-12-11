@@ -89,8 +89,10 @@ function makeScene() {
   scene.add(screen);
   screen.position.set(-.12, -.68, -1.02);
   screen.scale.set(1.25, 1.13, 1);
-  screen.rotation.set(-.045, .23, -.137);
-  screen.add(plate(6.44, 6.0, .12, white, edge));
+  screen.rotation.set(.085, .23, -.137);
+  const backing = plate(6.44, 7.2, .12, white, edge);
+  backing.position.y = -.60;
+  screen.add(backing);
 
   function block(x, y, w, h, depth, draw, material = pale) {
     const panel = plate(w, h, .10, material, edge, .09);
@@ -111,35 +113,79 @@ function makeScene() {
   title.position.set(0, 2.52, .17);
   screen.add(title);
 
-  const metrics = [['Total Sessions', '2,037', 0xf5f8ff], ['Total Users', '1,810', 0xf0edff], ['Interactions per Session', '2.68', 0xedf8f6]];
+  const metrics = [
+    ['Total Sessions', '2,037', 0xf5f8ff],
+    ['Total Users', '1,810', 0xf0edff],
+    ['Interactions per Session', '2.68', 0xedf8f6],
+    ['Average Scoring Quality', 'High', 0xe2f5f0],
+  ];
   metrics.forEach(([label, value, tint], index) => {
-    block(-2.0 + index * 2, 1.72, 1.79, .95, .21, (ctx, w, h) => {
-      ctx.fillStyle = '#405b8f'; ctx.font = '500 56px Arial'; ctx.fillText(label, 46, 113, w - 85);
-      ctx.fillStyle = '#152958'; ctx.font = '700 165px Arial'; ctx.fillText(value, 45, h - 81);
+    block(-2.22 + index * 1.48, 1.82, 1.34, .86, .21, (ctx, w, h) => {
+      ctx.fillStyle = '#405b8f'; ctx.font = '500 55px Arial'; ctx.fillText(label, 44, 118, w - 88);
+      ctx.fillStyle = value === 'High' ? '#13665d' : '#152958';
+      ctx.font = '700 173px Arial'; ctx.fillText(value, 44, h - 100, w - 88);
     }, new THREE.MeshBasicMaterial({ color: tint }));
   });
 
-  block(0, .32, 5.80, 1.65, .19, (ctx, w, h) => {
-    ctx.fillStyle = '#233c73'; ctx.font = '700 30px Arial'; ctx.fillText('Average Topic Score', 31, 53);
-    const points = [[30, 171], [146, 137], [266, 156], [388, 82], [508, 111], [622, 67], [742, 90]];
+  block(0, .29, 5.82, 1.36, .18, (ctx) => {
+    ctx.fillStyle = '#233c73'; ctx.font = '700 31px Arial'; ctx.fillText('Average Topic Score', 31, 49);
+    const points = [[30, 147], [146, 120], [266, 137], [388, 79], [508, 101], [622, 62], [742, 76]];
     ctx.beginPath();
     for (const [index, [x, y]] of points.entries()) index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    ctx.strokeStyle = '#597cf6'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = '#7899f9'; ctx.lineWidth = 6; ctx.stroke();
   });
 
-  block(0, -1.48, 5.80, 1.68, .19, (ctx, w) => {
-    ctx.fillStyle = '#223b76'; ctx.font = '700 32px Arial'; ctx.fillText('Top Ranking Topics', 31, 52);
-    const rows = ['Operations', 'Automotive', 'MCP Servers'];
-    rows.forEach((name, index) => {
-      const y = 102 + 39 * index;
-      ctx.fillStyle = '#c4d9ff'; ctx.fillRect(30, y - 21, w - 60, 30);
-      ctx.fillStyle = '#213b71'; ctx.font = '600 23px Arial'; ctx.fillText(name, 54, y);
+  block(-1.94, -1.81, 1.86, 2.63, .22, (ctx) => {
+    ctx.fillStyle = '#253f78'; ctx.font = '700 54px Arial'; ctx.fillText('Average Topic Score', 45, 115, 688);
+    ctx.fillStyle = '#52719a'; ctx.font = '500 39px Arial'; ctx.fillText('Topic quality', 45, 925, 685);
+  }, white);
+
+  // Extruded sectors leave a true opening through the chart.
+  const donut = new THREE.Group();
+  donut.position.set(-1.94, -1.84, .40);
+  let start = Math.PI / 2;
+  for (const [portion, color] of [[.36, 0x71d2d0], [.27, 0xa8a3ff], [.21, 0xffce9c], [.16, 0xe3ebfa]]) {
+    const end = start + portion * Math.PI * 2;
+    const arc = new THREE.Shape();
+    arc.absarc(0, 0, .64, start + .025, end - .025, false);
+    arc.absarc(0, 0, .42, end - .025, start + .025, true);
+    arc.closePath();
+    const geometry = new THREE.ExtrudeGeometry(arc, {
+      depth: .075, bevelSize: .012, bevelThickness: .012, bevelSegments: 2, curveSegments: 18,
     });
+    donut.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color })));
+    start = end;
+  }
+  const donutNumber = print(.62, .31, (ctx, w, h) => {
+    ctx.fillStyle = '#1e3874'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 300px Arial'; ctx.fillText('3.2', w / 2, h / 2, w - 18);
   });
+  donutNumber.position.z = .035;
+  donut.add(donutNumber);
+  screen.add(donut);
+
+  function topicTable(x, heading, rows, accent) {
+    block(x, -1.81, 1.86, 2.63, .20, (ctx, w) => {
+      ctx.fillStyle = '#223b76'; ctx.font = '700 54px Arial'; ctx.fillText(heading, 45, 115, w - 90);
+      ctx.fillStyle = '#6880a2'; ctx.font = '500 37px Arial'; ctx.fillText('Topic', 56, 213);
+      ctx.textAlign = 'right'; ctx.fillText('Score', w - 56, 213); ctx.textAlign = 'left';
+      rows.forEach(([name, score], index) => {
+        const y = 283 + index * 143;
+        ctx.fillStyle = index % 2 ? '#f4f7fe' : '#eaf0fb';
+        ctx.fillRect(43, y - 36, w - 86, 108);
+        ctx.fillStyle = accent;
+        ctx.beginPath(); ctx.arc(78, y + 15, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#273e70'; ctx.font = '600 41px Arial'; ctx.fillText(name, 111, y + 29, 410);
+        ctx.fillStyle = accent; ctx.textAlign = 'right'; ctx.fillText(score, w - 62, y + 29, 175); ctx.textAlign = 'left';
+      });
+    }, white);
+  }
+  topicTable(0, 'Top Ranking Topics', [['Operations', 'High'], ['Automotive', 'High'], ['MCP Servers', 'High']], '#17876d');
+  topicTable(1.94, 'Bottom Ranking Topics', [['Operations', 'Low'], ['Automotive', 'Low'], ['MCP Servers', 'Low']], '#a94661');
 
   const ring = new THREE.Group();
-  ring.position.set(0, -.53, .14);
-  ring.rotation.x = -.105;
+  ring.position.set(0, -.72, -.36);
+  ring.rotation.x = -.13;
   scene.add(ring);
   const names = [['Automotive', 'Agent'], ['MCP', 'Servers'], [], [], [], [], [], ['Operations', 'Agent']];
   const face = new THREE.MeshPhysicalMaterial({
@@ -153,7 +199,7 @@ function makeScene() {
   const rims = new THREE.MeshPhysicalMaterial({ color: 0x76b8ff, metalness: .12, roughness: .21, clearcoat: 1 });
   const cards = names.map((name, index) => {
     const curvature = .072;
-    const card = plate(name.length ? 2.67 : 2.22, 1.12, .09, name.length ? face : glass, rims, .15, curvature);
+    const card = plate(name.length ? 2.67 : 2.38, 1.12, .09, name.length ? face : glass, rims, .15, curvature);
     if (name.length) {
       const ink = print(2.60, 1.07, (ctx) => {
         const badgeColors = { 0: '#ffab85', 1: '#172649', 7: '#8edeea' };
@@ -243,7 +289,7 @@ function makeScene() {
     phase = THREE.MathUtils.lerp(phase, -direction * Math.PI / 4, amount);
     if (reduced.matches) view.set(0, 0);
     else view.lerp(pointer, amount);
-    camera.position.set(view.x * 4.4, .42 - view.y * 4.9, 11.45);
+    camera.position.set(view.x * 4.4, -.45 - view.y * 4.9, 11.45);
     camera.lookAt(0, 0, 0);
     for (const [index, card] of cards.entries()) {
       const nominal = index * Math.PI / 4 + phase;
@@ -251,8 +297,8 @@ function makeScene() {
       const sin = Math.sin(angle);
       const cos = Math.cos(angle);
       const radius = names[index].length ? 4.73 : 5.13;
-      card.position.set(radius * sin, -.19 * (1 - cos), 2.52 * cos);
-      card.rotation.set(0, Math.atan2(2.52 * sin, radius * cos), -.10 * sin);
+      card.position.set(radius * sin, -.19 * (1 - cos), 3.02 * cos);
+      card.rotation.set(0, Math.atan2(3.02 * sin, radius * cos), -.10 * sin);
     }
     renderer.render(scene, camera);
   }
