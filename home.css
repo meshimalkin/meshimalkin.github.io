@@ -22,36 +22,56 @@
   min-height: calc(100svh - 68px);
   display: grid;
   align-content: center;
-  padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(34px, 5vw, 72px);
+  padding: clamp(28px, 3.5vw, 53px) var(--gutter) clamp(34px, 4vw, 60px);
 }
 .intro-cover {
-  width: min(100%, 940px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  width: min(100%, 850px);
   margin-inline: auto;
   isolation: isolate;
 }
 .home-intro h1 {
-  position: relative;
+  grid-column: 2 / -2;
+  grid-row: 1;
   z-index: 1;
-  font: 700 clamp(44px, 11.7vw, 160px)/.95 var(--display);
-  letter-spacing: -.072em;
-  text-align: center;
+  font: 700 clamp(61px, 12.6vw, 157px)/.83 var(--display);
+  letter-spacing: -.08em;
+}
+.home-intro h1 span { display: block; }
+.home-intro h1 span:last-child {
+  margin-top: .055em;
+  text-align: right;
 }
 .intro-folio {
   position: relative;
   z-index: 2;
-  width: min(72%, clamp(280px, 37vw, 475px));
-  margin: clamp(-38px, -3vw, -10px) auto 0;
-  transform: translateX(7%);
+  grid-column: 2 / 8;
+  grid-row: 2;
+  width: 94%;
+  margin-top: clamp(-100px, -7.6vw, -40px);
+  margin-left: -3%;
+  perspective: 850px;
 }
 .intro-folio::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: auto 13% 0;
+  inset: auto 13% 1%;
   height: 8%;
-  background: radial-gradient(ellipse, #254e8125, transparent 70%);
+  background: radial-gradient(ellipse, #254e812b, transparent 70%);
 }
-.intro-folio img { aspect-ratio: 1.34; object-fit: contain; }
+.intro-folio img {
+  aspect-ratio: 1.15;
+  object-fit: contain;
+  transform-origin: 68% 87%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .intro-folio img { transition: transform .72s cubic-bezier(.18,.75,.25,1); }
+  .intro-folio:hover img { transform: translateY(-12px) rotateX(9deg) rotateY(-15deg) rotateZ(-4deg) scale(1.045); }
+  .intro-folio::after { transition: transform .72s ease, opacity .72s ease; }
+  .intro-folio:hover::after { transform: scale(.85); opacity: .65; }
+}
 .intro-caption {
   display: flex;
   justify-content: space-between;
@@ -74,7 +94,12 @@
 
 @media (max-width: 540px) {
   .home-intro { min-height: calc(100svh - 54px); padding-top: 34px; }
-  .intro-folio { width: min(89%, 345px); transform: translateX(4%); }
+  .home-intro h1 { grid-column: 1 / -1; }
+  .intro-folio {
+    grid-column: 1 / 9;
+    margin-top: -30px;
+    margin-left: 0;
+  }
 }
 
 .project-menu {
