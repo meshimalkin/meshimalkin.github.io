@@ -1,12 +1,15 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const CARD_WIDTH = 4.65;
-const CARD_HEIGHT = 2.94;
+const CARD_WIDTH = 2.28;
+const CARD_HEIGHT = .88;
 const CARD_DEPTH = .075;
 const FOLDER_WIDTH = 5.12;
 const FOLDER_HINGE = -2.16;
 const LOOK_HEIGHT = -.16;
-const ACCENTS = ['#375dc1', '#237eb8', '#23856e', '#ab608b'];
+// Angles follow the visible arc from the selected file towards the next files.
+const RING_SLOTS = [0, .96, 2.27, -.96];
+const BRIGHT_CARD = new THREE.Color(0x254ec9);
+const SIDE_CARD = new THREE.Color(0x3959a2);
 
 function tabbedOutline(width, height, tab = 0, tabLeft = .08) {
   const left = -width / 2;
@@ -60,23 +63,25 @@ function canvasTexture(width, height, draw) {
 }
 
 const INTERFACE_VIEWS = [
-  { screen: '../../node-editor/assets/animator-screen.jpg', detail: '../../node-editor/assets/your-changes.png', ratio: 16 / 9, detailRatio: 1.72 },
-  { screen: '../../bazan/assets/screens/map-owner.jpg', detail: '../../bazan/assets/screens/request-check.jpg', ratio: 1.6, detailRatio: 1.6 },
-  { screen: './upstream-report.jpg', detail: './upstream-menu.jpg', ratio: 549 / 497, detailRatio: 226 / 322 },
-  { screen: '../../infome/img/k-hire.jpg', detail: '../../infome/img/k-welc.jpg', ratio: 1400 / 913, detailRatio: 1400 / 580 },
+  { screen: '../../node-editor/assets/animator-screen.jpg', ratio: 16 / 9, caption: 'Visual game-flow editor' },
+  { screen: '../../bazan/assets/screens/map-owner.jpg', ratio: 1.6, caption: 'Refinery operations map' },
+  { screen: './upstream-report.jpg', ratio: 549 / 497, caption: 'Pipeline health for artists' },
+  { screen: '../../infome/img/k-hire.jpg', ratio: 1400 / 913, caption: 'Hiring and onboarding' },
 ];
 
 function cardPrint(article, index) {
-  return canvasTexture(1280, 804, (ctx, width) => {
-    const x = 74;
+  return canvasTexture(850, 350, (ctx, width) => {
+    const x = 56;
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#132442';
-    ctx.font = '700 66px Georgia';
-    ctx.fillText(article.querySelector('h2').textContent, x, 53, width - 286);
-    ctx.fillStyle = ACCENTS[index];
-    ctx.font = '600 28px Arial';
-    ctx.textAlign = 'right';
-    ctx.fillText('0' + (index + 1) + ' / 04', width - x, 70);
+    ctx.fillStyle = '#e2ecff';
+    ctx.font = '600 34px Arial';
+    ctx.fillText('0' + (index + 1), x, 40);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 69px Arial';
+    ctx.fillText(article.querySelector('h2').textContent, x, 115, width - 2 * x);
+    ctx.fillStyle = '#e2ecff';
+    ctx.font = '400 43px Arial';
+    ctx.fillText(INTERFACE_VIEWS[index].caption, x, 207, width - 2 * x);
   });
 }
 
@@ -189,54 +194,57 @@ export function createGlassScene(frame, articles) {
   const interfaceRim = new THREE.MeshPhysicalMaterial({
     color: 0xdcecff, roughness: .22, clearcoat: .85,
   });
-  const faces = articles.map((article, index) => {
-    const material = new THREE.MeshPhysicalMaterial({
-      color: index === 0 ? 0xe4f0ff : 0xd5e8fc,
-      roughness: .35, clearcoat: .58, clearcoatRoughness: .24,
+  const files = articles.map((article, index) => {
+    const face = new THREE.MeshPhysicalMaterial({
+      color: SIDE_CARD, roughness: .29, clearcoat: .82, clearcoatRoughness: .2,
     });
-    const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT, .23, .08 + index * .15), CARD_DEPTH, material, paleEdge);
-    const label = new THREE.Mesh(
-      new THREE.PlaneGeometry(CARD_WIDTH - .14, CARD_HEIGHT - .12),
+    const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT, .12, .10), CARD_DEPTH, face, paleEdge);
+    const print = new THREE.Mesh(
+      new THREE.PlaneGeometry(CARD_WIDTH - .08, CARD_HEIGHT - .04),
       new THREE.MeshBasicMaterial({ map: cardPrint(article, index), transparent: true, toneMapped: false, depthWrite: false }),
     );
-    label.position.z = CARD_DEPTH + .034;
-    panel.add(label);
-    const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view.screen, view.ratio, 3.85, 1.82, interfaceRim, paleEdge);
-    screen.position.set(view.ratio < 1.2 ? -.53 : -.25, -.19, .13);
-    panel.add(screen);
-
-    const detail = interfacePanel(loader, view.detail, view.detailRatio, 1.63, 1.06, interfaceRim, blueEdge);
-    detail.position.set(1.23, -.57, .44);
-    detail.rotation.set(-.065, -.19, .026);
-    panel.add(detail);
-
+    print.position.z = CARD_DEPTH + .034;
+    panel.add(print);
     scene.add(panel);
-    return { panel, detail };
+
+    const view = INTERFACE_VIEWS[index];
+    const screen = interfacePanel(loader, view.screen, view.ratio, 5.12, 2.93, interfaceRim, paleEdge);
+    screen.rotation.set(-.035, -.16, .025);
+    screen.visible = false;
+    scene.add(screen);
+    return { panel, face, screen, azimuth: RING_SLOTS[index] };
   });
+
+  const carouselRim = new THREE.Mesh(
+    new THREE.TorusGeometry(1, .012, 8, 96),
+    new THREE.MeshPhysicalMaterial({ color: 0x5e8fe0, metalness: .16, roughness: .28, clearcoat: .9 }),
+  );
+  carouselRim.rotation.x = Math.PI / 2;
+  carouselRim.position.set(0, -.36, .29);
+  scene.add(carouselRim);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouseLook = matchMedia('(hover: hover) and (pointer: fine)');
   const target = new THREE.Vector3(0, LOOK_HEIGHT, 0);
   const pointer = new THREE.Vector2();
   const angle = new THREE.Vector2();
-  const positions = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   const startPosition = new THREE.Vector3();
   const destination = new THREE.Vector3();
   let active = 0;
+  let screenReveal = 0;
   let opening = 0;
   let running = false;
   let animation;
   let lastTime;
   let narrow = false;
-  let distance = 10.6;
+  let distance = 11.5;
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = frame;
     if (!width || !height) return;
     camera.aspect = width / height;
     narrow = camera.aspect < .96;
-    distance = narrow ? Math.max(10.6, 8.4 / camera.aspect) : 10.6;
+    distance = narrow ? Math.max(11.5, 8.8 / camera.aspect) : 11.5;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
@@ -265,8 +273,8 @@ export function createGlassScene(frame, articles) {
     opening = THREE.MathUtils.lerp(opening, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 4.5));
     angle.lerp(pointer, follow);
 
-    const yaw = .12 + angle.x * .48;
-    const pitch = .13 - angle.y * .38;
+    const yaw = .04 + angle.x * .34;
+    const pitch = .12 - angle.y * .29;
     camera.position.set(
       distance * Math.cos(pitch) * Math.sin(yaw),
       LOOK_HEIGHT + distance * Math.sin(pitch),
@@ -275,34 +283,54 @@ export function createGlassScene(frame, articles) {
     camera.lookAt(target);
     frontPivot.rotation.x = THREE.MathUtils.lerp(.16, .92, opening);
 
-    positions[0].set(narrow ? .23 : .7, .55, .79);
-    positions[1].set(narrow ? -.65 : -1.05, .30, -.22);
-    positions[2].set(narrow ? -1.02 : -1.92, .08, -.85);
-    positions[3].set(narrow ? -1.34 : -2.55, -.12, -1.36);
-    for (const [index, { panel: face, detail }] of faces.entries()) {
-      const depth = (index - active + faces.length) % faces.length;
-      detail.scale.setScalar(THREE.MathUtils.lerp(detail.scale.x, depth === 0 ? opening : .001, follow));
-      startPosition.set(.30, -.74 - index * .026, -.42 + index * .27);
-      destination.copy(startPosition).lerp(positions[depth], opening);
-      face.position.lerp(destination, follow);
-      face.rotation.x = THREE.MathUtils.lerp(face.rotation.x, depth === 0 ? .04 : -.14 - depth * .02, follow);
-      face.rotation.y = THREE.MathUtils.lerp(face.rotation.y, depth === 0 ? .06 : -.12 - depth * .058, follow);
-      face.rotation.z = THREE.MathUtils.lerp(face.rotation.z, depth === 0 ? .012 : .045 * depth, follow);
+    screenReveal = THREE.MathUtils.lerp(screenReveal, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 7));
+    const activeScreen = files[active].screen;
+    activeScreen.position.set(
+      .06,
+      THREE.MathUtils.lerp(-1.25, .91, opening) - (1 - screenReveal) * .19,
+      -.44,
+    );
+    activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
+
+    const radiusX = narrow ? 2.55 : 3.23;
+    carouselRim.scale.set(radiusX * opening, 1.53 * opening, .72);
+    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, -.36, opening);
+    for (const [index, file] of files.entries()) {
+      const slot = (index - active + files.length) % files.length;
+      const targetAngle = RING_SLOTS[slot];
+      const turn = Math.atan2(Math.sin(targetAngle - file.azimuth), Math.cos(targetAngle - file.azimuth));
+      file.azimuth += turn * follow;
+      const { panel, face } = file;
+      const cos = Math.cos(file.azimuth);
+      startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
+      destination.set(
+        radiusX * Math.sin(file.azimuth),
+        -.38 + (1 - cos) * .15,
+        1.53 * cos + .29,
+      );
+      panel.position.copy(startPosition.lerp(destination, opening));
+      panel.rotation.set(.02, Math.sin(file.azimuth) * .66 * opening, 0);
+      panel.scale.setScalar(.82 + .18 * Math.max(0, cos));
+      face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
     }
     renderer.render(scene, camera);
     if (running) animation = requestAnimationFrame(draw);
   }
 
   return {
-    select(index) { active = index; },
+    select(index) {
+      files[active].screen.visible = false;
+      active = index;
+      screenReveal = 0;
+      files[active].screen.visible = true;
+    },
     open() {
       if (running) return;
       opening = 0;
+      screenReveal = 0;
       lastTime = undefined;
-      faces.forEach(({ panel: face, detail }, index) => {
-        detail.scale.setScalar(.001);
-        face.position.set(.30, -.74 - index * .026, -.42 + index * .27);
-        face.rotation.set(-.18, 0, 0);
+      files.forEach((file, index) => {
+        file.azimuth = RING_SLOTS[(index - active + files.length) % files.length];
       });
       running = true;
       resize();

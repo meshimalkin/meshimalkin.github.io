@@ -45,7 +45,7 @@ let lastWheel = -Infinity;
 let lastAdvance = -Infinity;
 
 function showProject(index) {
-  current = Math.min(sheets.length - 1, Math.max(0, index));
+  current = (index + sheets.length) % sheets.length;
   sheets.forEach((sheet, i) => {
     sheet.dataset.depth = (i - current + sheets.length) % sheets.length;
     sheet.inert = i !== current;
@@ -55,8 +55,6 @@ function showProject(index) {
   caseLink.setAttribute('aria-label', 'Read case study: ' + sheets[current].getAttribute('aria-label'));
   scene?.select(current);
   position.textContent = (current + 1) + ' / ' + sheets.length;
-  previous.disabled = current === 0;
-  next.disabled = current === sheets.length - 1;
 }
 
 previous.addEventListener('click', () => showProject(current - 1));
@@ -82,7 +80,7 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-import('./glass-scene.js?v=interface').then(({ createGlassScene }) => {
+import('./glass-scene.js?v=curve').then(({ createGlassScene }) => {
   scene = createGlassScene(frame, sheets);
   scene.select(current);
   if (!frame.inert) scene.open();

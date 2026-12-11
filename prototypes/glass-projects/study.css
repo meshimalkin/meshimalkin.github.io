@@ -172,3 +172,11 @@
 .scene-project-info dl { margin: 0; padding: 0 14px 14px; }
 .scene-project-info dt { font-weight: 700; }
 .scene-project-info dd { margin: 0 0 6px; }
+
+.scroll-cue {
+  padding-right: 5px;
+  color: #273857;
+}
+@media (hover: none), (max-width: 540px) {
+  .scroll-cue { display: none; }
+}
