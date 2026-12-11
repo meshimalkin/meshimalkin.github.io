@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css?v=wordmark">
-  <link rel="stylesheet" href="scroll-home.css?v=editorial-grid">
+  <link rel="stylesheet" href="scroll-home.css?v=capabilities">
+  <script src="approach-preview.js" type="module"></script>
 </head>
 <body class="homepage homepage-scroll">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +29,7 @@
 
 <main id="main" tabindex="-1">
   <section class="home-intro" aria-labelledby="intro-title">
-    <h1 id="intro-title">I design the workflow<br class="intro-break"> and build the software.</h1>
+    <h1 id="intro-title">Product design, from complex workflows<br class="intro-break"> to working software.</h1>
     <p class="intro-caption">Product Builder</p>
   </section>
 
@@ -76,15 +77,20 @@
   </div>
 
   <section class="editorial-closing" id="approach" aria-labelledby="closing-title">
-    <div class="editorial-closing-copy">
-      <h2 id="closing-title">What I bring</h2>
+    <h2 id="closing-title">How I can help</h2>
+    <div class="approach-grid">
       <ul class="closing-skills">
-        <li><strong>Product &amp; UX</strong><span>Research, workflow mapping and interaction design</span></li>
-        <li><strong>Art direction</strong><span>Visual systems, typography and motion</span></li>
-        <li><strong>Creative development</strong><span>I take products from discovery and design through implementation, using AI as part of how I build.</span></li>
+        <li><button type="button" aria-pressed="true" data-preview="0"><span class="skill-number" aria-hidden="true">01</span><span><strong>Product &amp; UX</strong><small>Research, workflow mapping and interaction design</small></span></button></li>
+        <li><button type="button" aria-pressed="false" data-preview="1"><span class="skill-number" aria-hidden="true">02</span><span><strong>Art direction</strong><small>Visual systems, typography and motion</small></span></button></li>
+        <li><button type="button" aria-pressed="false" data-preview="2"><span class="skill-number" aria-hidden="true">03</span><span><strong>Creative development</strong><small>Working software and AI-assisted prototyping</small></span></button></li>
       </ul>
-      <a href="mailto:silkmbi@gmail.com" class="editorial-contact" id="contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <div class="approach-visual" aria-hidden="true">
+        <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
+        <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy" hidden>
+        <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy" hidden>
+      </div>
     </div>
+    <a href="mailto:silkmbi@gmail.com" class="editorial-contact" id="contact">Get in touch <span aria-hidden="true">↗</span></a>
   </section>
 </main>
 
