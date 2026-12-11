@@ -182,3 +182,10 @@
 @media (hover: none), (max-width: 540px) {
   .scroll-cue { display: none; }
 }
+
+.frame-close, .project-controls button, .scene-case-link, .scene-project-info {
+  border: 1px solid #9eafff51;
+  background: #17244de6;
+  color: #f1f5ff;
+}
+.project-frame :focus-visible { outline-color: #b5c9ff; }

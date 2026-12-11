@@ -80,7 +80,7 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-import('./glass-scene.js?v=blue-arc').then(({ createGlassScene }) => {
+import('./glass-scene.js?v=framing').then(({ createGlassScene }) => {
   scene = createGlassScene(frame, sheets);
   scene.select(current);
   if (!frame.inert) scene.open();

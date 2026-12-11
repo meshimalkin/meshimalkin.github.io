@@ -3,9 +3,9 @@ import * as THREE from './vendor/three.module.min.js';
 const CARD_WIDTH = 2.83;
 const CARD_HEIGHT = 1.06;
 const CARD_DEPTH = .075;
-const LOOK_HEIGHT = .15;
+const LOOK_HEIGHT = .09;
 // Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, .73, 2.38, -.73];
+const RING_SLOTS = [0, .80, Math.PI, -.80];
 const BRIGHT_CARD = new THREE.Color(0x3f73ef);
 const SIDE_CARD = new THREE.Color(0x254cc7);
 
@@ -179,8 +179,8 @@ export function createGlassScene(frame, articles) {
     scene.add(panel);
 
     const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view.screen, view.ratio, 8.55, 5.16, interfaceRim, paleEdge);
-    screen.rotation.set(-.09, .29, -.12);
+    const screen = interfacePanel(loader, view.screen, view.ratio, 7.32, 4.16, interfaceRim, paleEdge);
+    screen.rotation.set(-.07, .23, -.09);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen, azimuth: RING_SLOTS[index] };
@@ -219,14 +219,15 @@ export function createGlassScene(frame, articles) {
   let animation;
   let lastTime;
   let narrow = false;
-  let distance = 11.5;
+  let distance = 13.3;
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = frame;
     if (!width || !height) return;
     camera.aspect = width / height;
     narrow = camera.aspect < .96;
-    distance = narrow ? Math.max(11.5, 10.3 / camera.aspect) : 11.5;
+    const widthForRing = narrow ? 15.4 : 17.2;
+    distance = Math.max(13.3, widthForRing / camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
@@ -255,8 +256,8 @@ export function createGlassScene(frame, articles) {
     opening = THREE.MathUtils.lerp(opening, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 4.5));
     angle.lerp(pointer, follow);
 
-    const yaw = -.04 + angle.x * .25;
-    const pitch = .045 - angle.y * .25;
+    const yaw = -.025 + angle.x * .21;
+    const pitch = .05 - angle.y * .21;
     camera.position.set(
       distance * Math.cos(pitch) * Math.sin(yaw),
       LOOK_HEIGHT + distance * Math.sin(pitch),
@@ -268,16 +269,16 @@ export function createGlassScene(frame, articles) {
     const activeScreen = files[active].screen;
     activeScreen.position.set(
       -.04,
-      THREE.MathUtils.lerp(-1.25, -.15, opening) - (1 - screenReveal) * .19,
+      THREE.MathUtils.lerp(-1.25, -.06, opening) - (1 - screenReveal) * .19,
       -.44,
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
-    const radiusX = narrow ? 3.08 : 4.05;
-    const radiusZ = narrow ? 1.6 : 2.02;
+    const radiusX = narrow ? 3.03 : 3.72;
+    const radiusZ = narrow ? 1.42 : 1.78;
     sparkle.scale.setScalar(narrow ? 0 : .63 * opening);
     smallSparkle.scale.setScalar(narrow ? 0 : .34 * opening);
-    carouselRim.scale.set(radiusX * .985 * opening, 1, radiusZ * .985 * opening);
+    carouselRim.scale.set(radiusX * 1.13 * opening, 1, radiusZ * .985 * opening);
     carouselRim.position.y = THREE.MathUtils.lerp(-1.4, .1, opening);
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
@@ -289,11 +290,11 @@ export function createGlassScene(frame, articles) {
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
         radiusX * Math.sin(file.azimuth),
-        .17 - (1 - cos) * .59,
+        .10,
         radiusZ * cos + .29,
       );
       panel.position.copy(startPosition.lerp(destination, opening));
-      panel.rotation.set(.02, Math.sin(file.azimuth) * .83 * opening, -Math.sin(file.azimuth) * .13 * opening);
+      panel.rotation.set(.02, Math.sin(file.azimuth) * .8 * opening, -Math.sin(file.azimuth) * .075 * opening);
       panel.scale.setScalar(.91 + .09 * Math.max(0, cos));
       face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
     }
