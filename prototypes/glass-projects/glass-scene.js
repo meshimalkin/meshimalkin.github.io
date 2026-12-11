@@ -59,55 +59,41 @@ function canvasTexture(width, height, draw) {
   return texture;
 }
 
-function textLines(ctx, value, x, y, maxWidth, lineHeight) {
-  let line = '';
-  for (const word of value.split(' ')) {
-    const test = line ? line + ' ' + word : word;
-    if (line && ctx.measureText(test).width > maxWidth) {
-      ctx.fillText(line, x, y);
-      line = word;
-      y += lineHeight;
-    } else {
-      line = test;
-    }
-  }
-  ctx.fillText(line, x, y);
-  return y + lineHeight;
-}
+const INTERFACE_VIEWS = [
+  { screen: '../../node-editor/assets/animator-screen.jpg', detail: '../../node-editor/assets/your-changes.png', ratio: 16 / 9, detailRatio: 1.72 },
+  { screen: '../../bazan/assets/screens/map-owner.jpg', detail: '../../bazan/assets/screens/request-check.jpg', ratio: 1.6, detailRatio: 1.6 },
+  { screen: './upstream-report.jpg', detail: './upstream-menu.jpg', ratio: 549 / 497, detailRatio: 226 / 322 },
+  { screen: '../../infome/img/k-hire.jpg', detail: '../../infome/img/k-welc.jpg', ratio: 1400 / 913, detailRatio: 1400 / 580 },
+];
 
 function cardPrint(article, index) {
-  const title = article.querySelector('h2').textContent;
-  const category = article.querySelector('.sheet-meta span').textContent;
   return canvasTexture(1280, 804, (ctx, width) => {
-    const accent = ACCENTS[index];
-    const x = 88;
+    const x = 74;
     ctx.textBaseline = 'top';
-    ctx.fillStyle = accent;
-    ctx.font = '600 33px Arial';
-    ctx.fillText(category.toUpperCase(), x, 76);
-    ctx.textAlign = 'right';
-    ctx.fillText('0' + (index + 1) + ' / 04', width - x, 76);
-    ctx.textAlign = 'left';
-    ctx.strokeStyle = '#809fc480';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x, 139);
-    ctx.lineTo(width - x, 139);
-    ctx.stroke();
-
     ctx.fillStyle = '#132442';
-    ctx.font = '700 80px Georgia';
-    let y = textLines(ctx, title, x, 174, width - 2 * x, 86) + 31;
-    for (const field of article.querySelectorAll('dl div')) {
-      ctx.fillStyle = accent;
-      ctx.font = '700 29px Arial';
-      ctx.fillText(field.querySelector('dt').textContent.toUpperCase(), x, y);
-      y += 39;
-      ctx.font = '400 39px Arial';
-      ctx.fillStyle = '#132442';
-      y = textLines(ctx, field.querySelector('dd').textContent.trim(), x, y, width - 2 * x, 45) + 22;
-    }
+    ctx.font = '700 66px Georgia';
+    ctx.fillText(article.querySelector('h2').textContent, x, 53, width - 286);
+    ctx.fillStyle = ACCENTS[index];
+    ctx.font = '600 28px Arial';
+    ctx.textAlign = 'right';
+    ctx.fillText('0' + (index + 1) + ' / 04', width - x, 70);
   });
+}
+
+function interfacePanel(loader, path, ratio, maxWidth, maxHeight, rim, edge) {
+  const width = Math.min(maxWidth, maxHeight * ratio);
+  const height = width / ratio;
+  const panel = acrylic(tabbedOutline(width + .07, height + .07), .035, rim, edge);
+  const texture = loader.load(path);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, height),
+    new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
+  );
+  screen.position.z = .066;
+  panel.add(screen);
+  return panel;
 }
 
 export function createGlassScene(frame, articles) {
@@ -199,6 +185,10 @@ export function createGlassScene(frame, articles) {
   shadow.position.set(0, FOLDER_HINGE - .09, -.15);
   scene.add(shadow);
 
+  const loader = new THREE.TextureLoader();
+  const interfaceRim = new THREE.MeshPhysicalMaterial({
+    color: 0xdcecff, roughness: .22, clearcoat: .85,
+  });
   const faces = articles.map((article, index) => {
     const material = new THREE.MeshPhysicalMaterial({
       color: index === 0 ? 0xe4f0ff : 0xd5e8fc,
@@ -211,8 +201,18 @@ export function createGlassScene(frame, articles) {
     );
     label.position.z = CARD_DEPTH + .034;
     panel.add(label);
+    const view = INTERFACE_VIEWS[index];
+    const screen = interfacePanel(loader, view.screen, view.ratio, 3.85, 1.82, interfaceRim, paleEdge);
+    screen.position.set(view.ratio < 1.2 ? -.53 : -.25, -.19, .13);
+    panel.add(screen);
+
+    const detail = interfacePanel(loader, view.detail, view.detailRatio, 1.63, 1.06, interfaceRim, blueEdge);
+    detail.position.set(1.23, -.57, .44);
+    detail.rotation.set(-.065, -.19, .026);
+    panel.add(detail);
+
     scene.add(panel);
-    return panel;
+    return { panel, detail };
   });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -279,8 +279,9 @@ export function createGlassScene(frame, articles) {
     positions[1].set(narrow ? -.65 : -1.05, .30, -.22);
     positions[2].set(narrow ? -1.02 : -1.92, .08, -.85);
     positions[3].set(narrow ? -1.34 : -2.55, -.12, -1.36);
-    for (const [index, face] of faces.entries()) {
+    for (const [index, { panel: face, detail }] of faces.entries()) {
       const depth = (index - active + faces.length) % faces.length;
+      detail.scale.setScalar(THREE.MathUtils.lerp(detail.scale.x, depth === 0 ? opening : .001, follow));
       startPosition.set(.30, -.74 - index * .026, -.42 + index * .27);
       destination.copy(startPosition).lerp(positions[depth], opening);
       face.position.lerp(destination, follow);
@@ -298,7 +299,8 @@ export function createGlassScene(frame, articles) {
       if (running) return;
       opening = 0;
       lastTime = undefined;
-      faces.forEach((face, index) => {
+      faces.forEach(({ panel: face, detail }, index) => {
+        detail.scale.setScalar(.001);
         face.position.set(.30, -.74 - index * .026, -.42 + index * .27);
         face.rotation.set(-.18, 0, 0);
       });

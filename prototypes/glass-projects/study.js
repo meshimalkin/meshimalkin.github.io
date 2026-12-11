@@ -3,6 +3,7 @@ const cover = document.querySelector('.intro-cover');
 const folder = document.querySelector('.folder-trigger');
 const frame = document.querySelector('.project-frame');
 const close = document.querySelector('.frame-close');
+const info = frame.querySelector('.scene-project-info');
 const caseLink = frame.querySelector('.scene-case-link');
 let scene;
 
@@ -16,6 +17,7 @@ function openFrame(moveFocus) {
 }
 
 function closeFrame() {
+  info.open = false;
   cover.inert = false;
   stage.classList.remove('frame-open');
   folder.setAttribute('aria-expanded', 'false');
@@ -48,6 +50,7 @@ function showProject(index) {
     sheet.dataset.depth = (i - current + sheets.length) % sheets.length;
     sheet.inert = i !== current;
   });
+  info.querySelector('dl').replaceChildren(...sheets[current].querySelector('dl').cloneNode(true).children);
   caseLink.href = sheets[current].querySelector('a').href;
   caseLink.setAttribute('aria-label', 'Read case study: ' + sheets[current].getAttribute('aria-label'));
   scene?.select(current);
@@ -79,9 +82,10 @@ stage.addEventListener('wheel', (event) => {
 }, { passive: false });
 showProject(0);
 
-import('./glass-scene.js?v=folder').then(({ createGlassScene }) => {
+import('./glass-scene.js?v=interface').then(({ createGlassScene }) => {
   scene = createGlassScene(frame, sheets);
   scene.select(current);
   if (!frame.inert) scene.open();
+  frame.querySelector('.project-stack').setAttribute('aria-hidden', 'true');
   frame.classList.add('has-3d');
 }).catch((error) => console.warn('The project scene is using its HTML fallback.', error));
