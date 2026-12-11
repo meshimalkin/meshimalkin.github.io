@@ -1,16 +1,41 @@
-for (const button of document.querySelectorAll('.flip-portrait')) {
-  const front = button.querySelector('.portrait-front');
-  const back = button.querySelector('.portrait-back');
-  button.addEventListener('click', () => {
-    const flipped = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!flipped));
-    front.setAttribute('aria-hidden', String(!flipped));
-    back.setAttribute('aria-hidden', String(flipped));
-    if (flipped) {
-      button.removeAttribute('aria-describedby');
-    } else {
+for (const note of document.querySelectorAll('.project-pass')) {
+  const button = note.querySelector('.flip-portrait');
+  const front = note.querySelector('.portrait-front');
+  const back = note.querySelector('.portrait-back');
+  let hovering = false;
+  let pinned = false;
+
+  function updateDetails() {
+    const shown = hovering || pinned;
+    button.setAttribute('aria-pressed', String(shown));
+    front.setAttribute('aria-hidden', String(shown));
+    back.setAttribute('aria-hidden', String(!shown));
+    if (shown) {
       button.setAttribute('aria-describedby', back.id);
+    } else {
+      button.removeAttribute('aria-describedby');
     }
+  }
+
+  note.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = true;
+    updateDetails();
+  });
+  note.addEventListener('pointerleave', () => {
+    hovering = false;
+    updateDetails();
+  });
+  button.addEventListener('click', () => {
+    pinned = button.getAttribute('aria-pressed') !== 'true';
+    hovering = false;
+    updateDetails();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || (!hovering && !pinned)) return;
+    hovering = false;
+    pinned = false;
+    updateDetails();
   });
 }
 
