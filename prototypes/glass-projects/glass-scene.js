@@ -1,12 +1,19 @@
 import * as THREE from './vendor/three.module.min.js';
 import { createNodeInterface } from './node-model.js';
+import { createBazanInterface, createUpstreamInterface, createInfomeInterface } from './project-models.js';
 
-const CARD_WIDTH = 2.98;
+const CARD_WIDTH = 3.05;
 const CARD_HEIGHT = 1.06;
 const CARD_DEPTH = .075;
 const LOOK_HEIGHT = .09;
-// Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, .91, Math.PI, -.91];
+const PROJECT_STEP = Math.PI / 2;
+const INTERFACE_MODELS = [createNodeInterface, createBazanInterface, createUpstreamInterface, createInfomeInterface];
+
+// The front of the ellipse is compressed for legibility. This monotonic mapping
+// gives every file and sleeve the same ordered path, even as the ring turns.
+function orbitAngle(phase) {
+  return phase - .55 * Math.sin(phase);
+}
 const BRIGHT_CARD = new THREE.Color(0x3f73ef);
 const SIDE_CARD = new THREE.Color(0x254cc7);
 
@@ -62,10 +69,10 @@ function canvasTexture(width, height, draw) {
 }
 
 const INTERFACE_VIEWS = [
-  { screen: '../../node-editor/assets/animator-screen.jpg', ratio: 16 / 9, caption: 'Visual game-flow editor', layers: [[.831, .095, .164, .638, .21], [.27, .16, .31, .33, .12]] },
-  { screen: '../../bazan/assets/screens/map-owner.jpg', ratio: 1.6, caption: 'Refinery operations map', layers: [[.01, .153, .245, .414, .19], [.803, .614, .189, .292, .25]] },
-  { screen: './upstream-report.jpg', ratio: 549 / 497, caption: 'Pipeline health for artists', layers: [[.047, .093, .904, .265, .17], [.054, .453, .891, .235, .23]] },
-  { screen: '../../infome/img/k-hire.jpg', ratio: 1400 / 913, caption: 'Hiring and onboarding', layers: [[.222, .298, .767, .316, .21], [.222, .647, .753, .104, .25]] },
+  { screen: '../../node-editor/assets/animator-screen.jpg', caption: 'Visual game-flow editor' },
+  { screen: '../../bazan/assets/screens/map-owner.jpg', caption: 'Refinery operations map' },
+  { screen: './upstream-report.jpg', caption: 'Pipeline health for artists' },
+  { screen: '../../infome/img/k-hire.jpg', caption: 'Hiring and onboarding' },
 ];
 
 function cardPrint(article, index) {
@@ -105,38 +112,6 @@ function cardPrint(article, index) {
   return texture;
 }
 
-function interfacePanel(loader, view, maxWidth, maxHeight, rim, edge) {
-  const width = Math.min(maxWidth, maxHeight * view.ratio);
-  const height = width / view.ratio;
-  const panel = acrylic(tabbedOutline(width + .07, height + .07), .035, rim, edge);
-  const texture = loader.load(view.screen);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(width, height),
-    new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
-  );
-  screen.position.z = .066;
-  panel.add(screen);
-  for (const [left, top, spanX, spanY, lift] of view.layers) {
-    const w = width * spanX;
-    const h = height * spanY;
-    const inset = texture.clone();
-    inset.offset.set(left, 1 - top - spanY);
-    inset.repeat.set(spanX, spanY);
-    const raised = acrylic(tabbedOutline(w + .045, h + .045), .045, rim, edge);
-    const print = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ map: inset, toneMapped: false }),
-    );
-    print.position.z = .075;
-    raised.add(print);
-    raised.position.set((left + spanX / 2 - .5) * width, (.5 - top - spanY / 2) * height, lift);
-    panel.add(raised);
-  }
-  return panel;
-}
-
 export function createGlassScene(frame, articles) {
   const canvas = frame.querySelector('.project-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -167,10 +142,6 @@ export function createGlassScene(frame, articles) {
   const paleEdge = new THREE.MeshPhysicalMaterial({
     color: 0x78a9da, roughness: .2, metalness: .1, clearcoat: 1,
   });
-  const loader = new THREE.TextureLoader();
-  const interfaceRim = new THREE.MeshPhysicalMaterial({
-    color: 0xdcecff, roughness: .22, clearcoat: .85,
-  });
   const orbit = new THREE.Group();
   orbit.rotation.x = .18;
   scene.add(orbit);
@@ -189,14 +160,11 @@ export function createGlassScene(frame, articles) {
     panel.add(print);
     orbit.add(panel);
 
-    const view = INTERFACE_VIEWS[index];
-    const screen = index === 0
-      ? createNodeInterface({ acrylic, tabbedOutline, canvasTexture, edge: paleEdge })
-      : interfacePanel(loader, view, 7.32, 4.16, interfaceRim, paleEdge);
+    const screen = INTERFACE_MODELS[index]({ acrylic, tabbedOutline, canvasTexture, edge: paleEdge });
     screen.rotation.set(-.07, .23, -.09);
     screen.visible = false;
     scene.add(screen);
-    return { panel, face, screen, azimuth: RING_SLOTS[index] };
+    return { panel, face, screen };
   });
 
   // Empty sleeves make the rear arc visible without adding project entries.
@@ -204,10 +172,10 @@ export function createGlassScene(frame, articles) {
     color: 0x315dc6, roughness: .27, clearcoat: .86, metalness: .1,
     transparent: true, opacity: .72,
   });
-  const sleeves = [-2.44, -1.66, 1.66, 2.44].map((azimuth) => {
-    const panel = acrylic(tabbedOutline(1.72, .97), .075, sleeveMaterial, paleEdge);
+  const sleeves = files.map(() => {
+    const panel = acrylic(tabbedOutline(1.43, .97), .073, sleeveMaterial, paleEdge);
     orbit.add(panel);
-    return { panel, azimuth };
+    return panel;
   });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -218,6 +186,8 @@ export function createGlassScene(frame, articles) {
   const startPosition = new THREE.Vector3();
   const destination = new THREE.Vector3();
   let active = 0;
+  let ringPhase = 0;
+  let targetPhase = 0;
   let screenReveal = 0;
   let opening = 0;
   let running = false;
@@ -313,24 +283,24 @@ export function createGlassScene(frame, articles) {
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
-    const radiusX = narrow ? 2.78 : 3.40;
-    const radiusZ = narrow ? 2.03 : 2.48;
+    const radiusX = narrow ? 2.92 : 3.77;
+    const radiusZ = narrow ? 2.36 : 3.03;
     orbit.position.set(0, .1, (narrow ? 1.71 : 2.07) - radiusZ);
-    for (const { panel, azimuth } of sleeves) {
+    ringPhase = THREE.MathUtils.lerp(ringPhase, targetPhase, follow);
+    for (const [index, panel] of sleeves.entries()) {
+      const azimuth = orbitAngle(ringPhase + (index + .5) * PROJECT_STEP);
       const sin = Math.sin(azimuth);
       const cos = Math.cos(azimuth);
-      panel.position.set((radiusX + .15) * sin * opening, -1.35 * (1 - opening), radiusZ * cos * opening);
+      const reveal = THREE.MathUtils.smoothstep(-cos, .05, .50);
+      panel.visible = reveal > .01;
+      panel.position.set(radiusX * .97 * sin * opening, -1.35 * (1 - opening), radiusZ * .97 * cos * opening);
       panel.rotation.y = Math.atan2(radiusZ * sin, radiusX * cos);
-      panel.scale.setScalar(opening);
+      panel.scale.set(reveal * opening, opening, opening);
     }
-    for (const [index, file] of files.entries()) {
-      const slot = (index - active + files.length) % files.length;
-      const targetAngle = RING_SLOTS[slot];
-      const turn = Math.atan2(Math.sin(targetAngle - file.azimuth), Math.cos(targetAngle - file.azimuth));
-      file.azimuth += turn * follow;
-      const { panel, face } = file;
-      const cos = Math.cos(file.azimuth);
-      const sin = Math.sin(file.azimuth);
+    for (const [index, { panel, face }] of files.entries()) {
+      const azimuth = orbitAngle(ringPhase + index * PROJECT_STEP);
+      const cos = Math.cos(azimuth);
+      const sin = Math.sin(azimuth);
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
         radiusX * sin,
@@ -341,8 +311,9 @@ export function createGlassScene(frame, articles) {
       // Follow the ellipse normal so the cards turn edge-on at its sides.
       const outward = Math.atan2(radiusZ * sin, radiusX * cos);
       panel.rotation.set(0, outward * opening, 0);
-      panel.scale.setScalar(.91 + .09 * Math.max(0, cos));
-      face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
+      const scale = .91 + .09 * Math.max(0, cos);
+      panel.scale.set(scale * (narrow ? .81 : 1), scale, scale);
+      face.color.lerp(index === active ? BRIGHT_CARD : SIDE_CARD, follow);
     }
     renderer.render(scene, camera);
     if (running) animation = requestAnimationFrame(draw);
@@ -351,6 +322,9 @@ export function createGlassScene(frame, articles) {
   return {
     select(index) {
       files[active].screen.visible = false;
+      const halfTurn = files.length / 2;
+      const delta = ((index - active + files.length + halfTurn) % files.length) - halfTurn;
+      targetPhase -= delta * PROJECT_STEP;
       active = index;
       screenReveal = 0;
       files[active].screen.visible = true;
@@ -360,9 +334,8 @@ export function createGlassScene(frame, articles) {
       opening = 0;
       screenReveal = 0;
       lastTime = undefined;
-      files.forEach((file, index) => {
-        file.azimuth = RING_SLOTS[(index - active + files.length) % files.length];
-      });
+      targetPhase = -active * PROJECT_STEP;
+      ringPhase = targetPhase;
       running = true;
       resize();
       animation = requestAnimationFrame(draw);
