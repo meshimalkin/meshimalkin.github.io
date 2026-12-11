@@ -1,0 +1,50 @@
+.glass-study .home-intro {
+  position: relative;
+  isolation: isolate;
+}
+.glass-study .folder-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.intro-cover {
+  transition: opacity .42s ease, visibility .42s;
+}
+.project-frame {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(100%, calc((100svh - 76px) * 1.6), 1100px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -36%) scale(.24);
+  transform-origin: 50% 67%;
+  transition: opacity .42s ease, visibility .64s, transform .64s cubic-bezier(.22,.76,.24,1);
+}
+.project-frame > img { aspect-ratio: 736 / 460; }
+.frame-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffdf;
+  font-size: 25px;
+  line-height: 1;
+}
+.frame-open .intro-cover {
+  opacity: 0;
+  visibility: hidden;
+}
+.frame-open .project-frame {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-cover, .project-frame { transition: none; }
+}
