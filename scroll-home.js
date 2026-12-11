@@ -68,8 +68,11 @@ track.addEventListener('scroll', updateTrack, { passive: true });
 new ResizeObserver(updateTrack).observe(track);
 updateTrack();
 
-if (new URLSearchParams(location.search).get('hero') === '3d') {
-  import('./hero-watercolor.js').then(({ mountWatercolor }) => {
-    return mountWatercolor(document.querySelector('.intro-folio'), reduceMotion);
-  }).catch((error) => console.warn('The homepage is using the original watercolor illustration.', error));
-}
+const lights = document.querySelector('.watercolor-lights');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+window.addEventListener('pointermove', (event) => {
+  if (!finePointer.matches || reduceMotion.matches || event.pointerType !== 'mouse') return;
+  lights.style.setProperty('--light-x', `${event.clientX}px`);
+  lights.style.setProperty('--light-y', `${event.clientY}px`);
+}, { passive: true });
