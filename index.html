@@ -41,10 +41,17 @@
   <nav class="work project-menu" id="projects" aria-labelledby="project-menu-title">
     <div class="menu-heading">
       <h2 id="project-menu-title">Pick a project.</h2>
-      <p>Flip a card for a quick look, or select the name to open the case study.</p>
+      <div class="menu-tools">
+        <p>Scroll for more work. Flip a note for a quick look, or choose its title to open the project.</p>
+        <div class="project-scroll-controls" hidden>
+          <button type="button" aria-label="Scroll projects left" aria-controls="project-line" data-direction="-1">←</button>
+          <button type="button" aria-label="Scroll projects right" aria-controls="project-line" data-direction="1">→</button>
+        </div>
+      </div>
     </div>
-    <ul class="project-line">
+    <ul class="project-line" id="project-line">
       <li class="hang-item hang-node" id="menu-node" tabindex="-1">
+        <p class="pass-meta">Creative tooling</p>
         <article class="project-pass">
           <button class="flip-portrait" type="button" aria-label="Flip Node Editor card" aria-pressed="false">
             <span class="portrait-rotor">
@@ -53,11 +60,11 @@
             </span>
             <span class="flip-icon" aria-hidden="true">↻</span>
           </button>
-          <p class="pass-meta">Creative tooling</p>
           <h3><a href="node-editor/index.html">Node Editor <span aria-hidden="true">↗</span></a></h3>
         </article>
       </li>
       <li class="hang-item hang-bazan" id="menu-bazan" tabindex="-1">
+        <p class="pass-meta">Operations UX</p>
         <article class="project-pass">
           <button class="flip-portrait" type="button" aria-label="Flip Bazan Operations Center card" aria-pressed="false">
             <span class="portrait-rotor">
@@ -66,11 +73,11 @@
             </span>
             <span class="flip-icon" aria-hidden="true">↻</span>
           </button>
-          <p class="pass-meta">Operations UX</p>
           <h3><a href="bazan/index.html">Bazan Operations Center <span aria-hidden="true">↗</span></a></h3>
         </article>
       </li>
       <li class="hang-item hang-upstream" id="menu-upstream" tabindex="-1">
+        <p class="pass-meta">Pipeline tooling</p>
         <article class="project-pass">
           <button class="flip-portrait" type="button" aria-label="Flip Upstream card" aria-pressed="false">
             <span class="portrait-rotor">
@@ -79,11 +86,11 @@
             </span>
             <span class="flip-icon" aria-hidden="true">↻</span>
           </button>
-          <p class="pass-meta">Pipeline tooling</p>
           <h3><a href="qa/index.html">Upstream <span aria-hidden="true">↗</span></a></h3>
         </article>
       </li>
       <li class="hang-item hang-infome" id="menu-infome" tabindex="-1">
+        <p class="pass-meta">Hiring and onboarding</p>
         <article class="project-pass">
           <button class="flip-portrait" type="button" aria-label="Flip infome card" aria-pressed="false">
             <span class="portrait-rotor">
@@ -92,7 +99,6 @@
             </span>
             <span class="flip-icon" aria-hidden="true">↻</span>
           </button>
-          <p class="pass-meta">Hiring and onboarding</p>
           <h3><a href="infome/index.html">infome <span aria-hidden="true">↗</span></a></h3>
         </article>
       </li>
@@ -105,7 +111,13 @@
       <div class="strength strength-feature">
         <h2 id="strengths-title">How I work</h2>
         <p>I map the workflow, scope the first useful release, and refine it with real feedback.</p>
-        <img src="assets/strengths/product.jpg" width="480" height="480" alt="" loading="lazy">
+        <figure class="strength-case">
+          <div class="strength-case-images">
+            <img src="node-editor/assets/first-sketch.jpg" width="1600" height="790" alt="Early Node Editor sketch mapping game events as a flow." loading="lazy">
+            <img src="node-editor/assets/animator-screen.jpg" width="2400" height="1350" alt="The working Node Editor interface with the animator’s flow and change list." loading="lazy">
+          </div>
+          <figcaption><span>Node Editor</span><span>First sketch → working editor</span></figcaption>
+        </figure>
         <a class="strength-link" href="#projects">Explore the projects <span aria-hidden="true">→</span></a>
       </div>
 
@@ -113,8 +125,10 @@
         <h3>UX research</h3>
         <p>I observe teams at work and map the workflows before designing the interface.</p>
         <div class="strength-footer">
+          <div class="strength-image strength-research-image">
+            <img src="bazan/assets/screens/request-road.jpg" alt="The Bazan road-closure flow shows a route selection on the refinery map." loading="lazy">
+          </div>
           <span class="strength-link">Bazan case study <span aria-hidden="true">→</span></span>
-          <img src="assets/strengths/research.jpg" width="480" height="480" alt="" loading="lazy">
         </div>
       </a>
 
@@ -122,8 +136,10 @@
         <h3>Art direction</h3>
         <p>I use motion and visual hierarchy to make complex ideas easier to follow.</p>
         <div class="strength-footer">
+          <div class="strength-image strength-motion-image">
+            <img src="node-editor/assets/04-build.jpg" alt="A frame from the Node Editor film focuses on three linked steps." loading="lazy">
+          </div>
           <span class="strength-link">Node Editor film <span aria-hidden="true">→</span></span>
-          <img src="assets/strengths/art-direction.jpg" width="480" height="480" alt="" loading="lazy">
         </div>
       </a>
 
@@ -131,8 +147,10 @@
         <h3>Prototyping with AI</h3>
         <p>I use AI to build and test ideas in code. I make the product decisions and review what ships.</p>
         <div class="strength-footer">
+          <div class="strength-image strength-build-image">
+            <img src="node-editor/assets/node-balloon-player.png" alt="A Node Editor control for adjusting the balloon’s flight time and motion curve." loading="lazy">
+          </div>
           <span class="strength-link">Try a prototype <span aria-hidden="true">→</span></span>
-          <img src="assets/strengths/ai.jpg" width="480" height="480" alt="" loading="lazy">
         </div>
       </a>
 
@@ -140,8 +158,10 @@
         <h3>Creative leadership</h3>
         <p>I design the handoff between art and engineering, then refine it with the people who use it.</p>
         <div class="strength-footer">
+          <div class="strength-image strength-handoff-image">
+            <img src="node-editor/assets/programmer-screen.jpg" alt="The developer view links the visual flow with its Lua code." loading="lazy">
+          </div>
           <span class="strength-link">See the two views <span aria-hidden="true">→</span></span>
-          <img src="assets/strengths/handoff.jpg" width="480" height="480" alt="" loading="lazy">
         </div>
       </a>
     </div>

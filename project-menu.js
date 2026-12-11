@@ -13,3 +13,29 @@ for (const button of document.querySelectorAll('.flip-portrait')) {
     }
   });
 }
+
+const projectLine = document.querySelector('#project-line');
+const scrollControls = document.querySelector('.project-scroll-controls');
+const [scrollLeft, scrollRight] = scrollControls.querySelectorAll('button');
+
+function updateScrollControls() {
+  scrollLeft.setAttribute('aria-disabled', String(projectLine.scrollLeft < 2));
+  scrollRight.setAttribute('aria-disabled', String(projectLine.scrollLeft + projectLine.clientWidth >= projectLine.scrollWidth - 2));
+}
+
+for (const button of [scrollLeft, scrollRight]) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const [firstNote, secondNote] = projectLine.children;
+    const step = secondNote.offsetLeft - firstNote.offsetLeft;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    projectLine.scrollBy({
+      left: Number(button.dataset.direction) * step,
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    });
+  });
+}
+scrollControls.hidden = false;
+projectLine.addEventListener('scroll', updateScrollControls, { passive: true });
+new ResizeObserver(updateScrollControls).observe(projectLine);
+updateScrollControls();
