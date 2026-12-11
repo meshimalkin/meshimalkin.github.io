@@ -53,6 +53,19 @@
   margin: clamp(14px, 3vw, 32px) 0 0;
   text-align: center;
 }
+.intro-story {
+  max-width: 43ch;
+  margin: 12px auto 0;
+  color: #36445a;
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.homepage-scroll .intro-cut-m > span {
+  mask-image: linear-gradient(#000 0 .52em, transparent .52em .69em, #000 .69em),
+    linear-gradient(90deg, #000 0 .53em, transparent .53em);
+}
 .homepage-scroll .intro-cut-m::before {
   content: none;
 }
@@ -188,7 +201,7 @@
 .homepage-scroll .intro-dotted-i::before { clip-path: none; }
 .homepage-scroll .intro-dotted-i::before,
 .homepage-scroll .intro-cut-m::after { width: .12em; height: .12em; top: .31em; }
-.homepage-scroll .intro-cut-m::after { left: .63em; }
+.homepage-scroll .intro-cut-m::after { left: .62em; top: .545em; }
 .homepage-scroll .site-header .identity-swap {
   display: inline-grid;
   min-height: 44px;
@@ -234,10 +247,7 @@
   color: #172b54;
 }
 .project-card-back strong { font-size: clamp(16px, 1.55vw, 24px); line-height: 1.13; }
-.project-summary { align-self: center; }
-.project-summary p { margin: 0; font-size: clamp(12px, 1.13vw, 16px); line-height: 1.32; }
-.project-summary p + p { margin-top: 9px; }
-.project-summary b { display: block; }
+.project-summary { align-self: center; font-size: clamp(13px, 1.2vw, 17px); line-height: 1.4; }
 .project-card-back span { font-size: 12px; font-weight: 600; }
 .editorial-project > a:focus-visible .project-card-inner,
 .editorial-project.is-flipped .project-card-inner { transform: translateY(-3px) rotateY(180deg); }
