@@ -10,12 +10,16 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css?v=wordmark">
-  <link rel="stylesheet" href="scroll-home.css?v=scroll-layout">
+  <link rel="stylesheet" href="scroll-home.css?v=project-index">
+  <script src="scroll-home.js" type="module"></script>
 </head>
 <body class="homepage homepage-scroll">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="identity" href="index.html">Meshi Malkin</a>
+  <div class="identity-contact">
+    <button class="identity" type="button" aria-expanded="false" aria-controls="identity-email">Meshi Malkin</button>
+    <div class="identity-email" id="identity-email" hidden><a href="mailto:silkmbi@gmail.com">silkmbi@gmail.com</a></div>
+  </div>
   <nav aria-label="Main navigation">
     <a href="#projects">Work</a>
     <a href="#approach">Approach</a>
@@ -37,15 +41,20 @@
 
   <div id="work">
     <section class="work editorial-work" id="projects" aria-labelledby="project-menu-title">
-      <h2 id="project-menu-title">Selected work</h2>
-      <ul class="editorial-projects">
+      <div class="editorial-work-heading">
+        <h2 id="project-menu-title">Product case studies</h2>
+        <div class="editorial-project-controls" hidden>
+          <button type="button" data-scroll="-1" aria-label="Scroll projects left" aria-controls="project-track">←</button>
+          <button type="button" data-scroll="1" aria-label="Scroll projects right" aria-controls="project-track">→</button>
+        </div>
+      </div>
+      <ul class="editorial-projects" id="project-track" aria-labelledby="project-menu-title">
         <li class="editorial-project editorial-upstream" id="menu-upstream" dir="ltr">
           <a href="qa/index.html">
             <img src="assets/scroll-home/upstream.jpg" alt="" loading="lazy">
             <div class="editorial-card-copy">
+              <p class="editorial-tag">Pipeline QA</p>
               <h3>Upstream <span aria-hidden="true">↗</span></h3>
-              <p>Pipeline QA</p>
-              <p>macOS + Unity</p>
             </div>
           </a>
         </li>
@@ -53,8 +62,8 @@
           <a href="infome/index.html">
             <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy">
             <div class="editorial-card-copy">
+              <p class="editorial-tag">Hiring &amp; onboarding</p>
               <h3>infome <span aria-hidden="true">↗</span></h3>
-              <p>From hiring evidence to onboarding.</p>
             </div>
           </a>
         </li>
@@ -62,8 +71,8 @@
           <a href="bazan/index.html">
             <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
             <div class="editorial-card-copy">
+              <p class="editorial-tag">Operations UX</p>
               <h3>Bazan Operations Center <span aria-hidden="true">↗</span></h3>
-              <p>Refinery operations UX</p>
             </div>
           </a>
         </li>
@@ -71,8 +80,8 @@
           <a href="node-editor/index.html">
             <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy">
             <div class="editorial-card-copy">
+              <p class="editorial-tag">Creative tooling</p>
               <h3>Node Editor <span aria-hidden="true">↗</span></h3>
-              <p>Visual game-flow editor</p>
             </div>
           </a>
         </li>
@@ -82,9 +91,12 @@
 
   <section class="editorial-closing" id="approach" aria-labelledby="closing-title">
     <div class="editorial-closing-copy">
-      <h2 id="closing-title">I design for the way teams work.</h2>
-      <p>I bring product thinking, UX research and art direction together.</p>
-      <p>I build working prototypes and refine them with real feedback.</p>
+      <h2 id="closing-title">What I bring</h2>
+      <ul class="closing-skills">
+        <li><strong>Product &amp; UX</strong><span>Research, workflow mapping and interaction design</span></li>
+        <li><strong>Art direction</strong><span>Visual systems, typography and motion</span></li>
+        <li><strong>Creative development</strong><span>Working prototypes in code, tested with real users</span></li>
+      </ul>
       <a href="mailto:silkmbi@gmail.com" class="editorial-contact" id="contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </section>
