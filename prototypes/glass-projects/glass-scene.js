@@ -1,11 +1,11 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const CARD_WIDTH = 2.83;
+const CARD_WIDTH = 2.98;
 const CARD_HEIGHT = 1.06;
 const CARD_DEPTH = .075;
 const LOOK_HEIGHT = .09;
 // Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, 1.06, Math.PI, -1.06];
+const RING_SLOTS = [0, .91, Math.PI, -.91];
 const BRIGHT_CARD = new THREE.Color(0x3f73ef);
 const SIDE_CARD = new THREE.Color(0x254cc7);
 
@@ -61,10 +61,10 @@ function canvasTexture(width, height, draw) {
 }
 
 const INTERFACE_VIEWS = [
-  { screen: '../../node-editor/assets/animator-screen.jpg', ratio: 16 / 9, caption: 'Visual game-flow editor' },
-  { screen: '../../bazan/assets/screens/map-owner.jpg', ratio: 1.6, caption: 'Refinery operations map' },
-  { screen: './upstream-report.jpg', ratio: 549 / 497, caption: 'Pipeline health for artists' },
-  { screen: '../../infome/img/k-hire.jpg', ratio: 1400 / 913, caption: 'Hiring and onboarding' },
+  { screen: '../../node-editor/assets/animator-screen.jpg', ratio: 16 / 9, caption: 'Visual game-flow editor', layers: [[.831, .095, .164, .638, .21], [.27, .16, .31, .33, .12]] },
+  { screen: '../../bazan/assets/screens/map-owner.jpg', ratio: 1.6, caption: 'Refinery operations map', layers: [[.01, .153, .245, .414, .19], [.803, .614, .189, .292, .25]] },
+  { screen: './upstream-report.jpg', ratio: 549 / 497, caption: 'Pipeline health for artists', layers: [[.047, .093, .904, .265, .17], [.054, .453, .891, .235, .23]] },
+  { screen: '../../infome/img/k-hire.jpg', ratio: 1400 / 913, caption: 'Hiring and onboarding', layers: [[.222, .298, .767, .316, .21], [.222, .647, .753, .104, .25]] },
 ];
 
 function cardPrint(article, index) {
@@ -104,11 +104,11 @@ function cardPrint(article, index) {
   return texture;
 }
 
-function interfacePanel(loader, path, ratio, maxWidth, maxHeight, rim, edge) {
-  const width = Math.min(maxWidth, maxHeight * ratio);
-  const height = width / ratio;
+function interfacePanel(loader, view, maxWidth, maxHeight, rim, edge) {
+  const width = Math.min(maxWidth, maxHeight * view.ratio);
+  const height = width / view.ratio;
   const panel = acrylic(tabbedOutline(width + .07, height + .07), .035, rim, edge);
-  const texture = loader.load(path);
+  const texture = loader.load(view.screen);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   const screen = new THREE.Mesh(
@@ -117,6 +117,22 @@ function interfacePanel(loader, path, ratio, maxWidth, maxHeight, rim, edge) {
   );
   screen.position.z = .066;
   panel.add(screen);
+  for (const [left, top, spanX, spanY, lift] of view.layers) {
+    const w = width * spanX;
+    const h = height * spanY;
+    const inset = texture.clone();
+    inset.offset.set(left, 1 - top - spanY);
+    inset.repeat.set(spanX, spanY);
+    const raised = acrylic(tabbedOutline(w + .045, h + .045), .045, rim, edge);
+    const print = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: inset, toneMapped: false }),
+    );
+    print.position.z = .075;
+    raised.add(print);
+    raised.position.set((left + spanX / 2 - .5) * width, (.5 - top - spanY / 2) * height, lift);
+    panel.add(raised);
+  }
   return panel;
 }
 
@@ -173,21 +189,12 @@ export function createGlassScene(frame, articles) {
     orbit.add(panel);
 
     const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view.screen, view.ratio, 7.32, 4.16, interfaceRim, paleEdge);
+    const screen = interfacePanel(loader, view, 7.32, 4.16, interfaceRim, paleEdge);
     screen.rotation.set(-.07, .23, -.09);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen, azimuth: RING_SLOTS[index] };
   });
-
-  const carouselRim = new THREE.Mesh(
-    new THREE.CylinderGeometry(1, 1, .66, 96, 1, true),
-    new THREE.MeshPhysicalMaterial({
-      color: 0x365eff, roughness: .25, clearcoat: .85,
-      transparent: true, opacity: .43, side: THREE.DoubleSide, depthWrite: false,
-    }),
-  );
-  orbit.add(carouselRim);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouseLook = matchMedia('(hover: hover) and (pointer: fine)');
@@ -204,6 +211,40 @@ export function createGlassScene(frame, articles) {
   let lastTime;
   let narrow = false;
   let distance = 13.3;
+
+  const ray = new THREE.Raycaster();
+  const clickPoint = new THREE.Vector2();
+  const cardIndexes = new Map(files.map((file, index) => [file.panel, index]));
+  const cardObjects = [...cardIndexes.keys()];
+  let press;
+
+  function cardAt(event) {
+    const bounds = canvas.getBoundingClientRect();
+    clickPoint.set(
+      (event.clientX - bounds.left) / bounds.width * 2 - 1,
+      1 - (event.clientY - bounds.top) / bounds.height * 2,
+    );
+    ray.setFromCamera(clickPoint, camera);
+    const [hit] = ray.intersectObjects(cardObjects, false);
+    const [screenHit] = ray.intersectObject(files[active].screen, true);
+    return hit && (!screenHit || hit.distance < screenHit.distance) ? cardIndexes.get(hit.object) : undefined;
+  }
+
+  canvas.addEventListener('pointermove', (event) => {
+    if (!running || opening < .9) return;
+    canvas.style.cursor = cardAt(event) === undefined ? '' : 'pointer';
+  });
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.isPrimary && event.button === 0) press = { x: event.clientX, y: event.clientY };
+  });
+  canvas.addEventListener('pointercancel', () => { press = undefined; });
+  canvas.addEventListener('click', (event) => {
+    const down = press;
+    press = undefined;
+    if (!down || !running || opening < .9 || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 8) return;
+    const index = cardAt(event);
+    if (index !== undefined) window.location.assign(articles[index].querySelector('a').href);
+  });
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = frame;
@@ -254,15 +295,13 @@ export function createGlassScene(frame, articles) {
     activeScreen.position.set(
       -.04,
       THREE.MathUtils.lerp(-1.25, -.06, opening) - (1 - screenReveal) * .19,
-      -.44,
+      -.92,
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
-    const radiusX = narrow ? 3.03 : 3.65;
+    const radiusX = narrow ? 2.78 : 3.40;
     const radiusZ = narrow ? 2.03 : 2.48;
     orbit.position.set(0, .1, (narrow ? 1.71 : 2.07) - radiusZ);
-    carouselRim.scale.set(radiusX * 1.035 * opening, 1, radiusZ * .985 * opening);
-    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, 0, opening);
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
       const targetAngle = RING_SLOTS[slot];
