@@ -1,14 +1,13 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const CARD_WIDTH = 2.58;
-const CARD_HEIGHT = .88;
+const CARD_WIDTH = 2.83;
+const CARD_HEIGHT = 1.06;
 const CARD_DEPTH = .075;
-const FLOOR_HEIGHT = -2.15;
-const LOOK_HEIGHT = -.16;
+const LOOK_HEIGHT = .15;
 // Angles follow the visible arc from the selected file towards the next files.
-const RING_SLOTS = [0, .77, 2.13, -.77];
-const BRIGHT_CARD = new THREE.Color(0x254ec9);
-const SIDE_CARD = new THREE.Color(0x3959a2);
+const RING_SLOTS = [0, .73, 2.38, -.73];
+const BRIGHT_CARD = new THREE.Color(0x3f73ef);
+const SIDE_CARD = new THREE.Color(0x254cc7);
 
 function tabbedOutline(width, height, tab = 0, tabLeft = .08) {
   const left = -width / 2;
@@ -69,19 +68,50 @@ const INTERFACE_VIEWS = [
 ];
 
 function cardPrint(article, index) {
-  return canvasTexture(850, 350, (ctx, width) => {
-    const x = 56;
+  const view = INTERFACE_VIEWS[index];
+  const texture = canvasTexture(960, 350, (ctx, width) => {
+    const x = 274;
+    const maxWidth = width - x - 48;
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#e2ecff';
-    ctx.font = '600 34px Arial';
-    ctx.fillText('0' + (index + 1), x, 40);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 69px Arial';
-    ctx.fillText(article.querySelector('h2').textContent, x, 115, width - 2 * x);
-    ctx.fillStyle = '#e2ecff';
-    ctx.font = '400 43px Arial';
-    ctx.fillText(INTERFACE_VIEWS[index].caption, x, 207, width - 2 * x);
+    ctx.fillStyle = '#c9ddff';
+    ctx.beginPath();
+    ctx.arc(154, 172, 101, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 71px Arial';
+
+    const title = article.querySelector('h2').textContent;
+    const words = title.split(' ');
+    const wraps = ctx.measureText(title).width > maxWidth;
+    const firstLine = wraps ? words.slice(0, 2).join(' ') : title;
+    ctx.fillText(firstLine, x, wraps ? 55 : 94, maxWidth);
+    if (wraps) ctx.fillText(words.slice(2).join(' '), x, 133, maxWidth);
+    ctx.fillStyle = '#eff5ff';
+    ctx.font = '400 42px Arial';
+    ctx.fillText(view.caption, x, wraps ? 231 : 189, maxWidth);
   });
+  new THREE.ImageLoader().load(view.screen, (image) => {
+    const ctx = texture.image.getContext('2d');
+    const size = Math.min(image.width, image.height) * .77;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(154, 172, 94, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 60, 78, 188, 188);
+    ctx.restore();
+    texture.needsUpdate = true;
+  });
+  return texture;
+}
+
+function sparkleOutline() {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, .58);
+  shape.quadraticCurveTo(.08, .14, .56, 0);
+  shape.quadraticCurveTo(.1, -.11, 0, -.58);
+  shape.quadraticCurveTo(-.11, -.13, -.56, 0);
+  shape.quadraticCurveTo(-.1, .14, 0, .58);
+  return shape;
 }
 
 function interfacePanel(loader, path, ratio, maxWidth, maxHeight, rim, edge) {
@@ -130,30 +160,16 @@ export function createGlassScene(frame, articles) {
   const paleEdge = new THREE.MeshPhysicalMaterial({
     color: 0x78a9da, roughness: .2, metalness: .1, clearcoat: 1,
   });
-  const shadowMap = canvasTexture(128, 128, (ctx) => {
-    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gradient.addColorStop(0, '#29497568');
-    gradient.addColorStop(.48, '#29497536');
-    gradient.addColorStop(1, '#29497500');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 128, 128);
-  });
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(10, 4), new THREE.MeshBasicMaterial({
-    map: shadowMap, transparent: true, depthWrite: false, toneMapped: false,
-  }));
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.set(0, FLOOR_HEIGHT, -.15);
-  scene.add(shadow);
-
   const loader = new THREE.TextureLoader();
   const interfaceRim = new THREE.MeshPhysicalMaterial({
     color: 0xdcecff, roughness: .22, clearcoat: .85,
   });
   const files = articles.map((article, index) => {
     const face = new THREE.MeshPhysicalMaterial({
-      color: SIDE_CARD, roughness: .29, clearcoat: .82, clearcoatRoughness: .2,
+      color: SIDE_CARD, roughness: .21, clearcoat: 1, clearcoatRoughness: .16,
+      transparent: true, opacity: .93,
     });
-    const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT, .12, .10), CARD_DEPTH, face, paleEdge);
+    const panel = acrylic(tabbedOutline(CARD_WIDTH, CARD_HEIGHT), CARD_DEPTH, face, paleEdge);
     const print = new THREE.Mesh(
       new THREE.PlaneGeometry(CARD_WIDTH - .08, CARD_HEIGHT - .04),
       new THREE.MeshBasicMaterial({ map: cardPrint(article, index), transparent: true, toneMapped: false, depthWrite: false }),
@@ -163,22 +179,31 @@ export function createGlassScene(frame, articles) {
     scene.add(panel);
 
     const view = INTERFACE_VIEWS[index];
-    const screen = interfacePanel(loader, view.screen, view.ratio, 6.45, 3.6, interfaceRim, paleEdge);
-    screen.rotation.set(-.05, -.16, .025);
+    const screen = interfacePanel(loader, view.screen, view.ratio, 8.55, 5.16, interfaceRim, paleEdge);
+    screen.rotation.set(-.09, .29, -.12);
     screen.visible = false;
     scene.add(screen);
     return { panel, face, screen, azimuth: RING_SLOTS[index] };
   });
 
   const carouselRim = new THREE.Mesh(
-    new THREE.CylinderGeometry(1, 1, .31, 96, 1, true),
+    new THREE.CylinderGeometry(1, 1, .66, 96, 1, true),
     new THREE.MeshPhysicalMaterial({
-      color: 0x4873dc, roughness: .28, clearcoat: .85,
-      transparent: true, opacity: .24, side: THREE.DoubleSide, depthWrite: false,
+      color: 0x365eff, roughness: .25, clearcoat: .85,
+      transparent: true, opacity: .43, side: THREE.DoubleSide, depthWrite: false,
     }),
   );
-  carouselRim.position.set(0, -.40, .29);
+  carouselRim.position.set(0, .1, .29);
   scene.add(carouselRim);
+
+  const sparkleMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x85acff, roughness: .31, clearcoat: .83, emissive: 0x214890, emissiveIntensity: .3,
+  });
+  const sparkle = acrylic(sparkleOutline(), .09, sparkleMaterial, paleEdge);
+  const smallSparkle = sparkle.clone();
+  sparkle.position.set(3.66, 2.26, -.55);
+  smallSparkle.position.set(4.37, 2.73, -.72);
+  scene.add(sparkle, smallSparkle);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouseLook = matchMedia('(hover: hover) and (pointer: fine)');
@@ -201,7 +226,7 @@ export function createGlassScene(frame, articles) {
     if (!width || !height) return;
     camera.aspect = width / height;
     narrow = camera.aspect < .96;
-    distance = narrow ? Math.max(11.5, 8.8 / camera.aspect) : 11.5;
+    distance = narrow ? Math.max(11.5, 10.3 / camera.aspect) : 11.5;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
@@ -230,8 +255,8 @@ export function createGlassScene(frame, articles) {
     opening = THREE.MathUtils.lerp(opening, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 4.5));
     angle.lerp(pointer, follow);
 
-    const yaw = .04 + angle.x * .34;
-    const pitch = .12 - angle.y * .29;
+    const yaw = -.04 + angle.x * .25;
+    const pitch = .045 - angle.y * .25;
     camera.position.set(
       distance * Math.cos(pitch) * Math.sin(yaw),
       LOOK_HEIGHT + distance * Math.sin(pitch),
@@ -242,15 +267,18 @@ export function createGlassScene(frame, articles) {
     screenReveal = THREE.MathUtils.lerp(screenReveal, 1, reduced.matches ? 1 : 1 - Math.exp(-dt * 7));
     const activeScreen = files[active].screen;
     activeScreen.position.set(
-      .06,
-      THREE.MathUtils.lerp(-1.25, .96, opening) - (1 - screenReveal) * .19,
+      -.04,
+      THREE.MathUtils.lerp(-1.25, -.15, opening) - (1 - screenReveal) * .19,
       -.44,
     );
     activeScreen.scale.setScalar(opening * (.94 + .06 * screenReveal));
 
-    const radiusX = narrow ? 2.55 : 3.23;
-    carouselRim.scale.set(radiusX * .985 * opening, 1, 1.50 * opening);
-    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, -.40, opening);
+    const radiusX = narrow ? 3.08 : 4.05;
+    const radiusZ = narrow ? 1.6 : 2.02;
+    sparkle.scale.setScalar(narrow ? 0 : .63 * opening);
+    smallSparkle.scale.setScalar(narrow ? 0 : .34 * opening);
+    carouselRim.scale.set(radiusX * .985 * opening, 1, radiusZ * .985 * opening);
+    carouselRim.position.y = THREE.MathUtils.lerp(-1.4, .1, opening);
     for (const [index, file] of files.entries()) {
       const slot = (index - active + files.length) % files.length;
       const targetAngle = RING_SLOTS[slot];
@@ -261,11 +289,11 @@ export function createGlassScene(frame, articles) {
       startPosition.set(.30, -1.48 + index * .10, -.37 + index * .22);
       destination.set(
         radiusX * Math.sin(file.azimuth),
-        -.40 + (1 - cos) * .05,
-        1.53 * cos + .29,
+        .17 - (1 - cos) * .59,
+        radiusZ * cos + .29,
       );
       panel.position.copy(startPosition.lerp(destination, opening));
-      panel.rotation.set(.02, Math.sin(file.azimuth) * .66 * opening, 0);
+      panel.rotation.set(.02, Math.sin(file.azimuth) * .83 * opening, -Math.sin(file.azimuth) * .13 * opening);
       panel.scale.setScalar(.91 + .09 * Math.max(0, cos));
       face.color.lerp(slot === 0 ? BRIGHT_CARD : SIDE_CARD, follow);
     }
