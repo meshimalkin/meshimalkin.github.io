@@ -10,17 +10,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css?v=wordmark">
-  <link rel="stylesheet" href="scroll-home.css?v=watercolor">
+  <link rel="stylesheet" href="scroll-home.css?v=beige-flip">
   <script src="scroll-home.js" type="module"></script>
 </head>
 <body class="homepage homepage-scroll">
 <div class="watercolor-lights" aria-hidden="true"><span></span><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="identity-contact">
-    <button class="identity" type="button" aria-expanded="false" aria-controls="identity-email">Meshi Malkin</button>
-    <div class="identity-email" id="identity-email" hidden><a href="mailto:silkmbi@gmail.com">silkmbi@gmail.com</a></div>
-  </div>
+  <a class="identity identity-swap" href="mailto:silkmbi@gmail.com" aria-label="Email Meshi Malkin at silkmbi@gmail.com">
+    <span aria-hidden="true">Meshi Malkin</span>
+    <span aria-hidden="true">silkmbi@gmail.com</span>
+  </a>
   <nav aria-label="Main navigation">
     <a href="#projects">Work</a>
     <a href="#approach">Approach</a>
@@ -47,40 +47,80 @@
       </div>
       <ul class="editorial-projects" id="project-track" aria-labelledby="project-menu-title">
         <li class="editorial-project editorial-upstream" id="menu-upstream" dir="ltr">
-          <a href="qa/index.html">
-            <img src="assets/scroll-home/upstream.jpg" alt="" loading="lazy">
-            <div class="editorial-card-copy">
-              <p class="editorial-tag">Pipeline QA</p>
-              <h3>Upstream <span aria-hidden="true">↗</span></h3>
+          <a href="qa/index.html" aria-labelledby="title-upstream" aria-describedby="summary-upstream">
+            <div class="project-card-inner">
+              <div class="project-card-front">
+                <img src="assets/scroll-home/upstream.jpg" alt="" loading="lazy">
+                <div class="editorial-card-copy">
+                  <p class="editorial-tag">Pipeline QA</p>
+                  <h3 id="title-upstream">Upstream <span aria-hidden="true">↗</span></h3>
+                </div>
+              </div>
+              <div class="project-card-back">
+                <strong aria-hidden="true">Upstream</strong>
+                <p id="summary-upstream">A pipeline QA tool that shows game artists which local changes could break a shared build.</p>
+                <span aria-hidden="true">View project ↗</span>
+              </div>
             </div>
           </a>
+          <button class="project-info" type="button" aria-label="Preview Upstream" aria-controls="summary-upstream" aria-expanded="false">i</button>
         </li>
         <li class="editorial-project editorial-infome" id="menu-infome" dir="ltr">
-          <a href="infome/index.html">
-            <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy">
-            <div class="editorial-card-copy">
-              <p class="editorial-tag">Hiring &amp; onboarding</p>
-              <h3>infome <span aria-hidden="true">↗</span></h3>
+          <a href="infome/index.html" aria-labelledby="title-infome" aria-describedby="summary-infome">
+            <div class="project-card-inner">
+              <div class="project-card-front">
+                <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy">
+                <div class="editorial-card-copy">
+                  <p class="editorial-tag">Hiring &amp; onboarding</p>
+                  <h3 id="title-infome">infome <span aria-hidden="true">↗</span></h3>
+                </div>
+              </div>
+              <div class="project-card-back">
+                <strong aria-hidden="true">infome</strong>
+                <p id="summary-infome">A hiring and onboarding tool that helps teams capture interview evidence and compare it against a shared rubric.</p>
+                <span aria-hidden="true">View project ↗</span>
+              </div>
             </div>
           </a>
+          <button class="project-info" type="button" aria-label="Preview infome" aria-controls="summary-infome" aria-expanded="false">i</button>
         </li>
         <li class="editorial-project editorial-bazan" id="menu-bazan" dir="ltr">
-          <a href="bazan/index.html">
-            <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
-            <div class="editorial-card-copy">
-              <p class="editorial-tag">Operations UX</p>
-              <h3>Bazan Operations Center <span aria-hidden="true">↗</span></h3>
+          <a href="bazan/index.html" aria-labelledby="title-bazan" aria-describedby="summary-bazan">
+            <div class="project-card-inner">
+              <div class="project-card-front">
+                <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
+                <div class="editorial-card-copy">
+                  <p class="editorial-tag">Operations UX</p>
+                  <h3 id="title-bazan">Bazan Operations Center <span aria-hidden="true">↗</span></h3>
+                </div>
+              </div>
+              <div class="project-card-back">
+                <strong aria-hidden="true">Bazan Operations Center</strong>
+                <p id="summary-bazan">An operations map that helps refinery teams find equipment and see where events are happening.</p>
+                <span aria-hidden="true">View project ↗</span>
+              </div>
             </div>
           </a>
+          <button class="project-info" type="button" aria-label="Preview Bazan Operations Center" aria-controls="summary-bazan" aria-expanded="false">i</button>
         </li>
         <li class="editorial-project editorial-node" id="menu-node" dir="ltr">
-          <a href="node-editor/index.html">
-            <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy">
-            <div class="editorial-card-copy">
-              <p class="editorial-tag">Creative tooling</p>
-              <h3>Node Editor <span aria-hidden="true">↗</span></h3>
+          <a href="node-editor/index.html" aria-labelledby="title-node" aria-describedby="summary-node">
+            <div class="project-card-inner">
+              <div class="project-card-front">
+                <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy">
+                <div class="editorial-card-copy">
+                  <p class="editorial-tag">Creative tooling</p>
+                  <h3 id="title-node">Node Editor <span aria-hidden="true">↗</span></h3>
+                </div>
+              </div>
+              <div class="project-card-back">
+                <strong aria-hidden="true">Node Editor</strong>
+                <p id="summary-node">A visual editor for building and editing game flows with connected nodes.</p>
+                <span aria-hidden="true">View project ↗</span>
+              </div>
             </div>
           </a>
+          <button class="project-info" type="button" aria-label="Preview Node Editor" aria-controls="summary-node" aria-expanded="false">i</button>
         </li>
       </ul>
     </section>

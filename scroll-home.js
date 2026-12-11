@@ -1,50 +1,3 @@
-const identity = document.querySelector('.identity-contact');
-const nameButton = identity.querySelector('button');
-const email = identity.querySelector('.identity-email');
-let overName = false;
-let pinned = false;
-
-function renderEmail() {
-  email.hidden = !(overName || pinned);
-  nameButton.setAttribute('aria-expanded', String(!email.hidden));
-}
-
-function closeEmail() {
-  overName = false;
-  pinned = false;
-  renderEmail();
-}
-
-identity.addEventListener('pointerenter', (event) => {
-  if (event.pointerType !== 'mouse') return;
-  overName = true;
-  renderEmail();
-});
-identity.addEventListener('pointerleave', () => {
-  overName = false;
-  if (email.contains(document.activeElement)) pinned = true;
-  renderEmail();
-});
-nameButton.addEventListener('click', () => {
-  if (pinned) closeEmail();
-  else {
-    pinned = true;
-    renderEmail();
-  }
-});
-identity.addEventListener('focusout', (event) => {
-  if (!identity.contains(event.relatedTarget)) closeEmail();
-});
-document.addEventListener('pointerdown', (event) => {
-  if (!identity.contains(event.target)) closeEmail();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || email.hidden) return;
-  const focusWasInside = identity.contains(document.activeElement);
-  closeEmail();
-  if (focusWasInside) nameButton.focus();
-});
-
 const track = document.querySelector('#project-track');
 const controls = document.querySelector('.editorial-project-controls');
 const [left, right] = controls.querySelectorAll('button');
@@ -76,3 +29,10 @@ window.addEventListener('pointermove', (event) => {
   lights.style.setProperty('--light-x', `${event.clientX}px`);
   lights.style.setProperty('--light-y', `${event.clientY}px`);
 }, { passive: true });
+
+for (const button of track.querySelectorAll('.project-info')) {
+  button.addEventListener('click', () => {
+    const flipped = button.closest('.editorial-project').classList.toggle('is-flipped');
+    button.setAttribute('aria-expanded', String(flipped));
+  });
+}
