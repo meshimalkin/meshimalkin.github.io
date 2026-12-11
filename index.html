@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css?v=wordmark">
-  <script src="project-menu.js" defer></script>
+  <link rel="stylesheet" href="scroll-home.css?v=scroll-layout">
 </head>
-<body class="homepage">
+<body class="homepage homepage-scroll">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="identity" href="index.html">Meshi Malkin</a>
@@ -29,169 +29,71 @@
       <h1 id="intro-title" aria-label="Meshi Malkin">Meshi <span class="intro-cut-m">M</span>alk<span class="intro-dotted-i">i</span>n</h1>
       <div class="intro-orbit" aria-hidden="true"></div>
       <figure class="intro-folio" aria-hidden="true">
-        <img src="assets/open-blue-folio.png" alt="" fetchpriority="high">
+        <img src="assets/scroll-home/cover-illustration.png" alt="" fetchpriority="high">
       </figure>
       <p class="intro-caption">Product &amp; UX Designer</p>
     </div>
   </section>
 
   <div id="work">
-  <nav class="work project-menu" id="projects" aria-labelledby="project-menu-title">
-    <div class="menu-heading">
-      <h2 id="project-menu-title">Pick a project.</h2>
-      <div class="menu-tools">
-        <p>Hover for a quick look. Select a project title to read the case study.</p>
-        <div class="project-scroll-controls" hidden>
-          <button type="button" aria-label="Scroll projects left" aria-controls="project-line" data-direction="-1">←</button>
-          <button type="button" aria-label="Scroll projects right" aria-controls="project-line" data-direction="1">→</button>
-        </div>
-      </div>
-    </div>
-    <ul class="project-line" id="project-line">
-      <li class="hang-item hang-node" id="menu-node" tabindex="-1">
-        <p class="pass-meta">Creative tooling</p>
-        <article class="project-pass">
-          <button class="flip-portrait" type="button" aria-label="Quick look: Node Editor" aria-pressed="false">
-            <span class="portrait-rotor">
-              <span class="portrait-front project-art art-node" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="portrait-back" id="node-card-detail" aria-hidden="true">
-                <span class="detail-line"><b>My role</b>Product owner, UX designer & builder</span>
-                <span class="detail-line"><b>What I built</b>A visual game-flow editor with generated Lua for developer review.</span>
-                <span class="detail-line"><b>Outcome</b>Tested in-game on a live machine. Team pilot next.</span>
-              </span>
-            </span>
-            <span class="touch-cue" aria-hidden="true">Quick look</span>
-          </button>
-          <h3><a href="node-editor/index.html">Node Editor <span aria-hidden="true">↗</span></a></h3>
-        </article>
-      </li>
-      <li class="hang-item hang-bazan" id="menu-bazan" tabindex="-1">
-        <p class="pass-meta">Operations UX</p>
-        <article class="project-pass">
-          <button class="flip-portrait" type="button" aria-label="Quick look: Bazan Operations Center" aria-pressed="false">
-            <span class="portrait-rotor">
-              <span class="portrait-front project-art art-bazan" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="portrait-back" id="bazan-card-detail" aria-hidden="true">
-                <span class="detail-line"><b>My role</b>Product designer & builder</span>
-                <span class="detail-line"><b>What I built</b>A working v2 prototype with one refinery map for four roles.</span>
-                <span class="detail-line"><b>Outcome</b>Live v1: 150+ active users, 87% of road works in the system.</span>
-              </span>
-            </span>
-            <span class="touch-cue" aria-hidden="true">Quick look</span>
-          </button>
-          <h3><a href="bazan/index.html">Bazan Operations Center <span aria-hidden="true">↗</span></a></h3>
-        </article>
-      </li>
-      <li class="hang-item hang-upstream" id="menu-upstream" tabindex="-1">
-        <p class="pass-meta">Pipeline tooling</p>
-        <article class="project-pass">
-          <button class="flip-portrait" type="button" aria-label="Quick look: Upstream" aria-pressed="false">
-            <span class="portrait-rotor">
-              <span class="portrait-front project-art art-upstream" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="portrait-back" id="upstream-card-detail" aria-hidden="true">
-                <span class="detail-line"><b>My role</b>Product owner & builder</span>
-                <span class="detail-line"><b>What I built</b>A macOS menu-bar tool that flags pipeline breaks.</span>
-                <span class="detail-line"><b>Outcome</b>6 daily users. 34 releases in 4 weeks.</span>
-              </span>
-            </span>
-            <span class="touch-cue" aria-hidden="true">Quick look</span>
-          </button>
-          <h3><a href="qa/index.html">Upstream <span aria-hidden="true">↗</span></a></h3>
-        </article>
-      </li>
-      <li class="hang-item hang-infome" id="menu-infome" tabindex="-1">
-        <p class="pass-meta">Hiring and onboarding</p>
-        <article class="project-pass">
-          <button class="flip-portrait" type="button" aria-label="Quick look: infome" aria-pressed="false">
-            <span class="portrait-rotor">
-              <span class="portrait-front project-art art-infome" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="portrait-back" id="infome-card-detail" aria-hidden="true">
-                <span class="detail-line"><b>My role</b>Solo product designer & builder</span>
-                <span class="detail-line"><b>What I built</b>An AI-assisted workflow that turns hiring evidence into onboarding.</span>
-                <span class="detail-line"><b>Outcome</b>Working prototype with 11 connected screens.</span>
-              </span>
-            </span>
-            <span class="touch-cue" aria-hidden="true">Quick look</span>
-          </button>
-          <h3><a href="infome/index.html">infome <span aria-hidden="true">↗</span></a></h3>
-        </article>
-      </li>
-    </ul>
-  </nav>
+    <section class="work editorial-work" id="projects" aria-labelledby="project-menu-title">
+      <h2 id="project-menu-title">Selected work</h2>
+      <ul class="editorial-projects">
+        <li class="editorial-project editorial-upstream" id="menu-upstream" dir="ltr">
+          <a href="qa/index.html">
+            <img src="assets/scroll-home/upstream.jpg" alt="" loading="lazy">
+            <div class="editorial-card-copy">
+              <h3>Upstream <span aria-hidden="true">↗</span></h3>
+              <p>Pipeline QA</p>
+              <p>macOS + Unity</p>
+            </div>
+          </a>
+        </li>
+        <li class="editorial-project editorial-infome" id="menu-infome" dir="ltr">
+          <a href="infome/index.html">
+            <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy">
+            <div class="editorial-card-copy">
+              <h3>infome <span aria-hidden="true">↗</span></h3>
+              <p>From hiring evidence to onboarding.</p>
+            </div>
+          </a>
+        </li>
+        <li class="editorial-project editorial-bazan" id="menu-bazan" dir="ltr">
+          <a href="bazan/index.html">
+            <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
+            <div class="editorial-card-copy">
+              <h3>Bazan Operations Center <span aria-hidden="true">↗</span></h3>
+              <p>Refinery operations UX</p>
+            </div>
+          </a>
+        </li>
+        <li class="editorial-project editorial-node" id="menu-node" dir="ltr">
+          <a href="node-editor/index.html">
+            <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy">
+            <div class="editorial-card-copy">
+              <h3>Node Editor <span aria-hidden="true">↗</span></h3>
+              <p>Visual game-flow editor</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
   </div>
 
-  <section class="strengths" id="approach" aria-labelledby="strengths-title">
-    <div class="strengths-layout">
-      <div class="strength strength-feature">
-        <h2 id="strengths-title">How I work</h2>
-        <p>I map the workflow, scope the first useful release, and refine it with real feedback.</p>
-        <figure class="strength-case">
-          <div class="strength-case-images">
-            <img src="node-editor/assets/first-sketch.jpg" width="1600" height="790" alt="Early Node Editor sketch mapping game events as a flow." loading="lazy">
-            <img src="node-editor/assets/animator-screen.jpg" width="2400" height="1350" alt="The working Node Editor interface with the animator’s flow and change list." loading="lazy">
-          </div>
-          <figcaption><span>Node Editor</span><span>First sketch → working editor</span></figcaption>
-        </figure>
-        <a class="strength-link" href="#projects">Explore the projects <span aria-hidden="true">→</span></a>
-      </div>
-
-      <a class="strength" href="bazan/index.html">
-        <h3>UX research</h3>
-        <p>I observe teams at work and map the workflows before designing the interface.</p>
-        <div class="strength-footer">
-          <div class="strength-image strength-research-image">
-            <img src="bazan/assets/screens/request-road.jpg" alt="The Bazan road-closure flow shows a route selection on the refinery map." loading="lazy">
-          </div>
-          <span class="strength-link">Bazan case study <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-
-      <a class="strength" href="node-editor/index.html">
-        <h3>Art direction</h3>
-        <p>I use motion and visual hierarchy to make complex ideas easier to follow.</p>
-        <div class="strength-footer">
-          <div class="strength-image strength-motion-image">
-            <img src="node-editor/assets/04-build.jpg" alt="A frame from the Node Editor film focuses on three linked steps." loading="lazy">
-          </div>
-          <span class="strength-link">Node Editor film <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-
-      <a class="strength" href="node-editor/playground/index.html">
-        <h3>Prototyping with AI</h3>
-        <p>I use AI to build and test ideas in code. I make the product decisions and review what ships.</p>
-        <div class="strength-footer">
-          <div class="strength-image strength-build-image">
-            <img src="node-editor/assets/node-balloon-player.png" alt="A Node Editor control for adjusting the balloon’s flight time and motion curve." loading="lazy">
-          </div>
-          <span class="strength-link">Try a prototype <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-
-      <a class="strength" href="node-editor/index.html#roles">
-        <h3>Creative leadership</h3>
-        <p>I design the handoff between art and engineering, then refine it with the people who use it.</p>
-        <div class="strength-footer">
-          <div class="strength-image strength-handoff-image">
-            <img src="node-editor/assets/programmer-screen.jpg" alt="The developer view links the visual flow with its Lua code." loading="lazy">
-          </div>
-          <span class="strength-link">See the two views <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
+  <section class="editorial-closing" id="approach" aria-labelledby="closing-title">
+    <div class="editorial-closing-copy">
+      <h2 id="closing-title">I design for the way teams work.</h2>
+      <p>I bring product thinking, UX research and art direction together.</p>
+      <p>I build working prototypes and refine them with real feedback.</p>
+      <a href="mailto:silkmbi@gmail.com" class="editorial-contact" id="contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
 
-<footer class="contact" id="contact">
-  <div class="contact-main">
-    <h2>Let’s talk.</h2>
-    <div>
-      <p>Currently open to product design roles.</p>
-      <a href="mailto:silkmbi@gmail.com">silkmbi@gmail.com</a>
-      <a href="tel:+972546217994">054-621-7994</a>
-    </div>
-  </div>
-  <div class="credits"><span>© 2026 Meshi Malkin</span><a href="original-home.html">Previous portfolio homepage</a></div>
+<footer class="editorial-credits">
+  <span>© 2026 Meshi Malkin</span>
+  <a href="tel:+972546217994">Phone</a>
+  <a href="original-home.html">Previous portfolio homepage</a>
 </footer>
 </body>
 </html>

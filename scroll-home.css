@@ -1,0 +1,139 @@
+.homepage-scroll .intro-folio {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.homepage-scroll .intro-folio::after { content: none; }
+.homepage-scroll .intro-folio img {
+  filter: brightness(1.065);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 3%, #000 98%, transparent),
+    linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+.editorial-work {
+  max-width: 1500px;
+  padding-top: clamp(32px, 6vw, 86px);
+  padding-bottom: clamp(70px, 10vw, 145px);
+}
+.editorial-work h2 {
+  margin-bottom: clamp(18px, 2.6vw, 34px);
+  color: #182a57;
+  font: 600 16px/1.2 var(--sans);
+}
+.editorial-projects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.1vw, 17px);
+  direction: rtl;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.editorial-project {
+  min-width: 0;
+  aspect-ratio: .64;
+  color: #fff;
+  background: #183986;
+}
+.editorial-project > a {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+}
+.editorial-project img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-project > a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 42% 0 0;
+  background: linear-gradient(transparent, #07194782);
+  content: "";
+}
+.editorial-card-copy {
+  position: absolute;
+  inset: auto clamp(14px, 1.55vw, 22px) clamp(15px, 2vw, 28px);
+}
+.editorial-card-copy h3 {
+  font: 600 clamp(17px, 1.65vw, 24px)/1.08 var(--sans);
+  letter-spacing: -.03em;
+}
+.editorial-card-copy h3 span { font-size: .72em; }
+.editorial-card-copy p { margin-top: 8px; font-size: clamp(12px, 1.07vw, 15px); line-height: 1.25; }
+.editorial-bazan .editorial-card-copy {
+  inset: 51% 12% auto;
+  text-align: center;
+}
+.editorial-bazan h3, .editorial-upstream .editorial-card-copy > * {
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 11px;
+  border: 1px solid #c8ddff8c;
+  border-radius: 999px;
+  background: #132f79b8;
+}
+.editorial-bazan h3 { margin-inline: auto; }
+.editorial-upstream .editorial-card-copy { inset: auto 9% 9%; }
+.editorial-upstream .editorial-card-copy p:nth-child(2) { margin-inline-start: 14%; }
+.editorial-upstream .editorial-card-copy p:nth-child(3) { margin-inline-start: 5%; }
+.editorial-infome .editorial-card-copy {
+  inset: auto 0 0;
+  min-height: 32%;
+  padding: 15px clamp(14px, 1.65vw, 24px);
+  color: #142958;
+  background: #f6f6ef;
+}
+.editorial-infome img { height: 70%; }
+.editorial-infome > a::before { content: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .editorial-project img { transition: transform .55s cubic-bezier(.2,.7,.3,1); }
+  .editorial-project > a:hover img { transform: scale(1.04); }
+}
+.editorial-closing {
+  min-height: clamp(540px, 65vw, 940px);
+  display: grid;
+  align-items: end;
+  padding: clamp(42px, 7vw, 105px) var(--gutter);
+  background: #eaf3fd url("assets/scroll-home/closing.jpg") center / cover no-repeat;
+}
+.editorial-closing-copy {
+  width: min(100%, 640px);
+  margin-inline: auto 0;
+  color: #111d34;
+}
+.editorial-closing-copy h2 {
+  max-width: 18ch;
+  margin-bottom: 22px;
+  font: 600 clamp(35px, 5vw, 72px)/1.01 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+}
+.editorial-closing-copy p {
+  max-width: 42ch;
+  margin-bottom: 12px;
+  font-size: clamp(16px, 1.7vw, 24px);
+  line-height: 1.32;
+}
+.editorial-contact { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+.editorial-credits { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--gutter); font-size: 13px; color: #42506a; }
+.editorial-credits span { margin-right: auto; }
+@media (max-width: 760px) {
+  .editorial-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editorial-closing { background-position: 58% center; }
+}
+@media (max-width: 410px) {
+  .editorial-projects { grid-template-columns: 1fr; }
+  .editorial-project { aspect-ratio: .85; }
+  .editorial-closing {
+    min-height: 560px;
+    background-image: linear-gradient(transparent 24%, #edf5ffed 66%), url("assets/scroll-home/closing.jpg");
+    background-position: 22% center;
+  }
+}
