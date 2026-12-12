@@ -94,46 +94,13 @@ reducedMotion.addEventListener('change', () => {
   syncRotation();
 });
 
-const gallery = document.querySelector('.editorial-projects');
-const portraits = [...gallery.querySelectorAll('.badge-portrait')];
-const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
+const randomProject = document.querySelector('.random-project');
+const projectLinks = [...document.querySelectorAll('.editorial-project > a')];
+randomProject.href = projectLinks[Math.floor(Math.random() * projectLinks.length)].href;
 
-let activePortrait;
-
-function resetHead() {
-  if (!activePortrait) return;
-  for (const property of ['--head-x', '--head-y', '--head-yaw', '--head-pitch']) {
-    activePortrait.style.removeProperty(property);
+window.addEventListener('pageshow', (event) => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (event.persisted || navigation?.type === 'back_forward') {
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   }
-  activePortrait = undefined;
-}
-
-window.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || reducedMotion.matches || !desktopPointer.matches) return;
-  let closest;
-  let distance = 185;
-  let dx = 0;
-  let dy = 0;
-  for (const portrait of portraits) {
-    const bounds = portrait.getBoundingClientRect();
-    const x = event.clientX - bounds.left - bounds.width / 2;
-    const y = event.clientY - bounds.top - bounds.height / 2;
-    const offset = Math.hypot(x, y);
-    if (offset < distance) {
-      closest = portrait;
-      distance = offset;
-      dx = x;
-      dy = y;
-    }
-  }
-  if (activePortrait !== closest) resetHead();
-  if (!closest) return;
-  activePortrait = closest;
-  closest.style.setProperty('--head-x', `${dx / 48}px`);
-  closest.style.setProperty('--head-y', `${dy / 58}px`);
-  closest.style.setProperty('--head-yaw', `${dx / 18}deg`);
-  closest.style.setProperty('--head-pitch', `${-dy / 23}deg`);
-}, { passive: true });
-document.documentElement.addEventListener('pointerleave', resetHead);
-reducedMotion.addEventListener('change', resetHead);
-desktopPointer.addEventListener('change', resetHead);
+});
