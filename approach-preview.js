@@ -94,18 +94,29 @@ reducedMotion.addEventListener('change', () => {
   syncRotation();
 });
 
-for (const portrait of document.querySelectorAll('.badge-portrait')) {
-  const card = portrait.closest('.editorial-project');
-  card.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-    const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - .5;
-    const y = (event.clientY - bounds.top) / bounds.height - .5;
-    portrait.style.setProperty('--gaze-x', `${x * 4}px`);
-    portrait.style.setProperty('--gaze-y', `${y * 3}px`);
-  });
-  card.addEventListener('pointerleave', () => {
-    portrait.style.removeProperty('--gaze-x');
-    portrait.style.removeProperty('--gaze-y');
-  });
+const gallery = document.querySelector('.editorial-projects');
+const portraits = [...gallery.querySelectorAll('.badge-portrait')];
+const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+function resetHeads() {
+  for (const portrait of portraits) {
+    portrait.style.removeProperty('--head-x');
+    portrait.style.removeProperty('--head-y');
+    portrait.style.removeProperty('--head-angle');
+  }
 }
+
+window.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse' || reducedMotion.matches || !desktopPointer.matches) return;
+  for (const portrait of portraits) {
+    const bounds = portrait.closest('.editorial-project').getBoundingClientRect();
+    const dx = Math.max(-1, Math.min(1, (event.clientX - bounds.left - bounds.width / 2) / 300));
+    const dy = Math.max(-1, Math.min(1, (event.clientY - bounds.top - bounds.height / 2) / 240));
+    portrait.style.setProperty('--head-x', `${dx * 2.5}px`);
+    portrait.style.setProperty('--head-y', `${dy * 1.5}px`);
+    portrait.style.setProperty('--head-angle', `${dx * 3}deg`);
+  }
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', resetHeads);
+reducedMotion.addEventListener('change', resetHeads);
+desktopPointer.addEventListener('change', resetHeads);
