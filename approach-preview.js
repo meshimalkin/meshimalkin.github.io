@@ -98,25 +98,42 @@ const gallery = document.querySelector('.editorial-projects');
 const portraits = [...gallery.querySelectorAll('.badge-portrait')];
 const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
 
-function resetHeads() {
-  for (const portrait of portraits) {
-    portrait.style.removeProperty('--head-x');
-    portrait.style.removeProperty('--head-y');
-    portrait.style.removeProperty('--head-angle');
+let activePortrait;
+
+function resetHead() {
+  if (!activePortrait) return;
+  for (const property of ['--head-x', '--head-y', '--head-yaw', '--head-pitch']) {
+    activePortrait.style.removeProperty(property);
   }
+  activePortrait = undefined;
 }
 
 window.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse' || reducedMotion.matches || !desktopPointer.matches) return;
+  let closest;
+  let distance = 185;
+  let dx = 0;
+  let dy = 0;
   for (const portrait of portraits) {
-    const bounds = portrait.closest('.editorial-project').getBoundingClientRect();
-    const dx = Math.max(-1, Math.min(1, (event.clientX - bounds.left - bounds.width / 2) / 300));
-    const dy = Math.max(-1, Math.min(1, (event.clientY - bounds.top - bounds.height / 2) / 240));
-    portrait.style.setProperty('--head-x', `${dx * 2.5}px`);
-    portrait.style.setProperty('--head-y', `${dy * 1.5}px`);
-    portrait.style.setProperty('--head-angle', `${dx * 3}deg`);
+    const bounds = portrait.getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    const offset = Math.hypot(x, y);
+    if (offset < distance) {
+      closest = portrait;
+      distance = offset;
+      dx = x;
+      dy = y;
+    }
   }
+  if (activePortrait !== closest) resetHead();
+  if (!closest) return;
+  activePortrait = closest;
+  closest.style.setProperty('--head-x', `${dx / 48}px`);
+  closest.style.setProperty('--head-y', `${dy / 58}px`);
+  closest.style.setProperty('--head-yaw', `${dx / 18}deg`);
+  closest.style.setProperty('--head-pitch', `${-dy / 23}deg`);
 }, { passive: true });
-document.documentElement.addEventListener('pointerleave', resetHeads);
-reducedMotion.addEventListener('change', resetHeads);
-desktopPointer.addEventListener('change', resetHeads);
+document.documentElement.addEventListener('pointerleave', resetHead);
+reducedMotion.addEventListener('change', resetHead);
+desktopPointer.addEventListener('change', resetHead);

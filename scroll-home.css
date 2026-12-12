@@ -42,7 +42,6 @@
 }
 .header-role { font-size: 13px; }
 .intro-meta { display: flex; align-items: end; justify-content: space-between; gap: 12px; width: 100%; }
-.intro-meta a { flex: none; font-size: 12px; font-weight: 600; }
 .homepage-scroll .intro-caption {
   position: static;
   margin: 0 0 2px;
@@ -63,14 +62,14 @@
 .editorial-projects {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 3.3vw, 43px);
+  gap: clamp(26px, 4vw, 51px);
   max-width: 1030px;
   margin: 0 auto;
   padding: 42px 5px 0;
   list-style: none;
 }
 .editorial-project {
-  --tilt: -5deg;
+  --tilt: -2.5deg;
   position: relative;
   min-width: 0;
   margin-top: var(--drop, 0px);
@@ -87,10 +86,10 @@
   transform: rotate(calc(var(--tilt) * -1));
   transform-origin: bottom;
 }
-.editorial-project:nth-child(even) { --tilt: 4deg; --drop: 19px; }
+.editorial-project:nth-child(even) { --tilt: 2.5deg; --drop: 19px; }
 .editorial-project a {
   display: block;
-  perspective: 950px;
+  perspective: 1600px;
   color: #1c1b19;
   text-decoration: none;
 }
@@ -262,7 +261,7 @@
   inset: 0;
   background: inherit;
   mask-image: radial-gradient(ellipse 57% 47% at 50% 43%, #000 74%, transparent);
-  transform: translate(var(--head-x, 0px), var(--head-y, 0px)) rotate(var(--head-angle, 0deg));
+  transform: translate(var(--head-x, 0px), var(--head-y, 0px)) perspective(260px) rotateY(var(--head-yaw, 0deg)) rotateX(var(--head-pitch, 0deg));
   transform-origin: 50% 68%;
   content: "";
 }
@@ -271,8 +270,8 @@
   .editorial-project:hover { animation: badge-sway .75s ease-in-out; }
 }
 @keyframes badge-sway {
-  28% { transform: rotate(calc(var(--tilt) + 4deg)); }
-  67% { transform: rotate(calc(var(--tilt) - 2deg)); }
+  28% { transform: rotate(calc(var(--tilt) + 1.7deg)); }
+  67% { transform: rotate(calc(var(--tilt) - 1deg)); }
 }
 .skills-clay { fill: url(#skills-clay); }
 .skills-solid { filter: drop-shadow(5px 9px 7px #392b5728); }
@@ -298,16 +297,56 @@
   margin: auto;
   padding: clamp(48px, 9vw, 130px) var(--gutter);
 }
-.approach-kicker { margin-bottom: 12px; color: #594587; font-size: 14px; }
-.approach-page h1 { max-width: 17ch; font: 600 clamp(34px, 5.5vw, 72px)/1.02 var(--sans); letter-spacing: -.05em; }
-.approach-lede { max-width: 58ch; margin: 23px 0 55px; font-size: clamp(16px, 1.8vw, 21px); }
-.approach-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 25px; padding-left: 20px; }
-.approach-steps li { padding-top: 13px; border-top: 1px solid #ddd8e6; }
-.approach-steps h3 { margin-bottom: 8px; }
-
+.approach-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(22px, 6vw, 85px);
+  padding-bottom: clamp(40px, 7vw, 92px);
+}
+.approach-kicker {
+  margin-bottom: 15px;
+  color: #594587;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.approach-page h1 {
+  max-width: 16ch;
+  font: 600 clamp(38px, 5.5vw, 78px)/.98 var(--sans);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.approach-lede { max-width: 43ch; color: #41404a; font-size: clamp(16px, 1.65vw, 21px); line-height: 1.48; }
+.approach-method, .approach-skills { padding-top: 20px; border-top: 1px solid #ddd8e6; }
+.approach-page h2 { font: 600 clamp(25px, 3.2vw, 44px)/1.05 var(--sans); letter-spacing: -.04em; }
+.approach-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 55px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: method;
+}
+.approach-steps li { counter-increment: method; }
+.approach-steps li::before {
+  display: block;
+  margin-bottom: 9px;
+  color: #594587;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  content: counter(method, decimal-leading-zero);
+}
+.approach-steps h3 { margin-bottom: 8px; font-size: clamp(17px, 1.75vw, 23px); line-height: 1.15; }
+.approach-steps p, .approach-skills span { color: #41404a; font-size: 15px; line-height: 1.55; }
 .homepage-scroll .intro-caption { white-space: nowrap; }
 button.editorial-contact { padding: 0; border: 0; background: transparent; text-decoration: underline; }
-.approach-skills { margin-top: 46px; }
-.approach-skills ul { display: grid; gap: 12px; margin: 12px 0 20px; padding: 0; list-style: none; }
-.approach-skills li { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.approach-skills strong { min-width: 180px; }
+.approach-skills { margin-top: clamp(44px, 7vw, 90px); }
+.approach-skills ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 18px 0 20px; padding: 0; list-style: none; }
+.approach-skills strong, .approach-skills span { display: block; }
+.approach-skills strong { margin-bottom: 5px; }
+@media (max-width: 720px) {
+  .approach-intro, .approach-steps, .approach-skills ul { grid-template-columns: 1fr; }
+}
