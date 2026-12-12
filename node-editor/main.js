@@ -55,3 +55,10 @@ roles.querySelectorAll('.switch button').forEach(b => b.addEventListener('click'
   roles.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   roles.querySelector('.r-word').textContent = b.dataset.role === 'animator' ? 'Two ways to read it.' : 'Read as code.';
 }));
+
+// while the mockup frame reaches the top of the view, the page header and rail step aside
+(function () {
+  var f = document.querySelector('.tryframe'); if (!f || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { es.forEach(function (e) { document.body.classList.toggle('over-frame', e.isIntersecting); }); },
+    {rootMargin: '0px 0px -82% 0px'}).observe(f);
+})();

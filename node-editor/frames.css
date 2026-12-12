@@ -1,0 +1,161 @@
+/* Node Editor case study · visual frames.
+   The page speaks the product's language: dark windows, sharp 1px lines, saturated tiles,
+   grey wires, emerald for the animator, purple for the developer. */
+:root{
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --panel:#111416; --panel2:#171b1e; --edge:#262b30; --edge2:#323840; --wire:#6b6b75;
+  --anim:#16a669; --dev:#a855f7;
+  --c-trig:#6366f1; --c-3d:#f97316; --c-2d:#06b6d4; --c-code:#3b82f6; --c-snd:#ec4899; --c-build:#9ca3af;
+}
+
+/* ---------------------------------------------------------------- shared pieces */
+.tile{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;
+  font:700 10.5px/1 var(--mono);letter-spacing:-.02em;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c,#9ca3af) 78%,#fff),var(--c,#9ca3af) 55%,color-mix(in srgb,var(--c,#9ca3af) 80%,#000));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.fnode{--c:var(--c-build);display:flex;align-items:center;gap:11px;background:#1c2023;border-radius:11px;padding:10px 14px 10px 10px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 80%,#1c2023);white-space:nowrap}
+.fnode b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.fnode small{display:block;font:11px/1.3 var(--mono);color:#8b8f95;margin-top:2px}
+.k-trig{--c:var(--c-trig)}.k-3d{--c:var(--c-3d)}.k-2d{--c:var(--c-2d)}.k-code{--c:var(--c-code)}.k-snd{--c:var(--c-snd)}
+.k-anim{--c:var(--anim)}.k-dev{--c:var(--dev)}.k-build{--c:var(--c-build)}
+.window{background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.wbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--edge);font-size:13px;color:#a7adb3}
+.wbar b{color:var(--ink);font-weight:600}
+.logo2{width:16px;height:16px;flex:none}
+.roles{display:inline-flex;margin:0 auto;padding:3px;gap:3px;border-radius:9px;background:#0c0f11;box-shadow:inset 0 0 0 1px var(--edge)}
+.roles span{padding:5px 14px;border-radius:7px;font-weight:600;font-size:12.5px;color:#8b8f95;transition:background .35s,color .35s}
+.roles .on.a{background:var(--anim);color:#fff}.roles .on.d{background:var(--dev);color:#fff}
+
+/* ---------------------------------------------------------------- hero: the flow builds itself, the code writes itself */
+.hero .frame-hero{width:min(1400px,calc(100vw - 160px));margin:64px auto 0}
+.fh-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.fh-canvas{position:relative;border-right:1px solid var(--edge);min-height:360px;
+  background:#0c0f11 radial-gradient(#22272c 1px,transparent 1.1px) 0 0/22px 22px}
+.fh-stage{position:absolute;left:0;top:0;width:860px;height:260px;transform-origin:0 0;transform:scale(var(--s,1))}
+.fh-stage .fnode{position:absolute;width:176px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,box-shadow .3s}
+.fh-stage .fnode.in{opacity:1;transform:none}
+.fh-stage .fnode.lit{box-shadow:inset 0 0 0 2px var(--c)}
+.fh-stage .tag{position:absolute;font:500 10px/1 var(--mono);color:#a5a6fb;padding:3px 6px;border-radius:5px;background:#1d1e3a;box-shadow:inset 0 0 0 1px #3b3d8a;opacity:0;transition:opacity .4s}
+.fh-stage .tag.in{opacity:1}
+.fh-wires{position:absolute;inset:0;width:860px;height:260px;overflow:visible}
+.fh-wires path{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .6s ease,stroke .3s}
+.fh-wires path.in{stroke-dashoffset:0}
+.fh-wires path.lit{stroke:#b4b4bc}
+.fh-play{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:10px;font:12px var(--mono);color:#8b8f95}
+.fh-play i{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--anim);color:#fff;font:600 12.5px var(--sans);opacity:.35;transition:opacity .3s}
+.fh-play i.on{opacity:1}
+.fh-play .clock{min-width:44px;text-align:right;color:var(--ink)}
+.fh-code{padding:16px 0;font:12.5px/1.75 var(--mono);color:#cfd3d6;background:#0e1113;min-width:0;overflow:hidden}
+.fh-code .cap{padding:0 18px 10px;font:11px var(--mono);color:#6b7177}
+.fh-code .ln{display:flex;gap:14px;padding:0 18px;white-space:pre;opacity:.22;transition:opacity .4s,background .4s}
+.fh-code .ln.in{opacity:1}
+.fh-code .ln.hl{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 2px 0 0 var(--c)}
+.fh-code .n{color:#454b51;width:16px;text-align:right;flex:none}
+.fh-code .f{color:var(--c,#d8b4fe)}.fh-code .s{color:#86efac}.fh-code .k{color:#d8b4fe}
+.fh-caption{display:flex;justify-content:space-between;gap:20px;margin-top:14px;font-size:14px;color:var(--mute)}
+.fh-caption b{color:var(--ink);font-weight:600}
+.fh-caption .a{color:#4ade9a}.fh-caption .d{color:#c084fc}
+
+/* tl;dr as four cards */
+.tldr{border-top:0;gap:12px}
+.tldr li{border:1px solid var(--edge);border-radius:14px;padding:20px 20px 22px;margin:0;background:var(--panel)}
+.tldr li:last-child{border-color:color-mix(in srgb,var(--lime) 45%,var(--edge))}
+.tldr span:before{border-radius:3px}
+
+/* ---------------------------------------------------------------- problem: before and after, as two flows */
+.frame-problem{margin-top:56px;padding:28px 28px 30px}
+.fp-row{display:grid;grid-template-columns:140px minmax(0,1fr) 120px;align-items:center;gap:22px}
+.fp-row+.fp-row{margin-top:26px;padding-top:26px;border-top:1px dashed var(--edge2)}
+.fp-label b{display:block;font-size:15px}.fp-label small{color:var(--mute);font-size:13px}
+.fp-flow{display:flex;align-items:center;min-width:0}
+.fp-flow .fnode{padding:8px 12px 8px 8px;gap:9px}
+.fp-flow .fnode .tile{width:26px;height:26px;border-radius:7px;font-size:9.5px}
+.fp-flow .fnode b{font-size:13px}.fp-flow .fnode small{font-size:10.5px}
+.fp-wire{flex:1;min-width:14px;height:1.6px;background:var(--wire)}
+.fp-wire.long{position:relative;background:repeating-linear-gradient(90deg,var(--wire) 0 6px,transparent 6px 11px)}
+.fp-wire.long:after{content:"days";position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:11px var(--mono);color:var(--coral)}
+.fp-time{text-align:right}
+.fp-time b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1}
+.fp-time small{color:var(--mute);font-size:12.5px}
+.fp-before .fp-time b{color:var(--coral)}
+.fp-after .fp-time b{color:#4ade9a}
+.fp-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:13px;color:var(--mute)}
+.fp-legend span{display:inline-flex;align-items:center;gap:8px}
+.fp-legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+
+@media (max-width:980px){
+  .fh-body{grid-template-columns:1fr}.fh-canvas{border-right:0;border-bottom:1px solid var(--edge)}
+  .fp-row{grid-template-columns:1fr}.fp-time{text-align:left}.fp-flow{overflow-x:auto;padding-bottom:6px}
+  .fp-flow .fnode{flex:none}
+}
+@media (max-width:760px){.hero .frame-hero{width:auto;margin-inline:20px}.fh-caption{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.fh-stage .fnode,.fh-wires path,.fh-code .ln{transition:none}}
+.realtool{margin-top:90px}
+.roles .film{margin-top:18px;border-radius:16px;overflow:hidden;border-color:var(--edge)}
+.fp-after .fp-wire{flex:0 0 44px}
+.fp-time small{display:block;line-height:1.35;margin-top:6px}
+.fp-flow .fnode small{white-space:nowrap}
+@media (max-width:980px){.fh-canvas{min-height:0}}
+@media (max-width:760px){.wbar>span:not(.roles){display:none}.roles span{padding:4px 10px;font-size:12px}.fh-code{font-size:11px;overflow-x:auto}}
+
+/* ---------------------------------------------------------------- stretch: hero as two stacked layers */
+.hero .frame-hero.hero3d{width:auto;margin:30px 0 0}
+.h3-scene{position:relative;height:calc(640px * var(--hs,1));perspective:2600px}
+.h3-rig{position:absolute;left:50%;top:calc(20px * var(--hs,1));width:960px;height:600px;transform-style:preserve-3d;
+  transform:translateX(-50%) scale(var(--hs,1)) rotateX(46deg) rotateZ(-22deg);transform-origin:50% 30%}
+.plane{position:absolute;width:960px;box-shadow:0 70px 90px -40px rgba(0,0,0,.85)}
+.plane-code{left:150px;top:210px;transform:translateZ(0)}
+.plane-flow{left:0;top:0;transform:translateZ(170px)}
+.plane .fh-canvas{border:0;min-height:0}
+.plane-code .fh-code{padding:14px 0 18px}
+.h3-label{position:absolute;display:grid;grid-template-columns:auto 1fr;column-gap:10px;max-width:240px;font-size:14px;color:var(--mute)}
+.h3-label i{grid-row:span 2;width:12px;height:12px;border-radius:3px;margin-top:5px;background:var(--c)}
+.h3-label b{color:var(--ink);font-weight:600}
+.l-flow{left:calc(50% - 600px * var(--hs,1));top:calc(70px * var(--hs,1))}
+.l-code{right:calc(50% - 600px * var(--hs,1));bottom:calc(40px * var(--hs,1))}
+@media (max-width:900px){
+  .h3-scene{height:auto;perspective:none}
+  .h3-rig{position:static;transform:none;width:auto;height:auto;display:grid;gap:14px;margin:0 20px}
+  .plane{position:static;width:auto;transform:none;box-shadow:none}
+  .h3-label{display:none}
+}
+
+/* ---------------------------------------------------------------- stretch: the problem as swimlanes */
+.frame-problem{padding:26px 28px 8px}
+.fp-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.fp-head b{font-size:20px;letter-spacing:-.02em}
+.fp-head span{color:var(--mute);font-size:15px}
+.fp-head .fp-big{margin-left:auto;font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.fp-head.after{margin-top:22px;padding-top:22px;border-top:1px dashed var(--edge2)}
+.coral{color:var(--coral)}.green{color:#4ade9a}
+.lanes-wrap{position:relative;overflow:hidden}
+.lanes-stage{position:relative;width:1180px;height:270px;transform-origin:0 0}
+.lanes-stage .lane{position:absolute;left:0;right:0;height:88px;border-top:1px solid var(--edge)}
+.lanes-stage .lane span{position:absolute;left:0;top:34px;display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--mute)}
+.lanes-stage .lane i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.lanes-stage svg{position:absolute;inset:0;width:1180px;height:270px;overflow:visible}
+.lanes-stage path{fill:none;stroke:var(--wire);stroke-width:1.6}
+.lanes-stage path.h{stroke:#8b8f95;stroke-width:1.8}
+.lanes-stage path.async{stroke-dasharray:5 6}
+.lanes-stage .fnode{position:absolute;width:136px;padding:7px 10px 7px 7px;gap:9px}
+.lanes-stage .fnode .tile{width:26px;height:26px;border-radius:7px;font-size:9.5px}
+.lanes-stage .fnode b{font-size:13px}.lanes-stage .fnode small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handoff{position:absolute;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--bg);color:var(--coral);
+  font:700 11px var(--mono);box-shadow:inset 0 0 0 1.5px var(--coral)}
+.fp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 20px}
+.fp-stats div{background:#0c0f11;border:1px solid var(--edge);border-radius:12px;padding:16px 18px}
+.fp-stats b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1.05}
+.fp-stats s{color:var(--mute);text-decoration-thickness:2px;font-weight:500}
+.fp-stats span{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+@media (max-width:760px){.fp-stats{grid-template-columns:1fr}.fp-head .fp-big{font-size:32px}}
+.fp-head .fp-big.coral{color:var(--coral)}.fp-head .fp-big.green{color:#4ade9a}
+.lanes-stage .fnode{width:150px}
+.lane-note{position:absolute;font:12px var(--mono);color:#5f666c}
+/* hero: lift the layers below the title */
+.h3-scene{height:calc(760px * var(--hs,1))}
+.h3-rig{top:calc(200px * var(--hs,1));transform:translateX(-50%) scale(var(--hs,1)) rotateX(42deg) rotateZ(-18deg)}
+.plane-code{left:170px;top:230px}
+.l-flow{top:calc(120px * var(--hs,1));left:calc(50% - 640px * var(--hs,1))}
+.l-code{bottom:calc(30px * var(--hs,1))}

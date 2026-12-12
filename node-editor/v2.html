@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../transitions.css">
+<title>Node Editor · Meshi Malkin</title>
+<meta name="description" content="Node Editor: a visual flow editor that lets game animators build what plays, and hands developers code that is ready to review. Case study by Meshi Malkin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="frames.css?v=1">
+<script src="main.js" defer></script>
+<script src="frames.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <span style="display:flex;align-items:center"><a class="mark" href="../index.html" aria-label="Meshi Malkin, all work">meshi<span>.</span></a><a class="aw" href="../index.html" style="font-size:14px;text-decoration:none;color:inherit;opacity:.7;white-space:nowrap;margin-left:18px">← All work</a></span>
+  <span class="crumb">Case study · Node Editor</span>
+</header>
+
+<!-- the lead square: it walks down the rail and marks where you are -->
+<nav class="rail" aria-label="Sections">
+  <i class="baton" aria-hidden="true"></i>
+  <a href="#top" data-label="Summary" aria-label="Summary"></a>
+  <a href="#problem" data-label="Problem" aria-label="Problem"></a>
+  <a href="#constraints" data-label="Constraints" aria-label="Constraints"></a>
+  <a href="#decisions" data-label="Decisions" aria-label="Decisions"></a>
+  <a href="#outcome" data-label="What happened" aria-label="What happened"></a>
+  <a href="#roles" data-label="The system" aria-label="The system"></a>
+  <a href="#try" data-label="Try it" aria-label="Try it"></a>
+  <a href="#build" data-label="How I built it" aria-label="How I built it"></a>
+  <a href="#learned" data-label="Learned" aria-label="Learned"></a>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Product · UX · Built with AI</p>
+    <h1 data-r style="--d:.1s">Node Editor</h1>
+    <p class="claim" data-r style="--d:.25s">A half-second tweak <em>shouldn’t take weeks.</em></p>
+    <p class="lede" data-r style="--d:.4s">A visual flow editor for my game team. Animators build what plays. Developers get code ready to review.</p>
+    <div data-r style="--d:.45s"><a class="ds-btn" href="design-system.html"><span class="ds-sw" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Design system</b><small>The rule, type, colour, the two views, components</small></span><em aria-hidden="true">→</em></a></div>
+  </div>
+  <figure class="frame-hero hero3d" aria-label="The same flow as two layers: the flow the animator builds on top, the code the developer reviews underneath">
+    <div class="h3-scene">
+      <div class="h3-rig">
+        <div class="plane plane-code window">
+          <div class="wbar"><b>chestRush.flow</b><span>the code it writes</span><span class="roles" aria-hidden="true"><span class="a">Animator</span><span class="d on">Programmer</span></span></div>
+          <div class="fh-code" aria-label="The code the flow writes">
+          <div class="cap">chestRush.flow · written by Node Editor</div>
+          <div class="ln" data-n="0"><span class="n">1</span><span><span class="k">flow</span> ChestTappedFlow(params)</span></div>
+          <div class="ln k-3d" data-n="1"><span class="n">2</span><span>    <span class="f">setState3D</span>(<span class="s">"chest"</span>, <span class="s">"open"</span>)</span></div>
+          <div class="ln k-snd" data-n="2"><span class="n">3</span><span>    <span class="f">playSound</span>(<span class="s">"chest_open"</span>)</span></div>
+          <div class="ln k-3d" data-n="1"><span class="n">4</span><span>    <span class="f">WaitForStateEnd</span>(<span class="s">"chest"</span>)</span></div>
+          <div class="ln k-code" data-n="3"><span class="n">5</span><span>    <span class="f">playCode2D</span>(<span class="s">"coin_burst"</span>)</span></div>
+          <div class="ln k-code" data-n="3"><span class="n">6</span><span>    <span class="f">WaitForCodeEnd</span>(<span class="s">"coin_burst"</span>)</span></div>
+          <div class="ln k-2d" data-n="4"><span class="n">7</span><span>    <span class="f">setState2D</span>(<span class="s">"win_callout"</span>, <span class="s">"big_win"</span>)</span></div>
+          <div class="ln k-2d" data-n="4"><span class="n">8</span><span>    <span class="f">WaitForStateEnd</span>(<span class="s">"win_callout"</span>)</span></div>
+          <div class="ln" data-n="0"><span class="n">9</span><span><span class="k">flowend</span></span></div>
+        </div>
+
+        </div>
+        <div class="plane plane-flow window">
+          <div class="wbar">
+            <svg class="logo2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
+            <b>Node Editor</b><span>chestRush · Treasure room</span>
+            <span class="roles" aria-hidden="true"><span class="a on">Animator</span><span class="d">Programmer</span></span>
+          </div>
+          <div class="fh-canvas">
+          <div class="fh-stage">
+            <svg class="fh-wires" viewBox="0 0 860 260" aria-hidden="true">
+              <path d="M186,86 C208,86 208,86 230,86"/>
+              <path d="M406,86 C428,86 428,196 450,196"/>
+              <path d="M406,86 C428,86 428,86 450,86"/>
+              <path d="M626,86 C648,86 648,86 670,86"/>
+            </svg>
+            <span class="tag" style="left:10px;top:38px">Trigger</span>
+            <div class="fnode k-trig" style="left:10px;top:60px"><span class="tile">⚡</span><span><b>Chest tapped</b><small>from the game</small></span></div>
+            <div class="fnode k-3d" style="left:230px;top:60px"><span class="tile">3D</span><span><b>Chest</b><small>chest · open</small></span></div>
+            <div class="fnode k-snd" style="left:450px;top:170px"><span class="tile">♪</span><span><b>Chest open</b><small>plays with Chest</small></span></div>
+            <div class="fnode k-code" style="left:450px;top:60px"><span class="tile">&lt;/&gt;</span><span><b>Coin burst</b><small>driven by code</small></span></div>
+            <div class="fnode k-2d" style="left:670px;top:60px"><span class="tile">2D</span><span><b>Win callout</b><small>big_win</small></span></div>
+          </div>
+          <div class="fh-play"><span class="clock">0.00 s</span><i>▶ Play</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="h3-label l-flow"><i class="k-anim"></i><b>Layer 1 · the flow</b><span>what the animator builds and plays</span></div>
+      <div class="h3-label l-code"><i class="k-dev"></i><b>Layer 2 · the code</b><span>what the developer reviews and owns</span></div>
+    </div>
+  </figure>
+  <ol class="tldr wrap" aria-label="The case in four lines">
+    <li data-r style="--d:.5s"><span>Problem</span><p>Every timing change went through a developer.</p></li>
+    <li data-r style="--d:.6s"><span>Constraint</span><p>Animators don’t read code. Developers own it.</p></li>
+    <li data-r style="--d:.7s"><span>Decision</span><p>The flow becomes code, and <b>code wins</b>.</p></li>
+    <li data-r style="--d:.8s"><span>Result</span><p>Full round trip on a live machine. Load: minutes → <b>1 s</b>.</p></li>
+  </ol>
+
+  <dl class="meta wrap">
+    <div data-r><dt>Role</dt><dd>Product owner, UX, builder</dd></div>
+    <div data-r style="--d:.08s"><dt>For</dt><dd>Game animators and developers</dd></div>
+    <div data-r style="--d:.16s"><dt>Built with</dt><dd>Claude, Cursor, Figma</dd></div>
+    <div data-r style="--d:.24s"><dt>Status</dt><dd>Working on a live machine. Pilot next.</dd></div>
+  </dl>
+</section>
+
+<!-- 01 PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <p class="num" data-r>01 · The problem</p>
+    <h2 data-r style="--d:.1s">Six steps to see <em class="coral">half a second.</em></h2>
+  </div>
+  <figure class="frame-problem window wrap" aria-label="One timing change, before and after, drawn in swimlanes">
+    <div class="fp-head"><b>Before</b><span>One timing change crosses the team three times.</span><span class="fp-big coral">Weeks</span></div>
+    <div class="lanes-wrap"><div class="lanes-stage before" data-w="1180" data-h="270"><div class="lane" style="top:6px"><span><i class="k-anim"></i>Animator</span></div><div class="lane" style="top:96px"><span><i class="k-dev"></i>Developer</span></div><div class="lane" style="top:186px"><span><i class="k-build"></i>Build</span></div><svg viewBox="0 0 1180 270" aria-hidden="true"><path class="" d="M290,50 C300,50 300,50 310,50"/><path class="h" d="M460,50 C470,50 470,140 480,140"/><path class="" d="M630,140 C640,140 640,140 650,140"/><path class="h" d="M800,140 C810,140 810,230 820,230"/><path class="h" d="M970,230 C980,230 980,50 990,50"/></svg><span class="handoff" style="left:459px;top:84px">1</span><span class="handoff" style="left:799px;top:174px">2</span><span class="handoff" style="left:969px;top:129px">3</span><div class="fnode k-anim" style="left:140px;top:26px"><span class="tile">A</span><span><b>Message</b><small>asks for a change</small></span></div><div class="fnode k-anim" style="left:310px;top:26px"><span class="tile">A</span><span><b>Wait</b><small>for a developer</small></span></div><div class="fnode k-dev" style="left:480px;top:116px"><span class="tile">D</span><span><b>Code</b><small>types it by hand</small></span></div><div class="fnode k-dev" style="left:650px;top:116px"><span class="tile">D</span><span><b>Commit</b><small>to git</small></span></div><div class="fnode k-build" style="left:820px;top:206px"><span class="tile">B</span><span><b>Export</b><small>a new build</small></span></div><div class="fnode k-anim" style="left:990px;top:26px"><span class="tile">A</span><span><b>See it</b><small>in the game</small></span></div></div></div>
+    <div class="fp-head after"><b>After</b><span>The animator stays in their lane. Review happens later.</span><span class="fp-big green">1 s</span></div>
+    <div class="lanes-wrap"><div class="lanes-stage after" data-w="1180" data-h="270"><div class="lane" style="top:6px"><span><i class="k-anim"></i>Animator</span></div><div class="lane" style="top:96px"><span><i class="k-dev"></i>Developer</span></div><div class="lane" style="top:186px"><span><i class="k-build"></i>Build</span></div><svg viewBox="0 0 1180 270" aria-hidden="true"><path class="" d="M290,50 C300,50 300,50 310,50"/><path class="" d="M460,50 C470,50 470,50 480,50"/><path class="async" d="M630,50 C640,50 640,140 650,140"/></svg><span class="lane-note" style="left:310px;top:220px">No build, no wait: Play runs the flow on a live machine.</span><div class="fnode k-anim" style="left:140px;top:26px"><span class="tile">A</span><span><b>Change</b><small>value in the node</small></span></div><div class="fnode k-anim" style="left:310px;top:26px"><span class="tile">A</span><span><b>Play</b><small>in the game</small></span></div><div class="fnode k-anim" style="left:480px;top:26px"><span class="tile">A</span><span><b>Commit</b><small>to flow/animator</small></span></div><div class="fnode k-dev" style="left:650px;top:116px"><span class="tile">D</span><span><b>Review</b><small>later, not blocking</small></span></div></div></div>
+    <div class="fp-stats">
+      <div><b><s>3</s> → 0</b><span>handoffs that block the change</span></div>
+      <div><b><s>6</s> → 3</b><span>steps before the animator sees it</span></div>
+      <div><b><s>minutes</s> → 1 s</b><span>to load the flow</span></div>
+    </div>
+  </figure>
+  <div class="wrap two">
+    <p class="big" data-r>Every timing change an animator wanted went through a developer.</p>
+    <ul class="why" data-r style="--d:.12s">
+      <li>The flow already existed, hidden in Lua.</li>
+      <li>Every tweak became a conversation, then hand-typed code.</li>
+      <li>Then a wait to see it in the game.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 CONSTRAINTS -->
+<section class="constraints" id="constraints">
+  <div class="wrap">
+    <p class="num" data-r>02 · Constraints</p>
+    <h2 data-r style="--d:.1s">What I had to <em>work within.</em></h2>
+  </div>
+  <div class="wrap cgrid">
+    <article data-r><b>Animators don’t read Lua.</b><p>The tool had to speak Animate and Unity.</p></article>
+    <article data-r style="--d:.06s"><b>Developers own the code.</b><p>Nothing ships without their review.</p></article>
+    <article data-r style="--d:.12s"><b>Two places for one change.</b><p>Code in git, art in SVN.</p></article>
+    <article data-r style="--d:.18s"><b>The engine is locked.</b><p>Features hang off its moments only.</p></article>
+    <article data-r style="--d:.24s"><b>One month, one builder.</b><p>Me, with AI.</p></article>
+  </div>
+  <figure class="sketch wrap" data-r>
+    <img src="assets/first-sketch.jpg" alt="My first sketch: one game feature drawn as a single flow, from the game moment through every step." loading="lazy">
+    <figcaption>Where it started: one real feature, one picture the whole team could read.</figcaption>
+  </figure>
+</section>
+
+<!-- 03 DECISIONS -->
+<section class="rules decisions" id="decisions">
+  <div class="wrap">
+    <p class="num" data-r>03 · Decisions</p>
+    <h2 data-r style="--d:.1s">Every decision <em>cost something.</em></h2>
+    <p class="sub" data-r style="--d:.2s">53 rules, written with animators and developers. Six shaped the product.</p>
+  </div>
+
+  <div class="wrap rulegrid">
+    <article class="rule wide" data-r>
+      <span class="rn">01 · The hardest one</span>
+      <h3>One line, one meaning.</h3>
+      <p>A line means “then”. Timing and conditions live <em>inside</em> the nodes.</p>
+      <p class="gave"><span>Gave up</span>Short flows. Every condition is now a node.</p>
+      <div class="lineDemo" aria-label="Before and after the one-line rule">
+        <div class="ld-tabs" role="tablist">
+          <button role="tab" aria-selected="false" data-state="before">Before</button>
+          <button role="tab" aria-selected="true" data-state="after">After</button>
+        </div>
+        <div class="ld" data-state="after">
+          <div class="n"><b>Character state</b><span class="chip">at 80%</span></div>
+          <div class="l l1"><span>at 80%</span></div>
+          <div class="n"><b>Effect</b><span class="chip">start 0.4s</span></div>
+          <div class="l l2"><span>0.4s · win</span></div>
+          <div class="n"><b>Callout</b><span class="chip">on a win</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="rule" data-r style="--d:.06s"><span class="rn">02</span><h3>Code wins.</h3><p>A developer fixes the code, and the graph redraws.</p><p class="gave"><span>Gave up</span>The graph as the source of truth.</p></article>
+    <article class="rule" data-r style="--d:.12s"><span class="rn">03</span><h3>Build from what exists.</h3><p>Animators start from the game’s real states.</p><p class="gave"><span>Gave up</span>Developers opening each value first. Safer, but slower.</p></article>
+    <article class="rule" data-r style="--d:.18s"><span class="rn">04</span><h3>Check at review.</h3><p>The developer’s review is the gate.</p><p class="gave"><span>Gave up</span>Eight live checks while editing.</p></article>
+    <article class="rule" data-r style="--d:.24s"><span class="rn">05</span><h3>Inside the game launcher.</h3><p>Build and Play in one window.</p><p class="gave"><span>Gave up</span>A standalone app. Some fixes need another team.</p></article>
+    <article class="rule" data-r style="--d:.3s"><span class="rn">06</span><h3>One commit, code and art.</h3><p>git and SVN in one click.</p><p class="gave"><span>Gave up</span>A branch per role.</p></article>
+  </div>
+</section>
+
+<!-- 04 OUTCOME -->
+<section class="outcome" id="outcome">
+  <div class="wrap">
+    <p class="num" data-r>04 · What happened</p>
+    <h2 data-r style="--d:.1s">After the design: <em>what worked, what didn’t.</em></h2>
+  </div>
+  <div class="wrap stats">
+    <div data-r><b>1 s</b><span>to load a flow. It took minutes.</span></div>
+    <div data-r style="--d:.08s"><b>5/5</b><span>round-trip steps work on a live machine</span></div>
+    <div data-r style="--d:.16s"><b>158</b><span>files set up in one click for a new project</span></div>
+    <div data-r style="--d:.24s"><b>5</b><span>gaps found, each owned by another team</span></div>
+  </div>
+  <div class="wrap proof" data-r>
+    <h3>The new-project test</h3>
+    <ol class="run">
+      <li><b>1 click</b><span>project set up</span></li>
+      <li class="a"><b>11 steps</b><span>4 sounds, built as animator</span></li>
+      <li class="a"><b>Commit</b><span>to flow/animator</span></li>
+      <li class="d"><b>Approve</b><span>as developer</span></li>
+      <li class="ok"><b>git commit</b><span>real game code</span></li>
+    </ol>
+  </div>
+  <div class="wrap verdict">
+    <div data-r><h3><i class="ok"></i>Worked</h3><ul>
+      <li>Full round trip on a live machine.</li>
+      <li>Real game code, not comments.</li>
+      <li>The art director wants it in full use within a month.</li>
+    </ul></div>
+    <div data-r style="--d:.1s"><h3><i class="no"></i>Not yet</h3><ul>
+      <li>The new project’s flow isn’t running in the game yet.</li>
+      <li>Demo bug: changes vanished from the graph after commit.</li>
+      <li>No pilot, so no north-star number.</li>
+    </ul></div>
+  </div>
+  <div class="wrap"><div class="northstar" data-r>
+    <span class="tag">How I’ll know it worked</span>
+    <p>Time from <em>an animator’s idea</em> to <em>seeing it play</em> in the game.</p>
+    <small>Measured in a two-week pilot. Target: a first flow, alone, in 15 minutes.</small>
+  </div></div>
+</section>
+
+<!-- 05 SYSTEM -->
+<section class="roles" id="roles" data-role="animator">
+  <div class="wrap">
+    <p class="num" data-r>05 · The system</p>
+    <h2 data-r style="--d:.1s">One flow. <em class="r-word">Two ways to read it.</em></h2>
+    <div class="switch" role="tablist" aria-label="Choose a role" data-r style="--d:.2s">
+      <button role="tab" aria-selected="true" data-role="animator"><i></i>Animator</button>
+      <button role="tab" aria-selected="false" data-role="programmer"><i></i>Programmer</button>
+    </div>
+  </div>
+  <div class="screens wrap" data-r style="--d:.3s">
+    <img class="s-animator" src="assets/animator-screen.jpg" alt="The Node Editor in the animator view: machine moments on the left, the flow in the middle, the change list on the right." loading="lazy">
+    <img class="s-programmer" src="assets/programmer-screen.jpg" alt="The same flow in the programmer view, with each node linked to its line of code." loading="lazy">
+  </div>
+  <div class="wrap captions">
+    <p class="c-animator"><b>Animator.</b> Builds, changes values in the node, presses Play, commits.</p>
+    <p class="c-programmer"><b>Programmer.</b> Same flow as code. Reviews, approves, commits code and art.</p>
+  </div>
+  <div class="wrap realtool"><p class="num" data-r>The real tool, in production</p></div>
+  <figure class="film" data-r>
+    <video id="film-video" src="assets/node-editor-film.mp4" poster="assets/film-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="sound" type="button" aria-pressed="false"><i></i><span>Sound on</span></button>
+  </figure>
+</section>
+
+<!-- 06 TRY IT -->
+<section class="try" id="try">
+  <div class="wrap">
+    <p class="num" data-r>06 · Try it</p>
+    <h2 data-r style="--d:.1s">Build a moment. <em>Get the code.</em></h2>
+    <p class="sub" data-r style="--d:.2s">The real design and rules, with a made-up game. Build, Play, commit, approve. Build it wrong, and the game shows you.</p>
+  </div>
+  <div class="tryframe wrap" data-r style="--d:.3s">
+    <iframe src="playground/index.html" title="Node Editor sandbox: build a flow and read it as code" loading="lazy"></iframe>
+  </div>
+  <p class="wrap trynote" data-r style="--d:.4s">Right-click: add a step · wheel: zoom · ⌘Z: undo · best with a mouse · <a href="playground/index.html" target="_blank" rel="noopener">Open full screen ↗</a></p>
+</section>
+
+<!-- 07 BUILD -->
+<section class="build" id="build">
+  <div class="wrap">
+    <p class="num" data-r>07 · How I built it</p>
+    <h2 data-r style="--d:.1s">From PRD to working tool, <em>with AI.</em></h2>
+  </div>
+  <ol class="path wrap">
+    <li data-r><b>PRD</b><span>One machine, read-only, one number to move.</span></li>
+    <li data-r style="--d:.08s"><b>Refine with the team</b><span>Decisions written as rules.</span></li>
+    <li data-r style="--d:.16s"><b>POC on a live machine</b><span>Real states, real timings, real code.</span></li>
+    <li data-r style="--d:.24s"><b>Full round trip</b><span>Change → Play → Review → Approve → Commit.</span></li>
+    <li data-r style="--d:.32s"><b>Stress test</b><span>A brand-new project. Five gaps found.</span></li>
+  </ol>
+</section>
+
+<!-- 08 LEARNED -->
+<section class="learned" id="learned">
+  <div class="wrap">
+    <p class="num" data-r>08 · What I learned</p>
+    <ul class="lessons">
+      <li data-r><b>The line was harder than the node.</b> Once a line meant only “then”, the rest got simpler.</li>
+      <li data-r style="--d:.1s"><b>Good decisions give something up.</b> Code wins over the graph, so developers stay in charge.</li>
+      <li data-r style="--d:.2s"><b>Rules make AI reliable.</b> Decisions written first kept every build consistent.</li>
+      <li data-r style="--d:.3s"><b>Test the next project, not the last.</b> The real gaps live between teams.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2 data-r>Less back-and-forth.<br>More time to build.</h2>
+    <p data-r style="--d:.15s">Designed and built by Meshi Malkin, with Claude. For the animators and developers on my game team.</p>
+    <a class="back" href="#top" data-r style="--d:.25s"><i></i>Back to top</a>
+  </div>
+</section>
+
+</main>
+<script src="../pf-nav.js" data-current="node" data-theme="dark" defer></script>
+</body>
+</html>
