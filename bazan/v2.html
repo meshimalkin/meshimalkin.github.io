@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../transitions.css">
-<link rel="stylesheet" href="iso.css?v=2">
+<link rel="stylesheet" href="iso.css?v=3">
 <script src="iso.js?v=2" defer></script>
 </head>
 <body>
@@ -46,8 +46,12 @@
     <div class="stage-toggle" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="up">Four lenses</button><button type="button" aria-pressed="false" data-v="flat">One map</button></div>
   </div>
 
+  <div class="origin" data-r>
+    <span class="mono">The brief</span>
+    <p>One line: <b>“a map that shows road closures.”</b> Everything after that was mine to define: research with the people who use it, the product spec, UX and UI, and building it with the developer.</p>
+  </div>
   <dl class="facts">
-    <div data-r><dt>My role</dt><dd>Product designer and builder: discovery, decisions and spec, UI, the working prototype</dd></div>
+    <div data-r><dt>My role</dt><dd>End to end: user research, product definition and spec, UX/UI, working with the developer, the prototype</dd></div>
     <div data-r style="--d:.05s"><dt>Users</dt><dd>Work owners · managers · every employee · warehouse</dd></div>
     <div data-r style="--d:.1s"><dt>Platforms</dt><dd>Desktop · phone · the employee portal</dd></div>
     <div data-r style="--d:.15s"><dt>Status</dt><dd>v1 live and measured · v2 designed and built as a working prototype</dd></div>
@@ -72,13 +76,17 @@
     <div data-r style="--d:.18s"><span class="ex light">−20%</span><span>wasted resources</span></div>
   </div>
   <div class="safety" data-r>
-    <div><h3>Safety, before → after</h3><p>Plus 85% data accuracy and 100% digital records. All measured at Bazan after v1 went live.</p></div>
+    <div><h3>Safety, before → after</h3><p>From Bazan’s internal safety survey, before and after v1. Plus 85% data accuracy and 100% digital records.</p></div>
     <div class="bars">
       <div><span>Following the procedure</span><i style="--b:45%;--a:70%"></i><b>45 → 70</b></div>
       <div><span>Reporting field risks</span><i style="--b:55%;--a:75%"></i><b>55 → 75</b></div>
       <div><span>Lower field risk</span><i style="--b:45%;--a:70%"></i><b>45 → 70</b></div>
       <div><span>Safety score</span><i style="--b:60%;--a:85%"></i><b>60 → 85</b></div>
     </div>
+  </div>
+  <div class="why" data-r>
+    <h3>Why it mattered to Bazan</h3>
+    <ul><li><b>Fewer risks.</b> A closure that everyone sees is a closure nobody drives into.</li><li><b>Clearer communication.</b> The field, managers and the warehouse look at the same map.</li><li><b>A better day at work.</b> Less chasing, less waiting at the gate.</li></ul>
   </div>
   <div class="live" data-r>
     <div class="live-bar">
@@ -109,6 +117,24 @@
     <div class="gap" data-r style="--d:.06s"><span class="idx">02</span><h3>Everyone got the same screen.</h3><p>The work owner, the manager and a driver all opened one app and dug for their part.</p></div>
     <div class="gap" data-r style="--d:.12s"><span class="idx">03</span><h3>The approval had no screen.</h3><p>The manager, the heart of a controlled process, approved from a menu item, without the map.</p></div>
     <div class="gap" data-r style="--d:.18s"><span class="idx">04</span><h3>The flow ended at “sent”.</h3><p>Nobody saw the gear, the work or the reopening. The warehouse wasn't designed at all.</p></div>
+  </div>
+  <div class="heard" data-r>
+    <div class="heard-head"><p class="label" style="margin:0">What we kept hearing</p><span>I spoke with work owners, managers, the warehouse and employees who just drive through the plant. Paraphrased, not exact quotes.</span></div>
+    <div class="heard-grid">
+      <div><b>Work owners</b><p>Show me what's closed on the map. Don't make me dig for my part.</p></div>
+      <div><b>Managers</b><p>When I approve, I need to see the map: what else is closed, and where the fire trucks go.</p></div>
+      <div><b>Warehouse</b><p>Tell me what to prepare and by when. Not when they're already at the gate.</p></div>
+      <div><b>Everyone</b><p>It has to be easy to reach and clear at a glance, on the phone, where we already are.</p></div>
+    </div>
+  </div>
+  <div class="legend-ba" data-r>
+    <div class="lg old"><span class="mono">v1 · the map's colours</span>
+      <ul><li><i class="dot g"></i>Every node, the same green</li><li><i class="dot r"></i>Closed</li><li><i class="dot r"></i>Rejected</li><li><i class="dot r"></i>Fault</li></ul>
+      <p>One red, three meanings. Green that meant nothing.</p></div>
+    <div class="lg-arrow" aria-hidden="true">→</div>
+    <div class="lg new"><span class="mono">v2 · four statuses, each with a word and a shape</span>
+      <ul><li><span class="chip c">Closed</span>solid + cones</li><li><span class="chip u">Coming up</span>dashed</li><li><span class="chip o">Reopened</span>24 h pin</li><li><span class="chip w">Waiting for OK</span>grey ghost</li></ul>
+      <p>Everything else stays white. Colour is never alone.</p></div>
   </div>
   <p class="label" data-r>What a refinery doesn't let you ignore</p>
   <div class="rules">
@@ -159,7 +185,7 @@
   <!-- ACT 1 -->
   <div class="act" id="a1">
     <div class="act-head" data-r><span class="step" aria-hidden="true">1</span><div><h3>David, work owner, asks to close a road.</h3><p>Pick the road, when and why, the gear, and one line of responsibility. Clashes show before he sends.</p></div></div>
-    <article class="dec" data-r>
+    <article class="dec mini" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/jobs.jpg" alt="My jobs: David's tasks, separate from the map" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 01</span><h4>Personal work leaves the map.</h4></div>
         <dl class="pdtr"><div><dt>Problem</dt><dd>The map mixed “what's happening on the roads” with “what you must do”, so it looked different to everyone.</dd></div>
@@ -167,7 +193,7 @@
         <div class="t"><dt>Trade-off</dt><dd>One more tap to see your tasks.</dd></div>
         <div class="r"><dt>Result</dt><dd>One shared truth. Any two people see the same roads.</dd></div></dl></div>
     </article>
-    <article class="dec" data-r>
+    <article class="dec mini" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/request-check.jpg" alt="Check and send: one line of responsibility" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 02</span><h4>One sentence instead of a signature.</h4></div>
         <dl class="pdtr"><div><dt>Problem</dt><dd>The old flow asked to “sign and continue”, then confirmed the signature in a pop-up: two confirms for one act.</dd></div>
@@ -188,7 +214,7 @@
         <div class="t"><dt>Trade-off</dt><dd>A hard rule takes judgement away from the manager, and risky requests take longer.</dd></div>
         <div class="r"><dt>Result</dt><dd>Target: 100% of approvals with fire access checked.</dd></div></dl></div>
     </article>
-    <article class="dec" data-r>
+    <article class="dec mini" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/week-plan.jpg" alt="Week plan: only what clashes, each with one fix" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 04</span><h4>Plan the week by its clashes, not by a calendar.</h4></div>
         <dl class="pdtr"><div><dt>Problem</dt><dd>Two closures that were each fine alone could shut both ways north on the same morning, or book one crew in two places.</dd></div>
@@ -222,7 +248,7 @@
         <div class="t"><dt>Trade-off</dt><dd>“In repair” merged into Closed. Reopened moved from green to orange, so green only means live and done.</dd></div>
         <div class="r"><dt>Result</dt><dd>Colour is never alone: it holds for colour-blind users and on a phone in the sun.</dd></div></dl></div>
     </article>
-    <article class="dec" data-r>
+    <article class="dec mini" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/map-viewer.jpg" alt="Plant roads inside the employee portal" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 07</span><h4>Every employee, inside the portal they already use.</h4></div>
         <dl class="pdtr"><div><dt>Problem</dt><dd>Most people only want to know if they can drive somewhere. They won't install an app for that.</dd></div>

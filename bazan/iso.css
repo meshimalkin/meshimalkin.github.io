@@ -92,6 +92,12 @@ section{position:relative}
 .brief .res b{color:var(--blue3)}
 .brief .res strong{font-size:20px;font-weight:600}
 
+/* the brief */
+.origin{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:baseline;margin:clamp(40px,5vw,70px) 0 12px;padding:24px 28px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.origin .mono{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.origin p{font-size:19px;line-height:1.5;color:var(--ink2)} .origin b{color:var(--ink);font-weight:500}
+.stage+.origin{margin-top:0}
+
 /* ---------- CHAPTER 1: v1 on blue ---------- */
 .blue{background:var(--blue);color:#fff;padding:clamp(88px,10vw,140px) 0;margin-top:clamp(96px,12vw,170px);overflow:hidden;position:relative}
 .blue::before{content:"";position:absolute;inset:0;opacity:.25;
@@ -119,6 +125,12 @@ section{position:relative}
 .blue .frame{box-shadow:0 40px 80px -40px rgb(0 0 0/.45)}
 .cap{font-size:15.5px;color:var(--ink3);margin-top:14px}
 .blue .cap{color:#C9D4FF}
+
+/* why it mattered */
+.why{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-top:20px;padding:28px;border-radius:20px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}
+.why h3{font-size:24px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why li{font-size:16.5px;line-height:1.5;color:#E1E8FF} .why b{display:block;color:#fff;font-weight:500;font-size:18px;margin-bottom:4px}
 
 /* the live prototype, embedded */
 .live{margin-top:64px}
@@ -150,6 +162,27 @@ section{position:relative}
 .rule b{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.15;color:var(--blue2)}
 .rule span{display:block;font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.4}
 .label{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:48px 0 0}
+
+/* research */
+.heard{margin-top:56px;padding:28px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.heard-head{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex-wrap:wrap;margin-bottom:22px}
+.heard-head span{font-size:15px;color:var(--ink3);max-width:40em}
+.heard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.heard-grid div{padding:20px;border-radius:16px;background:var(--blue5);position:relative}
+.heard-grid div::before{content:"";position:absolute;left:20px;bottom:-7px;width:14px;height:14px;background:var(--blue5);transform:rotate(45deg);border-radius:2px}
+.heard-grid b{display:block;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.heard-grid p{font-size:17px;line-height:1.45;color:var(--ink)}
+/* before / after colour language */
+.legend-ba{display:grid;grid-template-columns:1fr auto 1.25fr;gap:18px;align-items:stretch;margin-top:14px}
+.lg{padding:26px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.lg .mono{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.lg ul{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.lg li{display:flex;align-items:center;gap:12px;font-size:16.5px}
+.lg p{font-size:15.5px;color:var(--ink2);padding-top:14px;border-top:1px solid var(--line)}
+.lg.new{box-shadow:0 0 0 1.5px var(--blue3)} .lg.new .mono{color:var(--blue)}
+.lg.new li{font-size:15.5px;color:var(--ink2)} .lg.new .chip{min-width:128px;justify-content:center;font-size:14px;padding:5px 10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none} .dot.g{background:#3CC46E} .dot.r{background:var(--red)}
+.lg-arrow{display:grid;place-items:center;font-size:28px;color:var(--blue)}
 
 /* ---------- CHAPTER 3: the idea, lenses ---------- */
 .lenses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
@@ -183,6 +216,11 @@ section{position:relative}
 .dec .pdtr{grid-template-columns:repeat(2,1fr);gap:18px 28px;align-content:start;padding:4px 6px}
 .dec .pdtr div{grid-template-columns:1fr;gap:4px}
 .dec .then{grid-column:2}
+.dec.mini{grid-template-columns:minmax(0,.42fr) minmax(0,1fr);align-items:start;gap:18px 32px}
+.dec.mini .media{grid-column:1;grid-row:1/span 2}
+.dec.mini .dec-head{grid-column:2}
+.dec.mini .pdtr{grid-column:2}
+.dec.mini .dec-body h4{font-size:23px;margin-bottom:4px}
 .media .frame{padding:8px;background:var(--blue5);box-shadow:inset 0 0 0 1px var(--blue4)}
 .media .frame img{box-shadow:0 20px 40px -24px rgb(20 44 144/.45)}
 
@@ -256,7 +294,10 @@ footer a{text-decoration:none}
   .facts,.brief,.bignums,.lenses{grid-template-columns:1fr 1fr}
   .rules{grid-template-columns:repeat(3,1fr)}
   .split,.learn,.proto{grid-template-columns:1fr}
-  .dec{grid-template-columns:1fr} .dec .then{grid-column:1}
+  .dec,.dec.mini{grid-template-columns:1fr} .dec .then,.dec.mini .media,.dec.mini .dec-head,.dec.mini .pdtr{grid-column:1;grid-row:auto}
+  .heard-grid{grid-template-columns:1fr 1fr} .legend-ba{grid-template-columns:1fr} .lg-arrow{transform:rotate(90deg)}
+  .why{grid-template-columns:1fr;gap:16px} .why ul{grid-template-columns:1fr}
+  .origin{grid-template-columns:1fr;gap:8px}
   .safety{grid-template-columns:1fr}
   .edges,.targets{grid-template-columns:1fr 1fr}
   .stage{height:clamp(380px,80vw,600px)}
@@ -264,6 +305,7 @@ footer a{text-decoration:none}
   .lens span{font-size:15px} .lens span small{display:none}
 }
 @media(max-width:640px){
+  .heard-grid{grid-template-columns:1fr}
   .dec .pdtr{grid-template-columns:1fr}
   :root{--wrap:calc(100vw - 36px)}
   .facts,.brief,.bignums,.lenses,.phones,.gaps,.edges,.targets{grid-template-columns:1fr}
