@@ -93,3 +93,19 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) draw(.55);
   syncRotation();
 });
+
+for (const portrait of document.querySelectorAll('.badge-portrait')) {
+  const card = portrait.closest('.editorial-project');
+  card.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    portrait.style.setProperty('--gaze-x', `${x * 4}px`);
+    portrait.style.setProperty('--gaze-y', `${y * 3}px`);
+  });
+  card.addEventListener('pointerleave', () => {
+    portrait.style.removeProperty('--gaze-x');
+    portrait.style.removeProperty('--gaze-y');
+  });
+}
