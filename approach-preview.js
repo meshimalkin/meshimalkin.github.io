@@ -1,3 +1,5 @@
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
 for (const button of document.querySelectorAll('.badge-turn')) {
   button.addEventListener('click', () => {
     const turned = button.closest('.editorial-project').classList.toggle('is-turned');
