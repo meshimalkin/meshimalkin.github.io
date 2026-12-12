@@ -2,7 +2,7 @@
   --gutter: clamp(20px, 3vw, 38px);
   --editorial-width: 1190px;
   --col-gap: clamp(26px, 4vw, 51px);
-  --display-type: 600 clamp(28px, 3.15vw, 45px)/1.04 var(--sans);
+  --display-type: 600 clamp(24px, 3.15vw, 45px)/1.04 var(--sans);
   --display-track: -.05em;
   --text-muted: #4a4853;
   --rule: #e2e0e8;
@@ -382,3 +382,24 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
 }
 
 .editorial-node .badge-portrait { background: url("assets/node-editor-portrait.jpg") center 26% / 150% no-repeat; }
+
+/* Display headings: one shared style, fixed two-line breaks, all starting on the left grid line. */
+.homepage-scroll :is(.home-intro h1, .editorial-closing h2, .approach-heading) {
+  grid-column: 1 / 4;
+  margin: 0;
+  color: #1c1b19;
+  font: var(--display-type);
+  letter-spacing: var(--display-track);
+  text-align: left;
+  text-wrap: initial;
+}
+.display-line { display: block; white-space: nowrap; }
+.approach-intro { row-gap: clamp(20px, 2.4vw, 32px); }
+.approach-lede { grid-column: 2 / 5; max-width: 62ch; }
+@media (max-width: 900px) { .approach-lede { grid-column: 1 / -1; } }
+@media (max-width: 740px) {
+  .homepage-scroll :is(.home-intro h1, .editorial-closing h2, .approach-heading) { grid-column: 1 / -1; }
+}
+@media (min-width: 741px) and (max-width: 1000px) {
+  .intro-meta { flex-direction: column; align-items: start; gap: 4px; }
+}
