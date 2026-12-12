@@ -37,20 +37,21 @@ sound.addEventListener('click', () => {
 const ld = document.querySelector('.ld');
 const ldTabs = document.querySelectorAll('.ld-tabs button');
 function setLine(state) {
+  if (!ld) return;
   ld.dataset.state = state;
   ldTabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.state === state)));
 }
 ldTabs.forEach(b => b.addEventListener('click', () => { auto = false; setLine(b.dataset.state); }));
 let auto = true;
-new IntersectionObserver(([e], o) => {
+const ldIo = new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect(); setLine('before');
   setTimeout(() => auto && setLine('after'), 1800);
-}, { threshold: 0.6 }).observe(ld);
+}, { threshold: 0.6 }); if (ld) ldIo.observe(ld);
 
 // 5. Two roles, one flow
 const roles = document.querySelector('.roles');
-roles.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+if (roles) roles.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
   roles.dataset.role = b.dataset.role;
   roles.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   roles.querySelector('.r-word').textContent = b.dataset.role === 'animator' ? 'Two ways to read it.' : 'Read as code.';
