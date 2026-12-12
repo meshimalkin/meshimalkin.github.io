@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="directions/directions.css">
   <link rel="stylesheet" href="home.css?v=wordmark">
-  <link rel="stylesheet" href="scroll-home.css?v=project-objects">
+  <link rel="stylesheet" href="scroll-home.css?v=project-orbs-2">
   <script src="approach-preview.js" type="module"></script>
 </head>
 <body class="homepage homepage-scroll">
@@ -35,6 +35,7 @@
 
   <div id="work">
     <section class="work editorial-work" id="projects" aria-label="Design and build projects">
+      <p class="project-hover-summary" id="project-hover-summary" aria-hidden="true"></p>
       <ul class="editorial-projects" id="project-track">
         <li class="editorial-project editorial-bazan" id="menu-bazan">
           <a href="bazan/index.html" aria-labelledby="title-bazan" aria-describedby="summary-bazan">
@@ -43,7 +44,6 @@
               <h3 id="title-bazan">Bazan Operations Center</h3>
               <p class="editorial-tag">Refinery operations</p>
               <p class="project-summary" id="summary-bazan">Helps refinery teams coordinate road closures on a live map.</p>
-              <span class="project-link" aria-hidden="true">View project ↗</span>
             </div>
           </a>
         </li>
@@ -54,7 +54,6 @@
               <h3 id="title-upstream">Upstream</h3>
               <p class="editorial-tag">Game pipeline QA</p>
               <p class="project-summary" id="summary-upstream">Warns game artists about changes that could break a build.</p>
-              <span class="project-link" aria-hidden="true">View project ↗</span>
             </div>
           </a>
         </li>
@@ -65,7 +64,6 @@
               <h3 id="title-node">Node Editor</h3>
               <p class="editorial-tag">Game flow editor</p>
               <p class="project-summary" id="summary-node">Lets game animators build flows that developers can review as code.</p>
-              <span class="project-link" aria-hidden="true">View project ↗</span>
             </div>
           </a>
         </li>
@@ -76,7 +74,6 @@
               <h3 id="title-infome">infome</h3>
               <p class="editorial-tag">Hiring &amp; onboarding</p>
               <p class="project-summary" id="summary-infome">Turns interview notes into onboarding plans for tech leads.</p>
-              <span class="project-link" aria-hidden="true">View project ↗</span>
             </div>
           </a>
         </li>
@@ -85,19 +82,32 @@
   </div>
 
   <section class="editorial-closing" id="approach" aria-labelledby="closing-title">
-    <h2 id="closing-title">How I can help</h2>
-    <div class="approach-grid">
-      <ul class="closing-skills">
-        <li><button type="button" aria-pressed="true" data-preview="0"><span class="skill-number" aria-hidden="true">01</span><span><strong>Product &amp; UX</strong><small>Research, workflow mapping and interaction design</small></span></button></li>
-        <li><button type="button" aria-pressed="false" data-preview="1"><span class="skill-number" aria-hidden="true">02</span><span><strong>Art direction</strong><small>Visual systems, typography and motion</small></span></button></li>
-        <li><button type="button" aria-pressed="false" data-preview="2"><span class="skill-number" aria-hidden="true">03</span><span><strong>Creative development</strong><small>Working software and AI-assisted prototyping</small></span></button></li>
-      </ul>
-      <div class="approach-visual" aria-hidden="true">
-        <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
-        <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy" hidden>
-        <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy" hidden>
-      </div>
+    <h2 id="closing-title">Combine my skills</h2>
+    <p class="skills-hint">Choose any combination to change the shape’s finish.</p>
+    <svg class="skills-shape" viewBox="0 0 420 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="skills-paint" x2="0%" y2="100%">
+          <stop stop-color="#5546ac"/>
+          <stop offset=".49" stop-color="#7966d5"/>
+          <stop offset="1" stop-color="#accdef"/>
+        </linearGradient>
+        <radialGradient id="skills-glow" cx="72%" cy="28%" r="72%">
+          <stop stop-color="#ffe9ff" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#eeabef" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path class="skills-solid" d="M117 81 Q117 76 124 73 L232 47 Q239 46 246 51 L305 101 Q309 105 308 112 L305 178 Q305 183 299 187 L188 217 Q181 219 176 214 L120 164 Q116 160 116 154Z"/>
+      <path class="skills-glow" />
+      <path class="skills-outline" />
+    </svg>
+    <div class="skill-controls" role="group" aria-label="Combine skills">
+      <button type="button" aria-pressed="false">Product &amp; UX</button>
+      <button type="button" aria-pressed="true">Art direction</button>
+      <button type="button" aria-pressed="false">Creative development</button>
+      <button type="button" aria-pressed="false">AI prototyping</button>
     </div>
+    <button class="skills-pause" type="button">Pause rotation</button>
+    <p class="skills-selection" aria-live="polite">Art direction</p>
     <a href="mailto:silkmbi@gmail.com" class="editorial-contact" id="contact">Get in touch <span aria-hidden="true">↗</span></a>
   </section>
 </main>

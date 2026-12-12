@@ -1,17 +1,101 @@
-const controls = [...document.querySelectorAll('.closing-skills button')];
-const previews = document.querySelectorAll('.approach-visual img');
+const projectLine = document.querySelector('.project-hover-summary');
+for (const link of document.querySelectorAll('.editorial-project a')) {
+  const summary = link.querySelector('.project-summary').textContent;
+  const show = () => { projectLine.textContent = summary; };
+  const clear = () => {
+    if (!link.matches(':hover, :focus') && projectLine.textContent === summary) projectLine.textContent = '';
+  };
+  link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') show(); });
+  link.addEventListener('pointerleave', clear);
+  link.addEventListener('focus', show);
+  link.addEventListener('blur', clear);
+}
 
-function selectPreview(selected) {
-  for (const control of controls) {
-    const active = control === selected;
-    control.setAttribute('aria-pressed', String(active));
-    previews[Number(control.dataset.preview)].hidden = !active;
+const square = document.querySelector('.skills-shape');
+const paths = [...square.querySelectorAll('path')];
+const controls = [...document.querySelectorAll('.skill-controls button')];
+const selection = document.querySelector('.skills-selection');
+const effects = ['has-product', 'has-direction', 'has-development', 'has-ai'];
+
+function updateSkills() {
+  const selected = controls.filter((button, index) => {
+    const active = button.getAttribute('aria-pressed') === 'true';
+    square.classList.toggle(effects[index], active);
+    return active;
+  });
+  selection.textContent = selected.map((button) => button.textContent).join(' + ') || 'No skills selected';
+}
+for (const button of controls) {
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    updateSkills();
+  });
+}
+updateSkills();
+
+const vertices = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * 84, y * 37, z * 55])));
+const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+
+function hullSide(points) {
+  const side = [];
+  for (const point of points) {
+    while (side.length > 1 && cross(side.at(-2), side.at(-1), point) <= 0) side.pop();
+    side.push(point);
+  }
+  return side.slice(0, -1);
+}
+
+function draw(angle) {
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const projected = vertices.map(([x, y, z]) => {
+    const depth = z * cos - x * sin;
+    return { x: 210 + x * cos + z * sin, y: 130 + y * .84 - depth * .54 };
+  }).sort((a, b) => a.x - b.x || a.y - b.y);
+  const hull = [...hullSide(projected), ...hullSide(projected.reverse())];
+  const near = (a, b) => `${(a.x * .91 + b.x * .09).toFixed(1)} ${(a.y * .91 + b.y * .09).toFixed(1)}`;
+  const outline = hull.map((point, index) => {
+    const before = hull.at(index - 1);
+    const after = hull[(index + 1) % hull.length];
+    return `${index ? 'L' : 'M'}${near(point, before)} Q${point.x.toFixed(1)} ${point.y.toFixed(1)} ${near(point, after)}`;
+  }).join(' ') + 'Z';
+  for (const path of paths) path.setAttribute('d', outline);
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const pause = document.querySelector('.skills-pause');
+let paused = false;
+let visible = false;
+let frame = 0;
+
+function rotate(time) {
+  frame = 0;
+  draw(time / 1360 + .55);
+  syncRotation();
+}
+
+function syncRotation() {
+  if (visible && !paused && !reducedMotion.matches && !frame) {
+    frame = requestAnimationFrame(rotate);
+  } else if (reducedMotion.matches || paused || !visible) {
+    cancelAnimationFrame(frame);
+    frame = 0;
   }
 }
 
-for (const control of controls) {
-  control.addEventListener('click', () => selectPreview(control));
-  control.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') selectPreview(control);
-  });
-}
+pause.hidden = reducedMotion.matches;
+pause.addEventListener('click', () => {
+  paused = !paused;
+  pause.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+  syncRotation();
+});
+draw(.55);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncRotation();
+}).observe(square);
+reducedMotion.addEventListener('change', () => {
+  pause.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) draw(.55);
+  syncRotation();
+});
