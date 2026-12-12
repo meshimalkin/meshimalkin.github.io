@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../transitions.css">
-<link rel="stylesheet" href="iso.css?v=1">
-<script src="iso.js?v=1" defer></script>
+<link rel="stylesheet" href="iso.css?v=2">
+<script src="iso.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,10 +80,21 @@
       <div><span>Safety score</span><i style="--b:60%;--a:85%"></i><b>60 → 85</b></div>
     </div>
   </div>
-  <figure class="shot-band" data-r>
-    <div class="frame"><img src="assets/screens/map-owner.jpg" alt="The work owner's view of the live map" loading="lazy"></div>
-    <figcaption class="cap">The product today: a live digital twin of the plant's roads. The work owner sees what's closed, what's coming up, what reopened, and his own sent-back request as a grey ghost.</figcaption>
-  </figure>
+  <div class="live" data-r>
+    <div class="live-bar">
+      <p><i aria-hidden="true"></i>The live prototype. Click a road, open a job, switch lens.</p>
+      <div class="lens-tabs" role="group" aria-label="See it as">
+        <button type="button" aria-pressed="true" data-src="index.html?embed">Work owner</button>
+        <button type="button" aria-pressed="false" data-src="approvals.html?embed">Manager</button>
+        <button type="button" aria-pressed="false" data-src="index.html?embed&amp;as=viewer">Employee</button>
+        <button type="button" aria-pressed="false" data-src="warehouse.html?embed">Warehouse</button>
+      </div>
+    </div>
+    <div class="live-frame" id="live">
+      <button class="poster" type="button" aria-label="Load the live prototype"><img src="assets/screens/map-owner.jpg" alt="The work owner's view of the live map" loading="lazy"><span>▶ Open the live prototype here</span></button>
+    </div>
+    <p class="cap">The product today: a live digital twin of the plant's roads. Built to work, not just to look: <a href="../prototypes/bazan/index.html" target="_blank" rel="noopener">open it full screen ↗</a></p>
+  </div>
 </div></section>
 
 <!-- CHAPTER 2 · the gaps -->
@@ -94,10 +105,10 @@
     <p class="sub" data-r>Once 150 people relied on the map, the cracks were about trust and speed, not about going digital. I went back to the field and to the data, and found four gaps.</p>
   </div>
   <div class="gaps">
-    <div class="gap" data-r><span class="ex" aria-hidden="true">1</span><h3>The map was loud, and colour meant nothing.</h3><p>Every node was the same green. Red meant closed, rejected and fault, all at once.</p></div>
-    <div class="gap" data-r style="--d:.06s"><span class="ex" aria-hidden="true">2</span><h3>Everyone got the same screen.</h3><p>The work owner, the manager and a driver all opened one app and dug for their part.</p></div>
-    <div class="gap" data-r style="--d:.12s"><span class="ex" aria-hidden="true">3</span><h3>The approval had no screen.</h3><p>The manager, the heart of a controlled process, approved from a menu item, without the map.</p></div>
-    <div class="gap" data-r style="--d:.18s"><span class="ex" aria-hidden="true">4</span><h3>The flow ended at “sent”.</h3><p>Nobody saw the gear, the work or the reopening. The warehouse wasn't designed at all.</p></div>
+    <div class="gap" data-r><span class="idx">01</span><h3>The map was loud, and colour meant nothing.</h3><p>Every node was the same green. Red meant closed, rejected and fault, all at once.</p></div>
+    <div class="gap" data-r style="--d:.06s"><span class="idx">02</span><h3>Everyone got the same screen.</h3><p>The work owner, the manager and a driver all opened one app and dug for their part.</p></div>
+    <div class="gap" data-r style="--d:.12s"><span class="idx">03</span><h3>The approval had no screen.</h3><p>The manager, the heart of a controlled process, approved from a menu item, without the map.</p></div>
+    <div class="gap" data-r style="--d:.18s"><span class="idx">04</span><h3>The flow ended at “sent”.</h3><p>Nobody saw the gear, the work or the reopening. The warehouse wasn't designed at all.</p></div>
   </div>
   <p class="label" data-r>What a refinery doesn't let you ignore</p>
   <div class="rules">
@@ -147,7 +158,7 @@
 
   <!-- ACT 1 -->
   <div class="act" id="a1">
-    <div class="act-head" data-r><span class="ex" aria-hidden="true">1</span><div><h3>David, work owner, asks to close a road.</h3><p>Pick the road, when and why, the gear, and one line of responsibility. Clashes show before he sends.</p></div></div>
+    <div class="act-head" data-r><span class="step" aria-hidden="true">1</span><div><h3>David, work owner, asks to close a road.</h3><p>Pick the road, when and why, the gear, and one line of responsibility. Clashes show before he sends.</p></div></div>
     <article class="dec" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/jobs.jpg" alt="My jobs: David's tasks, separate from the map" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 01</span><h4>Personal work leaves the map.</h4></div>
@@ -168,7 +179,7 @@
 
   <!-- ACT 2 -->
   <div class="act" id="a2">
-    <div class="act-head" data-r><span class="ex" aria-hidden="true">2</span><div><h3>Moran, the manager, decides with the map.</h3><p>The heart of a controlled process finally gets a screen: the site, the fire-truck way around, and the rest of the week.</p></div></div>
+    <div class="act-head" data-r><span class="step" aria-hidden="true">2</span><div><h3>Moran, the manager, decides with the map.</h3><p>The heart of a controlled process finally gets a screen: the site, the fire-truck way around, and the rest of the week.</p></div></div>
     <article class="dec" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/approvals-blocked.jpg" alt="Approvals: Approve is switched off because fire trucks can't reach BAZAN" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 03</span><h4>Some answers are “no”, by design.</h4></div>
@@ -189,7 +200,7 @@
 
   <!-- ACT 3 -->
   <div class="act" id="a3">
-    <div class="act-head" data-r><span class="ex" aria-hidden="true">3</span><div><h3>Eli, in the warehouse, prepares the gear.</h3><p>The fourth lens nobody had designed: prepare by “Ready by”, hand over at Gate 3, count it back.</p></div></div>
+    <div class="act-head" data-r><span class="step" aria-hidden="true">3</span><div><h3>Eli, in the warehouse, prepares the gear.</h3><p>The fourth lens nobody had designed: prepare by “Ready by”, hand over at Gate 3, count it back.</p></div></div>
     <article class="dec" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/gear-shop.jpg" alt="Gear as a step of the request: a road closure kit in one tap" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 05</span><h4>Gear is a step of the request, not a shop.</h4></div>
@@ -202,7 +213,7 @@
 
   <!-- ACT 4 -->
   <div class="act" id="a4">
-    <div class="act-head" data-r><span class="ex" aria-hidden="true">4</span><div><h3>The whole plant sees the road.</h3><p>Closed on everyone's map, in the portal they already use, with a word and a shape for every state.</p></div></div>
+    <div class="act-head" data-r><span class="step" aria-hidden="true">4</span><div><h3>The whole plant sees the road.</h3><p>Closed on everyone's map, in the portal they already use, with a word and a shape for every state.</p></div></div>
     <article class="dec" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/states.jpg" alt="Every state has a plan: road statuses and edge states" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 06</span><h4>Four statuses, each with a word and a shape.</h4></div>
@@ -223,7 +234,7 @@
 
   <!-- ACT 5 -->
   <div class="act" id="a5">
-    <div class="act-head" data-r><span class="ex" aria-hidden="true">5</span><div><h3>And on the bad day.</h3><p>Most real closures in a refinery are urgent. The product is judged on its worst hour.</p></div></div>
+    <div class="act-head" data-r><span class="step" aria-hidden="true">5</span><div><h3>And on the bad day.</h3><p>Most real closures in a refinery are urgent. The product is judged on its worst hour.</p></div></div>
     <article class="dec" data-r>
       <figure class="media"><div class="frame"><img src="assets/screens/approvals-emergency.jpg" alt="An emergency closure at the top of the manager's queue" loading="lazy"></div></figure>
       <div class="dec-body"><div class="dec-head"><span class="tag">Decision 08</span><h4>Emergencies close first and ask after.</h4></div>
@@ -308,7 +319,7 @@
     <p class="scope" data-r><b>Out of scope, on purpose:</b> the Hebrew right-to-left UI (the prototype is in English for the portfolio), the control-room TV, and the link to the plant's ERP stock.</p>
   </div>
   <div class="final" data-r>
-    <span class="ex" aria-hidden="true">4</span>
+    <div class="avs" aria-hidden="true"><span>WO</span><span>MA</span><span>EM</span><span>WH</span></div>
     <h2>One map. <em>Four lenses.</em></h2>
     <p class="sub" style="margin:18px auto 0">Switch between the work owner, the manager, the warehouse and every employee, on the same live plant.</p>
     <div class="ctas"><a class="btn" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype ↗</a><a class="ds-link" href="design-system.html"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i>Design system →</a></div>
