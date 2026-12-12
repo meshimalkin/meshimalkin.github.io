@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>infome design system · Meshi Malkin</title>
 <meta name="description" content="The infome design system: the first rule, colour, type, icons and twelve live React components from the infome prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -38,24 +39,54 @@ h2{font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-hei
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
 @media (max-width:760px){.grid,.rules{grid-template-columns:1fr}.cmp{padding:20px}}
 </style>
+<link rel="stylesheet" href="ds-calm.css?v=1">
 </head>
 <body>
 <div class="wrap">
 <header class="top"><span style="display:flex;gap:22px;flex-wrap:wrap"><a class="bk" href="../../index.html">← All work</a><a class="bk" href="../index.html">infome case study</a></span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="../../prototypes/infome/index.html" target="_blank" rel="noopener">Open the prototype ↗</a></span></header>
 <h1 class="vh" style="position:absolute;left:-9999px">infome design system</h1>
-<div class="cover"><img class="pn" style="border-radius:0" src="img/cover.jpg" width="1920" height="576" alt="infome design system. Rising skill bars in blue, yellow and coral, a lavender AI slab, and the path of steps above them. The test you hire with becomes the training plan."></div>
 </div>
+<div class="dsky"><div class="wrap center">
+  <p class="k">infome · design system</p>
+  <p class="dh" aria-hidden="true">Calm colour.<br><em>Clear decisions.</em></p>
+  <p class="lede">The test you hire with becomes the training plan. This is the kit that draws it: five pastels, one lavender for AI, light type, one line of icons.</p>
+  <div class="orbs" aria-hidden="true"><i style="--c:var(--blue)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--coral)"></i><i style="--c:var(--green)"></i><i class="ai" style="--c:var(--ai)">✦</i></div>
+</div></div>
 
 <section class="band" style="border-top:0;padding-top:clamp(28px,4vw,48px)"><div class="wrap">
-<img class="pn" src="img/rule.jpg" width="1920" height="840" alt="The first rule: Show it before you say it. Colour, big light type and a clear picture carry every screen. Words come second, and only to say what the picture can't.">
+<div class="rule1">
+  <div><p class="k">The first rule</p><h2>Show it <em>before</em><br>you say it.</h2><p class="lede l">Colour, big light type and a clear picture carry every screen. Words come second, and only to say what the picture can't.</p></div>
+  <div class="bars" aria-hidden="true"><i style="--c:var(--blue);--h:34%"></i><i style="--c:var(--yellow);--h:56%"></i><i style="--c:var(--coral);--h:78%"></i><i style="--c:var(--ai);--h:100%"></i></div>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<img class="pn" src="img/palette.jpg" width="1920" height="1120" alt="Colour. Five pastels carry the work, lavender is only AI: ai #7B63E8, coral #EE8A8A for gaps, yellow #EBC93A for mentor time, blue #5BAEE6 for readiness, green #8CCB5E for done, orange #E9A15B for partly, ink #161616, ai-bg #E9E4FF, bg #F2F2F2.">
+<p class="k">Colour</p><h2>Five pastels carry the work.<br><em>Lavender is only AI.</em></h2>
+<div class="pal">
+  <div class="sw big" style="--c:var(--ai);color:#fff"><b>ai</b><span>#7B63E8 · Ask infome, proposals, answers</span></div>
+  <div class="sw" style="--c:var(--coral)"><b>coral</b><span>#EE8A8A · Gaps · step 2</span></div>
+  <div class="sw" style="--c:var(--yellow)"><b>yellow</b><span>#EBC93A · Mentor time</span></div>
+  <div class="sw" style="--c:var(--blue)"><b>blue</b><span>#5BAEE6 · Readiness · step 1</span></div>
+  <div class="sw" style="--c:var(--green)"><b>green</b><span>#8CCB5E · Done · confirmed</span></div>
+  <div class="sw" style="--c:var(--orange)"><b>orange</b><span>#E9A15B · Partly · watch</span></div>
+  <div class="sw" style="--c:#161616;color:#fff"><b>ink</b><span>#161616 · text, primary</span></div>
+  <div class="sw" style="--c:#E9E4FF;color:#7B63E8"><b>ai-bg</b><span>#E9E4FF · AI tint</span></div>
+  <div class="sw line" style="--c:#F2F2F2"><b>bg</b><span>#F2F2F2 · the one ground</span></div>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<img class="pn" src="img/type.jpg" width="1920" height="940" alt="Type. Inter Tight: 300 for display, 400 for text, 500 for buttons. Display 68, decision 38, section 26, quote 20, body 15, meta 12.5 pixels.">
+<div class="typ">
+  <div><p class="k">Type</p><span class="aa" aria-hidden="true">Aa</span><p class="lede l">Inter Tight · 300 for display, 400 for text, 500 for buttons. Big and light; nothing bold.</p></div>
+  <dl class="scale">
+    <div><dt>display · 68px</dt><dd style="font-size:clamp(40px,4.6vw,68px);font-weight:300">Daniel Morgan</dd></div>
+    <div><dt>decision · 38px</dt><dd style="font-size:clamp(28px,2.8vw,38px);font-weight:300">Add a guided session</dd></div>
+    <div><dt>section · 26px</dt><dd style="font-size:26px;font-weight:300">Your team this week</dd></div>
+    <div><dt>quote · 20px</dt><dd style="font-size:20px">“Opened the Profiler first.”</dd></div>
+    <div><dt>body · 15px</dt><dd style="font-size:15px">Nothing changes until you approve.</dd></div>
+    <div><dt>meta · 12.5px</dt><dd style="font-size:12.5px;color:var(--ink-2)">Readiness milestones confirmed by a person</dd></div>
+  </dl>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
