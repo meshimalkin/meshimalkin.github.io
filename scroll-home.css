@@ -35,16 +35,19 @@
   position: static;
   margin: 0;
   color: #1c1b19;
-  font: 600 clamp(27px, 3.2vw, 47px)/1.04 var(--sans);
+  font: 600 clamp(25px, 3.15vw, 45px)/1.04 var(--sans);
   letter-spacing: -.06em;
   text-align: left;
-  white-space: normal;
+  text-wrap: balance;
 }
+.header-role { font-size: 13px; }
+.intro-meta { display: flex; align-items: end; justify-content: space-between; gap: 12px; width: 100%; }
+.intro-meta a { flex: none; font-size: 12px; font-weight: 600; }
 .homepage-scroll .intro-caption {
   position: static;
   margin: 0 0 2px;
   color: #292724;
-  font: 600 clamp(13px, 1.35vw, 17px)/1.25 var(--sans);
+  font: 500 clamp(12px, 1.1vw, 15px)/1.25 var(--sans);
   text-align: left;
 }
 .editorial-work { padding-block: 0 clamp(68px, 9vw, 126px); }
@@ -88,7 +91,7 @@
   background: #e8edf3;
   isolation: isolate;
 }
-.editorial-node .project-object { border-radius: 24%; }
+.editorial-node .project-object img { object-position: center 42%; }
 .project-object img {
   position: absolute;
   inset: 0;
@@ -155,7 +158,7 @@
 .skill-controls button:focus-visible { outline: 2px solid #214d91; outline-offset: 2px; }
 .skills-pause { min-height: 44px; border: 0; background: transparent; text-decoration: underline; font-size: 12px; }
 .skills-selection { min-height: 1.4em; margin-top: 12px; color: #514d45; font-size: 13px; }
-.editorial-contact { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+.editorial-contact { display: flex; width: fit-content; margin-inline-end: auto; min-height: 44px; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
 .editorial-credits { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--gutter); font-size: 13px; color: #42506a; }
 .editorial-credits span { margin-right: auto; }
 .homepage-scroll .site-header .identity-swap {
@@ -172,12 +175,13 @@
 
 @media (max-width: 740px) {
   .homepage-scroll .site-header { display: flex; }
+  .header-role { display: none; }
   .homepage-scroll .site-header nav { justify-content: end; }
   .homepage-scroll .home-intro { grid-template-columns: 1fr; }
   .homepage-scroll .home-intro h1 { grid-column: auto; }
 }
 @media (max-width: 420px) {
-  .intro-break { display: none; }
+
   .homepage-scroll .site-header nav { gap: 4px 10px; font-size: 12px; }
   .homepage-scroll .site-header .identity-swap { font-size: 13px; }
 }
