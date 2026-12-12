@@ -305,7 +305,7 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.approach-page h1 {
+.approach-page :is(h1, .approach-heading) {
   max-width: 16ch;
   font: 600 clamp(38px, 5.5vw, 78px)/.98 var(--sans);
   letter-spacing: -.055em;
@@ -313,7 +313,7 @@
 }
 .approach-lede { max-width: 43ch; color: #41404a; font-size: clamp(16px, 1.65vw, 21px); line-height: 1.48; }
 .approach-method, .approach-skills { padding-top: 20px; border-top: 1px solid #ddd8e6; }
-.approach-page h2 { font: 600 clamp(25px, 3.2vw, 44px)/1.05 var(--sans); letter-spacing: -.04em; }
+.approach-page h2:not(.approach-heading) { font: 600 clamp(25px, 3.2vw, 44px)/1.05 var(--sans); letter-spacing: -.04em; }
 .approach-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -350,4 +350,5 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
 .approach-lede p + p { margin-top: 12px; }
 @media (max-width: 720px) { .approach-lede { padding-top: 0; } }
 
-.editorial-node .badge-portrait { background: url("assets/node-editor-portrait.jpg") center / cover no-repeat; }
+.editorial-node .badge-portrait { background: url("assets/node-editor-portrait.jpg") center 26% / 150% no-repeat; }
+.approach-on-home { border-top: 1px solid #ddd8e6; }
