@@ -1,14 +1,8 @@
-const projectLine = document.querySelector('.project-hover-summary');
-for (const link of document.querySelectorAll('.editorial-project a')) {
-  const summary = link.querySelector('.project-summary').textContent;
-  const show = () => { projectLine.textContent = summary; };
-  const clear = () => {
-    if (!link.matches(':hover, :focus') && projectLine.textContent === summary) projectLine.textContent = '';
-  };
-  link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') show(); });
-  link.addEventListener('pointerleave', clear);
-  link.addEventListener('focus', show);
-  link.addEventListener('blur', clear);
+for (const button of document.querySelectorAll('.badge-turn')) {
+  button.addEventListener('click', () => {
+    const turned = button.closest('.editorial-project').classList.toggle('is-turned');
+    button.setAttribute('aria-expanded', String(turned));
+  });
 }
 
 const square = document.querySelector('.skills-shape');
