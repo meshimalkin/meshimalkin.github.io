@@ -10,13 +10,14 @@
 
   // ---------------------------------------------------------------- the game's parts (made up)
   var KIND = {
-    moment: {name: "Machine moment", bg: "#e8735a", cap: "cap-moment"},
-    wait: {name: "Wait", bg: "#ffffff", cap: "cap-wait"},
-    e2: {name: "2D Entity", bg: "#8ee79b", cap: "cap-e2"},
-    e2c: {name: "2D Entity · code driven", bg: "#1c8a3a", cap: "cap-e2c"},
-    e3: {name: "3D Entity", bg: "#4c7df0", cap: "cap-e3"},
-    sound: {name: "Sound", bg: "#5fd3c6", cap: "cap-sound"},
-    note: {name: "Note", bg: "#f3dd6a", cap: "cap-note"}
+    moment: {name: "Trigger", bg: "#6366f1", cap: "cap-moment"},
+    wait: {name: "Wait", bg: "#9ca3af", cap: "cap-wait"},
+    e2: {name: "2D entity", bg: "#06b6d4", cap: "cap-e2"},
+    e2c: {name: "2D entity · driven by code", bg: "#3b82f6", cap: "cap-e2c"},
+    e3: {name: "3D entity", bg: "#f97316", cap: "cap-e3"},
+    e3c: {name: "3D entity · driven by code", bg: "#f97316", cap: "cap-e3"},
+    sound: {name: "Sound", bg: "#ec4899", cap: "cap-sound"},
+    note: {name: "Note", bg: "#eab308", cap: "cap-note"}
   };
   var W3D = {chest: ["idle", "shake", "open", "close"], key: ["spin", "unlock"]};
   var S2D = {win_callout: ["big_win", "nice", "jackpot"], coin_burst: ["burst"], sparkles: ["ring"], confetti: ["fall"]};
@@ -27,8 +28,8 @@
     chest_open: .5, coins_rain: .9, win_fanfare: 1.0, key_jingle: .5};
   var CALL = {big_win: "BIG WIN!", nice: "NICE!", jackpot: "JACKPOT!"};
   var BLOCKS = {
-    entity3d: {name: "3D entity", kind: "e3", group: "3D", def: {entity: "chest", state: "open"}, also: "3d model unity animator chest key state"},
-    entity2d: {name: "2D entity", kind: "e2", group: "2D", def: {entity: "win_callout", state: "big_win"}, also: "2d animate scene state"},
+    entity3d: {name: "3D entity", kind: "e3", group: "3D", def: {entity: "chest", state: "open", drive: "animation"}, also: "3d model unity animator chest key state"},
+    entity2d: {name: "2D entity", kind: "e2", group: "2D", def: {entity: "win_callout", state: "big_win", drive: "animation"}, also: "2d animate scene state"},
     callout: {name: "Win callout", kind: "e2", group: "2D", preset: true, def: {state: "big_win"}, also: "callout text win big nice jackpot"},
     effect: {name: "Coin effect", kind: "e2c", group: "2D", preset: true, def: {effect: "coin_burst"}, also: "effect particles coins sparkles confetti burst"},
     sound: {name: "Sound", kind: "sound", group: "Sound", def: {sound: "chest_open", delay: 0, until: "the sound ends"}, also: "audio sfx music play"},
@@ -40,12 +41,12 @@
   // ---------------------------------------------------------------- state
   var S, base, uid, sel = null, wsel = null, view = {x: 40, y: 40, z: 1};
   var role = "animator", branch = "animator", branches = ["animator", "programmer"];
-  var commits = [], commitDraft = "", played = false, page = "flow", unit = "s", bell = 0, tlOpen = true;
+  var coachOpen = true, commits = [], commitDraft = "", played = false, page = "flow", unit = "s", bell = 0, tlOpen = true;
   var undoStack = [], redoStack = [];
 
   function fresh() {
     uid = 1;
-    S = {nodes: [{id: "mo", block: "moment", x: 40, y: 230, p: {}}], wires: []};
+    S = {nodes: [{id: "mo", block: "moment", x: 40, y: 40, p: {}}], wires: []};
     base = clone(S);
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -53,7 +54,8 @@
   function record() { undoStack.push(snap()); if (undoStack.length > 100) undoStack.shift(); redoStack.length = 0; }
   function restore(str) { var o = JSON.parse(str); S = o.S; uid = o.uid; sel = null; wsel = null; render(); }
   function node(id) { for (var i = 0; i < S.nodes.length; i++) if (S.nodes[i].id === id) return S.nodes[i]; return null; }
-  function kindOf(n) { return n.block === "moment" ? "moment" : BLOCKS[n.block].kind; }
+  function byCode(n) { return (n.block === "entity2d" || n.block === "entity3d") && n.p.drive === "code"; }
+  function kindOf(n) { if (n.block === "moment") return "moment"; if (byCode(n)) return n.block === "entity3d" ? "e3c" : "e2c"; return BLOCKS[n.block].kind; }
   // keep the graph whole whatever happened (deletes, undo, drops): no line may point at a missing node
   function sanitize() {
     S.wires = S.wires.filter(function (w, i, all) {
@@ -65,14 +67,15 @@
   }
 
   // ---------------------------------------------------------------- titles
+  function pretty(id) { var s = String(id).replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); }
   function title(n) {
     var p = n.p;
     switch (n.block) {
       case "moment": return "Chest tapped";
-      case "entity3d": case "entity2d": return p.entity || "(no entity)";
+      case "entity3d": case "entity2d": return p.entity ? pretty(p.entity) : "(no entity)";
       case "callout": return "Win callout";
       case "effect": return "Coin effect";
-      case "sound": return p.sound || "(no sound)";
+      case "sound": return p.sound ? pretty(p.sound) : "(no sound)";
       case "wait": return "Wait " + p.seconds + "s";
       case "note": return "Note";
     }
@@ -189,8 +192,8 @@
   function startLines(n) {
     var p = n.p;
     switch (n.block) {
-      case "entity3d": return [H("setState3D", [str(p.entity), str(p.state)])];
-      case "entity2d": return [H("setState2D", [str(p.entity), str(p.state)])];
+      case "entity3d": return [p.drive === "code" ? H("playCode3D", [str(p.entity), str(p.state)]) : H("setState3D", [str(p.entity), str(p.state)])];
+      case "entity2d": return [p.drive === "code" ? H("playCode2D", [str(p.entity), str(p.state)]) : H("setState2D", [str(p.entity), str(p.state)])];
       case "callout": return [H("setState2D", [str("win_callout"), str(p.state)])];
       case "effect": return [H("playEffect", [str(p.effect)])];
       case "wait": return [H("Wait", [nm(p.seconds)])];
@@ -201,7 +204,7 @@
   function waitLines(n) {
     var a = actOf(n);
     if (!a) return [];
-    return [n.block === "effect" ? H("WaitForEffectEnd", [str(a.ent)]) : H("WaitForStateEnd", [str(a.ent)])];
+    return [n.block === "effect" ? H("WaitForEffectEnd", [str(a.ent)]) : byCode(n) ? H("WaitForCodeEnd", [str(a.ent)]) : H("WaitForStateEnd", [str(a.ent)])];
   }
   function code(snapshotS) {
     var keep = S; if (snapshotS) S = snapshotS;
@@ -293,23 +296,26 @@
   function row(l, input, chg, old) {
     return '<div class="row' + (chg ? " chg" : "") + '"><span class="l">' + esc(l) + '</span><span class="v">' + (chg ? '<span class="was">' + esc(old) + "</span>" : "") + input + "</span></div>";
   }
-  function nodeHtml(n, probs, bnode) {
-    var k = kindOf(n), p = n.p, b = blockedOf(n.id, probs), can = page === "flow";
+  // driven by: the animator's state, or the programmer's code
+  function driveHtml(n, bnode) {
+    var c = n.p.drive === "code", was = bnode && (bnode.p.drive || "animation") !== (n.p.drive || "animation");
+    return '<div class="drivebar' + (was ? " chg" : "") + '"><span>Driven by</span><div class="drive" role="group" aria-label="Driven by">' +
+      '<button type="button" data-drive="animation" class="animation' + (c ? "" : " on") + '" aria-pressed="' + !c + '">Animation</button>' +
+      '<button type="button" data-drive="code" class="code' + (c ? " on" : "") + '" aria-pressed="' + c + '">Code</button></div></div>';
+  }
+  // settings of one node: shown in the inspector
+  function fieldsHtml(n, bnode) {
+    var p = n.p;
     var chg = function (key) { return bnode && String(bnode.p[key]) !== String(p[key]); };
     var old = function (key) { return bnode ? bnode.p[key] : ""; };
-    var ports = '<span class="port in"></span><span class="port out"></span>';
-    var badge = b ? '<span class="badge blocked" title="' + esc(b.text) + '">!</span>' : "";
-    var call = role === "programmer" && n.id !== "mo" && n.block !== "note" && !b ? '<div class="call"><code>' + plain([{t: (startLines(n)[0] || "")}])[0].replace(/</g, "&lt;") + "</code></div>" : "";
-    if (n.block === "moment")
-      return '<div class="caption cap-moment">Machine moment</div><div class="pill moment"><span class="label">Chest tapped</span><span class="sub">chest_tapped · the programmer hooks this</span></div><span class="port out"></span>';
-    if (n.block === "wait")
-      return '<div class="caption cap-wait">Wait</div><div class="pill wait">⏱ <span>Wait</span><input class="in' + (chg("seconds") ? " chg" : "") + '" data-k="seconds" value="' + esc(p.seconds) + '" inputmode="decimal"><span class="unit">s</span></div>' + ports + badge + call;
-    if (n.block === "note")
-      return '<div class="caption cap-note">Note</div><div class="card k-note"><div class="head"><b>Note</b></div><div class="rows"><div class="row full"><textarea class="in" data-k="text" placeholder="Explain this part for the team">' + esc(p.text) + "</textarea></div></div></div>";
     var rows = "", drive = "";
-    if (n.block === "entity3d" || n.block === "entity2d") {
+    if (n.block === "wait") {
+      rows += row("Seconds", '<input class="in' + (chg("seconds") ? " chg" : "") + '" data-k="seconds" value="' + esc(p.seconds) + '" inputmode="decimal"><span class="unit">s</span>', chg("seconds"), old("seconds"));
+    } else if (n.block === "note") {
+      rows += '<div class="row full"><textarea class="in" data-k="text" placeholder="Explain this part for the team">' + esc(p.text) + "</textarea></div>";
+    } else if (n.block === "entity3d" || n.block === "entity2d") {
       var cat = n.block === "entity3d" ? W3D : S2D;
-      drive = '<div class="drivebar"><span>Driven by</span><div class="drive"><button type="button" class="on animation" tabindex="-1">Animation</button><button type="button" disabled tabindex="-1">Code</button></div></div>';
+      drive = driveHtml(n, bnode);
       rows += row("Entity", '<input type="text" class="in ent' + (p.entity && !cat[p.entity] ? " bad" : "") + (chg("entity") ? " chg" : "") + '" data-k="entity" list="' + (n.block === "entity3d" ? "dl-3d" : "dl-2d") + '" value="' + esc(p.entity) + '" placeholder="Type a name or pick one">', chg("entity"), old("entity"));
       rows += row("State", cat[p.entity] ? sel3(cat[p.entity], p.state, "state") : '<span class="muted">' + (p.entity ? "no such entity" : "pick the entity first") + "</span>", chg("state"), old("state"));
     } else if (n.block === "callout") {
@@ -323,10 +329,33 @@
       rows += row("Delay", '<input class="in" data-k="delay" value="' + esc(p.delay) + '" inputmode="decimal"><span class="unit">s</span>', chg("delay"), old("delay"));
       rows += row("Until", sel3(["the sound ends", "the flow ends"], p.until, "until"), chg("until"), old("until"));
     }
-    var capName = n.block === "sound" ? "🔈 Sound" : KIND[k].name + (BLOCKS[n.block].preset ? " · " + BLOCKS[n.block].name : "");
-    return '<div class="caption ' + KIND[k].cap + '">' + esc(capName) + (bnode ? "" : ' <span class="own">· new</span>') + "</div>" +
-      '<div class="card k-' + k + '"><div class="head"><b>' + esc(title(n)) + "</b><span>" + esc(n.block === "sound" ? "" : subtitle(n)) + "</span></div>" + drive +
-      '<div class="rows">' + rows + "</div>" + (b ? '<div class="errline">✕ ' + esc(b.text) + "</div>" : "") + "</div>" + ports + badge + call;
+    return {drive: drive, rows: rows};
+  }
+  // one short line under the title of a compact node
+  function brief(n) {
+    var p = n.p;
+    switch (n.block) {
+      case "entity3d": case "entity2d": return (p.entity || "?") + " · " + (p.state || "no state");
+      case "callout": return (p.state || "") + " · animation";
+      case "effect": return (p.effect || "") + " · code";
+      case "sound": return (p.sound || "?") + " · " + (num(p.delay) ? p.delay + "s later" : (p.until === "the flow ends" ? "until the flow ends" : "until it ends"));
+      case "wait": return "then continue";
+      case "note": return String(p.text || "Empty note").slice(0, 34) + (String(p.text || "").length > 34 ? "…" : "");
+    }
+    return "";
+  }
+  function nodeHtml(n, probs, bnode) {
+    var k = kindOf(n), b = blockedOf(n.id, probs);
+    var ports = '<span class="port in"></span><span class="port out"></span>';
+    var badge = b ? '<span class="badge blocked" title="' + esc(b.text) + '">!</span>' : "";
+    var codeLine = role === "programmer" && n.block !== "note" ? plain([{t: (startLines(n)[0] || "")}])[0] : "";
+    if (n.block === "moment")
+      return '<div class="caption cap-moment">Trigger</div><div class="pill moment"><span class="label">Chest tapped</span><span class="sub">chest_tapped · from the game</span></div><span class="port out"></span><button type="button" class="quickadd" data-quick aria-label="Add a step after Chest tapped" title="Add the next step">+</button>';
+    var tag = bnode ? "" : '<em class="newtag">new</em>';
+    if (n.block === "entity2d" || n.block === "entity3d") tag += '<div class="minidrive"><button type="button" class="on" data-drive="' + (byCode(n) ? "animation" : "code") + '" title="Driven by ' + (byCode(n) ? "code. Click for animation" : "animation. Click for code") + '">' + (byCode(n) ? "Code" : "Animation") + "</button></div>";
+    var quick = n.block === "note" ? "" : '<button type="button" class="quickadd" data-quick aria-label="Add a step after ' + esc(title(n)) + '" title="Add the next step">+</button>';
+    return quick + '<div class="card compact k-' + k + '"><div class="head"><b>' + esc(title(n)) + "</b>" + (codeLine ? '<span class="codeline">' + esc(codeLine) + "</span>" : "<span>" + esc(brief(n)) + "</span>") + tag + "</div></div>" +
+      (n.block === "note" ? "" : ports) + badge;
   }
   function renderNodes() {
     var probs = problems(), r = reach(), keep = {}, bmap = {};
@@ -347,11 +376,60 @@
     });
     Array.prototype.slice.call(nodesEl.children).forEach(function (el) { if (!keep[el.dataset.id]) el.remove(); });
     document.body.classList.toggle("has-sel", !!sel);
+    renderInspector();
+  }
+  // ---------------------------------------------------------------- inspector: the selected node's settings
+  var rtab = "node", lastSel = null;
+  function renderInspector() {
+    if (sel && sel !== lastSel) rtab = "node";
+    lastSel = sel;
+    var el = $("inspector"), n = sel && node(sel), cnt = changesList().length;
+    $("chgCount").textContent = cnt || ""; $("chgCount").hidden = !cnt;
+    $("rtNode").classList.toggle("on", rtab === "node"); $("rtChanges").classList.toggle("on", rtab === "changes");
+    document.body.classList.toggle("show-changes", rtab === "changes");
+    el.hidden = rtab !== "node"; $("changes").hidden = rtab !== "changes";
+    if (rtab !== "node") return;
+    if (n && el.dataset.id === n.id && el.contains(document.activeElement) && document.activeElement !== el) return;
+    var foot = '<div class="insp-foot"><button type="button" class="btn wide" data-go-changes' + (cnt ? "" : " disabled") + ">" + (cnt ? "Your changes (" + cnt + ") · commit" : "No changes yet") + "</button></div>";
+    if (!n) {
+      var sc0 = schedule(), probs0 = problems();
+      el.dataset.id = "";
+      var steps = sc0.order.filter(function (id) { return id !== "mo"; }).map(node);
+      var loose = S.nodes.filter(function (x) { return x.id !== "mo" && !sc0.r[x.id]; });
+      var rowOf = function (x, t) { var kk = kindOf(x); return '<button type="button" class="outline-row" data-pick="' + x.id + '"><span class="sw tile-s k-' + kk + '"></span><span class="o-t"><b>' + esc(title(x)) + "</b><small>" + esc(brief(x)) + '</small></span><span class="o-time">' + t + "</span></button>"; };
+      el.innerHTML = '<div class="insp-body"><div class="insp-empty"><div class="insp-title"><b>chestRush</b><span>Scene: Treasure room · Trigger: Chest tapped</span></div>' +
+        '<dl class="insp-stats"><div><dt>Steps</dt><dd>' + (S.nodes.length - 1) + '</dd></div><div><dt>Length</dt><dd>' + sc0.T.toFixed(2) + 's</dd></div><div><dt>Changes</dt><dd>' + cnt + "</dd></div></dl></div>" +
+        '<section class="insp-sec"><h5>In order</h5>' + (steps.length ? '<div class="outline">' + steps.map(function (x) { return rowOf(x, sc0.start[x.id].toFixed(2) + "s"); }).join("") + "</div>" : '<p class="muted">Nothing after the trigger yet.</p>') +
+        (loose.length ? '<h5 class="o-loose">Not connected</h5><div class="outline">' + loose.map(function (x) { return rowOf(x, "–"); }).join("") + "</div>" : "") + "</section>" +
+        (probs0.length ? '<section class="insp-sec"><h5>Problems</h5>' + probs0.map(function (p) { return '<button type="button" class="insp-err as-row" data-pick="' + p.id + '">' + esc(label(node(p.id))) + " · " + esc(p.text) + "</button>"; }).join("") + "</section>" : "") +
+        '<p class="muted insp-hint">Select a node to change its settings.</p></div>' + foot;
+      return;
+    }
+    var probs = problems(), b = blockedOf(n.id, probs), bn = null, k = kindOf(n), sc = schedule();
+    base.nodes.forEach(function (x) { if (x.id === n.id) bn = x; });
+    el.dataset.id = n.id;
+    var kindName = n.block === "moment" ? "Trigger · from the game" : KIND[k].name + (BLOCKS[n.block] && BLOCKS[n.block].preset ? " · " + BLOCKS[n.block].name : "");
+    var h = '<div class="insp-head k-' + k + '"><span class="tile"></span><div><b>' + esc(title(n)) + "</b><span>" + esc(kindName) + '</span></div><button type="button" class="insp-x" data-close aria-label="Close">×</button></div>';
+    if (n.block === "moment") {
+      h += '<section class="insp-sec"><h5>About</h5><p class="muted">The game fires <code>chest_tapped</code> when the player taps the chest. The programmer owns this hook, so it stays.</p></section>';
+    } else {
+      var f = fieldsHtml(n, bn);
+      h += '<section class="insp-sec card k-' + k + '"><h5>Settings</h5>' + f.drive + '<div class="rows">' + f.rows + "</div></section>";
+    }
+    if (b) h += '<div class="insp-err">✕ ' + esc(b.text) + "</div>";
+    if (n.block !== "note") {
+      var on = sc.r[n.id];
+      h += '<section class="insp-sec"><h5>Timing</h5>' + (on ? '<dl class="insp-dl"><div><dt>Starts</dt><dd>' + sc.start[n.id].toFixed(2) + 's</dd></div><div><dt>Ends</dt><dd>' + sc.end[n.id].toFixed(2) + 's</dd></div><div><dt>Length</dt><dd>' + (sc.end[n.id] - sc.start[n.id]).toFixed(2) + "s</dd></div></dl>" : '<p class="muted">Not connected yet. Draw a line into it to place it in time.</p>') + "</section>";
+      var L = n.block === "moment" ? ['<span class="k">flow</span> ChestTappedFlow(params)'] : startLines(n);
+      if (L.length) h += '<section class="insp-sec"><h5>Code it writes</h5><div class="insp-code">' + L.map(function (t) { return "<div>" + t + "</div>"; }).join("") + "</div></section>";
+    }
+    if (n.block !== "moment") h += '<div class="insp-actions"><button type="button" class="btn ghost danger" data-delete>Delete node</button></div>';
+    el.innerHTML = '<div class="insp-body">' + h + "</div>" + foot;
   }
   function anchor(id, side) {
     var el = nodesEl.querySelector('[data-id="' + id + '"]'); if (!el) return [0, 0];
     var box = el.querySelector(".card,.pill") || el;
-    return [el.offsetLeft + (side === "out" ? box.offsetWidth : 0), el.offsetTop + box.offsetTop + box.offsetHeight / 2];
+    return [el.offsetLeft + box.offsetLeft + (side === "out" ? box.offsetWidth : 0), el.offsetTop + box.offsetTop + box.offsetHeight / 2];
   }
   function curve(a, b) { var dx = Math.max(40, Math.abs(b[0] - a[0]) * .5); return "M" + a[0] + "," + a[1] + " C" + (a[0] + dx) + "," + a[1] + " " + (b[0] - dx) + "," + b[1] + " " + b[0] + "," + b[1]; }
   var temp = null;
@@ -368,9 +446,10 @@
   function placePorts() {
     Array.prototype.slice.call(nodesEl.children).forEach(function (el) {
       var box = el.querySelector(".card,.pill"); if (!box) return;
-      var y = box.offsetTop + box.offsetHeight / 2;
-      el.querySelectorAll(".port").forEach(function (p) { p.style.top = y + "px"; });
-      var o = el.querySelector(".port.out"); if (o) o.style.left = (box.offsetWidth - 9) + "px", o.style.right = "auto";
+      var y = box.offsetTop + box.offsetHeight / 2 - 5;
+      var i = el.querySelector(".port.in"), o = el.querySelector(".port.out");
+      if (i) { i.style.left = (box.offsetLeft - 5) + "px"; i.style.right = "auto"; i.style.top = y + "px"; }
+      if (o) { o.style.left = (box.offsetLeft + box.offsetWidth - 5) + "px"; o.style.right = "auto"; o.style.top = y + "px"; }
     });
   }
 
@@ -378,10 +457,9 @@
   function renderBlocks() {
     var groups = ["Flow", "2D", "3D", "Sound", "Notes"], h = "";
     groups.forEach(function (g) {
-      h += '<div class="bgroup">' + g.toUpperCase() + "</div>";
       Object.keys(BLOCKS).forEach(function (id) {
-        var b = BLOCKS[id]; if (b.group !== g) return;
-        h += '<button type="button" class="blk' + (b.preset ? " preset" : "") + '" data-block="' + id + '"><span class="sw" style="background:' + KIND[b.kind].bg + (b.kind === "wait" ? ";border:1px solid #c9cbf5" : "") + '"></span>' + esc(b.name) + "</button>";
+        var b = BLOCKS[id]; if (b.group !== g || b.preset) return;
+        h += '<button type="button" class="blk' + (b.preset ? " preset" : "") + '" data-block="' + id + '"><span class="sw tile-s k-' + b.kind + '"></span>' + esc(b.name) + "</button>";
       });
     });
     $("blocks").innerHTML = h;
@@ -400,7 +478,9 @@
     var waiting = commits.filter(function (c) { return c.status === "waiting"; }).length;
     $("reviewCount").hidden = !waiting; $("reviewCount").textContent = waiting;
     $("bellCount").hidden = !bell; $("bellCount").textContent = bell;
-    $("branchSel").innerHTML = branches.map(function (b) { return "<option" + (b === branch ? " selected" : "") + ' value="' + b + '">flow/' + b + "</option>"; }).join("");
+    $("branchSel").innerHTML = branches.map(function (b) { return "<option" + (b === branch ? " selected" : "") + ' value="' + b + '">flow/' + b + "</option>"; }).join("") + '<option value="__new">+ New branch…</option>';
+    $("undoBtn").disabled = !undoStack.length; $("redoBtn").disabled = !redoStack.length;
+    $("emptyHint").hidden = !(page === "flow" && role === "animator" && S.nodes.length === 1 && !document.body.classList.contains("live"));
     $("me").innerHTML = role === "programmer" ? "<b>You</b> · Developer" : "<b>You</b> · 3D Animator";
     $("stageWrap").hidden = page !== "flow"; $("review").hidden = page !== "review"; $("timeline").hidden = page !== "flow";
     $("codepane").hidden = role !== "programmer";
@@ -429,7 +509,7 @@
     h += '<button type="button" class="btn primary wide" id="commitBtn"' + (list.length && !bl.length ? "" : " disabled") + ">" + target + "</button>";
     if (list.length) {
       var L = code();
-      h += '<details class="gen"' + (genOpen ? " open" : "") + ' id="genBox"><summary>Code this writes</summary><div class="codebody" style="max-height:220px;margin-top:8px;border-radius:8px;background:#141418">' + L.map(function (l) { return '<div class="ln' + (l.bad ? " bad" : "") + '">' + l.t + "</div>"; }).join("") + "</div></details>";
+      h += '<details class="gen"' + (genOpen ? " open" : "") + ' id="genBox"><summary>Code it writes</summary><div class="codebody" style="max-height:220px;margin-top:8px;border-radius:8px;background:#141418">' + L.map(function (l) { return '<div class="ln' + (l.bad ? " bad" : "") + '">' + l.t + "</div>"; }).join("") + "</div></details>";
     }
     var last = commits[commits.length - 1];
     if (last && last.mine === role) h += '<div class="done-note">' + (last.status === "approved" ? "✓ " + esc(last.id) + " was approved. The final code is " + esc(last.final) + " on main." : last.status === "returned" ? "↩ " + esc(last.id) + " came back from the programmer." : "Committed " + esc(last.id) + " to flow/" + esc(last.branch) + ". The programmer got a message.") + "</div>";
@@ -457,12 +537,15 @@
       ["commit", "Commit to <code>flow/animator</code>"],
       ["review", 'View as <b style="color:#c9baff">Programmer</b>: review, approve']
     ];
-    var next = null;
-    $("task").innerHTML = '<h4><span>Try it</span><span><button type="button" id="showMe">Show me</button> · <button type="button" id="startOver">Start over</button></span></h4><ol>' +
-      items.map(function (it) { var cls = ok[it[0]] ? "ok" : (!next ? (next = it[0], "next") : ""); return '<li class="' + cls + '"><i></i><span>' + it[1] + "</span></li>"; }).join("") + "</ol>" +
-      (!clean ? '<div class="muted" style="margin-top:6px;font-size:11px">Something is wrong in the flow: see the red marks.</div>' : "");
-    $("showMe").addEventListener("click", showMe);
-    $("startOver").addEventListener("click", startOver);
+    var next = null, done = items.filter(function (it) { return ok[it[0]]; }).length;
+    var list = items.map(function (it) { var cls = ok[it[0]] ? "ok" : (!next ? (next = it[0], "next") : ""); return '<li class="' + cls + '"><i></i><span>' + it[1] + "</span></li>"; }).join("");
+    var nextText = next ? items.filter(function (it) { return it[0] === next; })[0][1] : "All done";
+    $("task").classList.toggle("open", coachOpen);
+    $("task").innerHTML = '<button type="button" class="coach-head" id="coachToggle" aria-expanded="' + coachOpen + '"><span class="coach-count">' + done + "/" + items.length + '</span><span class="coach-next">' + (coachOpen ? "Try it" : "Next: " + nextText) + '</span><i>' + (coachOpen ? "▴" : "▾") + "</i></button>" +
+      (coachOpen ? '<div class="coach-body"><ol>' + list + "</ol>" + (!clean ? '<div class="muted" style="margin-top:6px;font-size:11px">Something is wrong in the flow: see the red marks.</div>' : "") +
+      '<div class="coach-actions"><button type="button" id="showMe">Build it for me</button><button type="button" id="startOver">Start from empty</button></div></div>' : "");
+    $("coachToggle").addEventListener("click", function () { coachOpen = !coachOpen; renderTask(); setTimeout(fit, 30); });
+    if (coachOpen) { $("showMe").addEventListener("click", showMe); $("startOver").addEventListener("click", startOver); }
   }
   function renderCode() {
     if (role !== "programmer") return;
@@ -470,7 +553,8 @@
     $("codeWhere").textContent = "· the code for flow/" + branch + " · click a line to find its node";
     $("codeBody").innerHTML = L.map(function (l, i) {
       var hl = sel && l.id === sel;
-      return '<div class="ln' + (l.id && l.id !== "mo" ? " linked" : "") + (hl ? " hl" : "") + (l.bad ? " bad" : "") + '" data-id="' + (l.id || "") + '"><span class="n">' + (i + 1) + "</span>" + l.t + "</div>";
+      var ln = l.id && l.id !== "mo" && node(l.id);
+      return '<div class="ln' + (ln ? " linked k-" + kindOf(ln) : "") + (hl ? " hl" : "") + (l.bad ? " bad" : "") + '" data-id="' + (l.id || "") + '"><span class="n">' + (i + 1) + "</span>" + l.t + "</div>";
     }).join("");
     var h = $("codeBody").querySelector(".ln.hl"); if (h) h.scrollIntoView({block: "nearest"});
   }
@@ -533,9 +617,9 @@
   function applyView() { world.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.z + ")"; }
 
   // ---------------------------------------------------------------- adding steps
-  function free(x, y) { return !S.nodes.some(function (n) { return Math.abs(n.x - x) < 270 && Math.abs(n.y - y) < 150; }); }
+  function free(x, y) { return !S.nodes.some(function (n) { return Math.abs(n.x - x) < 250 && Math.abs(n.y - y) < 80; }); }
   function place(x, y) {
-    var tries = [[0, 0], [0, 170], [0, -170], [0, 340], [0, -340], [0, 510]];
+    var tries = [[0, 0], [0, 92], [0, -92], [0, 184], [0, -184], [0, 276]];
     for (var i = 0; i < tries.length; i++) { var a = Math.max(0, x + tries[i][0]), b = Math.max(0, y + tries[i][1]); if (free(a, b)) return [a, b]; }
     return [Math.max(0, x), Math.max(0, y)];
   }
@@ -546,16 +630,18 @@
   }
   function addAfter(block, parentId, preset) {
     record();
+    if (!building) coachOpen = false;
     var par = node(parentId) || node("mo");
-    var pos = block === "sound" ? place(par.x + 290, par.y + 170) : block === "note" ? place(par.x, par.y - 170) : place(par.x + 300, par.y);
+    var pos = block === "sound" ? place(par.x + 276, par.y + 92) : block === "note" ? place(par.x, par.y - 110) : place(par.x + 276, par.y);
     var n = makeNode(block, pos[0], pos[1], preset);
     if (block !== "note") connect(par.id, n.id, true);
     if (block === "sound") toast("The sound plays with " + title(par) + ", " + n.p.delay + "s after it starts.");
     sel = block === "sound" ? par.id : n.id; wsel = null;
-    render(); return n;
+    render(); if (!building) keepInView(n); return n;
   }
   function addAt(block, wx, wy, preset, from) {
     record();
+    if (!building) coachOpen = false;
     var n = makeNode(block, wx, wy, preset);
     if (from) connect(from, n.id); sel = n.id; wsel = null;
     if (!from && block !== "note") toast("A new step starts free. Drag from its right side to connect it, or drop it on the step it comes after.");
@@ -664,10 +750,16 @@
   function zoomBy(f) { var r = canvas.getBoundingClientRect(), mx = r.width / 2, my = r.height / 2, z = Math.max(.3, Math.min(2.2, view.z * f)); view.x = mx - (mx - view.x) * z / view.z; view.y = my - (my - view.y) * z / view.z; view.z = z; applyView(); }
   function fit() {
     var minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
-    Array.prototype.slice.call(nodesEl.children).forEach(function (el) { minx = Math.min(minx, el.offsetLeft); miny = Math.min(miny, el.offsetTop - 20); maxx = Math.max(maxx, el.offsetLeft + el.offsetWidth); maxy = Math.max(maxy, el.offsetTop + el.offsetHeight); });
-    var W = canvas.clientWidth, Hh = canvas.clientHeight, pad = 70;
-    var z = Math.max(.35, Math.min(1.05, (W - pad * 2) / (maxx - minx), (Hh - pad * 2 - 40) / (maxy - miny)));
-    view.z = z; view.x = (W - (maxx - minx) * z) / 2 - minx * z; view.y = (Hh - 40 - (maxy - miny) * z) / 2 - miny * z + 10; applyView();
+    Array.prototype.slice.call(nodesEl.children).forEach(function (el) { minx = Math.min(minx, el.offsetLeft); miny = Math.min(miny, el.offsetTop - 24); maxx = Math.max(maxx, el.offsetLeft + el.offsetWidth); maxy = Math.max(maxy, el.offsetTop + el.offsetHeight); });
+    var W = canvas.clientWidth, Hh = canvas.clientHeight, pad = 24;
+    var t = $("task"), top = t && t.offsetParent && !document.body.classList.contains("live") ? t.offsetTop + t.offsetHeight + 24 : 60;
+    var availH = Hh - top - 50, availW = W - pad * 2;
+    var z = Math.max(.35, Math.min(1.05, availW / (maxx - minx), availH / (maxy - miny)));
+    view.z = z; view.x = (W - (maxx - minx) * z) / 2 - minx * z; view.y = top + (availH - (maxy - miny) * z) / 2 - miny * z; applyView();
+  }
+  function keepInView(n) {
+    var W = canvas.clientWidth, Hh = canvas.clientHeight, sx = view.x + n.x * view.z, sy = view.y + n.y * view.z;
+    if (sx < 20 || sy < 60 || sx + 240 * view.z > W - 20 || sy + 70 * view.z > Hh - 20) setTimeout(fit, 30);
   }
   function reveal(id) {
     var n = node(id); if (!n) return; sel = id; page = "flow";
@@ -679,24 +771,55 @@
   $("zoomFit").addEventListener("click", fit);
 
   // values inside nodes
-  nodesEl.addEventListener("change", function (e) {
-    var k = e.target.dataset.k, el = e.target.closest(".node"); if (!k || !el) return;
+  function onValueChange(e) {
+    var k = e.target.dataset.k, el = e.target.closest("[data-id]"); if (!k || !el) return;
     var n = node(el.dataset.id); if (!n) return;
     record();
     var v = e.target.value.trim();
     if (k === "delay" || k === "seconds") v = isNaN(num(v)) ? v : num(v);
     n.p[k] = v;
     if (k === "entity") { var cat = n.block === "entity3d" ? W3D : S2D; if (cat[v]) n.p.state = cat[v][n.block === "entity3d" && v === "chest" ? 2 : 0]; }
+    $("inspector").dataset.id = "";
     render();
-  });
-  nodesEl.addEventListener("input", function (e) {
-    if (e.target.dataset.k === "text") { var n = node(e.target.closest(".node").dataset.id); n.p.text = e.target.value; e.target.closest(".node").dataset.sig = JSON.stringify([n.p, role, page, 0, 0]) + "x"; renderChanges(); }
+  }
+  function onValueInput(e) {
+    if (e.target.dataset.k === "text") { var n = node(e.target.closest("[data-id]").dataset.id); n.p.text = e.target.value; renderNodes(); renderChanges(); }
     if (e.target.classList.contains("ent")) {
-      var el = e.target.closest(".node"), nn = node(el.dataset.id), list = e.target.dataset.k === "sound" ? SOUNDS : nn.block === "entity3d" ? Object.keys(W3D) : Object.keys(S2D);
+      var el = e.target.closest("[data-id]"), nn = node(el.dataset.id), list = e.target.dataset.k === "sound" ? SOUNDS : nn.block === "entity3d" ? Object.keys(W3D) : Object.keys(S2D);
       e.target.classList.toggle("bad", list.indexOf(e.target.value.trim()) < 0);
     }
+  }
+  function onValueKey(e) { if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur(); }
+  function onDrive(e) {
+    var b = e.target.closest("[data-drive]"); if (!b) return false;
+    var n = node(b.closest("[data-id]").dataset.id); if (!n || n.p.drive === b.dataset.drive || (!n.p.drive && b.dataset.drive === "animation")) return true;
+    record(); n.p.drive = b.dataset.drive; sel = n.id; $("inspector").dataset.id = ""; render(); return true;
+  }
+  nodesEl.addEventListener("click", function (e) {
+    if (onDrive(e)) { e.stopPropagation(); return; }
+    var q = e.target.closest("[data-quick]");
+    if (q) { e.stopPropagation(); var el = q.closest(".node"); sel = el.dataset.id; wsel = null; renderNodes(); openAdd(el); }
+  }, true);
+  nodesEl.addEventListener("pointerdown", function (e) { if (e.target.closest("[data-quick],[data-drive]")) e.stopPropagation(); }, true);
+  // open the step menu next to a node (or the canvas centre)
+  function openAdd(el) {
+    var r = canvas.getBoundingClientRect(), b = el ? el.getBoundingClientRect() : null;
+    openSearch(b ? b.right - r.left + 14 : r.width / 2 - 180, b ? b.top - r.top : r.height / 2 - 140, {});
+  }
+  [nodesEl, $("inspector")].forEach(function (host) {
+    host.addEventListener("change", onValueChange);
+    host.addEventListener("input", onValueInput);
+    host.addEventListener("keydown", onValueKey);
   });
-  nodesEl.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur(); });
+  $("inspector").addEventListener("click", function (e) {
+    if (onDrive(e)) return;
+    if (e.target.closest("[data-close]")) { sel = null; renderNodes(); drawWires(); renderCode(); renderTimeline(); }
+    else if (e.target.closest("[data-delete]")) { record(); removeNode(sel); render(); }
+    else if (e.target.closest("[data-go-changes]")) { rtab = "changes"; renderInspector(); }
+    else if (e.target.closest("[data-pick]")) { var pid = e.target.closest("[data-pick]").dataset.pick; if (node(pid)) { sel = pid; wsel = null; renderNodes(); drawWires(); renderCode(); renderTimeline(); } }
+  });
+  $("rtNode").addEventListener("click", function () { rtab = "node"; $("inspector").dataset.id = ""; renderInspector(); });
+  $("rtChanges").addEventListener("click", function () { rtab = "changes"; renderInspector(); });
 
   // ---------------------------------------------------------------- palette: click adds after the selected node, drag places it
   var pdrag = null;
@@ -707,7 +830,7 @@
   function movePalette(e) {
     if (!pdrag.ghost && Math.hypot(e.clientX - pdrag.x0, e.clientY - pdrag.y0) > 6) {
       var b = BLOCKS[pdrag.block], g = document.createElement("div");
-      g.style.cssText = "position:fixed;pointer-events:none;z-index:60;opacity:.9;padding:7px 12px;border-radius:9px;font-weight:700;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.4);background:" + KIND[b.kind].bg + ";color:" + (b.kind === "e3" || b.kind === "e2c" ? "#fff" : "#1d1d22");
+      g.style.cssText = "position:fixed;pointer-events:none;z-index:60;opacity:.9;padding:7px 12px;border-radius:9px;font-weight:700;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.4);background:" + KIND[b.kind].bg + ";color:#fff";
       g.textContent = b.name; document.body.appendChild(g); pdrag.ghost = g;
     }
     if (pdrag.ghost) { pdrag.ghost.style.left = e.clientX + 8 + "px"; pdrag.ghost.style.top = e.clientY + 8 + "px"; }
@@ -747,16 +870,16 @@
     if (page === "flow") {
       Object.keys(BLOCKS).forEach(function (id) {
         var b = BLOCKS[id];
-        if (match(b.name + " " + b.group + " " + b.also)) results.push({add: id, label: b.preset ? KIND[b.kind].name.replace(" · code driven", "") + " · " + b.name : b.name, kind: b.kind, grp: grp});
+        if (!b.preset && match(b.name + " " + b.group + " " + b.also)) results.push({add: id, label: b.name, kind: b.kind, grp: grp});
       });
       if (words.length) {
-        Object.keys(W3D).forEach(function (e) { W3D[e].forEach(function (s) { if (match(e + " " + s + " 3d")) results.push({add: "entity3d", preset: {entity: e, state: s}, label: e + " · " + s, kind: "e3", grp: "3D entity and state"}); }); });
+        Object.keys(W3D).forEach(function (e) { W3D[e].forEach(function (s) { if (match(e + " " + s + " 3d")) results.push({add: "entity3d", preset: {entity: e, state: s}, label: pretty(e) + " · " + s, kind: "e3", grp: "3D entity and state"}); }); });
         Object.keys(S2D).forEach(function (e) { S2D[e].forEach(function (s) {
           if (!match(e + " " + s + " 2d")) return;
-          if (e === "win_callout") results.push({add: "callout", preset: {state: s}, label: "win_callout · " + s, kind: "e2", grp: "2D entity and state"});
-          else results.push({add: "effect", preset: {effect: e}, label: e + " · code driven", kind: "e2c", grp: "2D entity and state"});
+          var code = e !== "win_callout";
+          results.push({add: "entity2d", preset: {entity: e, state: s, drive: code ? "code" : "animation"}, label: pretty(e) + " · " + s + (code ? " · driven by code" : ""), kind: code ? "e2c" : "e2", grp: "2D entity and state"});
         }); });
-        SOUNDS.forEach(function (s) { if (match(s + " sound")) results.push({add: "sound", preset: {sound: s}, label: s, kind: "sound", grp: "Sound"}); });
+        SOUNDS.forEach(function (s) { if (match(s + " sound")) results.push({add: "sound", preset: {sound: s}, label: pretty(s), kind: "sound", grp: "Sound"}); });
         S.nodes.forEach(function (n) { if (match(label(n) + " " + (KIND[kindOf(n)] || {}).name)) results.push({go: n.id, label: label(n), kind: kindOf(n), grp: "Go to"}); });
       }
     }
@@ -764,7 +887,7 @@
     var html = "", last = null;
     results.slice(0, 40).forEach(function (r, i) {
       if (r.grp !== last) { html += '<li class="grp">' + esc(r.grp) + "</li>"; last = r.grp; }
-      html += '<li data-i="' + i + '" class="' + (i === 0 ? "on" : "") + '"><span class="sw" style="background:' + KIND[r.kind].bg + (r.kind === "wait" ? ";border:1px solid #c9cbf5" : "") + '"></span>' + esc(r.label) + "</li>";
+      html += '<li data-i="' + i + '" class="' + (i === 0 ? "on" : "") + '"><span class="sw tile-s k-' + r.kind + '"></span>' + esc(r.label) + "</li>";
     });
     $("searchResults").innerHTML = html || '<li class="grp">Nothing found</li>';
   }
@@ -825,6 +948,12 @@
     return n;
   };
 
+  function undo() { if (undoStack.length) { redoStack.push(snap()); restore(undoStack.pop()); } }
+  function redo() { if (redoStack.length) { undoStack.push(snap()); restore(redoStack.pop()); } }
+  $("undoBtn").addEventListener("click", undo);
+  $("redoBtn").addEventListener("click", redo);
+  $("addFab").addEventListener("click", function () { var t = sel && node(sel) && node(sel).block !== "note" ? sel : tail().id; sel = t; renderNodes(); openAdd(nodesEl.querySelector('[data-id="' + t + '"]')); });
+  $("emptyAdd").addEventListener("click", function () { sel = "mo"; renderNodes(); openAdd(nodesEl.querySelector('[data-id="mo"]')); });
   // keyboard
   document.addEventListener("keydown", function (e) {
     var typing = e.target.closest && e.target.closest("input,select,textarea");
@@ -842,8 +971,8 @@
       if (wsel != null) { S.wires.splice(wsel, 1); wsel = null; } else removeNode(sel);
       render(); return;
     }
-    if (m && k === "z" && !e.shiftKey) { e.preventDefault(); if (undoStack.length) { redoStack.push(snap()); restore(undoStack.pop()); } return; }
-    if (m && (k === "r" || k === "y" || (k === "z" && e.shiftKey))) { e.preventDefault(); if (redoStack.length) { undoStack.push(snap()); restore(redoStack.pop()); } }
+    if (m && k === "z" && !e.shiftKey) { e.preventDefault(); undo(); return; }
+    if (m && (k === "r" || k === "y" || (k === "z" && e.shiftKey))) { e.preventDefault(); redo(); }
   });
 
   // ---------------------------------------------------------------- tidy: columns by order, sounds under their step
@@ -855,16 +984,17 @@
       var ps = S.wires.filter(function (w) { return w.b === id && sc.r[w.a]; }).map(function (w) { return w.a; });
       depth[id] = Math.max.apply(null, ps.map(function (p) { return depth[p] + (node(id).block === "sound" ? 0 : 1); }));
     });
-    var y0 = 230;
+    var y0 = 40;
     sc.order.forEach(function (id) {
       var n = node(id), d = depth[id] || 0; col[d] = col[d] || 0;
-      if (n.block === "sound") { var par = S.wires.filter(function (w) { return w.b === id; })[0]; var pn = node(par.a); n.x = pn.x + 40 + (col["s" + par.a] || 0) * 30; n.y = pn.y + 190 + (col["s" + par.a] || 0) * 150; col["s" + par.a] = (col["s" + par.a] || 0) + 1; return; }
-      n.x = 40 + d * 310; n.y = y0 + col[d] * 200; col[d]++;
+      if (n.block === "sound") { var par = S.wires.filter(function (w) { return w.b === id; })[0]; var pn = node(par.a); n.x = pn.x + 276; n.y = pn.y + 92 * (1 + (col["s" + par.a] || 0)); col["s" + par.a] = (col["s" + par.a] || 0) + 1; return; }
+      n.x = 40 + d * 276; n.y = y0 + col[d] * 184; col[d]++;
     });
     var ly = 640; S.nodes.forEach(function (n) { if (!sc.r[n.id]) { n.x = 40 + ((ly - 640) / 1) % 900; n.y = 760; ly += 300; } });
     render(); setTimeout(fit, 30);
   }
   $("tidy").addEventListener("click", tidy);
+  $("helpBtn").addEventListener("click", function () { var p = $("helpPop"); p.hidden = !p.hidden; this.setAttribute("aria-expanded", String(!p.hidden)); });
 
   // ---------------------------------------------------------------- the game
   var chest = $("chest"), keyEl = $("key"), fx = $("fx"), calloutEl = $("callout");
@@ -1057,15 +1187,16 @@
   $("unitFrames").addEventListener("click", function () { unit = "f"; this.classList.add("on"); $("unitSec").classList.remove("on"); renderTimeline(); });
   $("tabFlow").addEventListener("click", function () { page = "flow"; render(); });
   $("tabReview").addEventListener("click", function () { if (document.body.classList.contains("live")) stopLive(); page = "review"; render(); });
-  $("viewAnimator").addEventListener("click", function () { role = "animator"; tlOpen = true; if (branch === "programmer") branch = "animator"; render(); });
+  $("viewAnimator").addEventListener("click", function () { role = "animator"; tlOpen = true; if (branch === "programmer") branch = "animator"; render(); setTimeout(fit, 30); });
   $("viewProgrammer").addEventListener("click", function () {
+    setTimeout(fit, 30);
     role = "programmer"; bell = 0; tlOpen = false;
     var waiting = commits.filter(function (c) { return c.status === "waiting"; }).length;
     render();
     if (waiting) toast(waiting + " commit" + (waiting > 1 ? "s wait" : " waits") + " for you in Review.");
   });
   $("bell").addEventListener("click", function () { bell = 0; page = "review"; render(); });
-  $("branchSel").addEventListener("change", function () { branch = this.value; render(); toast("Commits now go to flow/" + branch + "."); });
+  $("branchSel").addEventListener("change", function () { if (this.value === "__new") { render(); $("newBranch").click(); return; } branch = this.value; render(); toast("Commits now go to flow/" + branch + "."); });
   $("newBranch").addEventListener("click", function () {
     if (branches.length >= 4) { toast("Up to 4 branches, so it doesn't get messy."); return; }
     var name = "try-" + (branches.length - 1); branches.push(name); branch = name; render(); toast("New branch flow/" + name + ".");
@@ -1086,14 +1217,15 @@
     var st, ef, ca;
     wait(300).then(function () { st = addAfter("entity3d", "mo", {entity: "chest", state: "open"}); return wait(600); })
       .then(function () { addAfter("sound", st.id, {sound: "chest_open"}); return wait(600); })
-      .then(function () { ef = addAfter("effect", st.id, {effect: "coin_burst"}); return wait(600); })
-      .then(function () { ca = addAfter("callout", ef.id, {state: "big_win"}); return wait(600); })
+      .then(function () { ef = addAfter("entity2d", st.id, {entity: "coin_burst", state: "burst", drive: "code"}); return wait(600); })
+      .then(function () { ca = addAfter("entity2d", ef.id, {entity: "win_callout", state: "big_win", drive: "animation"}); return wait(600); })
       .then(function () { addAfter("sound", ca.id, {sound: "win_fanfare"}); sel = null; render(); fit(); building = false; toast("Built. Now press ▶ Play."); });
   }
   function startOver() {
+    coachOpen = true;
     if (document.body.classList.contains("live")) stopLive();
     fresh(); commits = []; played = false; bell = 0; commitDraft = ""; branch = "animator"; branches = ["animator", "programmer"]; role = "animator"; page = "flow";
-    undoStack.length = 0; redoStack.length = 0; $("gamewin").hidden = true; render(); fit0();
+    undoStack.length = 0; redoStack.length = 0; $("gamewin").hidden = true; render(); setTimeout(fit, 30);
   }
   function fit0() { view = {x: 30, y: 10, z: canvas.clientWidth < 760 ? .8 : 1}; applyView(); }
 
@@ -1101,7 +1233,17 @@
   document.getElementById("dl-3d").innerHTML = Object.keys(W3D).map(function (k) { return '<option value="' + k + '">'; }).join("");
   document.getElementById("dl-2d").innerHTML = Object.keys(S2D).map(function (k) { return '<option value="' + k + '">'; }).join("");
   document.getElementById("dl-sound").innerHTML = SOUNDS.map(function (k) { return '<option value="' + k + '">'; }).join("");
-  fresh(); renderBlocks(); renderLegend(); render(); fit0();
+  // open mid-use: the flow is built and not yet committed; Start over empties it
+  function buildDemo() {
+    fresh();
+    var st = addAfter("entity3d", "mo", {entity: "chest", state: "open"});
+    addAfter("sound", st.id, {sound: "chest_open"});
+    var ef = addAfter("entity2d", st.id, {entity: "coin_burst", state: "burst", drive: "code"});
+    var ca = addAfter("entity2d", ef.id, {entity: "win_callout", state: "big_win", drive: "animation"});
+    addAfter("sound", ca.id, {sound: "win_fanfare"});
+    undoStack.length = 0; redoStack.length = 0; sel = null; coachOpen = false; render(); $("toast").hidden = true;
+  }
+  renderBlocks(); renderLegend(); buildDemo(); requestAnimationFrame(fit);
   window.addEventListener("resize", function () { drawWires(); });
   // for testing: the sandbox's state, read-only
   window.__sandbox = {state: function () { return clone(S); }, problems: problems, code: function () { return plain(code()); }, schedule: schedule};

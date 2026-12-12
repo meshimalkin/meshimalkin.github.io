@@ -7,17 +7,18 @@
 <!-- editor.css is the real Node Editor's stylesheet; playground.css adds the sandbox parts (game window, task, errors) -->
 <link rel="stylesheet" href="editor.css">
 <link rel="stylesheet" href="playground.css">
+<link rel="stylesheet" href="signal.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <svg class="logo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10 16.5 18h-9Z" fill="currentColor"/></svg>
+    <svg class="logo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.8" fill="currentColor"/></svg>
     <b>Node Editor</b>
-    <span class="crumbs">Flows · <b>chestRush</b> · Treasure room · Chest tapped</span>
+    <span class="crumbs">Flows · <b>chestRush</b> · Treasure room</span>
   </div>
   <nav class="tabs" aria-label="Pages">
     <button type="button" id="tabFlow" class="on">Flow</button>
-    <button type="button" id="tabReview">Review <span id="reviewCount" class="pillcount" hidden></span></button>
+    <button type="button" id="tabReview">Reviews <span id="reviewCount" class="pillcount" hidden></span></button>
   </nav>
   <div class="viewas"><span>View as</span>
     <div class="seg role" role="group" aria-label="View as">
@@ -52,7 +53,7 @@
     </section>
     <div class="anim-only">
       <section class="sec">
-        <button type="button" class="sechead static"><span>Add a step</span><i>▾</i></button>
+        <div class="railhead">Add</div>
         <div class="secbody">
           <div class="addhint" id="addHint">Select a node. New steps start after it. Or drag a step onto the canvas.</div>
           <div id="blocks"></div>
@@ -84,9 +85,29 @@
           </button>
         </div>
         <div class="groupbtns">
+          <button type="button" id="undoBtn" class="ghost icon" aria-label="Undo" title="Undo (⌘Z)">↶</button>
+          <button type="button" id="redoBtn" class="ghost icon" aria-label="Redo" title="Redo (⇧⌘Z)">↷</button>
           <button type="button" id="tidy" class="ghost" title="Put every node in its automatic place">Tidy</button>
+          <button type="button" id="helpBtn" class="ghost help" aria-expanded="false" aria-controls="helpPop" title="How the canvas works">?</button>
         </div>
         <div class="legend" id="legend"></div>
+        <button type="button" id="addFab" class="fab anim-only" aria-label="Add a step" title="Add a step after the selected node">+</button>
+        <div class="emptyhint" id="emptyHint" hidden>
+          <b>Start the flow</b>
+          <p>The game fires <i>Chest tapped</i>. Add what happens next.</p>
+          <button type="button" id="emptyAdd" class="btn primary">+ Add the first step</button>
+        </div>
+        <div class="helppop" id="helpPop" hidden>
+          <b>How the canvas works</b>
+          <ul>
+            <li><span>Line</span>The next step starts when this one ends.</li>
+            <li><span>Several lines out</span>Those steps start together.</li>
+            <li><span>Several lines in</span>The step waits for all of them.</li>
+            <li><span>Add a step</span>Right-click or Tab, or drag from the left panel.</li>
+            <li><span>Move</span>Drag the canvas or a node. Wheel to zoom. ⌘Z to undo.</li>
+          </ul>
+        </div>
+        <div id="task" class="task coach"></div>
         <div class="search" id="search" hidden>
           <label for="searchInput" class="sr">Search</label>
           <input id="searchInput" type="text" placeholder="Add a step or find a node: wait, chest, open, coin…" autocomplete="off">
@@ -136,10 +157,14 @@
     </section>
   </section>
 
-  <aside class="right" aria-label="Details and changes">
-    <div id="who" class="who"></div>
-    <div id="task" class="task"></div>
-    <div id="changes" class="changes"></div>
+  <aside class="right" aria-label="Node settings and changes">
+    <div class="rtabs" role="tablist">
+      <button type="button" id="rtNode" class="on">Node</button>
+      <button type="button" id="rtChanges">Your changes <span id="chgCount" class="pillcount" hidden></span></button>
+    </div>
+    <div id="inspector" class="inspector"></div>
+    <div id="changes" class="changes" hidden></div>
+    <div id="who" class="who" hidden></div>
   </aside>
 </main>
 
