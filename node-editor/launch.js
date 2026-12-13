@@ -125,7 +125,7 @@ function renderScrollScenes() {
   const pageY = document.scrollingElement.scrollTop;
   const hero = document.querySelector('.launch-hero');
   const heroBounds = hero.getBoundingClientRect();
-  const intro = progressBetween(pageY, 0, Math.min(viewport * .7, 600));
+  const intro = progressBetween(pageY, 0, Math.min(viewport * (window.innerWidth <= 600 ? .45 : .7), 600));
   [['symbol',0,.2],['title',.16,.4],['orbit',.3,.65],['system',.56,.92],['credit',.88,1]].forEach(([name,start,end])=>hero.style.setProperty('--intro-'+name,progressBetween(intro,start,end)));
 
   document.querySelectorAll('.result-proof, .result-next, .case-footer, .next-milestones > div').forEach(el=> {
@@ -212,4 +212,18 @@ document.querySelectorAll('.solution-explorer,.problem-explorer').forEach(group=
  const schedule=()=>{clear();if(!visible)return;const buttons=[...group.querySelectorAll('[data-select]')];const next=buttons[buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')+1];if(next)timer=setTimeout(()=>next.classList.add('next-invitation'),2400);};
  ['click','focusin','pointerenter'].forEach(event=>group.addEventListener(event,schedule));
  new IntersectionObserver(entries=>entries.forEach(e=>{visible=e.isIntersecting;visible?schedule():clear();}),{threshold:.25}).observe(group);
+});
+// Detailed artwork stays available at readable scale on touch screens.
+const frameDialog=document.createElement('dialog');
+frameDialog.className='frame-detail-dialog';
+frameDialog.setAttribute('aria-label','Artwork detail');
+frameDialog.innerHTML='<div class="frame-detail-toolbar"><span>Swipe to explore the detail</span><button type="button" class="frame-detail-close" aria-label="Close detail">×</button></div><div class="frame-detail-scroll"><img alt=""></div>';
+document.body.append(frameDialog);
+frameDialog.querySelector('button').addEventListener('click',()=>frameDialog.close());
+document.querySelectorAll('.opening-sequence,.then-frame,.flow-wire-frame,.review-art').forEach(frame=>{
+ const image=frame.querySelector('img,image');
+ const source=image?.getAttribute('src')||image?.getAttribute('href');if(!source)return;
+ const button=document.createElement('button');button.type='button';button.className='frame-detail-toggle';button.textContent='View detail ↗';
+ button.addEventListener('click',()=>{const img=frameDialog.querySelector('img');img.src=source;img.alt=frame.getAttribute('aria-label')||image.getAttribute('alt')||'Node Editor visual detail';frameDialog.showModal();frameDialog.querySelector('.frame-detail-scroll').scrollLeft=0;});
+ frame.insertAdjacentElement('afterend',button);
 });

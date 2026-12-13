@@ -903,3 +903,25 @@ figure, h1, h2 { margin: 0; }
 @media(prefers-reduced-motion:no-preference){.scroll-motion .next-milestones>div{opacity:calc(.3 + .7 * var(--reading-progress,1));transform:translateY(calc(8px * (1 - var(--reading-progress,1))))}}
 .review-hotspot:disabled {pointer-events:none;cursor:default}
 @media(prefers-reduced-motion:reduce){.result-value .value-before,.result-value .value-after{opacity:1!important;transform:none!important;filter:none!important}.next-milestones>div{opacity:1!important;transform:none!important}}
+.frame-detail-toggle {display:none}
+.frame-detail-dialog {color:#eee;background:#0b0c10;border:1px solid #42434c;border-radius:14px;width:calc(100vw - 24px);max-width:1000px;padding:0;max-height:90dvh}
+.frame-detail-dialog::backdrop {background:#000d}
+.frame-detail-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:13px}
+.frame-detail-close {min-width:44px;min-height:44px;border:1px solid #52555b;border-radius:7px;color:#fff;background:#202328;font-size:20px}
+.frame-detail-scroll {overflow:auto;max-height:70dvh;overscroll-behavior:contain}
+.frame-detail-scroll img {display:block;width:900px;max-width:none;height:auto}
+@media(max-width:600px){
+.frame-detail-toggle {display:block;margin:12px 0 0 auto;min-height:44px;padding:10px 14px;background:#121b18;color:#90e8c0;border:1px solid #30664f;border-radius:8px;font:12px var(--mono);cursor:pointer}
+.review-art {padding-bottom:65px;overflow:visible;margin-bottom:35px}
+.review-hotspot {top:auto;bottom:0;height:46px;width:calc(50% - 6px);border:1px solid #a855f7;border-radius:8px;background:#191021}
+.review-return {left:0;border-color:#ff7d8b}.review-approve {left:auto;right:0;background:#8334c4}
+.review-return:after {content:'Send back'}.review-approve:after {content:'Approve'}
+.review-hotspot:after {font:600 15px var(--sans);color:#fff}
+.review-feedback {bottom:-32px;font-size:12px}
+.flow-wire-frame {padding-bottom:60px;overflow:visible}
+.frame-prototype {left:20%;top:auto;bottom:0;width:60%;height:44px;border:1px solid #30cb91;background:#10271e;border-radius:8px;display:grid;place-items:center;text-decoration:none;color:#82e9bd}
+.frame-prototype:after {content:'Try the prototype ↗';font:600 14px var(--sans)}
+.case-header a,.switch-controls button {min-height:44px}
+.port {width:32px;height:44px}.port.out{right:-17px}.port.in{left:-17px}
+@media(prefers-reduced-motion:no-preference){.launch-hero {min-height:125svh!important}}
+}
