@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../transitions.css">
-<link rel="stylesheet" href="iso.css?v=4">
+<link rel="stylesheet" href="iso.css?v=5">
 <script src="iso.js?v=3" defer></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
 
 <header class="top"><div class="wrap">
   <span class="brand"><a class="mark" href="../index.html">meshi<i>.</i></a><a href="../index.html">← All work</a></span>
-  <nav aria-label="Chapters"><a href="#v1">v1</a><a href="#gaps">The gaps</a><a href="#idea">The idea</a><a href="#story">One road job</a><a href="#phone">Phone</a><a href="#proof">Proof</a></nav>
+  <nav aria-label="Chapters"><a href="#v1">v1</a><a href="#gaps">The gaps</a><a href="#idea">The idea</a><a href="#look">The look</a><a href="#story">One road job</a><a href="#craft">UI</a><a href="#phone">Phone</a><a href="#proof">Proof</a></nav>
   <a class="btn sm" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype ↗</a>
 </div></header>
 
@@ -174,10 +174,71 @@
 </div></section>
 
 <!-- CHAPTER 4 · one road job, told through the decisions -->
+<!-- CHAPTER · the look -->
+<section class="sec" id="look"><div class="wrap">
+  <p class="kick" data-r><b>4</b>The look · art direction</p>
+  <h2 data-r>Only the roads<br><em>get colour.</em></h2>
+  <p class="sub" data-r>A refinery is already a lot to read. So the plant became quiet white clay, and the only colour left is the thing people open the map for: the state of the roads. Every visual choice below follows from that one sentence.</p>
+
+  <figure class="anno" data-r>
+    <div class="crop wide" style="aspect-ratio:910/505"><img src="assets/screens/map-owner.jpg" alt="The live map: white plant, colour only on the roads" loading="lazy" style="width:158.24%;left:-41.76%;top:-18.81%"><span class="pin" style="left:28.6%;top:31.7%">1</span><span class="pin" style="left:80.2%;top:85.1%">2</span><span class="pin" style="left:44.2%;top:27.7%">3</span><span class="pin" style="left:15.6%;top:8.3%">4</span></div>
+    <ol class="notes">
+      <li><b>White clay.</b> Boxes, tanks and columns at the right height, no texture. You know a unit by its shape, not its details.</li>
+      <li><b>Closed.</b> The road turns red, with cones on it. The brightest thing on the map.</li>
+      <li><b>Reopened.</b> An orange pin, for 24 hours.</li>
+      <li><b>Waiting or sent back.</b> A grey ghost, seen only by the owner and the manager.</li>
+    </ol>
+  </figure>
+
+  <div class="why3d" data-r>
+    <p class="label" style="margin:0">Why 3D at all</p>
+    <p>Between 2D and 3D on purpose. A flat plan reads fastest, but on it every unit looks the same. So the plant is white clay under a narrow lens.</p>
+  </div>
+  <ol class="build">
+    <li data-r><span class="bn">1</span><b>Start from the road grid</b><span>7 × 5 roads, every block 10 units. The roads are the product, so they are the brightest thing on the map.</span><i class="bv bv1" aria-hidden="true"></i></li>
+    <li data-r style="--d:.06s"><span class="bn">2</span><b>Raise white clay</b><span>Only boxes, tanks and columns, the right height, no texture.</span><i class="bv bv2" aria-hidden="true"></i></li>
+    <li data-r style="--d:.12s"><span class="bn">3</span><b>Hold a flat camera</b><span>A narrow 26° lens and a tilt kept between 26° and 63°. It never goes flat or sideways, so nobody gets lost.</span><i class="bv bv3" aria-hidden="true"></i></li>
+    <li data-r style="--d:.18s"><span class="bn">4</span><b>Colour only on roads</b><span>Closed, coming up, waiting, reopened. One soft sun for depth. The plant stays white so the status is all you see.</span><i class="bv bv4" aria-hidden="true"></i></li>
+  </ol>
+
+  <div class="kit" data-r>
+    <div class="kit-col">
+      <p class="label" style="margin:0 0 14px">Colour</p>
+      <div class="sw-row"><span class="sw" style="--c:#3461FF"><i></i>Action<small>#3461FF</small></span><span class="sw" style="--c:#14163A"><i></i>Ink<small>#14163A</small></span><span class="sw line" style="--c:#FFFFFF"><i></i>Panel<small>#FFFFFF</small></span><span class="sw line" style="--c:#EEF1F6"><i></i>Page<small>#EEF1F6</small></span></div>
+      <p class="kit-sub">Status · only on roads</p>
+      <div class="sw-row"><span class="sw" style="--c:#F04E4E"><i></i>Closed</span><span class="sw" style="--c:#8E7CF6"><i></i>Coming up</span><span class="sw" style="--c:#FF8A3D"><i></i>Reopened</span><span class="sw" style="--c:#7C84A0"><i></i>Waiting</span><span class="sw" style="--c:#22A565"><i></i>OK</span></div>
+    </div>
+    <div class="kit-col">
+      <p class="label" style="margin:0 0 14px">Type</p>
+      <div class="ty"><span class="ty-a">Aa</span><div><b>Inter Tight</b><small>Titles and text · 400 to 700</small></div></div>
+      <div class="ty mono"><span class="ty-a">B81 → B91</span><div><b>IBM Plex Mono</b><small>Roads, numbers, times</small></div></div>
+      <p class="kit-sub">Icons · 24 grid · 2px line</p>
+    </div>
+  </div>
+
+  <div class="dropped" data-r>
+    <p class="label" style="margin:0">Tried and dropped</p>
+    <div><b>A darker world around the plant.</b><span>Meant to separate the panels from the map, it pulled the eye away from the roads.</span><em>→ Light map again. A soft shadow on the floating panels only, frosted glass, so the map stays the base of every screen.</em></div>
+    <div><b>Reopened roads in green.</b><span>People read green as “all fine, live”.</span><em>→ Reopened became orange. Green only means live or done.</em></div>
+  </div>
+  <p class="ds-cta" data-r><a class="ds-link" href="design-system.html"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i>The full design system: map, tokens, every component →</a></p>
+</div></section>
+
 <section class="sec" id="story"><div class="wrap">
-  <p class="kick" data-r><b>4</b>Key decisions · told as one road job</p>
+  <p class="kick" data-r><b>5</b>Key decisions · told as one road job</p>
   <h2 data-r>Follow one road<br><em>from the ask to the open road.</em></h2>
   <p class="sub" data-r>Eight decisions, in the order a real job meets them. Each one fixed a problem, and each one cost something. All in plain words for people who work with their hands: “Ask to close a road”, “The job is done”, “Pick up your gear at Gate 3”.</p>
+  <div class="flow" data-r aria-label="One road job, from the ask to the open road">
+    <ol>
+      <li style="--rc:#3461FF"><span class="fn">1</span><b>You asked</b><em class="role">Work owner</em><p>Pick the road, when and why, gear, “I'm responsible”.</p><span class="chip w">Waiting for OK</span></li>
+      <li style="--rc:#5B45D6"><span class="fn">2</span><b>Manager OK</b><em class="role">Manager</em><p>Map, safety check, approve or send back.</p><span class="chip u">Coming up</span></li>
+      <li style="--rc:#0E8F9A"><span class="fn">3</span><b>Gear</b><em class="role">Warehouse</em><p>Prepares by “Ready by”. The owner picks up at Gate 3.</p><span class="chip u">Coming up</span></li>
+      <li style="--rc:#3461FF"><span class="fn">4</span><b>Work</b><em class="role">Work owner · crew</em><p>Road closed on everyone's map. More time if needed.</p><span class="chip c">Closed</span></li>
+      <li style="--rc:#5B45D6"><span class="fn">5</span><b>Manager check</b><em class="role">Owner → manager</em><p>“The job is done”, with a photo, from the phone.</p><span class="chip c">Closed</span></li>
+      <li style="--rc:#22A565"><span class="fn">6</span><b>Road open</b><em class="role">Everyone sees it</em><p>Gear counted back. All in History.</p><span class="chip o">Reopened · 24 h</span></li>
+    </ol>
+    <p class="flow-key"><span>Who acts</span><span>What the road shows on the map</span></p>
+  </div>
   <div class="journey" data-r aria-label="The road job">
     <a href="#a1"><b>1</b>David asks</a><i></i><a href="#a2"><b>2</b>Moran decides</a><i></i><a href="#a3"><b>3</b>Eli prepares gear</a><i></i><a href="#a4"><b>4</b>The plant sees it</a><i></i><a href="#a5"><b>5</b>The bad day</a>
   </div>
@@ -282,8 +343,42 @@
 </div></section>
 
 <!-- CHAPTER 5 · phone -->
+<!-- CHAPTER · UI craft -->
+<section class="sec" id="craft"><div class="wrap">
+  <p class="kick" data-r><b>6</b>UI details · the craft</p>
+  <h2 data-r>Every screen says<br><em>what to do next.</em></h2>
+  <p class="sub" data-r>The rules behind the screens, shown on two of them. The same rules live in the design system as components, so every screen gets them for free.</p>
+  <figure class="anno" data-r>
+    <div class="crop tall" style="aspect-ratio:375/385"><img src="assets/screens/approvals-blocked.jpg" alt="The manager cannot approve: the safety check explains why" loading="lazy" style="width:384.00%;left:-274.67%;top:-54.55%"><span class="pin" style="left:5.3%;top:15.6%">1</span><span class="pin" style="left:8.5%;top:53.8%">2</span><span class="pin" style="left:21.9%;top:78.4%">3</span><span class="pin" style="left:42.7%;top:91.7%">4</span></div>
+    <div class="notes-wrap"><p class="label" style="margin:0 0 14px">Moran's approval · desktop</p>
+    <ol class="notes">
+      <li><b>Worst first.</b> The automatic checks under a request, the one that blocks on top.</li>
+      <li><b>Say why, and what instead.</b> A notice is a headline and one line: the 4-minute rule, and the time that would work.</li>
+      <li><b>One primary button per decision,</b> in the user's words: “Send back: pick another time”.</li>
+      <li><b>Approve stays in place, switched off,</b> so the rule is visible, not hidden.</li>
+    </ol></div>
+  </figure>
+  <figure class="anno flip" data-r>
+    <div class="crop phone" style="aspect-ratio:345/750"><img src="assets/screens/owner-phone.jpg" alt="David's phone: the next action first" loading="lazy" style="width:417.39%;left:-169.57%;top:-12.67%"><span class="pin" style="left:4.9%;top:19.3%">1</span><span class="pin" style="left:10.7%;top:37.7%">2</span><span class="pin" style="left:4.3%;top:76.9%">3</span><span class="pin" style="left:11.6%;top:83.6%">4</span><span class="pin" style="left:63.2%;top:92.7%">5</span></div>
+    <div class="notes-wrap"><p class="label" style="margin:0 0 14px">David's jobs · phone</p>
+    <ol class="notes">
+      <li><b>The next action first,</b> with the time left.</li>
+      <li><b>One icon, one headline, one line</b> on what to do. Colour backs up the words, never replaces them.</li>
+      <li><b>The main action is full width, at the bottom,</b> where a thumb reaches it with gloves on.</li>
+      <li><b>Emergency is always on screen.</b> Three taps to close a road.</li>
+      <li><b>Three tabs only:</b> My jobs, Map, Gear.</li>
+    </ol></div>
+  </figure>
+  <div class="rulebook" data-r>
+    <div><b>A status is a word and a shape.</b><span>Colour is the third signal, never the only one.</span></div>
+    <div><b>Buttons say the next step.</b><span>In the user's words, one primary per decision.</span></div>
+    <div><b>Chips choose, never act.</b><span>A time range or a reason, not an action.</span></div>
+    <div><b>Panels are frosted glass.</b><span>They float over the live map, so the map stays the base.</span></div>
+  </div>
+</div></section>
+
 <section class="sec" id="phone"><div class="wrap">
-  <p class="kick" data-r><b>5</b>On the phone</p>
+  <p class="kick" data-r><b>7</b>On the phone</p>
   <h2 data-r>The phone gets only<br><em>what happens in the field.</em></h2>
   <p class="sub" data-r>Gloves, sun, weak signal, one hand, old phones, no time to read. One phone app for all four roles: the same tab bar and the same live map. Each role gets only its field tasks. Saying yes to a closure stays on the computer: without the site map and the fire check it isn't safe.</p>
   <div class="phones">
@@ -304,7 +399,7 @@
 
 <!-- CHAPTER 6 · how I worked + what didn't -->
 <section class="sec" id="built"><div class="wrap">
-  <p class="kick" data-r><b>6</b>How I worked</p>
+  <p class="kick" data-r><b>8</b>How I worked</p>
   <h2 data-r>A working prototype,<br><em>not a picture.</em></h2>
   <div class="proto" data-r>
     <div><p class="sub" style="margin-top:0">I built v2 as a prototype that works: a live 3D map, four users you can switch between, real flows from the ask to the open road, and the bad days too. It puts the product in front of crews, managers and the warehouse before development, and it's the spec developers can open and click.</p>
@@ -324,7 +419,7 @@
 
 <!-- CHAPTER 7 · proof -->
 <section class="blue" id="proof"><div class="wrap">
-  <p class="kick" data-r><b>7</b>How we'll know v2 works</p>
+  <p class="kick" data-r><b>9</b>How we'll know v2 works</p>
   <h2 data-r>A 4-week pilot in one zone,<br><em>measured against v1.</em></h2>
   <div class="targets">
     <div data-r><span class="ex light">−30%</span><span>requests sent back</span></div>
@@ -339,7 +434,7 @@
 
 <section class="sec"><div class="wrap">
   <div class="learn">
-    <div><p class="kick" data-r><b>8</b>What I learned</p>
+    <div><p class="kick" data-r><b>10</b>What I learned</p>
       <h2 data-r>Shipping was the middle,<br><em>not the end.</em></h2>
       <p class="sub" data-r>The best input for v2 came after launch, from watching how crews, managers and the warehouse really used v1. A product people rely on gets judged on trust: is the map right, does my part of the job show up, what happens on the bad day.</p></div>
     <p class="scope" data-r><b>Out of scope, on purpose:</b> the Hebrew right-to-left UI (the prototype is in English for the portfolio), the control-room TV, and the link to the plant's ERP stock.</p>
