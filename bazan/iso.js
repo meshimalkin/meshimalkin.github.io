@@ -98,4 +98,16 @@
       new IntersectionObserver(function (es) { hvis = es[0].isIntersecting; hub.classList.toggle("paused", !hvis); }).observe(hub);
     }
   }
+
+  // the constraints board: a tile and its line light up together
+  var board = document.getElementById("board");
+  if (board) {
+    var bset = function (i) {
+      [].forEach.call(board.querySelectorAll(".bt, .board-legend li"), function (el) { el.classList.toggle("on", el.getAttribute("data-i") === String(i)); });
+    };
+    [].forEach.call(board.querySelectorAll(".bt, .board-legend li"), function (el) {
+      el.addEventListener("mouseenter", function () { bset(el.getAttribute("data-i")); });
+      el.addEventListener("mouseleave", function () { bset(-1); });
+    });
+  }
 })();
