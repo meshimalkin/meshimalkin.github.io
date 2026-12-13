@@ -75,4 +75,27 @@
       });
     });
   }
+
+  // the isometric hero: one plant, four people; each person takes a turn
+  var hub = document.getElementById("hub");
+  if (hub) {
+    var keys = ["wo", "ma", "wh", "em"], hcur = -1, htimer = null, hhover = false, hvis = true;
+    var hshow = function (i) {
+      hcur = i;
+      keys.forEach(function (k, j) {
+        [].forEach.call(hub.querySelectorAll('[data-k="' + k + '"]'), function (el) { el.classList.toggle("on", j === i); });
+      });
+    };
+    setTimeout(function () { hub.classList.add("up"); }, reduce ? 0 : 250);
+    setTimeout(function () { hshow(0); if (!reduce) htimer = setInterval(function () { if (!hhover && hvis) hshow((hcur + 1) % keys.length); }, 2600); }, reduce ? 0 : 1600);
+    [].forEach.call(hub.querySelectorAll(".st, .hub-legend li"), function (el) {
+      var i = keys.indexOf(el.getAttribute("data-k"));
+      el.addEventListener("mouseenter", function () { hhover = true; hshow(i); });
+      el.addEventListener("mouseleave", function () { hhover = false; });
+      el.addEventListener("click", function () { hshow(i); });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { hvis = es[0].isIntersecting; hub.classList.toggle("paused", !hvis); }).observe(hub);
+    }
+  }
 })();
