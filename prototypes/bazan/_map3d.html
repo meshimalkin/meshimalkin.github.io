@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bazan map · rendered rotation test</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#F6F8FC;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#141B34;overflow:hidden}
+.vp{position:absolute;inset:0;cursor:grab;touch-action:none}.vp.drag{cursor:grabbing}.vp.spin{cursor:ew-resize}
+.world{position:absolute;left:0;top:0;width:1280px;height:880px;transform-origin:0 0;will-change:transform}
+.world img,.world canvas{position:absolute;left:0;top:0;width:1280px;height:880px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;font-weight:600;pointer-events:none}
+.lb.pin{display:flex;flex-direction:column;align-items:center}
+.lb.pin b{background:#E5262F;color:#fff;padding:5px 11px;border-radius:9px;box-shadow:0 6px 14px rgba(229,38,47,.28)}
+.lb.pin.fixed b{background:#FFF4EA;color:#C2560B;border:1px solid #FFD2AE}
+.lb.pin.planned b{background:#F1EEFF;color:#5B47D6;border:1px solid #D9D1FF}
+.lb.pin.ghost b{background:#fff;color:#4B5470;border:1px dashed #A9B1C8}
+.lb.pin i{width:2px;height:34px;background:#E5262F}.lb.pin.fixed i{background:#F08A3C}.lb.pin.planned i{background:#8E7CF6}.lb.pin.ghost i{background:#8A93AD}
+.lb.pin u{width:8px;height:8px;border-radius:50%;background:#E5262F;margin-top:-3px}.lb.pin.fixed u{background:#F08A3C}.lb.pin.planned u{background:#8E7CF6}.lb.pin.ghost u{background:#8A93AD}
+.lb.tag{background:#fff;border:1px solid #DCE5F7;padding:5px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(40,70,160,.08)}
+.lb.tag.hl{background:#2F5BFF;color:#fff;border-color:#2F5BFF}
+.lb.zone{background:#fff;border:1px solid #DCE5F7;padding:8px 16px;border-radius:10px;letter-spacing:.18em;font-size:15px;box-shadow:0 6px 16px rgba(40,70,160,.08)}
+.bar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid #E1E8F6;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(30,50,120,.12)}
+.bar button{border:0;background:transparent;font:600 14px/1 inherit;font-family:inherit;padding:10px 13px;border-radius:10px;cursor:pointer;color:#141B34}
+.bar button:hover{background:#F1F5FD}.bar button.on{background:#141B34;color:#fff}.bar .sep{width:1px;background:#E1E8F6;margin:4px 3px}
+.note{position:fixed;left:24px;top:20px;font-size:13px;color:#5B6683;background:#fff;border:1px solid #E1E8F6;border-radius:10px;padding:9px 13px}.note b{color:#141B34}
+.load{position:fixed;right:24px;top:20px;font-size:12px;color:#5B6683}
+</style></head><body>
+<div class="note"><b>Rendered map · rotation test</b> · drag to move · scroll to zoom · <b>right-click + drag</b> (or Shift + drag) to turn · ← →</div>
+<div class="load" id="load"></div>
+<div class="vp" id="vp"><div class="world" id="world"><img id="base" alt=""><canvas id="ov" width="1280" height="880"></canvas><div id="labs"></div></div></div>
+<div class="bar"><button data-t="now" class="on">Now</button><button data-t="today">Today</button><button data-t="week">This week</button><span class="sep"></span>
+<button data-a="l">⟲ Turn</button><button data-a="r">Turn ⟳</button><span class="sep"></span><button data-a="in">+</button><button data-a="out">−</button><button data-a="fit">Whole site</button></div>
+<script>
+(async function(){
+const R='render/', N=24, W=1280, H=880;
+const P=await fetch(R+'proj.json?v=1').then(r=>r.json());
+// works: same data as the prototype (map units on the uneven grid)
+const WORKS=[{id:'c1',st:'closed',a:[60,12],b:[60,20],when:'now',label:'Your job'},{id:'c5',st:'closed',a:[0,31],b:[12,31],when:'now',label:'Closed'},
+ {id:'c2',st:'fixed',a:[20,12],b:[31,12],when:'now',label:'Reopened'},{id:'c4',st:'planned',a:[40,0],b:[51,0],when:'today',label:'Coming up'},
+ {id:'c3',st:'planned',a:[0,40],b:[12,40],when:'week',label:'Coming up'},{id:'ghost',st:'ghost',a:[0,12],b:[0,20],when:'now',label:'Your request · sent back'}];
+const IDS=['c1','c5','c2','c4','c3','ghost','mghost'];
+const FILL={closed:[240,68,78,.45],fixed:[255,138,61,.42],planned:[142,124,246,.42],ghost:[124,132,160,.36]};
+const XS=[0,12,20,31,40,51,60],YS=[0,12,20,31,40];
+const rm=(v,A)=>{const ci=Math.max(0,Math.min(A.length-2,Math.floor(v/10))),k=(A[ci+1]-A[ci]-3.2)/6.8;return A[ci]+1.6+(v-ci*10-1.6)*k;};
+const TAGS=[['tag hl','T-204',rm(55,XS),rm(15,YS),4.4],['tag','Warehouse',rm(5,XS),rm(25,YS),3.2],['tag','Fire station',rm(25,XS),rm(34.2,YS),2.6],['tag','Gate 3 · gear pickup',rm(34.4,XS),rm(34,YS),2],['zone','BAZAN',14,-9,0],['zone','CAOL',70,6,0]];
+// sRGB of the id colours written by the renderer
+const s2=v=>v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055, PAL=IDS.map((_,k)=>Math.round(s2((k+1)*30/255)*255));
+const GZ=Math.round(s2(40/255)*255), GB=Math.round(s2(200/255)*255);
+const idOf=(r,g)=>{if(r<20)return null;let best=-1,bd=99;PAL.forEach((v,k)=>{const d=Math.abs(v-r);if(d<bd){bd=d;best=k;}});return bd<12?[IDS[best],Math.abs(g-GZ)<Math.abs(g-GB)?'zone':'bar']:null;};
+let time='now',frame=0,z=1,tx=0,ty=0;
+const base=document.getElementById('base'),ov=document.getElementById('ov'),ctx=ov.getContext('2d',{willReadFrequently:true}),labs=document.getElementById('labs'),w=document.getElementById('world'),vp=document.getElementById('vp');
+const visible=c=>time==='week'||(time==='today'?c.when!=='week':c.when==='now');
+const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+const cache={};
+async function getFrame(i){if(cache[i])return cache[i];const [a,b,c]=await Promise.all([img(R+`a_${String(i).padStart(2,'0')}.webp`),img(R+`b_${String(i).padStart(2,'0')}.webp`),img(R+`c_${String(i).padStart(2,'0')}.png`)]);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0);const cd=x.getImageData(0,0,W,H).data;x.clearRect(0,0,W,H);x.drawImage(b,0,0);const bd=x.getImageData(0,0,W,H).data;
+  // keep only the closure pixels: index, which work, zone/barrier, barrier colour
+  const ix=[],code=[],col=[];for(let p=0;p<cd.length;p+=4){const id=idOf(cd[p],cd[p+1]);if(!id)continue;ix.push(p);code.push(IDS.indexOf(id[0])*2+(id[1]==='bar'?1:0));col.push(bd[p],bd[p+1],bd[p+2],bd[p+3]);}
+  return cache[i]={a,ix:Uint32Array.from(ix),code:Uint8Array.from(code),col:Uint8ClampedArray.from(col)};}
+// the closures layer: only the works visible now, occluded by the buildings (from the id mask)
+function compose(f){const out=ctx.createImageData(W,H),o=out.data,act={};WORKS.filter(visible).forEach(c=>act[c.id]=c.st);
+  for(let k=0;k<f.ix.length;k++){const st=act[IDS[f.code[k]>>1]];if(!st)continue;const p=f.ix[k],bar=f.code[k]&1;
+    if(bar&&st==='closed'&&f.col[k*4+3]>0){o[p]=f.col[k*4];o[p+1]=f.col[k*4+1];o[p+2]=f.col[k*4+2];o[p+3]=f.col[k*4+3];}
+    else if(!bar){const c=FILL[st];o[p]=c[0];o[p+1]=c[1];o[p+2]=c[2];o[p+3]=c[3]*255;}}
+  ctx.putImageData(out,0,0);}
+const proj=(x,y,zz)=>{const m=P[frame];return [m[0][0]*x+m[0][1]*y+m[0][2]*zz+m[0][3],m[1][0]*x+m[1][1]*y+m[1][2]*zz+m[1][3]];};
+function labels(){let s='';for(const c of WORKS.filter(visible)){const [x,y]=proj((c.a[0]+c.b[0])/2,(c.a[1]+c.b[1])/2,0);s+=`<div class="lb pin ${c.st}" style="left:${x}px;top:${y}px"><b>${c.label}</b><i></i><u></u></div>`;}
+  for(const t of TAGS){const [x,y]=proj(t[2],t[3],t[4]);s+=`<div class="lb ${t[0]}" style="left:${x}px;top:${y}px">${t[1]}</div>`;}labs.innerHTML=s;}
+let busy=false,want=0;
+async function show(i){want=((i%N)+N)%N;if(busy)return;busy=true;while(true){const k=want;const f=await getFrame(k);if(f.a)base.src=f.a.src;frame=k;compose(f);labels();if(want===k)break;}busy=false;}
+function apply(){w.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
+function fit(){z=Math.min(innerWidth/W,innerHeight/H)*1.02;tx=(innerWidth-W*z)/2;ty=(innerHeight-H*z)/2;apply();}
+function zoomAt(cx,cy,f){const nz=Math.max(.4,Math.min(3.5,z*f));tx=cx-(cx-tx)*nz/z;ty=cy-(cy-ty)*nz/z;z=nz;apply();}
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){time=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));getFrame(frame).then(f=>{compose(f);labels();});return;}
+  const a=b.dataset.a;if(a==='l')show(frame-1);if(a==='r')show(frame+1);if(a==='fit')fit();if(a==='in'||a==='out')zoomAt(innerWidth/2,innerHeight/2,a==='in'?1.25:.8);};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(frame-1);if(e.key==='ArrowRight')show(frame+1);});
+vp.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015));},{passive:false});
+// left drag = move · right drag / Shift drag = turn (one frame = 15°, every ~22 px)
+let dr=null,sp=null;vp.addEventListener('contextmenu',e=>e.preventDefault());
+vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);if(e.button===2||e.shiftKey){sp={x:e.clientX,f:frame};vp.classList.add('spin');}else{dr=[e.clientX-tx,e.clientY-ty];vp.classList.add('drag');}});
+vp.addEventListener('pointermove',e=>{if(dr){tx=e.clientX-dr[0];ty=e.clientY-dr[1];apply();}if(sp){const f=sp.f-Math.round((e.clientX-sp.x)/22);if(((f%N)+N)%N!==frame)show(f);}});
+vp.addEventListener('pointerup',()=>{dr=null;sp=null;vp.classList.remove('drag','spin');});
+addEventListener('resize',fit);fit();await show(0);
+// warm the cache in the background so turning is instant
+const ld=document.getElementById('load');for(let i=1;i<N;i++){await getFrame(i);ld.textContent=`angles ready ${i+1}/${N}`;}ld.textContent='';
+})();
+</script></body></html>
