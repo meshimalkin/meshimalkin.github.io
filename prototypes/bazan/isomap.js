@@ -180,7 +180,6 @@
       if (o.t === 'truck' && ROT % 2) o.d = o.d === 'x' ? 'z' : 'x';
       if (draw[o.t]) draw[o.t](o);
     }
-    items.sort((a, b) => a[0] - b[0]);
 
     // ---------- closures: red zone + striped barriers (state-driven) ----------
     let red = '';
@@ -189,18 +188,21 @@
       [ax, bx] = [Math.min(ax, bx), Math.max(ax, bx)]; [ay, by] = [Math.min(ay, by), Math.max(ay, by)];
       let x0 = ax - 1.1, x1 = bx + 1.1, y0 = ay - 1.1, y1 = by + 1.1; const vert = ax === bx;
       if (vert) { y0 += 1.6; y1 -= 1.6; } else { x0 += 1.6; x1 -= 1.6; }
-      red += poly([[x0, y0, .05], [x1, y0, .05], [x1, y1, .05], [x0, y1, .05]], '#FF3B47', 'none', 0, 'opacity=".34"');
+      red += poly([[x0, y0, .05], [x1, y0, .05], [x1, y1, .05], [x0, y1, .05]], '#FF3B47', 'none', 0, 'opacity=".34"');   // zone: on the ground, under everything
       const ends = vert ? [[ax, y0 + .2], [ax, y1 - .2]] : [[x0 + .2, ay], [x1 - .2, ay]];
       for (const [ex, ey] of ends) {
         const a0 = vert ? [ex - 1.15, ey] : [ex, ey - 1.15], a1 = vert ? [ex + 1.15, ey] : [ex, ey + 1.15];
-        for (const p of [a0, a1]) red += line([p[0], p[1], 0], [p[0], p[1], 1.9], '#B50E1C', 3.2) + line([p[0], p[1], 0], [p[0], p[1], .05], '#E5172B', 7);
-        red += poly([[a0[0], a0[1], 1], [a1[0], a1[1], 1], [a1[0], a1[1], 1.85], [a0[0], a0[1], 1.85]], 'url(#pStripe)', '#B00D1B', 1.4) + poly([[a0[0], a0[1], .45], [a1[0], a1[1], .45], [a1[0], a1[1], .75], [a0[0], a0[1], .75]], 'url(#pStripe)', '#B00D1B', 1.1);
+        let bs = '';
+        for (const p of [a0, a1]) bs += line([p[0], p[1], 0], [p[0], p[1], 1.9], '#B50E1C', 3.2) + line([p[0], p[1], 0], [p[0], p[1], .05], '#E5172B', 7);
+        bs += poly([[a0[0], a0[1], 1], [a1[0], a1[1], 1], [a1[0], a1[1], 1.85], [a0[0], a0[1], 1.85]], 'url(#pStripe)', '#B00D1B', 1.4) + poly([[a0[0], a0[1], .45], [a1[0], a1[1], .45], [a1[0], a1[1], .75], [a0[0], a0[1], .75]], 'url(#pStripe)', '#B00D1B', 1.1);
+        add(Math.max(a0[0] + a0[1], a1[0] + a1[1]) + .2, bs);   // barrier: sorted with the buildings, so the ones in front hide it
       }
     }
 
+    items.sort((a, b) => a[0] - b[0]);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${DEFS}<g id="ground">${g}</g>`
       + `<clipPath id="cLand"><polygon points="${LANDPTS}"/></clipPath><g clip-path="url(#cLand)"><g filter="url(#fSh)" fill="#6F92EE" opacity=".3">${shadows.join('')}</g></g>`
-      + `<g id="structures">${items.map(i => i[1]).join('')}</g><g id="barriers-red">${red}</g></svg>`;
+      + `<g id="closure-zones">${red}</g><g id="structures">${items.map(i => i[1]).join('')}</g></svg>`;
     return { svg, P: (x, y, z = 0) => { const q = RT(x, y); return P(q[0], q[1], z); } };
   }
   window.IsoMap = { build, W, H, XS, YS };
