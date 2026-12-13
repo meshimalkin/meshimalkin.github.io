@@ -59,22 +59,37 @@ section{position:relative}
 .ds-link i s:nth-child(1){background:var(--blue)}.ds-link i s:nth-child(2){background:var(--red)}.ds-link i s:nth-child(3){background:var(--orange)}.ds-link i s:nth-child(4){background:var(--green)}
 
 /* the isometric stage: the real map, with four lenses floating above it */
-.stage{position:relative;overflow-x:clip;overflow-y:visible;height:clamp(560px,64vw,840px);margin-top:clamp(40px,5vw,70px);perspective:3000px;perspective-origin:50% 20%}
+@property --lz{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
+@property --lift{syntax:'<length>';inherits:false;initial-value:0px}
+@property --rz{syntax:'<angle>';inherits:false;initial-value:-38deg}
+.stage{position:relative;height:clamp(560px,64vw,840px);margin-top:clamp(40px,5vw,70px);perspective:3000px;perspective-origin:50% 20%}
 .iso{position:absolute;left:50%;top:52%;width:min(860px,70vw);aspect-ratio:16/10;transform-style:preserve-3d;
-  transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-38deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.iso .floor{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;
+  transform:translate(-50%,-50%) rotateX(56deg) rotateZ(var(--rz));animation:sway 18s ease-in-out infinite}
+@keyframes sway{0%,100%{--rz:-35deg}50%{--rz:-41deg}}
+.iso .floor{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;transition:opacity 1s,transform 1.4s cubic-bezier(.2,.8,.2,1);
   box-shadow:1px 1px 0 #e3e9ff,2px 2px 0 #dde4ff,3px 3px 0 #d7dfff,4px 4px 0 #d1daff,5px 5px 0 #cbd5ff,6px 6px 0 #c5d0ff,7px 7px 0 #bfcbff,8px 8px 0 #b9c6ff,9px 9px 0 #b3c1ff,10px 10px 0 #adbcff,11px 11px 0 #a7b7ff,12px 12px 0 #a1b2ff,40px 60px 80px rgb(36 72 216/.25)}
 .iso .floor img{width:100%;height:100%;object-fit:cover;display:block}
-.lens{position:absolute;inset:0;border-radius:22px;transform:translateZ(calc(var(--z) * 1px));
-  background:linear-gradient(135deg,rgb(255 255 255/.55),rgb(220 228 255/.35));border:1.5px solid rgb(52 97 255/.45);
-  box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
-.lens span{position:absolute;left:24px;top:22px;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border-radius:12px;background:#fff;
-  font:600 20px var(--sans);color:var(--ink);box-shadow:0 10px 20px -12px rgb(20 44 144/.5)}
-.lens span b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font:600 13px var(--mono)}
+.lens{--lz:calc(var(--z) * 1px);position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  transform:translateZ(calc(var(--lz) + var(--fl) + var(--lift)));
+  background:linear-gradient(135deg,rgb(255 255 255/.42),rgb(220 228 255/.22));border:1.5px solid rgb(52 97 255/.38);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);
+  transition:--lz 1.5s cubic-bezier(.2,.8,.2,1) var(--d,0s),--lift .8s cubic-bezier(.2,.8,.2,1),opacity .9s var(--d,0s),border-color .6s,background .6s;
+  animation:float 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.lens:nth-child(2){--d:.1s;--fd:-1s}.lens:nth-child(3){--d:.28s;--fd:-2.8s}.lens:nth-child(4){--d:.46s;--fd:-4.4s}.lens:nth-child(5){--d:.64s;--fd:-6s}
+@keyframes float{0%,100%{--fl:0px}50%{--fl:12px}}
+.lens.on{--lift:30px;border-color:var(--blue);background:linear-gradient(135deg,rgb(255 255 255/.5),rgb(52 97 255/.1))}
+.lens span{position:absolute;left:24px;top:22px;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border-radius:12px;background:#fff;pointer-events:auto;cursor:pointer;
+  font:600 20px var(--sans);color:var(--ink);box-shadow:0 10px 20px -12px rgb(20 44 144/.5);transition:opacity .5s,box-shadow .5s}
+.lens span b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font:600 13px var(--mono);transition:background .5s}
 .lens span small{font:500 15px var(--sans);color:var(--ink2)}
-.stage.flat .lens{transform:translateZ(0);opacity:0}
-/* on first load the lenses rise */
-.stage:not(.up) .lens{transform:translateZ(0);opacity:0}
+.stage.live .lens:not(.on) span{opacity:.88} .stage.live .lens:not(.on) span b{background:var(--blue3)}
+.lens.on span{box-shadow:0 22px 34px -14px rgb(20 44 144/.55)}
+.stage.flat .lens{--lz:0px;--lift:0px;opacity:0}
+/* on first load the map lands, then the lenses rise one by one */
+.stage:not(.up) .lens{--lz:0px;opacity:0}
+.stage:not(.up) .floor{opacity:0;transform:translateZ(-60px)}
+.stage.paused .iso,.stage.paused .lens{animation-play-state:paused}
 .stage-cap{position:absolute;left:0;bottom:6%;max-width:300px;font-size:14px;color:var(--ink2)}
 .stage-cap b{display:block;font-size:15px;color:var(--ink)}
 .stage-toggle{position:absolute;right:0;bottom:6%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line2)}
@@ -317,8 +332,8 @@ footer a{text-decoration:none}
   .live-frame{aspect-ratio:auto;height:auto} .live-frame iframe{display:none} .live-frame .poster{position:relative;inset:auto}
   .step{width:52px;height:52px;font-size:24px;border-radius:15px}
   .stage{height:420px;margin-top:20px} .iso{top:50%;width:80vw}
-  .lens{transform:translateZ(calc(var(--z) * .4px))}
+  .lens{--lz:calc(var(--z) * .4px)} .lens.on{--lift:22px}
   .media .frame{padding:4px} .dec{padding:14px}
   .lens span{padding:6px 10px 6px 6px} .lens span b{width:24px;height:24px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}[data-r]{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}[data-r]{opacity:1;transform:none}}

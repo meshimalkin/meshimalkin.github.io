@@ -43,14 +43,34 @@
     });
   }
 
-  // the lenses rise once the page has loaded, and the toggle stacks or flattens them
+  // the hero: the map lands, the lenses rise, then each lens takes its turn on top
   var stage = document.getElementById("stage");
   if (stage) {
-    setTimeout(function () { stage.classList.add("up"); }, reduce ? 0 : 500);
+    var lenses = [].slice.call(stage.querySelectorAll(".lens")).reverse(); // top first: work owner, manager, warehouse, employee
+    var cur = -1, timer = null, flat = false, hovering = false, visible = true;
+    var show = function (i) {
+      cur = i;
+      lenses.forEach(function (l, k) { l.classList.toggle("on", k === i); });
+      stage.classList.add("live");
+    };
+    var tick = function () { if (!flat && !hovering && visible) show((cur + 1) % lenses.length); };
+    var start = function () { if (!reduce && !timer) timer = setInterval(tick, 2600); };
+    setTimeout(function () { stage.classList.add("up"); }, reduce ? 0 : 400);
+    setTimeout(function () { if (!reduce) { show(0); start(); } }, 2200);
+    lenses.forEach(function (l, k) {
+      var tag = l.querySelector("span");
+      tag.addEventListener("mouseenter", function () { hovering = true; show(k); });
+      tag.addEventListener("mouseleave", function () { hovering = false; });
+      tag.addEventListener("click", function () { show(k); });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; stage.classList.toggle("paused", !visible); }).observe(stage);
+    }
     [].forEach.call(stage.querySelectorAll(".stage-toggle button"), function (b) {
       b.addEventListener("click", function () {
-        var flat = b.dataset.v === "flat";
+        flat = b.dataset.v === "flat";
         stage.classList.toggle("flat", flat);
+        if (flat) { lenses.forEach(function (l) { l.classList.remove("on"); }); stage.classList.remove("live"); } else { show(0); }
         [].forEach.call(stage.querySelectorAll(".stage-toggle button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       });
     });
