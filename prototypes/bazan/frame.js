@@ -1,4 +1,4 @@
-/* Bazan Operations Center — main frame v6 (real 3D).
+/* Bazan Operations Center — main frame v7 (soft clay map, 13 Dec 2026). Backup of v6: frame_backup3.js in the handoff folder.
    Three.js map you can move, turn and zoom (tilt is limited so nobody gets lost).
    UI grouped by meaning:  left = the roads (same for everyone) · right = my work (changes by role)
                            bottom = time + live data · bottom right = map tools + legend.
@@ -53,7 +53,10 @@
   const S = { time: 'now', sel: 'c1', zone: null, user: false, detail: false, upd: false, co: true, rep: 0, repW: '', top: false };
 
   // ---------------- world data ----------------
-  const XS = [0, 10, 20, 30, 40, 50, 60], YS = [0, 10, 20, 30, 40];
+  const XS = [0, 12, 20, 31, 40, 51, 60], YS = [0, 12, 20, 31, 40];   // uneven blocks: a place, not a chessboard
+  // old even-grid coordinates (blocks of 10) → the uneven grid, so every building keeps its block
+  const remap = (v, A) => { const ci = Math.max(0, Math.min(A.length - 2, Math.floor(v / 10))), k = (A[ci + 1] - A[ci] - 3.2) / 6.8; return A[ci] + 1.6 + (v - ci * 10 - 1.6) * k; };
+  const remapK = (v, A) => { const ci = Math.max(0, Math.min(A.length - 2, Math.floor(v / 10))); return (A[ci + 1] - A[ci] - 3.2) / 6.8; };
   const NAMES = [
     ['B114', 'B11A', 'B11B', 'B11C', 'B11D', 'B11E', 'B115'],
     ['B104', 'B10A', 'B103', 'B101', 'B10C', 'B10D', 'B105'],
@@ -97,8 +100,8 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   glEl.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xF3F6FD);
-  scene.fog = new THREE.Fog(0xF3F6FD, 170, 360);
+  scene.background = new THREE.Color(0xF5F7FB);
+  scene.fog = new THREE.Fog(0xF5F7FB, 220, 460);
   const camera = new THREE.PerspectiveCamera(26, W / H, 1, 1200);
   camera.setViewOffset(W, H, -170, 0, W, H);   // centre the plant in the space right of the left column
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -110,24 +113,24 @@
   controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
   controls.zoomSpeed = .8; controls.rotateSpeed = .6;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xC3D0F2, .72));
-  scene.add(new THREE.AmbientLight(0xffffff, .18));
-  const sun = new THREE.DirectionalLight(0xffffff, .5);
-  sun.position.set(6, 80, 74); sun.target.position.set(30, 0, 20);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
-  sun.shadow.bias = -.0006; sun.shadow.radius = 4;
+  scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD3D9E6, .66));
+  scene.add(new THREE.AmbientLight(0xEEF2FF, .14));
+  const sun = new THREE.DirectionalLight(0xffffff, .44);
+  sun.position.set(-34, 58, 64); sun.target.position.set(30, 0, 20);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 1, far: 320 });
+  sun.shadow.bias = -.0012; sun.shadow.normalBias = .04; sun.shadow.radius = 5;
   scene.add(sun, sun.target);
 
-  const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .92, metalness: 0 }, o));
+  const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .95, metalness: 0 }, o));
   const M = {
     white: mat(0xffffff), tank: mat(0xF5F7FB, { roughness: .6 }), warm: mat(0xFFF3EE),
     win: mat(0x9DB3FF, { roughness: .35, transparent: true, opacity: .32 }),
-    ring: mat(0xDCE2EC), pipe: mat(0xC9D0DE, { roughness: .6 }), dark: mat(0x9AA4B8),
-    hl: mat(0xC7D5FF, { emissive: 0x3461FF, emissiveIntensity: .16, roughness: .45 }),
+    ring: mat(0x3D63F0, { roughness: .6 }), pipe: mat(0xC9D0DE, { roughness: .6 }), dark: mat(0x9AA4B8),
+    hl: mat(0x2F5BFF, { emissive: 0x1E46E6, emissiveIntensity: .35, roughness: .22, transparent: true, opacity: .9 }),
     sph: mat(0xF6F8FC, { roughness: .45 }),
-    ground: mat(0xF3F6FD, { roughness: 1 }), site: mat(0xFFFFFF, { roughness: 1 }),
-    road: mat(0xFFFFFF, { roughness: 1 }), curb: mat(0xD7DDE9, { roughness: 1 }), lot: mat(0xEDF0F5, { roughness: 1 }),
+    ground: new THREE.MeshBasicMaterial({ color: 0xF5F7FB }), site: new THREE.MeshBasicMaterial({ color: 0xFFFFFF }),
+    road: new THREE.MeshBasicMaterial({ color: 0xE5E8EE }), curb: new THREE.MeshBasicMaterial({ color: 0xE5E8EE }), lot: new THREE.MeshBasicMaterial({ color: 0xEFF2F7 }),
     world: mat(0xF2F4F9, { roughness: 1, transparent: true, opacity: .22, depthWrite: false }), wroad: mat(0xFAFBFD, { roughness: 1, transparent: true, opacity: .5 }),
     closed: mat(0xF04E4E, { roughness: .7 }), planned: mat(0x8E7CF6, { transparent: true, opacity: .7 }), ghost: mat(0x7C84A0, { transparent: true, opacity: .45 }),
     selFixed: new THREE.MeshBasicMaterial({ color: 0xFF8A3D, transparent: true, opacity: .32, depthWrite: false }),
@@ -145,15 +148,57 @@
   }
   const flat = (g, x0, z0, x1, z1, y, m, o) => put(g, new THREE.BoxGeometry(x1 - x0, .04, z1 - z0), m, (x0 + x1) / 2, y, (z0 + z1) / 2, Object.assign({ cast: false }, o));
 
+  const RBX = (w, h, d, r = .14) => THREE.RoundedBoxGeometry ? new THREE.RoundedBoxGeometry(w, h, d, 3, Math.max(.01, Math.min(r, w / 2 - .01, h / 2 - .01, d / 2 - .01))) : new THREE.BoxGeometry(w, h, d);
+  const DET2 = { navy: new THREE.MeshBasicMaterial({ color: 0x3A3F52 }), rib: new THREE.MeshBasicMaterial({ color: 0x1F3BB5 }), soft: new THREE.MeshBasicMaterial({ color: 0xA9BAF2 }) };
+  M.crate = mat(0x3D63F0, { roughness: .7 }); M.pad = mat(0xFFFFFF); M.land = mat(0xFFFFFF); M.sea = new THREE.MeshBasicMaterial({ color: 0xE3EAFA }); M.sea2 = new THREE.MeshBasicMaterial({ color: 0xEDF1FB }); M.dash = new THREE.MeshBasicMaterial({ color: 0xFFFFFF }); M.ped = mat(0x3D6BFF); M.roll = mat(0xFFFFFF); M.toteIn = mat(0x2448D8);
+  const DET = { bar: new THREE.MeshBasicMaterial({ color: 0x3557D6 }), line: new THREE.MeshBasicMaterial({ color: 0x8FA6F2 }), panel: new THREE.MeshBasicMaterial({ color: 0x5F80FF }) };
   // primitives (map x → three x, map y → three z, height → three y)
   function box(x0, y0, x1, y1, h, o = {}) {
-    const w = x1 - x0, d = y1 - y0;
-    put(staticG, new THREE.BoxGeometry(w, h, d), o.warm ? M.warm : M.white, x0 + w / 2, h / 2, y0 + d / 2);
-    if (o.windows && h > 1) put(staticG, new THREE.BoxGeometry(w + .06, h * .24, d + .06), M.win, x0 + w / 2, h * .6, y0 + d / 2, { cast: false });
+    const w = x1 - x0, d = y1 - y0, cx = x0 + w / 2, cz = y0 + d / 2, F = .025;
+    const kind = h <= 1 ? 'crate' : (h >= 3.4 && w * d < 18) ? 'stack' : 'bldg';
+    put(staticG, RBX(w, h, d, kind === 'crate' ? .06 : .16), kind === 'crate' ? M.crate : M.white, cx, h / 2, cz);
+    if (kind === 'crate' && Math.min(w, d) >= 1.2) {
+      // open tote (reference): dark-blue inside, a lip around the top, white rolls lying across, ribs + a handle slot
+      const t = .13, alongX = w >= d, L = alongX ? w : d, S = alongX ? d : w, r = .2, gap = .06;
+      flat(staticG, x0 + t, y0 + t, x1 - t, y1 - t, h + .005, M.toteIn, { recv: false });
+      for (const [ax0, az0, ax1, az1] of [[x0 - .05, y0 - .05, x1 + .05, y0 + t], [x0 - .05, y1 - t, x1 + .05, y1 + .05], [x0 - .05, y0 + t, x0 + t, y1 - t], [x1 - t, y0 + t, x1 + .05, y1 - t]])
+        put(staticG, new THREE.BoxGeometry(ax1 - ax0, .16, az1 - az0), M.crate, (ax0 + ax1) / 2, h + .04, (az0 + az1) / 2, { cast: false });
+      const n = Math.floor((L - 2 * t) / (2 * r + gap)), used = n * (2 * r + gap) - gap, st = (L - used) / 2 + r;
+      for (let i = 0; i < n; i++) {
+        const along = st + i * (2 * r + gap), rl = S - 2 * t - .08;
+        if (alongX) put(staticG, new THREE.CylinderGeometry(r, r, rl, 20), M.roll, x0 + along, h + r * .45, cz, { rx: Math.PI / 2, recv: false });
+        else put(staticG, new THREE.CylinderGeometry(r, r, rl, 20), M.roll, cx, h + r * .45, y0 + along, { rz: Math.PI / 2, recv: false });
+      }
+      const nx = Math.max(2, Math.round(w / .55)), nz = Math.max(2, Math.round(d / .55));
+      for (let i = 1; i < nx; i++) put(staticG, new THREE.BoxGeometry(.06, h * .62, .04), DET2.rib, x0 + i * w / nx, h * .4, y1 + F, { cast: false, recv: false });
+      for (let i = 1; i < nz; i++) put(staticG, new THREE.BoxGeometry(.04, h * .62, .06), DET2.rib, x1 + F, h * .4, y0 + i * d / nz, { cast: false, recv: false });
+      const hw = Math.min(.6, (alongX ? d : w) * .3);
+      if (alongX) put(staticG, new THREE.BoxGeometry(.05, .12, hw), DET2.navy, x1 + F + .01, h * .8, cz, { cast: false, recv: false });
+      else put(staticG, new THREE.BoxGeometry(hw, .12, .05), DET2.navy, cx, h * .8, y1 + F + .01, { cast: false, recv: false });
+    } else if (kind === 'crate') {
+      const nx = Math.max(2, Math.round(w / .7)), nz = Math.max(2, Math.round(d / .7));
+      for (let i = 1; i < nx; i++) put(staticG, new THREE.BoxGeometry(.06, h * .8, .04), DET2.rib, x0 + i * w / nx, h * .45, y1 + F, { cast: false, recv: false });
+      for (let i = 1; i < nz; i++) put(staticG, new THREE.BoxGeometry(.04, h * .8, .06), DET2.rib, x1 + F, h * .45, y0 + i * d / nz, { cast: false, recv: false });
+    } else if (kind === 'stack') {
+      const n = Math.max(3, Math.round(h / 1.1)), lh = h / n;
+      for (let k = 0; k < n; k++) {
+        const yc = lh * (k + .5);
+        put(staticG, new THREE.BoxGeometry(w * .62, lh * .26, .04), DET2.navy, x0 + w * .42, yc, y1 + F, { cast: false, recv: false });
+        if (k) { put(staticG, new THREE.BoxGeometry(w + .02, .04, .04), DET.bar, cx, lh * k, y1 + F, { cast: false, recv: false }); put(staticG, new THREE.BoxGeometry(.04, .04, d + .02), DET.bar, x1 + F, lh * k, cz, { cast: false, recv: false }); }
+      }
+    } else {
+      const bh = Math.min(.17, h * .06), nb = h > 2 ? 3 : 2;
+      for (let k = 0; k < nb; k++) put(staticG, new THREE.BoxGeometry(.04, bh, d * .45), DET.bar, x1 + F, h * .8 - k * bh * 2.2, y0 + d * .52, { cast: false, recv: false });
+      put(staticG, new THREE.BoxGeometry(w * .22, bh * .5, .04), DET2.soft, x0 + w * .2, h * .84, y1 + F, { cast: false, recv: false });
+      put(staticG, new THREE.BoxGeometry(.16, .16, .04), DET2.navy, x0 + w * .07 + .1, h * .84, y1 + F, { cast: false, recv: false });
+      const pw = Math.min(w * .26, 1.8), ph = Math.min(h * .34, 1.1);
+      put(staticG, new THREE.BoxGeometry(pw, ph, .04), DET.panel, x0 + w * .08 + pw / 2, ph / 2 + .12, y1 + F, { cast: false, recv: false });
+    }
   }
   function cyl(cx, cy, r, h, o = {}) {
     put(staticG, new THREE.CylinderGeometry(r, r, h, 48), o.hl ? M.hl : M.tank, cx, h / 2, cy);
-    for (let i = 1; i <= (o.rings || 0); i++) put(staticG, new THREE.CylinderGeometry(r + .03, r + .03, .08, 48), M.ring, cx, h * i / (o.rings + 1), cy, { cast: false });
+    if (r >= 1.2 && h < 4 && !o.hl) put(staticG, new THREE.CylinderGeometry(r + .45, r + .45, .32, 48), M.ped, cx, .16, cy);
+    for (let i = 1; i <= (o.rings || 0); i++) put(staticG, new THREE.CylinderGeometry(r + .03, r + .03, .07, 48), M.ring, cx, h * i / (o.rings + 1), cy, { cast: false });
     if (o.roof) put(staticG, new THREE.CylinderGeometry(r * .55, r, .35, 48), o.hl ? M.hl : M.tank, cx, h + .17, cy);
   }
   function sphere(cx, cy, r) {
@@ -168,21 +213,46 @@
     for (let i = 0; i <= n; i++) put(staticG, new THREE.BoxGeometry(.18, y + .4, .18), M.pipe, a[0] + (b[0] - a[0]) * i / n, (y + .4) / 2, a[1] + (b[1] - a[1]) * i / n);
   }
 
+  const box0 = box, cyl0 = cyl, sphere0 = sphere, silo0 = silo, pipeRun0 = pipeRun;
   // ---------------- the site ----------------
   function buildStatic() {
-    // the plant stands on a white plinth with a blue rim, over a faint drawing-board grid (the case-study language)
-    const PL = 2.6;
-    put(staticG, new THREE.PlaneGeometry(900, 900), M.ground, 30, -PL, 20, { rx: -Math.PI / 2, cast: false });
-    const grid = new THREE.GridHelper(400, 80, 0xDCE4F7, 0xDCE4F7); grid.position.set(30, -PL + .01, 20);
-    grid.material.transparent = true; grid.material.opacity = .9; staticG.add(grid);
-    const rimA = new THREE.MeshBasicMaterial({ color: 0x3D6BFF }), rimB = new THREE.MeshBasicMaterial({ color: 0x1D3CC4 });
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(67.2, PL, 47.2), [rimB, rimA, M.site, M.ground, rimA, rimB]);
-    plinth.position.set(30, -PL / 2, 20); plinth.receiveShadow = true; staticG.add(plinth);
-    const lip = new THREE.LineSegments(new THREE.EdgesGeometry(plinth.geometry), new THREE.LineBasicMaterial({ color: 0x2448D8 }));
-    lip.position.copy(plinth.position); staticG.add(lip);
-    // site roads
-    for (const y of YS) { flat(staticG, -1.3, y - 1.3, 61.3, y + 1.3, .03, M.curb); flat(staticG, -1.1, y - 1.1, 61.1, y + 1.1, .05, M.road); }
-    for (const x of XS) { flat(staticG, x - 1.3, -1.3, x + 1.3, 41.3, .03, M.curb); flat(staticG, x - 1.1, -1.1, x + 1.1, 41.1, .055, M.road); }
+    // ---- the land: a white slab with soft blue-tinted sides, by the sea (like the reference illustrations) ----
+    const GL = -1.6;
+    put(staticG, new THREE.PlaneGeometry(900, 900), M.ground, 30, GL, 20, { rx: -Math.PI / 2, cast: false });
+    const blob = (cx, cz, rx, rz, y, m) => { const g = new THREE.CircleGeometry(1, 64); const me = put(staticG, g, m, cx, y, cz, { rx: -Math.PI / 2, cast: false }); me.scale.set(rx, rz, 1); return me; };
+    const land = new THREE.Shape(), LP = [[-5, -7], [61, -7], [66.5, -2], [66.5, 43.5], [47, 43.5], [47, 47.5], [7, 47.5], [7, 43.5], [-5, 43.5]];
+    { const R = 2.2, n = LP.length; for (let i = 0; i < n; i++) { const p = LP[i], a = LP[(i + n - 1) % n], b = LP[(i + 1) % n];
+        const ua = [a[0] - p[0], a[1] - p[1]], ub = [b[0] - p[0], b[1] - p[1]], la = Math.hypot(...ua), lb = Math.hypot(...ub), r = Math.min(R, la / 2, lb / 2);
+        const pa = [p[0] + ua[0] / la * r, p[1] + ua[1] / la * r], pb = [p[0] + ub[0] / lb * r, p[1] + ub[1] / lb * r];
+        if (!i) land.moveTo(pa[0], -pa[1]); else land.lineTo(pa[0], -pa[1]); land.quadraticCurveTo(p[0], -p[1], pb[0], -pb[1]); } }
+    put(staticG, new THREE.ExtrudeGeometry(land, { depth: -GL - .35, bevelEnabled: true, bevelThickness: .35, bevelSize: .35, bevelSegments: 4, curveSegments: 10 }), M.land, 0, GL, 0, { rx: -Math.PI / 2 });
+    // shadows as a soft, light-blue layer (only the shadow is drawn)
+    const shadowM = new THREE.ShadowMaterial({ color: 0x55617F, opacity: .2 });
+    for (const [y, sz, cx, cz] of [[.075, [71.5, 54.5], 30.75, 20.25], [GL + .05, [420, 420], 30, 20]]) {
+      const sp = new THREE.Mesh(new THREE.PlaneGeometry(sz[0], sz[1]), shadowM); sp.rotation.x = -Math.PI / 2; sp.position.set(cx, y, cz); sp.receiveShadow = true; staticG.add(sp);
+    }
+    // ---- roads: pale asphalt with kerbs and a dashed centre line. A few links are missing on purpose (dead ends, merged blocks) ----
+    const SKIP = new Set(['h2:1', 'v5:2', 'v2:3', 'h3:4', 'v1:0']);
+    const dash = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.floor((L - 3) / 1.6); for (let i = 0; i < n; i++) { const t0 = (1.5 + .3 + i * 1.6) / L, t1 = t0 + .8 / L; const ax = x0 + (x1 - x0) * t0, az = z0 + (z1 - z0) * t0, bx = x0 + (x1 - x0) * t1, bz = z0 + (z1 - z0) * t1; flat(staticG, Math.min(ax, bx) - (x0 === x1 ? .07 : 0), Math.min(az, bz) - (z0 === z1 ? .07 : 0), Math.max(ax, bx) + (x0 === x1 ? .07 : 0), Math.max(az, bz) + (z0 === z1 ? .07 : 0), .075, M.dash); } };
+    const seg = (x0, z0, x1, z1) => { flat(staticG, Math.min(x0, x1) - 1.35, Math.min(z0, z1) - 1.35, Math.max(x0, x1) + 1.35, Math.max(z0, z1) + 1.35, .03, M.curb); flat(staticG, Math.min(x0, x1) - 1.15, Math.min(z0, z1) - 1.15, Math.max(x0, x1) + 1.15, Math.max(z0, z1) + 1.15, .055, M.road); dash(x0, z0, x1, z1); };
+    for (let r = 0; r < YS.length; r++) for (let c = 0; c < XS.length - 1; c++) if (!SKIP.has('h' + r + ':' + c)) seg(XS[c], YS[r], XS[c + 1], YS[r]);
+    for (let c = 0; c < XS.length; c++) for (let r = 0; r < YS.length - 1; r++) if (!SKIP.has('v' + c + ':' + r)) seg(XS[c], YS[r], XS[c], YS[r + 1]);
+    seg(16, 40, 16, 45.5);   // the road down to the quay
+    // ---- platforms: every block stands on a thin pad with a thin inner frame (reference sheets) ----
+    const FRAMES = [];
+    for (let r = 0; r < YS.length - 1; r++) for (let c = 0; c < XS.length - 1; c++) {
+      const x0 = XS[c] + 1.55, x1 = XS[c + 1] - 1.55, z0 = YS[r] + 1.55, z1 = YS[r + 1] - 1.55;
+      put(staticG, RBX(x1 - x0, .26, z1 - z0, .12), M.pad, (x0 + x1) / 2, .13, (z0 + z1) / 2, { cast: false });
+      FRAMES.push([x0 + .45, z0 + .45, x1 - .45, z1 - .45]);
+    }
+    // ---- the old blocks, laid onto the uneven grid ----
+    const X = v => remap(v, XS), Y = v => remap(v, YS), K = (x, y) => Math.min(1, remapK(x, XS), remapK(y, YS));
+    const box = (x0, y0, x1, y1, h, o) => box0(X(x0), Y(y0), X(x1), Y(y1), h, o);
+    const cyl = (x, y, r, h, o) => cyl0(X(x), Y(y), r * K(x, y), h, o);
+    const sphere = (x, y, r) => sphere0(X(x), Y(y), r * K(x, y));
+    const silo = (x, y, r, h) => silo0(X(x), Y(y), r * K(x, y), h);
+    const flatR = (x0, y0, x1, y1, h, m) => flat(staticG, X(x0), Y(y0), X(x1), Y(y1), h, m);
+    const pipeRun = (a, b, y) => pipeRun0([X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])], y);
     // pipe racks
     pipeRun([1, -2.2], [59, -2.2], 1.4); pipeRun([-2.2, 1], [-2.2, 39], 1.4);
     const B = (ci, ri) => [ci * 10 + 1.6, ri * 10 + 1.6];
@@ -211,17 +281,27 @@
     [a, b] = B(2, 2); box(a + .3, b + .3, a + 4.2, b + 3.8, 3.6, { windows: true }); cyl(a + 5.4, b + 1.6, .7, 6, { rings: 3 }); cyl(a + 1.6, b + 5.4, 1.1, 1.8, { roof: true }); cyl(a + 4.6, b + 5.4, 1.1, 1.8, { roof: true });
     [a, b] = B(3, 2); for (const [dx, dy] of [[1.7, 1.7], [5.1, 1.7], [1.7, 5.1], [5.1, 5.1]]) cyl(a + dx, b + dy, 1.4, 2.2, { roof: true });
     [a, b] = B(0, 3); box(a + .3, b + .5, a + 3, b + 6.4, 1.6); box(a + 3.6, b + .5, a + 6.5, b + 6.4, 1.6, { windows: true });
-    [a, b] = B(1, 3); box(a + .4, b + .8, a + 6.4, b + 4.4, 3.2, { windows: true }); flat(staticG, a + .4, b + 5, a + 6.4, b + 6.6, .06, M.lot);
+    [a, b] = B(1, 3); box(a + .4, b + .8, a + 6.4, b + 4.4, 3.2, { windows: true }); flatR(a + .4, b + 5, a + 6.4, b + 6.6, .06, M.lot); box(a + .8, b + 5.2, a + 3, b + 6.5, .85); box(a + 3.6, b + 5.2, a + 5.8, b + 6.5, .85);
     [a, b] = B(2, 3); box(a + .4, b + .6, a + 6.4, b + 4.6, 1.9, { windows: true, warm: true });
     [a, b] = B(3, 3); box(a + 1, b + 1, a + 4.4, b + 3.6, 1.1, { windows: true }); box(a + 4.8, b + 1, a + 6.4, b + 6, .5);
-    // thin blue outlines on the clay, like the case-study drawings
-    const lineM = new THREE.LineBasicMaterial({ color: 0xA9B8E4, transparent: true, opacity: .6 });
-    const clay = new Set([M.white, M.tank, M.warm, M.hl, M.sph]);
-    staticG.children.slice().forEach(me => {
-      if (!me.isMesh || !clay.has(me.material)) return;
-      const e = new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry, 28), lineM);
-      e.position.copy(me.position); e.rotation.copy(me.rotation); staticG.add(e);
-    });
+    // ---- new pieces that make it a place ----
+    const piece = (geo, m, x, y, z, o) => put(staticG, geo, m, x, y, z, o);
+    // arched hangars (blue ribs), along x
+    const hangar = (x0, z0, x1, z1) => { const L = x1 - x0, r = (z1 - z0) / 2, cz = (z0 + z1) / 2, cx = (x0 + x1) / 2;
+      piece(new THREE.CylinderGeometry(r, r, L, 40, 1, false, 0, Math.PI), M.white, cx, .02, cz, { rz: Math.PI / 2 });
+      for (let i = 1; i < 4; i++) piece(new THREE.CylinderGeometry(r + .04, r + .04, .12, 40, 1, true, 0, Math.PI), M.ring, x0 + L * i / 4, .02, cz, { rz: Math.PI / 2, cast: false });
+      piece(new THREE.BoxGeometry(.05, r * .9, r * .9), DET2.navy, x1 + .03, r * .45, cz, { cast: false, recv: false }); };
+    // saw-tooth roof sheds, along x
+    const saw = (x0, z0, x1, z1, h, n) => { box0(x0, z0, x1, z1, h); const w = (x1 - x0) / n, sh = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(w, 0), new THREE.Vector2(w, w * .55)]);
+      for (let i = 0; i < n; i++) piece(new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false }), M.white, x0 + i * w, h, z0, {}); };
+    // trucks and cars (dir: 'x' or 'z')
+    const truck = (x, z, dir) => { const ax = dir === 'x'; piece(new THREE.BoxGeometry(ax ? 2.4 : 1, 1.05, ax ? 1 : 2.4), M.white, x, .62, z); piece(new THREE.BoxGeometry(ax ? .8 : .95, .85, ax ? .95 : .8), M.crate, x + (ax ? 1.65 : 0), .52, z + (ax ? 0 : 1.65)); };
+    const car = (x, z) => piece(new THREE.BoxGeometry(.95, .42, .5), M.white, x, .3, z);
+    const crates = (x, z, n) => { for (let i = 0; i < n; i++) { const big = (i * 7) % 3 === 0; piece(new THREE.BoxGeometry(big ? .7 : .5, big ? .55 : .45, big ? .7 : .5), (i % 3) ? M.white : M.crate, x + (i % 4) * .85, (big ? .55 : .45) / 2 + .06, z + Math.floor(i / 4) * .85); } };
+    // the quay: a saw-tooth warehouse
+    saw(36, 42, 44, 46.2, 1.3, 4);
+    // the north edge: a flare stack and a small tank yard on the corner
+    cyl0(64, 1, .32, 15); cyl0(63.7, 9, 1, 2.2, { roof: true }); cyl0(63.7, 12.5, 1, 2.2, { roof: true });
   }
 
   // ---------------- state-dependent: zones, closures, cones ----------------
@@ -284,7 +364,7 @@
   function labelsHTML() {
     let s = '';
     for (let r = 0; r < YS.length; r++) for (let c = 0; c < XS.length; c++) s += lab(XS[c], .1, YS[r], 'nd', NAMES[r][c]);
-    const tag = (x, y, z, k, key) => lab(x, z + .6, y, `tag ${key ? 'key' : ''} ${k === 'bT204' ? 'hl' : ''}`, t(k));
+    const tag = (x, y, z, k, key) => lab(remap(x, XS), z + .6, remap(y, YS), `tag ${key ? 'key' : ''} ${k === 'bT204' ? 'hl' : ''}`, t(k));
     s += tag(3.2, 3, 8.5, 'bDist') + tag(25, 4.4, 2.4, 'bCtrl') + tag(34.8, 4, 5.2, 'bHyd') + tag(5, 15, 2.8, 'bCrude') + tag(23.6, 13.8, 4.2, 'bFcc') + tag(35, 13.2, 1.9, 'bUtil')
       + tag(44.2, 4.8, 3.2, 'bCrack') + tag(45, 15, 4.4, 'bSph') + tag(55, 15, 3.8, 'bT204', true) + tag(55, 25, 6.8, 'bSilo') + tag(43.8, 23.8, 6.2, 'bPP') + tag(45, 33.4, 3.2, 'bPE')
       + tag(5, 25, 2.6, 'bWare', true) + tag(23.8, 23.6, 3.6, 'bArom') + tag(35, 25, 2.2, 'bSolv') + tag(5, 35, 1.6, 'bWork') + tag(15, 34.2, 3.2, 'bOff') + tag(25, 34.2, 1.9, 'bFire', true) + tag(34.4, 34, 1.1, 'bGate', true);
