@@ -110,10 +110,10 @@
   controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
   controls.zoomSpeed = .8; controls.rotateSpeed = .6;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xDCE3F2, .8));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xC3D0F2, .72));
   scene.add(new THREE.AmbientLight(0xffffff, .18));
   const sun = new THREE.DirectionalLight(0xffffff, .5);
-  sun.position.set(-8, 80, -18); sun.target.position.set(30, 0, 20);
+  sun.position.set(6, 80, 74); sun.target.position.set(30, 0, 20);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
   sun.shadow.bias = -.0006; sun.shadow.radius = 4;
@@ -171,11 +171,11 @@
   // ---------------- the site ----------------
   function buildStatic() {
     // the plant stands on a white plinth with a blue rim, over a faint drawing-board grid (the case-study language)
-    const PL = 1.6;
+    const PL = 2.6;
     put(staticG, new THREE.PlaneGeometry(900, 900), M.ground, 30, -PL, 20, { rx: -Math.PI / 2, cast: false });
     const grid = new THREE.GridHelper(400, 80, 0xDCE4F7, 0xDCE4F7); grid.position.set(30, -PL + .01, 20);
     grid.material.transparent = true; grid.material.opacity = .9; staticG.add(grid);
-    const rimA = new THREE.MeshBasicMaterial({ color: 0x3461FF }), rimB = new THREE.MeshBasicMaterial({ color: 0x2448D8 });
+    const rimA = new THREE.MeshBasicMaterial({ color: 0x3D6BFF }), rimB = new THREE.MeshBasicMaterial({ color: 0x1D3CC4 });
     const plinth = new THREE.Mesh(new THREE.BoxGeometry(67.2, PL, 47.2), [rimB, rimA, M.site, M.ground, rimA, rimB]);
     plinth.position.set(30, -PL / 2, 20); plinth.receiveShadow = true; staticG.add(plinth);
     const lip = new THREE.LineSegments(new THREE.EdgesGeometry(plinth.geometry), new THREE.LineBasicMaterial({ color: 0x2448D8 }));
@@ -230,6 +230,22 @@
     put(dynG, new THREE.ConeGeometry(.34, 1.15, 24), M.cone, x, .72, z);
     put(dynG, new THREE.CylinderGeometry(.19, .25, .2, 24), M.coneBand, x, .62, z, { cast: false });
   }
+  const stripeTex = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#E11D2A';
+    for (let x = -64; x < 320; x += 64) { g.beginPath(); g.moveTo(x, 64); g.lineTo(x + 34, 0); g.lineTo(x + 66, 0); g.lineTo(x + 32, 64); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  })();
+  const BAR = { face: new THREE.MeshStandardMaterial({ map: stripeTex, roughness: .6 }), red: mat(0xE11D2A, { roughness: .6 }), post: mat(0xF3F6FD, { roughness: .6 }), foot: mat(0x1D3CC4, { roughness: .7 }) };
+  function barrier(x, z, alongX) {
+    const L = 2.7, sx = alongX ? 1 : 0, sz = alongX ? 0 : 1;
+    for (const k of [-1, 1]) {
+      put(dynG, new THREE.BoxGeometry(.55, .12, .55), BAR.foot, x + k * sx * 1.15, .1, z + k * sz * 1.15);
+      put(dynG, new THREE.BoxGeometry(.2, 1.7, .2), BAR.post, x + k * sx * 1.15, .95, z + k * sz * 1.15);
+    }
+    const mats = alongX ? [BAR.red, BAR.red, BAR.red, BAR.red, BAR.face, BAR.face] : [BAR.face, BAR.face, BAR.red, BAR.red, BAR.red, BAR.red];
+    put(dynG, new THREE.BoxGeometry(alongX ? L : .18, .64, alongX ? .18 : L), mats, x, 1.5, z);
+  }
   function stripAlong(a, b, w, m, dashed) {
     const horiz = a[1] === b[1], len = horiz ? Math.abs(b[0] - a[0]) : Math.abs(b[1] - a[1]);
     const s0 = horiz ? Math.min(a[0], b[0]) : Math.min(a[1], b[1]);
@@ -251,14 +267,14 @@
       if (c.st === 'planned') { stripAlong(A, Z, 1.2, M.planned, true); continue; }
       stripAlong(A, Z, 2, M.closed);
       const vert = A[0] === Z[0], dir = vert ? Math.sign(Z[1] - A[1]) : Math.sign(Z[0] - A[0]);
-      for (const [p, d] of [[A, 1.7 * dir], [Z, -1.7 * dir]]) for (const o of [-.75, 0, .75]) vert ? cone(p[0] + o, p[1] + d) : cone(p[0] + d, p[1] + o);
+      for (const [p, d] of [[A, 1.6 * dir], [Z, -1.6 * dir]]) vert ? barrier(p[0], p[1] + d, true) : barrier(p[0] + d, p[1], false);
     }
   }
 
   // ---------------- labels (HTML over the 3D map) ----------------
   const ic = (d, sz = 18) => `<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const GLYPH = {
-    closed: '<path d="M9.5 6h5l3 11h-11z"/><path d="M5 18h14"/><path d="M8.6 11.5h6.8"/>',
+    closed: '<rect x="3" y="7.5" width="18" height="5.5" rx="1"/><path d="M8 7.5l-3 5.5M13 7.5l-3 5.5M18 7.5l-3 5.5"/><path d="M6.5 13v5.5M17.5 13v5.5M4.5 18.5h4M15.5 18.5h4"/>',
     fixed: '<path d="M6.5 12.5l3.8 3.8L17.5 8.5" stroke-width="2.6"/>',
     planned: '<rect x="7" y="8" width="10" height="9" rx="1.5"/><path d="M7 11h10M10 6.5v3M14 6.5v3"/>',
     ghost: '<path d="M10 8L6 12l4 4"/><path d="M6 12h8a4 4 0 0 1 0 8h-1"/>'
