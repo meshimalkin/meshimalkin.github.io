@@ -97,8 +97,8 @@
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   glEl.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xEEF1F6);
-  scene.fog = new THREE.Fog(0xEEF1F6, 150, 320);
+  scene.background = new THREE.Color(0xF3F6FD);
+  scene.fog = new THREE.Fog(0xF3F6FD, 170, 360);
   const camera = new THREE.PerspectiveCamera(26, W / H, 1, 1200);
   camera.setViewOffset(W, H, -170, 0, W, H);   // centre the plant in the space right of the left column
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -110,7 +110,7 @@
   controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
   controls.zoomSpeed = .8; controls.rotateSpeed = .6;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9e0ec, .78));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xDCE3F2, .8));
   scene.add(new THREE.AmbientLight(0xffffff, .18));
   const sun = new THREE.DirectionalLight(0xffffff, .5);
   sun.position.set(-8, 80, -18); sun.target.position.set(30, 0, 20);
@@ -126,7 +126,7 @@
     ring: mat(0xDCE2EC), pipe: mat(0xC9D0DE, { roughness: .6 }), dark: mat(0x9AA4B8),
     hl: mat(0xC7D5FF, { emissive: 0x3461FF, emissiveIntensity: .16, roughness: .45 }),
     sph: mat(0xF6F8FC, { roughness: .45 }),
-    ground: mat(0xF7F8FB, { roughness: 1 }), site: mat(0xF9FAFC, { roughness: 1 }),
+    ground: mat(0xF3F6FD, { roughness: 1 }), site: mat(0xFFFFFF, { roughness: 1 }),
     road: mat(0xFFFFFF, { roughness: 1 }), curb: mat(0xD7DDE9, { roughness: 1 }), lot: mat(0xEDF0F5, { roughness: 1 }),
     world: mat(0xF2F4F9, { roughness: 1, transparent: true, opacity: .22, depthWrite: false }), wroad: mat(0xFAFBFD, { roughness: 1, transparent: true, opacity: .5 }),
     closed: mat(0xF04E4E, { roughness: .7 }), planned: mat(0x8E7CF6, { transparent: true, opacity: .7 }), ghost: mat(0x7C84A0, { transparent: true, opacity: .45 }),
@@ -170,11 +170,16 @@
 
   // ---------------- the site ----------------
   function buildStatic() {
-    put(staticG, new THREE.PlaneGeometry(900, 900), M.ground, 30, 0, 20, { rx: -Math.PI / 2, cast: false });
-    flat(staticG, -3.6, -3.6, 63.6, 43.6, .01, M.site);
-    // roads beyond the fence
-    for (let y = -60; y <= 110; y += 10) put(staticG, new THREE.BoxGeometry(260, .02, 1.6), M.wroad, 30, .015, y, { cast: false });
-    for (let x = -80; x <= 140; x += 10) put(staticG, new THREE.BoxGeometry(1.6, .02, 220), M.wroad, x, .016, 20, { cast: false });
+    // the plant stands on a white plinth with a blue rim, over a faint drawing-board grid (the case-study language)
+    const PL = 1.6;
+    put(staticG, new THREE.PlaneGeometry(900, 900), M.ground, 30, -PL, 20, { rx: -Math.PI / 2, cast: false });
+    const grid = new THREE.GridHelper(400, 80, 0xDCE4F7, 0xDCE4F7); grid.position.set(30, -PL + .01, 20);
+    grid.material.transparent = true; grid.material.opacity = .9; staticG.add(grid);
+    const rimA = new THREE.MeshBasicMaterial({ color: 0x3461FF }), rimB = new THREE.MeshBasicMaterial({ color: 0x2448D8 });
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(67.2, PL, 47.2), [rimB, rimA, M.site, M.ground, rimA, rimB]);
+    plinth.position.set(30, -PL / 2, 20); plinth.receiveShadow = true; staticG.add(plinth);
+    const lip = new THREE.LineSegments(new THREE.EdgesGeometry(plinth.geometry), new THREE.LineBasicMaterial({ color: 0x2448D8 }));
+    lip.position.copy(plinth.position); staticG.add(lip);
     // site roads
     for (const y of YS) { flat(staticG, -1.3, y - 1.3, 61.3, y + 1.3, .03, M.curb); flat(staticG, -1.1, y - 1.1, 61.1, y + 1.1, .05, M.road); }
     for (const x of XS) { flat(staticG, x - 1.3, -1.3, x + 1.3, 41.3, .03, M.curb); flat(staticG, x - 1.1, -1.1, x + 1.1, 41.1, .055, M.road); }
@@ -209,18 +214,14 @@
     [a, b] = B(1, 3); box(a + .4, b + .8, a + 6.4, b + 4.4, 3.2, { windows: true }); flat(staticG, a + .4, b + 5, a + 6.4, b + 6.6, .06, M.lot);
     [a, b] = B(2, 3); box(a + .4, b + .6, a + 6.4, b + 4.6, 1.9, { windows: true, warm: true });
     [a, b] = B(3, 3); box(a + 1, b + 1, a + 4.4, b + 3.6, 1.1, { windows: true }); box(a + 4.8, b + 1, a + 6.4, b + 6, .5);
-    // the world beyond the fence: pale blocks with thin outlines, fading into fog
-    for (let cx = -45; cx <= 115; cx += 10) for (let cy = -45; cy <= 95; cy += 10) {
-      if (cx + 5 > -4 && cx - 5 < 64 && cy + 5 > -4 && cy - 5 < 44) continue;
-      const h = Math.abs((cx * 7 + cy * 13 + 5) % 7);
-      const addW = (geo, x, y, z) => { const m = put(staticG, geo, M.world, x, y, z, { cast: false, recv: false }); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), edgeMat); e.position.copy(m.position); staticG.add(e); };
-      if (h === 0) addW(new THREE.BoxGeometry(6.8, 1.6, 4), cx, .8, cy - 1.4);
-      else if (h === 1) { addW(new THREE.BoxGeometry(3, 2.4, 6.8), cx - 1.9, 1.2, cy); addW(new THREE.BoxGeometry(2.8, 1.2, 4.8), cx + 2, .6, cy + 1); }
-      else if (h === 2) for (const [dx, dy] of [[-1.7, -1.7], [1.7, -1.7], [-1.7, 1.7], [1.7, 1.7]]) addW(new THREE.CylinderGeometry(1.4, 1.4, 2, 24), cx + dx, 1, cy + dy);
-      else if (h === 3) addW(new THREE.CylinderGeometry(3, 3, 2.8, 32), cx, 1.4, cy);
-      else if (h === 4) { addW(new THREE.BoxGeometry(6.8, .5, 6.8), cx, .25, cy); addW(new THREE.CylinderGeometry(.6, .6, 5.5, 16), cx + 1.5, 2.75, cy - 1); }
-      else if (h === 5) { addW(new THREE.BoxGeometry(6.8, 1.2, 2.6), cx, .6, cy - 2.1); addW(new THREE.BoxGeometry(6.8, 1.2, 3.2), cx, .6, cy + 1.8); }
-    }
+    // thin blue outlines on the clay, like the case-study drawings
+    const lineM = new THREE.LineBasicMaterial({ color: 0xA9B8E4, transparent: true, opacity: .6 });
+    const clay = new Set([M.white, M.tank, M.warm, M.hl, M.sph]);
+    staticG.children.slice().forEach(me => {
+      if (!me.isMesh || !clay.has(me.material)) return;
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry, 28), lineM);
+      e.position.copy(me.position); e.rotation.copy(me.rotation); staticG.add(e);
+    });
   }
 
   // ---------------- state-dependent: zones, closures, cones ----------------
