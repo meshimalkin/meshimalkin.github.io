@@ -1243,7 +1243,9 @@
     addAfter("sound", ca.id, {sound: "win_fanfare"});
     undoStack.length = 0; redoStack.length = 0; sel = null; coachOpen = false; render(); $("toast").hidden = true;
   }
-  renderBlocks(); renderLegend(); buildDemo(); requestAnimationFrame(fit);
+  renderBlocks(); renderLegend();
+  if (new URLSearchParams(window.location.search).get("task") === "chest") startOver();
+  else { buildDemo(); requestAnimationFrame(fit); }
   window.addEventListener("resize", function () { drawWires(); });
   // for testing: the sandbox's state, read-only
   window.__sandbox = {state: function () { return clone(S); }, problems: problems, code: function () { return plain(code()); }, schedule: schedule};
