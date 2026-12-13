@@ -17,9 +17,14 @@ body { display: grid; place-items: center; overflow: hidden; }
 #frame h3, #frame h4, #frame dl, #frame dd, #frame p { margin: 0; }
 #frame code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
 .ic { flex: none; }
-.gl { position: absolute; inset: 0; }
-.gl canvas { display: block; width: 1440px; height: 900px; cursor: grab; }
-.gl canvas:active { cursor: grabbing; }
+.gl { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; cursor: grab; touch-action: none; }
+.gl.drag { cursor: grabbing; } .gl.spin { cursor: ew-resize; }
+/* the rendered map: one angle = plant picture + closures canvas, faded at the edges into the white page */
+.gl .rw { position: absolute; left: 0; top: 0; width: 1280px; height: 880px; transform-origin: 0 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); }
+.gl .rw img, .gl .rw canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 880px; user-select: none; -webkit-user-drag: none; }
+.gl .rw .ra2 { opacity: 0; }
+.gl .rw canvas { filter: blur(.5px); }
 .labels, .ui { position: absolute; inset: 0; pointer-events: none; }
 .ui > * { pointer-events: auto; }
 .ui > .col, .ui > .top { pointer-events: none; }
