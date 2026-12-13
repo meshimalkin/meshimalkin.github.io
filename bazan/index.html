@@ -9,334 +9,350 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../transitions.css">
-<link rel="stylesheet" href="cs.css?v=5">
+<link rel="stylesheet" href="iso.css?v=4">
+<script src="iso.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topnav">
-  <div class="shell nav-in">
-    <a class="wordmark" href="../index.html" aria-label="Meshi Malkin, all work">meshi<span>.</span></a><a class="aw" href="../index.html" style="font-size:14px;text-decoration:none;color:inherit;opacity:.7;white-space:nowrap;margin-left:18px">← All work</a>
-    <nav aria-label="Sections"><a href="#results">Results</a><a href="#problem">Problem</a><a href="#lenses">Lenses</a><a href="#decisions">Decisions</a><a href="#mobile">Mobile</a><a href="#built">Prototype</a><a href="#next">Next</a></nav>
-    <a class="try" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype</a>
-  </div>
-</header>
+
+<header class="top"><div class="wrap">
+  <span class="brand"><a class="mark" href="../index.html">meshi<i>.</i></a><a href="../index.html">← All work</a></span>
+  <nav aria-label="Chapters"><a href="#v1">v1</a><a href="#gaps">The gaps</a><a href="#idea">The idea</a><a href="#story">One road job</a><a href="#phone">Phone</a><a href="#proof">Proof</a></nav>
+  <a class="btn sm" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype ↗</a>
+</div></header>
 
 <main id="main">
+
 <!-- HERO -->
-<section class="hero shell">
-  <p class="eyebrow">Bazan Group · Oil refineries, Haifa · Product design</p>
-  <h1>One map, four lenses.</h1>
-  <p class="lede">A refinery runs on roads that open and close all day. I designed the system that closes them safely, gets the gear there on time and opens them again, then took what we learned in the field into the next version.</p>
-  <div class="hero-cta">
-    <a class="ds-btn" href="design-system.html"><span class="ds-sw" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Design system</b><small>Colours, type, icons, the map, components</small></span><em aria-hidden="true">→</em></a>
-    <a class="try big" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype</a>
+<section class="hero"><div class="wrap">
+  <p class="kick" data-r>Bazan Group · Oil refineries, Haifa · Product design</p>
+  <h1 data-r style="--d:.06s">One map,<br><em>four lenses.</em></h1>
+  <p class="lede" data-r style="--d:.12s">A refinery runs on roads that open and close all day. I designed the system that closes them safely, gets the gear there on time and opens them again, then took what we learned in the field into the next version.</p>
+  <div class="ctas" data-r style="--d:.18s">
+    <a class="btn" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype ↗</a>
+    <a class="ds-link" href="design-system.html"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i>Design system →</a>
   </div>
-  <dl class="meta">
-    <div><dt>My role</dt><dd>Product designer and builder: discovery, product decisions and spec, UI, the working prototype</dd></div>
-    <div><dt>Users</dt><dd>Work owners · managers · every employee · warehouse</dd></div>
-    <div><dt>Platforms</dt><dd>Desktop · phone · the employee portal</dd></div>
-    <div><dt>Status</dt><dd>v1 live and measured · v2 designed and built as a working prototype</dd></div>
+
+  <div class="stage" id="stage" aria-label="The live plant map, with the four lenses of the people who use it floating above it">
+    <div class="iso">
+      <div class="floor"><img src="assets/screens/map-owner.jpg" alt="The live 3D map of the plant roads, as the work owner sees it"></div>
+      <div class="lens" style="--z:90"><span><b>EM</b>Every employee <small>· What's closed?</small></span></div>
+      <div class="lens" style="--z:180"><span><b>WH</b>Warehouse <small>· What do I prepare?</small></span></div>
+      <div class="lens" style="--z:270"><span><b>MA</b>Manager <small>· Is it safe to say yes?</small></span></div>
+      <div class="lens" style="--z:360"><span><b>WO</b>Work owner <small>· What do I do next?</small></span></div>
+    </div>
+    <p class="stage-cap"><b>One truth underneath.</b>The same roads, the same colours. Only the lens changes per person.</p>
+    <div class="stage-toggle" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="up">Four lenses</button><button type="button" aria-pressed="false" data-v="flat">One map</button></div>
+  </div>
+
+  <div class="origin" data-r>
+    <span class="mono">The brief</span>
+    <p>One line: <b>“a map that shows road closures.”</b> Everything after that was mine to define: research with the people who use it, the product spec, UX and UI, and building it with the developer.</p>
+  </div>
+  <dl class="facts">
+    <div data-r><dt>My role</dt><dd>End to end: user research, product definition and spec, UX/UI, working with the developer, the prototype</dd></div>
+    <div data-r style="--d:.05s"><dt>Users</dt><dd>Work owners · managers · every employee · warehouse</dd></div>
+    <div data-r style="--d:.1s"><dt>Platforms</dt><dd>Desktop · phone · the employee portal</dd></div>
+    <div data-r style="--d:.15s"><dt>Status</dt><dd>v1 live and measured · v2 designed and built as a working prototype</dd></div>
   </dl>
-  <div class="tldr" aria-label="TL;DR">
-    <div><i>Problem</i><p>Road closures and gear ran in two systems. Nobody could say which roads were closed right now, and approvals happened without the map.</p></div>
-    <div><i>Constraint</i><p>A refinery: fire trucks must reach every unit in 4 minutes, crews wear gloves and lose signal, and emergencies can't wait for a form.</p></div>
-    <div><i>Decision · trade-off</i><p>One live map for everyone, seen through four lenses. We gave up per-person maps and some manager judgement, for one shared truth and hard safety rules.</p></div>
-    <div><i>Result</i><p><b>v1, in the field:</b> <b>87%</b> of road works in the system, <b>150+</b> users, safety score <b>60 → 85</b>. <b>v2</b> builds on it, with targets for a pilot.</p></div>
+  <div class="brief">
+    <div data-r><b>Problem</b>Road closures and gear ran in two systems. Nobody could say which roads were closed right now, and approvals happened without the map.</div>
+    <div data-r style="--d:.05s"><b>Constraint</b>Fire trucks must reach every unit in 4 minutes, crews wear gloves and lose signal, and emergencies can't wait for a form.</div>
+    <div data-r style="--d:.1s"><b>Decision · trade-off</b>One live map, four lenses. We gave up per-person maps and some manager judgement, for one shared truth and hard safety rules.</div>
+    <div class="res" data-r style="--d:.15s"><b>Result</b>v1 in the field: <strong>87%</strong> of road works in the system, <strong>150+</strong> users, safety score <strong>60 → 85</strong>. v2 builds on it.</div>
   </div>
-</section>
+</div></section>
 
-<!-- RESULTS FIRST -->
-<section id="results" class="band dark">
-  <div class="shell">
-    <p class="eyebrow light">v1 · what happened after launch · measured in the field</p>
-    <h2>The first version works. People use it every day.</h2>
-    <p class="band-note">These are v1’s numbers. They told us what works and where it breaks. Everything after this section is v2: what I designed next, and why.</p>
-    <div class="nums">
-      <div><b>87%</b><span>of road works run through the system</span></div>
-      <div><b>150+</b><span>active users in the field, management and the warehouse</span></div>
-      <div><b>98%</b><span>of critical faults handled on time</span></div>
-      <div><b>−20%</b><span>wasted resources</span></div>
-    </div>
-    <div class="safety">
-      <h3>Safety, before → after</h3>
-      <ul>
-        <li><span>Following the procedure</span><i style="--a:45;--b:70"></i><em>45 → 70</em></li>
-        <li><span>Reporting field risks</span><i style="--a:55;--b:75"></i><em>55 → 75</em></li>
-        <li><span>Lower field risk</span><i style="--a:45;--b:70"></i><em>45 → 70</em></li>
-        <li><span>Safety score</span><i style="--a:60;--b:85"></i><em>60 → 85</em></li>
-      </ul>
-      <p class="fine">Plus 85% data accuracy and 100% digital records. All figures measured at Bazan after v1 went live.</p>
+<!-- CHAPTER 1 · v1 -->
+<section class="blue" id="v1"><div class="wrap">
+  <p class="kick" data-r><b>1</b>v1 · after launch · measured in the field</p>
+  <h2 data-r>The first version works.<br><em>People use it every day.</em></h2>
+  <p class="lede" data-r>These are v1's numbers. They showed what works and where it breaks. Everything after this chapter is v2: what I designed next, and why.</p>
+  <div class="bignums">
+    <div data-r><span class="ex light">87%</span><span>of road works run through the system</span></div>
+    <div data-r style="--d:.06s"><span class="ex light">150+</span><span>active users in the field, management and the warehouse</span></div>
+    <div data-r style="--d:.12s"><span class="ex light">98%</span><span>of critical faults handled on time</span></div>
+    <div data-r style="--d:.18s"><span class="ex light">−20%</span><span>wasted resources</span></div>
+  </div>
+  <div class="safety" data-r>
+    <div><h3>Safety, before → after</h3><p>From Bazan’s internal safety survey, before and after v1. Plus 85% data accuracy and 100% digital records.</p></div>
+    <div class="bars">
+      <div><span>Following the procedure</span><i style="--b:45%;--a:70%"></i><b>45 → 70</b></div>
+      <div><span>Reporting field risks</span><i style="--b:55%;--a:75%"></i><b>55 → 75</b></div>
+      <div><span>Lower field risk</span><i style="--b:45%;--a:70%"></i><b>45 → 70</b></div>
+      <div><span>Safety score</span><i style="--b:60%;--a:85%"></i><b>60 → 85</b></div>
     </div>
   </div>
-</section>
-
-<!-- THE PRODUCT (visual after the facts) -->
-<section class="shell product">
-  <p class="eyebrow">The product today</p>
-  <h2 class="h2-wide">A live digital twin of the plant's roads.</h2>
-  <figure class="hero-shot"><img src="assets/screens/map-owner.jpg" alt="The live map of the plant: a closed road with cones near tank T-204, a reopened road, the work owner's sent-back request as a grey ghost, and the Plant roads panel" loading="lazy"></figure>
-  <p class="cap">The work owner's view: what's closed, what's coming up, what reopened, and his own sent-back request as a grey ghost.</p>
-</section>
-
-<!-- PROBLEM -->
-<section id="problem" class="shell split">
-  <div><p class="eyebrow">The problem, after launch</p><h2>It worked, so people asked more of it.</h2></div>
-  <div class="prose">
-    <p>Once 150 people relied on the map, the cracks were about trust and speed, not about going digital. I went back to the field and to the data and found four gaps.</p>
-    <ol class="gaps">
-      <li><b>The map was loud and colour meant nothing.</b> Every node was the same green; red meant closed, rejected and fault at once.</li>
-      <li><b>Everyone got the same screen.</b> The work owner, the manager and a driver all opened one app and dug for their part.</li>
-      <li><b>The approval had no screen.</b> The manager, the heart of a controlled process, approved from a menu item, without the map.</li>
-      <li><b>The flow ended at “sent”.</b> Nobody saw the gear, the work or the reopening. The warehouse wasn't designed at all.</li>
-    </ol>
+  <div class="why" data-r>
+    <h3>Why it mattered to Bazan</h3>
+    <ul><li><b>Fewer risks.</b> A closure that everyone sees is a closure nobody drives into.</li><li><b>Clearer communication.</b> The field, managers and the warehouse look at the same map.</li><li><b>A better day at work.</b> Less chasing, less waiting at the gate.</li></ul>
   </div>
-</section>
-
-<!-- CONSTRAINTS -->
-<section class="shell">
-  <p class="eyebrow">Constraints</p>
-  <h2 class="h2-wide">What a refinery doesn't let you ignore.</h2>
-  <div class="cons">
-    <div><b>4 minutes</b><span>Fire trucks must reach every unit in 4 min. A closure can't block both ways north.</span></div>
-    <div><b>Gloves, sun, no signal</b><span>Field crews work with their hands. Big targets, few words, and it must work offline.</span></div>
-    <div><b>Emergencies don't wait</b><span>A leak gets closed now. Approval can't come first.</span></div>
-    <div><b>85% data accuracy</b><span>A wrong map is worse than no map. Everyone needs a way to correct it.</span></div>
-    <div><b>Not computer people</b><span>Users are hands-on workers. Plain instructions, never system words.</span></div>
-    <div><b>No new app</b><span>Every employee already has the company portal. That's where the map has to be.</span></div>
-  </div>
-</section>
-
-<!-- LENSES -->
-<section id="lenses" class="band">
-  <div class="shell">
-    <p class="eyebrow">The idea</p>
-    <h2 class="h2-wide">One live map for everyone. Each person sees it through their own lens.</h2>
-    <p class="prose narrow">The same truth, the same colours, the same roads. What changes per person is only the nav, the next action and the device. That's what made four very different jobs fit in one product.</p>
-    <div class="lenses">
-      <article><img src="assets/screens/jobs.jpg" alt="My jobs: Do-now cards and every job with its 6 steps" loading="lazy"><div><i class="dot" style="--c:#3461FF">DI</i><h3>Work owner</h3><p>“What do I need to do next?”</p><span>Map · My jobs · Ask to close · Gear · Alerts · Phone</span></div></article>
-      <article><img src="assets/screens/approvals.jpg" alt="Approvals: the queue, a site map with the fire-truck way around, and the safety check" loading="lazy"><div><i class="dot" style="--c:#5B45D6">MA</i><h3>Manager</h3><p>“Is it safe to say yes?”</p><span>Approvals · Week plan · Map · History</span></div></article>
-      <article><img src="assets/screens/map-viewer.jpg" alt="The viewer lens inside the employee portal: read only, with How to drive" loading="lazy"><div><i class="dot" style="--c:#22A565">NL</i><h3>Every employee</h3><p>“What's closed, can I drive there?”</p><span>Inside the portal · desktop + phone</span></div></article>
-      <article><img src="assets/screens/warehouse.jpg" alt="Warehouse orders sorted by Ready by, with a pick list and shelf numbers" loading="lazy"><div><i class="dot" style="--c:#0E8F9A">EM</i><h3>Warehouse</h3><p>“What do I prepare, for when?”</p><span>Orders · ready · picked up · back in stock</span></div></article>
+  <div class="live" data-r>
+    <div class="live-bar">
+      <p><i aria-hidden="true"></i>The live prototype. Click a road, open a job, switch lens.</p>
+      <div class="lens-tabs" role="group" aria-label="See it as">
+        <button type="button" aria-pressed="true" data-src="index.html?embed">Work owner</button>
+        <button type="button" aria-pressed="false" data-src="approvals.html?embed">Manager</button>
+        <button type="button" aria-pressed="false" data-src="index.html?embed&amp;as=viewer">Employee</button>
+        <button type="button" aria-pressed="false" data-src="warehouse.html?embed">Warehouse</button>
+      </div>
     </div>
-    <div class="perm">
-      <table>
-        <thead><tr><th></th><th>Work owner</th><th>Manager</th><th>Employee</th><th>Warehouse</th></tr></thead>
-        <tbody>
-          <tr><td>See the live map</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
-          <tr><td>Ask to close a road · emergency</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Approve · open the road</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Plan the week · fix clashes</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
-          <tr><td>Prepare and count gear</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
-          <tr><td>Report a problem on a road</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        </tbody>
-      </table>
+    <div class="live-frame" id="live">
+      <button class="poster" type="button" aria-label="Load the live prototype"><img src="assets/screens/map-owner.jpg" alt="The work owner's view of the live map" loading="lazy"><span>▶ Open the live prototype here</span></button>
+    </div>
+    <p class="cap">The product today: a live digital twin of the plant's roads. Built to work, not just to look: <a href="../prototypes/bazan/index.html" target="_blank" rel="noopener">open it full screen ↗</a></p>
+  </div>
+</div></section>
+
+<!-- CHAPTER 2 · the gaps -->
+<section class="sec" id="gaps"><div class="wrap">
+  <div class="split">
+    <div><p class="kick" data-r><b>2</b>The problem, after launch</p>
+    <h2 data-r>It worked, so people<br><em>asked more of it.</em></h2></div>
+    <p class="sub" data-r>Once 150 people relied on the map, the cracks were about trust and speed, not about going digital. I went back to the field and to the data, and found four gaps.</p>
+  </div>
+  <div class="gaps">
+    <div class="gap" data-r><span class="idx">01</span><h3>The map was loud, and colour meant nothing.</h3><p>Every node was the same green. Red meant closed, rejected and fault, all at once.</p></div>
+    <div class="gap" data-r style="--d:.06s"><span class="idx">02</span><h3>Everyone got the same screen.</h3><p>The work owner, the manager and a driver all opened one app and dug for their part.</p></div>
+    <div class="gap" data-r style="--d:.12s"><span class="idx">03</span><h3>The approval had no screen.</h3><p>The manager, the heart of a controlled process, approved from a menu item, without the map.</p></div>
+    <div class="gap" data-r style="--d:.18s"><span class="idx">04</span><h3>The flow ended at “sent”.</h3><p>Nobody saw the gear, the work or the reopening. The warehouse wasn't designed at all.</p></div>
+  </div>
+  <div class="heard" data-r>
+    <div class="heard-head"><p class="label" style="margin:0">What we kept hearing</p><span>I spoke with work owners, managers, the warehouse and employees who just drive through the plant. Paraphrased, not exact quotes.</span></div>
+    <div class="heard-grid">
+      <div><b>Work owners</b><p>Show me what's closed on the map. Don't make me dig for my part.</p></div>
+      <div><b>Managers</b><p>When I approve, I need to see the map: what else is closed, and where the fire trucks go.</p></div>
+      <div><b>Warehouse</b><p>Tell me what to prepare and by when. Not when they're already at the gate.</p></div>
+      <div><b>Everyone</b><p>It has to be easy to reach and clear at a glance, on the phone, where we already are.</p></div>
     </div>
   </div>
-</section>
-
-<!-- DECISIONS -->
-<section id="decisions" class="shell">
-  <p class="eyebrow">Key decisions</p>
-  <h2 class="h2-wide">Each one fixed a problem, and each one cost something.</h2>
-  <p class="prose narrow">All of it in plain words for people who work with their hands: “Ask to close a road”, “The job is done”, “Pick up your gear at Gate 3”.</p>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">01</span><h3>Personal work leaves the map</h3>
-      <dl><dt>Problem</dt><dd>The map mixed “what's happening on the roads” with “what you must do”, so it looked different to everyone.</dd>
-      <dt>Decision</dt><dd>The map is identical for all four lenses. Tasks live in <b>My jobs</b> (what you must do), news in <b>Alerts</b> (what happened). Each alert has one button to where you act.</dd>
-      <dt>Trade-off</dt><dd>One more tap to see your tasks.</dd>
-      <dt>Result</dt><dd>One shared truth. Any two people looking at the map see the same roads.</dd></dl></div>
-    <figure><img src="assets/screens/alerts.jpg" alt="Alerts: things that happened, each with one button to the right place" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">02</span><h3>Four statuses, each with a word and a shape</h3>
-      <dl><dt>Problem</dt><dd>Red meant closed, rejected and fault. Green meant nothing.</dd>
-      <dt>Decision</dt><dd><span class="sw" style="--c:#F04E4E"></span>Closed (solid + cones) · <span class="sw" style="--c:#8E7CF6"></span>Coming up (dashed) · <span class="sw" style="--c:#FF8A3D"></span>Reopened, 24 h (pin) · <span class="sw" style="--c:#7C84A0"></span>Waiting for OK (grey ghost, owner + manager only). Everything else stays white.</dd>
-      <dt>Trade-off</dt><dd>“In repair” merged into Closed; the card says “being fixed”. Reopened moved from green to orange, so green is only “live” and “done”.</dd>
-      <dt>Result</dt><dd>Colour is never alone, so it holds for colour-blind users and on a phone in the sun.</dd></dl></div>
-    <figure><img src="assets/screens/map-manager.jpg" alt="The manager's map: her waiting request as a grey ghost road" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">03</span><h3>The manager decides with the map, and some answers are “no”</h3>
-      <dl><dt>Problem</dt><dd>Approvals happened without seeing what else was closed, or where the fire trucks would go.</dd>
-      <dt>Decision</dt><dd>Each request shows who asked, with one tap to call or message them, and opens on a site map with the fire-truck way around and other closures at the same time, plus a safety check. If both ways north are shut, <b>Approve is switched off</b>. The way out is “send back: pick another time”.</dd>
-      <dt>Trade-off</dt><dd>A hard rule takes judgement away from the manager, and risky requests take longer.</dd>
-      <dt>Result</dt><dd>Target: 100% of approvals with fire access checked.</dd></dl></div>
-    <figure><img src="assets/screens/approvals-blocked.jpg" alt="A request the manager can't approve: fire trucks would need 6 minutes, the limit is 4" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">04</span><h3>The manager plans the week by its clashes, not by a calendar</h3>
-      <dl><dt>Problem</dt><dd>Moran approved one request at a time. Two closures that were each fine on their own could shut both ways north on the same morning, or book one crew in two places.</dd>
-      <dt>Decision</dt><dd>A <b>Week plan</b>: one line per job, by the hour, and the chosen day on the map. On top, only what clashes, in three kinds: fire trucks, the same crew, gear that waits for her OK. Each clash has one fix, like “Ask Dana to start at 10:00”, and shows <b>who asked and how to reach them</b>: name, role, extension, call or message.</dd>
-      <dt>Trade-off</dt><dd>No KPIs, no charts, no month view. A calendar hides two closures at the same hour, and numbers don't tell her what to do.</dd>
-      <dt>Result</dt><dd>Target: no clash found on the day itself. Every clash is fixed before the day comes.</dd></dl></div>
-    <figure><img src="assets/screens/week-plan.jpg" alt="Week plan: three clashes on top, every closure of the week by the hour, and tomorrow on the map with the fire-truck problem" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">05</span><h3>Gear is a step of the request, not a shop</h3>
-      <dl><dt>Problem</dt><dd>Crews ordered the same barriers and cones item by item, set a priority per item, and arrived at the gate to find things missing.</dd>
-      <dt>Decision</dt><dd>A <b>road closure kit</b> in one tap, stock on every item, heavy machines locked to the manager, and one “Ready by” time for the whole order. The warehouse got its own lens to prepare, hand over and count back.</dd>
-      <dt>Trade-off</dt><dd>No priority per item. The warehouse needs “when”, not “how urgent”.</dd>
-      <dt>Result</dt><dd>Target: 95% of kits ready on time. Missing items go on the job, not on the warehouse.</dd></dl></div>
-    <figure><img src="assets/screens/gear-shop.jpg" alt="Gear step: the road closure kit, categories, stock and the pickup time" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">06</span><h3>Emergencies close first and ask after</h3>
-      <dl><dt>Problem</dt><dd>Most real closures in a refinery are urgent. A form that waits for approval gets skipped, and then the map is wrong.</dd>
-      <dt>Decision</dt><dd>A red “It's an emergency, close it now” card: what happened, who's on site, close. The road turns red at once, and the manager gets it at the top of her queue: keep it closed, or it's not needed.</dd>
-      <dt>Trade-off</dt><dd>It skips the control step, on purpose. Every emergency is visible to the manager and in History.</dd>
-      <dt>Result</dt><dd>The map stays true even in the worst hour.</dd>
-      <dt>Then</dt><dd>One tap tells <b>the whole plant</b>: a message written for her from the report, by Outlook and by SMS, because crews in the field don't read email. A dangerous closure, like a crane over the road, gets the same message ahead of time, when the manager approves it. Everything else goes only to the one person who asked, so a plant-wide message stays rare and gets read.</dd></dl></div>
-    <figure><img src="assets/screens/week-plan-tell.jpg" alt="The message to the whole plant: keep away from B84, drive around by B83 → B73, sent by Outlook and SMS" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">07</span><h3>One sentence instead of a signature</h3>
-      <dl><dt>Problem</dt><dd>The old flow asked to “sign and continue”, then confirmed the signature in a pop-up: two confirms for one act.</dd>
-      <dt>Decision</dt><dd>One tick at the end: <b>“I'm responsible for this road while it's closed.”</b> We save the name and the time. Above it, a plain “what happens next” in 6 steps.</dd>
-      <dt>Trade-off</dt><dd>A weaker legal artefact than a drawn signature.</dd>
-      <dt>Result</dt><dd>One clear act of ownership, logged in History.</dd></dl></div>
-    <figure><img src="assets/screens/request-check.jpg" alt="Check and send: summary, automatic safety check, what happens next and the responsibility tick" loading="lazy"></figure>
-  </article>
-
-  <article class="dec">
-    <div class="dec-t"><span class="n">08</span><h3>Every employee, inside the portal they already use</h3>
-      <dl><dt>Problem</dt><dd>Most people only want to know if they can drive somewhere. They won't install an app for that.</dd>
-      <dt>Decision</dt><dd>A read-only lens inside the employee portal, desktop and phone: what's closed, and in one or two lines, <b>what to do</b>. “Tell me when a road closes” in the areas you pick.</dd>
-      <dt>Trade-off</dt><dd>Less control over the frame and no app of our own.</dd>
-      <dt>Result</dt><dd>Target: 60% of plant staff open “Plant roads” every week.</dd></dl></div>
-    <figure><img src="assets/screens/viewer-phone.jpg" alt="The viewer on the phone: list with a small map, and road detail with What to do" loading="lazy"></figure>
-  </article>
-
-</section>
-
-<!-- MOBILE -->
-<section id="mobile" class="band">
-  <div class="shell">
-    <p class="eyebrow">On the phone</p>
-    <h2 class="h2-wide">The phone gets only what happens in the field.</h2>
-    <div class="tldr mob">
-      <div><i>Problem</i><p>The work happens on the road, not at a desk. “The job is done”, an emergency, a pick list, “can I drive there?”: all of it starts away from a computer.</p></div>
-      <div><i>Constraint</i><p>Gloves, sun, weak signal, one hand. Old phones. No time to read.</p></div>
-      <div><i>Decision</i><p>One phone app for all four roles: the same tab bar and the same live map you can drag and zoom. Each role gets only its field tasks.</p></div>
-      <div><i>Trade-off</i><p>Saying yes to a road closure stays on the computer. Without the site map and the fire check it isn’t safe, so on the phone Moran only gets a reminder.</p></div>
-    </div>
-    <div class="gal four">
-      <figure><img src="assets/screens/owner-phone-map.jpg" alt="Work owner phone: the live map with drag and zoom, a closed road and how to drive around it" loading="lazy"><figcaption><b>David, work owner:</b> My jobs · Map · Gear. Tap a road: how to drive around it.</figcaption></figure>
-      <figure><img src="assets/screens/owner-phone-emergency.jpg" alt="Emergency on the phone: what is happening, the nearest road picked, who is on site, close now" loading="lazy"><figcaption><b>Emergency in three taps.</b> The road nearest to you is picked. Undo for 2 minutes instead of a confirm.</figcaption></figure>
-      <figure><img src="assets/screens/manager-phone.jpg" alt="Manager phone: what can't wait, with one-tap answers, and the requests that wait for the computer" loading="lazy"><figcaption><b>Moran, manager:</b> only what can’t wait. Closing a road waits for her desk, on purpose.</figcaption></figure>
-      <figure><img src="assets/screens/warehouse-phone.jpg" alt="Warehouse phone: the pick list sorted by shelf, with a swap for an item out of stock" loading="lazy"><figcaption><b>Eli, warehouse:</b> the pick list walks to the shelves, sorted A to D.</figcaption></figure>
-    </div>
-    <div class="perm">
-      <table>
-        <thead><tr><th></th><th>On the phone</th><th>Stays on the computer</th></tr></thead>
-        <tbody>
-          <tr><td>Work owner</td><td class="tx">My jobs, “the job is done” + photo, more time, emergency, map, gear</td><td class="tx mute">Asking to close a road (4 steps)</td></tr>
-          <tr><td>Manager</td><td class="tx">Emergencies, more time, open a finished road, map</td><td class="tx mute">Saying yes to a road closure, History</td></tr>
-          <tr><td>Warehouse</td><td class="tx">Pick list at the shelves, short item, swap</td><td class="tx mute">The gate, counting back</td></tr>
-          <tr><td>Every employee</td><td class="tx">Map first, what to do, messages</td><td class="tx mute">Nothing: the portal is enough</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="legend-ba" data-r>
+    <div class="lg old"><span class="mono">v1 · the map's colours</span>
+      <ul><li><i class="dot g"></i>Every node, the same green</li><li><i class="dot r"></i>Closed</li><li><i class="dot r"></i>Rejected</li><li><i class="dot r"></i>Fault</li></ul>
+      <p>One red, three meanings. Green that meant nothing.</p></div>
+    <div class="lg-arrow" aria-hidden="true">→</div>
+    <div class="lg new"><span class="mono">v2 · four statuses, each with a word and a shape</span>
+      <ul><li><span class="chip c">Closed</span>solid + cones</li><li><span class="chip u">Coming up</span>dashed</li><li><span class="chip o">Reopened</span>24 h pin</li><li><span class="chip w">Waiting for OK</span>grey ghost</li></ul>
+      <p>Everything else stays white. Colour is never alone.</p></div>
   </div>
-</section>
-
-<!-- BUILT -->
-<section id="built" class="shell split">
-  <div><p class="eyebrow">How I worked</p><h2>A working prototype, not a picture.</h2></div>
-  <div class="prose">
-    <p>I built v2 as a prototype that works: a live 3D map, four users you can switch between, real flows from the ask to the open road, and the bad days too. Every decision above can be tried, not just read.</p>
-    <p>It lets us put the product in front of crews, managers and the warehouse before development, and it is the spec developers can open and click.</p>
-    <div class="cons three"><div><b>4 roles</b><span>one map, four lenses</span></div><div><b>15 screens</b><span>desktop and phone</span></div><div><b>8 edge cases</b><span>each with its own state</span></div></div>
-    <p><a class="try big" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype · switch between the four users →</a></p>
+  <p class="label" data-r>What a refinery doesn't let you ignore</p>
+  <div class="rules">
+    <div class="rule" data-r><b>4 minutes</b><span>Fire trucks reach every unit. A closure can't block both ways north.</span></div>
+    <div class="rule" data-r style="--d:.04s"><b>Gloves, sun, no signal</b><span>Big targets, few words, works offline.</span></div>
+    <div class="rule" data-r style="--d:.08s"><b>Emergencies don't wait</b><span>A leak gets closed now. Approval can't come first.</span></div>
+    <div class="rule" data-r style="--d:.12s"><b>85% accuracy</b><span>A wrong map is worse than no map. Anyone can correct it.</span></div>
+    <div class="rule" data-r style="--d:.16s"><b>Not computer people</b><span>Plain instructions, never system words.</span></div>
+    <div class="rule" data-r style="--d:.2s"><b>No new app</b><span>Everyone has the company portal. The map lives there.</span></div>
   </div>
-</section>
+</div></section>
 
-<!-- ITERATION -->
-<section class="shell split">
-  <div><p class="eyebrow">What didn't work</p><h2>Five things I got wrong first, and what changed.</h2>
-    <p class="prose">Every round was tested against the same question: can a field worker read this in five seconds?</p></div>
-  <ol class="iter">
-    <li><b>Reopened roads were green.</b><span>People read green as “all fine, live”. <em>→ Reopened became orange; green now only means live or done.</em></span></li>
-    <li><b>Your to-do sat on the map.</b><span>Then the map looked different for every person, and stopped being one truth. <em>→ Tasks moved to My jobs; the map is the same for all.</em></span></li>
-    <li><b>A darker world around the plant.</b><span>Meant to separate the panels from the map, it pulled the eye away from the roads. <em>→ Light map again, a soft shadow on the floating panels only.</em></span></li>
-    <li><b>Gear was a shop in the nav.</b><span>But ordering gear is a step of a request, not a place. <em>→ The shop lives inside the request; the nav shows where your gear is.</em></span></li>
-    <li><b>The warehouse was “just a service”.</b><span>So the flow ended at “sent” and kits were late. <em>→ The warehouse became the fourth lens: prepare, hand over, count back.</em></span></li>
-  </ol>
-</section>
+<!-- CHAPTER 3 · the idea -->
+<section class="sec" id="idea"><div class="wrap">
+  <p class="kick" data-r><b>3</b>The idea</p>
+  <h2 data-r>One live map for everyone.<br><em>Each person sees it through their own lens.</em></h2>
+  <p class="sub" data-r>The same truth, the same colours, the same roads. What changes per person is only the nav, the next action and the device. That's what made four very different jobs fit in one product.</p>
+  <div class="lenses">
+    <div class="lc" data-r><span class="av">DI</span><h3>Work owner</h3><q>What do I need to do next?</q><small>Map · My jobs · Ask to close · Gear · Alerts · Phone</small></div>
+    <div class="lc" data-r style="--d:.06s"><span class="av">MA</span><h3>Manager</h3><q>Is it safe to say yes?</q><small>Approvals · Week plan · Map · History</small></div>
+    <div class="lc" data-r style="--d:.12s"><span class="av">NL</span><h3>Every employee</h3><q>What's closed, can I drive there?</q><small>Inside the portal · desktop + phone</small></div>
+    <div class="lc" data-r style="--d:.18s"><span class="av">EM</span><h3>Warehouse</h3><q>What do I prepare, for when?</q><small>Orders · ready · picked up · back in stock</small></div>
+  </div>
+  <div class="matrix" data-r>
+    <table>
+      <thead><tr><th>Who can</th><th>Work owner</th><th>Manager</th><th>Employee</th><th>Warehouse</th></tr></thead>
+      <tbody>
+        <tr><td>See the live map</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td class="no">—</td></tr>
+        <tr><td>Ask to close a road · emergency</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Approve · open the road</td><td class="no">—</td><td><span class="yes">✓</span></td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Plan the week · fix clashes</td><td class="no">—</td><td><span class="yes">✓</span></td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Prepare and count gear</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td><span class="yes">✓</span></td></tr>
+        <tr><td>Report a problem on a road</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
 
-<!-- FLOW -->
-<section id="flow" class="band">
-  <div class="shell">
-    <p class="eyebrow">The flow</p>
-    <h2 class="h2-wide">One road job, from the ask to the open road.</h2>
-    <ol class="steps">
-      <li><b>You asked</b><span>Work owner · pick the road, when and why, gear, I'm responsible</span></li>
-      <li><b>Manager OK</b><span>Manager · map, safety check, approve or send back</span></li>
-      <li><b>Gear</b><span>Warehouse prepares by “Ready by” · owner picks up at Gate 3</span></li>
-      <li><b>Work</b><span>Road closed on everyone's map · more time if needed</span></li>
-      <li><b>Manager check</b><span>Owner says “the job is done” with a photo, from the phone</span></li>
-      <li><b>Road open</b><span>Reopened for 24 h · gear counted back · all in History</span></li>
-    </ol>
-    <div class="gal">
-      <figure><img src="assets/screens/request-road.jpg" alt="Pick the road on the map, with clash hints and the emergency card" loading="lazy"><figcaption>1 · Pick the road on the map. Clashes show before you send.</figcaption></figure>
-      <figure><img src="assets/screens/approvals.jpg" alt="Manager approvals" loading="lazy"><figcaption>2 · The manager decides with the map and a safety check.</figcaption></figure>
-      <figure><img src="assets/screens/warehouse.jpg" alt="Warehouse orders" loading="lazy"><figcaption>3 · The warehouse prepares by “Ready by”.</figcaption></figure>
-      <figure><img src="assets/screens/gear-status.jpg" alt="Your gear: ready, on site, waiting, returned" loading="lazy"><figcaption>3 · The owner sees where every piece of gear is.</figcaption></figure>
-      <figure><img src="assets/screens/owner-phone.jpg" alt="The work owner's phone" loading="lazy"><figcaption>5 · “The job is done” from the road, with a photo. Works with no signal.</figcaption></figure>
-      <figure><img src="assets/screens/history.jpg" alt="History: every job and its full timeline" loading="lazy"><figcaption>6 · Every job keeps its whole story: the 100% digital record.</figcaption></figure>
+<!-- CHAPTER 4 · one road job, told through the decisions -->
+<section class="sec" id="story"><div class="wrap">
+  <p class="kick" data-r><b>4</b>Key decisions · told as one road job</p>
+  <h2 data-r>Follow one road<br><em>from the ask to the open road.</em></h2>
+  <p class="sub" data-r>Eight decisions, in the order a real job meets them. Each one fixed a problem, and each one cost something. All in plain words for people who work with their hands: “Ask to close a road”, “The job is done”, “Pick up your gear at Gate 3”.</p>
+  <div class="journey" data-r aria-label="The road job">
+    <a href="#a1"><b>1</b>David asks</a><i></i><a href="#a2"><b>2</b>Moran decides</a><i></i><a href="#a3"><b>3</b>Eli prepares gear</a><i></i><a href="#a4"><b>4</b>The plant sees it</a><i></i><a href="#a5"><b>5</b>The bad day</a>
+  </div>
+
+  <!-- ACT 1 -->
+  <div class="act" id="a1">
+    <div class="act-head" data-r><span class="step" aria-hidden="true">1</span><div><h3>David, work owner, asks to close a road.</h3><p>Pick the road, when and why, the gear, and one line of responsibility. Clashes show before he sends.</p></div></div>
+    <article class="dec mini" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/jobs.jpg" alt="My jobs: David's tasks, separate from the map" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 01</span><h4>Personal work leaves the map.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>The map mixed “what's happening on the roads” with “what you must do”, so it looked different to everyone.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>The map is identical for all four lenses. Tasks live in My jobs, news in Alerts. Each alert has one button to where you act.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>One more tap to see your tasks.</dd></div>
+        <div class="r"><dt>Result</dt><dd>One shared truth. Any two people see the same roads.</dd></div></dl></div>
+    </article>
+    <article class="dec mini" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/request-check.jpg" alt="Check and send: one line of responsibility" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 02</span><h4>One sentence instead of a signature.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>The old flow asked to “sign and continue”, then confirmed the signature in a pop-up: two confirms for one act.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>One tick at the end: “I'm responsible for this road while it's closed.” Name and time saved. Above it, “what happens next” in 6 steps.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>A weaker legal artefact than a drawn signature.</dd></div>
+        <div class="r"><dt>Result</dt><dd>One clear act of ownership, logged in History.</dd></div></dl></div>
+    </article>
+  </div>
+
+  <!-- ACT 2 -->
+  <div class="act" id="a2">
+    <div class="act-head" data-r><span class="step" aria-hidden="true">2</span><div><h3>Moran, the manager, decides with the map.</h3><p>The heart of a controlled process finally gets a screen: the site, the fire-truck way around, and the rest of the week.</p></div></div>
+    <article class="dec" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/approvals-blocked.jpg" alt="Approvals: Approve is switched off because fire trucks can't reach BAZAN" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 03</span><h4>Some answers are “no”, by design.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>Approvals happened without seeing what else was closed, or where the fire trucks would go.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>Each request shows who asked, with one tap to call or message, on a site map with the fire-truck route and other closures, plus a safety check. If both ways north are shut, Approve is switched off. The way out: “send back, pick another time”.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>A hard rule takes judgement away from the manager, and risky requests take longer.</dd></div>
+        <div class="r"><dt>Result</dt><dd>Target: 100% of approvals with fire access checked.</dd></div></dl></div>
+    </article>
+    <article class="dec mini" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/week-plan.jpg" alt="Week plan: only what clashes, each with one fix" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 04</span><h4>Plan the week by its clashes, not by a calendar.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>Two closures that were each fine alone could shut both ways north on the same morning, or book one crew in two places.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>A Week plan: one line per job, by the hour, the chosen day on the map. On top, only what clashes: fire trucks, the same crew, gear waiting for her OK. Each clash has one fix, like “Ask Dana to start at 10:00”, and who to reach.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>No KPIs, no charts, no month view. A calendar hides two closures at the same hour.</dd></div>
+        <div class="r"><dt>Result</dt><dd>Target: no clash found on the day itself.</dd></div></dl></div>
+    </article>
+  </div>
+
+  <!-- ACT 3 -->
+  <div class="act" id="a3">
+    <div class="act-head" data-r><span class="step" aria-hidden="true">3</span><div><h3>Eli, in the warehouse, prepares the gear.</h3><p>The fourth lens nobody had designed: prepare by “Ready by”, hand over at Gate 3, count it back.</p></div></div>
+    <article class="dec" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/gear-shop.jpg" alt="Gear as a step of the request: a road closure kit in one tap" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 05</span><h4>Gear is a step of the request, not a shop.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>Crews ordered barriers and cones item by item, set a priority per item, and arrived at the gate to find things missing.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>A road closure kit in one tap, stock on every item, heavy machines locked to the manager, one “Ready by” time for the whole order. The warehouse got its own lens.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>No priority per item. The warehouse needs “when”, not “how urgent”.</dd></div>
+        <div class="r"><dt>Result</dt><dd>Target: 95% of kits ready on time.</dd></div></dl></div>
+    </article>
+  </div>
+
+  <!-- ACT 4 -->
+  <div class="act" id="a4">
+    <div class="act-head" data-r><span class="step" aria-hidden="true">4</span><div><h3>The whole plant sees the road.</h3><p>Closed on everyone's map, in the portal they already use, with a word and a shape for every state.</p></div></div>
+    <article class="dec" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/states.jpg" alt="Every state has a plan: road statuses and edge states" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 06</span><h4>Four statuses, each with a word and a shape.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>Red meant closed, rejected and fault. Green meant nothing.</dd></div>
+        <div class="d"><dt>Decision</dt><dd><span class="chip c">Closed</span> solid + cones · <span class="chip u">Coming up</span> dashed · <span class="chip o">Reopened</span> 24 h pin · <span class="chip w">Waiting for OK</span> grey ghost, owner + manager only. Everything else stays white.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>“In repair” merged into Closed. Reopened moved from green to orange, so green only means live and done.</dd></div>
+        <div class="r"><dt>Result</dt><dd>Colour is never alone: it holds for colour-blind users and on a phone in the sun.</dd></div></dl></div>
+    </article>
+    <article class="dec mini" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/map-viewer.jpg" alt="Plant roads inside the employee portal" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 07</span><h4>Every employee, inside the portal they already use.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>Most people only want to know if they can drive somewhere. They won't install an app for that.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>A read-only lens in the employee portal, desktop and phone: what's closed and, in one or two lines, what to do. “Tell me when a road closes” in the areas you pick.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>Less control over the frame, and no app of our own.</dd></div>
+        <div class="r"><dt>Result</dt><dd>Target: 60% of plant staff open “Plant roads” every week.</dd></div></dl></div>
+    </article>
+  </div>
+
+  <!-- ACT 5 -->
+  <div class="act" id="a5">
+    <div class="act-head" data-r><span class="step" aria-hidden="true">5</span><div><h3>And on the bad day.</h3><p>Most real closures in a refinery are urgent. The product is judged on its worst hour.</p></div></div>
+    <article class="dec" data-r>
+      <figure class="media"><div class="frame"><img src="assets/screens/approvals-emergency.jpg" alt="An emergency closure at the top of the manager's queue" loading="lazy"></div></figure>
+      <div class="dec-body"><div class="dec-head"><span class="tag">Decision 08</span><h4>Emergencies close first and ask after.</h4></div>
+        <dl class="pdtr"><div><dt>Problem</dt><dd>A form that waits for approval gets skipped, and then the map is wrong.</dd></div>
+        <div class="d"><dt>Decision</dt><dd>A red “It's an emergency, close it now” card: what happened, who's on site, close. The road turns red at once; the manager gets it first in her queue: keep it closed, or not needed.</dd></div>
+        <div class="t"><dt>Trade-off</dt><dd>It skips the control step, on purpose. Every emergency is visible to the manager and in History.</dd></div>
+        <div class="r"><dt>Result</dt><dd>The map stays true even in the worst hour.</dd></div></dl>
+        <p class="then"><b>Then:</b> one tap tells the whole plant, by Outlook and SMS, because crews in the field don't read email. A dangerous closure, like a crane over the road, gets the same message ahead of time. Everything else goes only to the person who asked, so a plant-wide message stays rare and gets read.</p></div>
+    </article>
+    <div class="edges">
+      <div class="edge" data-r><b>The map is wrong</b><span>Anyone can report a problem on a road. It goes to the owner and the manager.</span></div>
+      <div class="edge" data-r style="--d:.04s"><b>No signal</b><span>“Saved. We'll send it when you're back online.”</span></div>
+      <div class="edge" data-r style="--d:.08s"><b>Fire trucks blocked</b><span>Approve is off. Send back with another time.</span></div>
+      <div class="edge" data-r style="--d:.12s"><b>Out of stock</b><span>The warehouse offers a swap; the owner says yes in one tap.</span></div>
+      <div class="edge" data-r style="--d:.16s"><b>Need more time</b><span>The owner asks; until the manager answers, the map keeps the old time.</span></div>
+      <div class="edge" data-r style="--d:.2s"><b>Manager away</b><span>A stand-in answers; requests over 2 h reach them too.</span></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- EDGE CASES -->
-<section id="edges" class="shell split">
-  <div><p class="eyebrow">Edge cases</p><h2>The product is judged on its worst day.</h2>
-    <p class="prose">Before calling it done I listed every way a real day goes wrong, and gave each one a plan. Six of them:</p></div>
-  <ul class="edges">
-    <li><b>The map is wrong</b>Anyone can report a problem on a road. It goes to the owner and the manager.</li>
-    <li><b>No signal</b>“Saved. We'll send it when you're back online.”</li>
-    <li><b>Fire trucks blocked</b>Approve is off. Send back with another time.</li>
-    <li><b>Out of stock</b>The warehouse offers a swap; the owner says yes in one tap.</li>
-    <li><b>Need more time</b>The owner asks; until the manager answers, the map keeps the old time.</li>
-    <li><b>Manager away</b>A stand-in answers; requests over 2 h reach them too.</li>
-  </ul>
-  <figure class="wide"><img src="assets/screens/states.jpg" alt="A board of edge-case states: empty, old data, no signal, send failed, emergency, fire access blocked, out-of-stock swap, the map is wrong" loading="lazy"></figure>
-</section>
-
-<!-- NEXT -->
-<section id="next" class="band dark">
-  <div class="shell">
-    <p class="eyebrow light">How we'll know v2 works</p>
-    <h2 class="h2-wide">A 4-week pilot in one zone, measured against v1.</h2>
-    <div class="goals">
-      <div><b>−30%</b><span>requests sent back</span></div>
-      <div><b>&lt; 2 h</b><span>from “sent” to the manager's answer</span></div>
-      <div><b>100%</b><span>approvals with fire access checked</span></div>
-      <div><b>95%</b><span>gear ready by the time asked</span></div>
-      <div><b>+15%</b><span>roads open by the planned end</span></div>
-      <div><b>87 → 95%</b><span>of works in the system</span></div>
-    </div>
-    <p class="fine light">These are targets for v2, not results. Plan: walkthroughs with 2–3 users per lens, then 4 weeks in the BAZAN zone next to v1.</p>
+<!-- CHAPTER 5 · phone -->
+<section class="sec" id="phone"><div class="wrap">
+  <p class="kick" data-r><b>5</b>On the phone</p>
+  <h2 data-r>The phone gets only<br><em>what happens in the field.</em></h2>
+  <p class="sub" data-r>Gloves, sun, weak signal, one hand, old phones, no time to read. One phone app for all four roles: the same tab bar and the same live map. Each role gets only its field tasks. Saying yes to a closure stays on the computer: without the site map and the fire check it isn't safe.</p>
+  <div class="phones">
+    <figure class="ph" data-r><img src="assets/screens/owner-phone.jpg" alt="David's phone: jobs, map, gear" loading="lazy"><p><b>David, work owner.</b> My jobs · Map · Gear. Emergency in three taps, Undo for 2 minutes instead of a confirm.</p></figure>
+    <figure class="ph" data-r style="--d:.06s"><img src="assets/screens/manager-phone.jpg" alt="Moran's phone: only what can't wait" loading="lazy"><p><b>Moran, manager.</b> Only what can't wait. Closing a road waits for her desk, on purpose.</p></figure>
+    <figure class="ph" data-r style="--d:.12s"><img src="assets/screens/warehouse-phone.jpg" alt="Eli's phone: the pick list walks to the shelves" loading="lazy"><p><b>Eli, warehouse.</b> The pick list walks to the shelves, sorted A to D.</p></figure>
+    <figure class="ph" data-r style="--d:.18s"><img src="assets/screens/viewer-phone.jpg" alt="Every employee: can I drive there?" loading="lazy"><p><b>Every employee.</b> Map first, what to do, messages.</p></figure>
   </div>
-</section>
-
-<section class="shell split last">
-  <div><p class="eyebrow">What I learned</p><h2>Shipping was the middle, not the end.</h2></div>
-  <div class="prose">
-    <p>The best input for v2 came after launch, from watching how crews, managers and the warehouse really used v1. A product people rely on gets judged on trust: is the map right, does my part of the job show up, what happens on the bad day.</p>
-    <p><b>Out of scope, on purpose:</b> the Hebrew right-to-left UI (the prototype is in English for the portfolio), the control-room TV, and the link to the plant's ERP stock.</p>
-    <p><a class="try big" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype · switch between the four users →</a></p>
+  <div class="stays" data-r>
+    <table><thead><tr><th></th><th>On the phone</th><th>Stays on the computer</th></tr></thead><tbody>
+      <tr><td>Work owner</td><td>My jobs, “the job is done” + photo, more time, emergency, map, gear</td><td>Asking to close a road (4 steps)</td></tr>
+      <tr><td>Manager</td><td>Emergencies, more time, open a finished road, map</td><td>Saying yes to a road closure, History</td></tr>
+      <tr><td>Warehouse</td><td>Pick list at the shelves, short item, swap</td><td>The gate, counting back</td></tr>
+      <tr><td>Every employee</td><td>Map first, what to do, messages</td><td>Nothing: the portal is enough</td></tr>
+    </tbody></table>
   </div>
-</section>
+</div></section>
+
+<!-- CHAPTER 6 · how I worked + what didn't -->
+<section class="sec" id="built"><div class="wrap">
+  <p class="kick" data-r><b>6</b>How I worked</p>
+  <h2 data-r>A working prototype,<br><em>not a picture.</em></h2>
+  <div class="proto" data-r>
+    <div><p class="sub" style="margin-top:0">I built v2 as a prototype that works: a live 3D map, four users you can switch between, real flows from the ask to the open road, and the bad days too. It puts the product in front of crews, managers and the warehouse before development, and it's the spec developers can open and click.</p>
+      <div class="nums"><div><b>4 roles</b><span>one map, four lenses</span></div><div><b>15 screens</b><span>desktop and phone</span></div><div><b>8 edge cases</b><span>each with its own state</span></div></div>
+      <p style="margin-top:24px"><a class="btn" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Switch between the four users ↗</a></p></div>
+    <div class="frame"><img src="assets/screens/history.jpg" alt="History: every job keeps its whole story" loading="lazy"></div>
+  </div>
+  <p class="label" data-r>Five things I got wrong first · tested against one question: can a field worker read this in five seconds?</p>
+  <div class="wrong">
+    <div data-r><span class="n">01</span><p><b>Reopened roads were green.</b><span>People read green as “all fine, live”.</span></p><p class="fix">Reopened became orange; green only means live or done.</p></div>
+    <div data-r><span class="n">02</span><p><b>Your to-do sat on the map.</b><span>The map looked different for every person, and stopped being one truth.</span></p><p class="fix">Tasks moved to My jobs; the map is the same for all.</p></div>
+    <div data-r><span class="n">03</span><p><b>A darker world around the plant.</b><span>Meant to separate panels from the map, it pulled the eye away from the roads.</span></p><p class="fix">Light map again, a soft shadow on the floating panels only.</p></div>
+    <div data-r><span class="n">04</span><p><b>Gear was a shop in the nav.</b><span>Ordering gear is a step of a request, not a place.</span></p><p class="fix">The shop lives inside the request; the nav shows where your gear is.</p></div>
+    <div data-r><span class="n">05</span><p><b>The warehouse was “just a service”.</b><span>So the flow ended at “sent” and kits were late.</span></p><p class="fix">The warehouse became the fourth lens: prepare, hand over, count back.</p></div>
+  </div>
+</div></section>
+
+<!-- CHAPTER 7 · proof -->
+<section class="blue" id="proof"><div class="wrap">
+  <p class="kick" data-r><b>7</b>How we'll know v2 works</p>
+  <h2 data-r>A 4-week pilot in one zone,<br><em>measured against v1.</em></h2>
+  <div class="targets">
+    <div data-r><span class="ex light">−30%</span><span>requests sent back</span></div>
+    <div data-r style="--d:.05s"><span class="ex light">&lt; 2 h</span><span>from “sent” to the manager's answer</span></div>
+    <div data-r style="--d:.1s"><span class="ex light">100%</span><span>approvals with fire access checked</span></div>
+    <div data-r style="--d:.15s"><span class="ex light">95%</span><span>gear ready by the time asked</span></div>
+    <div data-r style="--d:.2s"><span class="ex light">+15%</span><span>roads open by the planned end</span></div>
+    <div data-r style="--d:.25s"><span class="ex light">87→95%</span><span>of works in the system</span></div>
+  </div>
+  <p class="note" data-r>These are targets for v2, not results. Plan: walkthroughs with 2–3 users per lens, then 4 weeks in the BAZAN zone next to v1.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="learn">
+    <div><p class="kick" data-r><b>8</b>What I learned</p>
+      <h2 data-r>Shipping was the middle,<br><em>not the end.</em></h2>
+      <p class="sub" data-r>The best input for v2 came after launch, from watching how crews, managers and the warehouse really used v1. A product people rely on gets judged on trust: is the map right, does my part of the job show up, what happens on the bad day.</p></div>
+    <p class="scope" data-r><b>Out of scope, on purpose:</b> the Hebrew right-to-left UI (the prototype is in English for the portfolio), the control-room TV, and the link to the plant's ERP stock.</p>
+  </div>
+  <div class="final" data-r>
+    <div class="avs" aria-hidden="true"><span>WO</span><span>MA</span><span>EM</span><span>WH</span></div>
+    <h2>One map. <em>Four lenses.</em></h2>
+    <p class="sub" style="margin:18px auto 0">Switch between the work owner, the manager, the warehouse and every employee, on the same live plant.</p>
+    <div class="ctas"><a class="btn" href="../prototypes/bazan/index.html" target="_blank" rel="noopener">Try the prototype ↗</a><a class="ds-link" href="design-system.html"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i>Design system →</a></div>
+  </div>
+  <footer><a href="../index.html">← All work</a><span>Product case study · Bazan Operations Center</span></footer>
+</div></section>
+
 </main>
-
-<footer class="shell foot"><a href="../index.html">← All work</a><span>Product case study · Bazan Operations Center</span></footer>
 <script src="../pf-nav.js" data-current="bazan" data-theme="light" defer></script>
 </body>
 </html>
