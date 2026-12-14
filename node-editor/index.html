@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../transitions.css">
 <link rel="stylesheet" href="case-study.css?v=24">
-<link rel="stylesheet" href="platform.css?v=1">
+<link rel="stylesheet" href="platform.css?v=2">
 <script src="launch.js?v=24" defer></script>
 </head>
 <body>
@@ -40,6 +40,17 @@
 <img class="intro-layer intro-system" src="assets/styleframes/opening.png" alt="Node Editor, with animation nodes linked on the canvas.">
 </figure><p class="launch-credit">Product strategy · UX design · Working prototype<br><span>A visual workflow tool for game animators and programmers.</span></p>
 <span class="intro-scroll-hint" aria-hidden="true">Scroll to build ↓</span></div>
+  </section>
+
+  <section id="role" class="case-section role-strip" data-reveal aria-label="My role">
+    <p class="chapter-label">My role · end to end</p>
+    <ol class="role-steps">
+      <li><span>01</span><strong>Defined it</strong><small>Product scope and success criteria: how fast an animator sees a change play.</small></li>
+      <li><span>02</span><strong>Specified it</strong><small>53 rules, worked through with animators and developers.</small></li>
+      <li><span>03</span><strong>Designed it</strong><small>One shared flow with a workspace for each role.</small></li>
+      <li><span>04</span><strong>Built and proved it</strong><small>A working prototype, tested on a live machine through review and commit.</small></li>
+    </ol>
+    <p class="role-line">Product owner, UX and build · Meshi Malkin</p>
   </section>
 
   <section id="problem" class="case-section problem-chapter" data-reveal>
@@ -160,6 +171,22 @@
       <div><dt>Two repositories</dt><dd>Art lived in SVN and code in git. The workflow needed one commit action for both.</dd></div>
     </dl>
     <p class="figure-note"><a class="design-system-link" href="design-system.html">Explore the design system and rules <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <section id="alternatives" class="case-section alt-scene" data-reveal aria-labelledby="alt-title">
+    <header class="readable">
+      <p class="chapter-label">Explored and rejected</p>
+      <h2 id="alt-title">I cut every option that put a gate in front of the animator.</h2>
+      <p>An earlier concept had more control in it. I kept editing inside nodes, knowing who the user is, commit, review and team updates, and replaced the rest.</p>
+    </header>
+    <div class="alt-grid">
+      <article class="alt"><p class="alt-k">Explored</p><s>A separate web app</s><p class="alt-k chose">Chose</p><strong>A side window inside the game's tool</strong><p class="alt-why">Build and run in one place.</p></article>
+      <article class="alt"><p class="alt-k">Explored</p><s>An owner for each value: programmer, 2D, 3D</s><p class="alt-k chose">Chose</p><strong>Two parts only: programmer and animators</strong><p class="alt-why">A split by value blocks animators from parts of their own flow.</p></article>
+      <article class="alt"><p class="alt-k">Explored</p><s>The programmer opens values before animators can edit</s><p class="alt-k chose">Chose</p><strong>Start from the game's real states and entities</strong><p class="alt-why">Otherwise every new flow waits for code first.</p></article>
+      <article class="alt"><p class="alt-k">Explored</p><s>Live checks while editing</s><p class="alt-k chose">Chose</p><strong>The programmer reviews the generated code at the end</strong><p class="alt-why">Live checks were slow, confusing, and limited people exactly where they should explore.</p></article>
+      <article class="alt"><p class="alt-k">Explored</p><s>Timing on the lines</s><p class="alt-k chose">Chose</p><strong>Timing inside the nodes</strong><p class="alt-why">Every line means one thing: finish this step, then run the next.</p></article>
+      <article class="alt"><p class="alt-k">Explored</p><s>A branch for every role</s><p class="alt-k chose">Chose</p><strong>One programmer branch and one animator branch</strong><p class="alt-why">One owner per flow already prevents clashes.</p></article>
+    </div>
   </section>
 
   <section id="decisions" class="case-section rule-scene" data-reveal aria-labelledby="rule-title">
