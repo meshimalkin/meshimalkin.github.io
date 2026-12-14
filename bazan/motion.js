@@ -45,6 +45,7 @@
   // pictures: screenshots, renders, phone crops (not icons, not the live prototype)
   $$("main figure img, .iso-fig img, .shot img, .ph-crop img, .sf-iso img, .bv-iso img, .bz-img, main picture img").forEach(function (im, i) {
     if (im.closest("#live") || im.classList.contains("mo-img")) return;
+    var crop = im.closest(".crop"); if (crop) { if (!crop.classList.contains("mo-img")) { crop.classList.add("mo-img"); watch(crop); } return; }   // cropped screenshots: animate the frame, never the positioned picture inside
     im.classList.add("mo-img");
     var li = im.closest(".build li"); if (li) im.style.setProperty("--md", ([].indexOf.call(li.parentNode.children, li) * .15 + .25) + "s");
     watch(im);
