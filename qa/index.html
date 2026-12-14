@@ -5,247 +5,403 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../transitions.css">
 <title>Upstream case study</title>
-<meta name="description" content="Product case study: a menu-bar tool that catches silent art-pipeline breaks before the game does.">
+<meta name="description" content="Product case study: a tool that catches silent art-pipeline breaks before the game does. Shipped as a menu-bar app, then redesigned around one calm overview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="qa.css?v=6">
-<style>@media (max-width:520px){.top .who span{display:none}.top .aw{margin-left:14px!important}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=2">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <header class="top">
   <div class="wrap">
-    <a class="who" href="../index.html" style="text-decoration:none">Meshi Malkin <span>· Case study</span></a><a class="aw" href="../index.html" style="font-size:14px;text-decoration:none;color:inherit;opacity:.7;white-space:nowrap;margin-left:18px">← All work</a>
-    <nav aria-label="Sections"><a href="#results">Results</a><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#evolution">Evolution</a></nav>
-    <a class="cta" href="../prototypes/upstream/index.html" target="_blank" rel="noopener">Open full prototype</a>
+    <a class="who" href="../index.html">Meshi Malkin <span>· Case study</span></a>
+    <a class="back" href="../index.html">← All work</a>
+    <nav aria-label="Sections"><a href="#value">Value</a><a href="#results">Results</a><a href="#definition">Definition</a><a href="#decisions">Decisions</a><a href="#redesign">Redesign</a></nav>
+    <a class="pill dark" href="../prototypes/upstream/index.html" target="_blank" rel="noopener">Open the prototype</a>
   </div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-t">
-      <div><h1>Catch it upstream.</h1><p class="sub">A menu-bar tool that catches silent pipeline breaks before the game does.</p><a class="ds-btn" href="design-system.html"><span class="ds-sw" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Design system</b><small>Signals, type, the two layers, components</small></span><em aria-hidden="true">→</em></a></div>
-      <div class="facts"><span><b>Role</b>Product owner + builder</span><span><b>Users</b>6, daily</span><span><b>Shipped</b>34 releases in 4 weeks</span><span><b>Platform</b>macOS + Unity</span></div>
+<main id="top">
+<!-- OPENING -->
+<section class="opening" aria-labelledby="op-title">
+  <div class="op-bg" aria-hidden="true">
+    <i class="ball mac" data-depth="-0.12"></i><i class="ball server" data-depth="0.08"></i><i class="ball game" data-depth="-0.18"></i>
+  </div>
+  <div class="wrap op-grid">
+    <div class="op-t">
+      <p class="h">Upstream · a tool for game artists</p>
+      <h1 id="op-title">Catch breaks before the game does.</h1>
+      <p class="lead">One glance tells you if it's safe to export. One button gets everything the game needs.</p>
+      <div class="ctas"><a class="pill dark" href="#prototype">Try the prototype</a><a class="pill" href="design-system.html">Design system</a></div>
     </div>
-    <div id="mock" class="mac" aria-label="Live mockup of the product"></div>
-    <p class="hint">Live mockup. Two layers: the menu bar for daily work, the report window for details.</p>
+    <div class="op-gem">
+      <div class="gemdemo" id="gemdemo" aria-hidden="true">
+        <div class="stone">
+          <img class="g-w" src="../prototypes/upstream/assets/gem_white.webp" alt="">
+          <img class="g-r" src="../prototypes/upstream/assets/gem_red.webp" alt="">
+          <div class="spin"><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="op-status"><p class="h sm">Project health</p><p class="status" id="gemstatus">Update required</p><p class="status-sub" id="gemsub">2 items need your attention</p></div>
+    </div>
+  </div>
+  <div class="wrap op-facts">
+    <div><span class="h sm">Role</span>Product owner + builder</div>
+    <div><span class="h sm">Users</span>6, daily</div>
+    <div><span class="h sm">Shipped</span>34 releases in 4 weeks</div>
+    <div><span class="h sm">Platform</span>macOS + Unity</div>
   </div>
 </section>
 
-<section id="results" class="sec">
-  <div class="wrap">
-    <p class="label">After launch</p>
-    <h2>Used every day, mostly for one button.</h2>
-    <div class="nums">
-      <div class="hi"><b>6</b><span>daily users</span></div>
-      <div><b>16</b><span>folders per click, 11 of them unseen</span></div>
-      <div><b>6/9</b><span>silent breaks now caught</span></div>
-      <div><b>0</b><span>changes without your click</span></div>
+<!-- LIVE PROTOTYPE -->
+<section class="wrap proto" id="prototype">
+  <div class="window rv">
+    <iframe id="protoframe" title="Upstream interactive prototype" src="../prototypes/upstream/index.html" loading="lazy"></iframe>
+  </div>
+  <ol class="steps rv">
+    <li><b>1</b><span>Press <em>Update now</em>.</span></li>
+    <li><b>2</b><span>The diamond turns only while the work runs.</span></li>
+    <li><b>3</b><span>It lands, and turns grey: up to date.</span></li>
+    <li><b>4</b><span>Settings → <em>Reset demo</em> to start again.</span></li>
+  </ol>
+</section>
+
+<!-- VALUE -->
+<section class="wrap block" id="value">
+  <div class="head rv"><p class="h">What it gives</p><h2>One glance answers one question: can I export?</h2></div>
+  <div class="vs card rv">
+    <div class="vs-col"><p class="h sm">Before</p><p class="vs-big">A break shows up in the game.</p><p>Someone finds it late, on a build, far from where it started.</p></div>
+    <i class="vs-arrow" aria-hidden="true">→</i>
+    <div class="vs-col on"><p class="h sm">With Upstream</p><p class="vs-big">It shows up where it lives.</p><p>On your Mac, the team server or the game, with what happens if you skip it.</p></div>
+  </div>
+  <div class="values">
+    <div class="card val rv"><p class="h sm">For artists</p><h3>One button, not 40+ checks.</h3><p>Update what the game needs: 16 folders per click, 11 of them unseen.</p></div>
+    <div class="card val rv"><p class="h sm">For the team</p><h3>Breaks caught before the game.</h3><p>6 of the 9 silent breaks are now caught.</p></div>
+    <div class="card val rv"><p class="h sm">For the pipeline owner</p><h3>False alarms filtered once.</h3><p>One owner decides “Not a problem”, for everyone.</p></div>
+    <div class="card val rv"><p class="h sm">For everyone's work</p><h3>Advice, never action.</h3><p>0 changes without your click. Nothing overwritten without your OK.</p></div>
+  </div>
+</section>
+
+<!-- STYLE FRAME · THE THREE PLACES -->
+<section class="sf sf-places" aria-label="Style frame: the three places">
+  <div class="sf-in">
+    <div class="sfp-ball mac" data-depth="-0.06"><span class="h sm">Your Mac</span></div>
+    <div class="sfp-ball server" data-depth="0.04"><span class="h sm">Team server</span></div>
+    <div class="sfp-ball game" data-depth="-0.1"><span class="h sm">The game</span><i class="sweep"></i></div>
+    <p class="sf-cap h sm">Three places. Only the one with a problem turns red.</p>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="wrap block" id="results">
+  <div class="head rv"><p class="h">By the numbers</p><h2>Used every day, mostly for one button.</h2></div>
+  <div class="kpis">
+    <div class="card kpi k-users rv"><div class="kg"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><b data-count="6">6</b><span>daily users</span></div>
+    <div class="card kpi k-rel rv"><div class="kg ticks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i></div><b data-count="34">34</b><span>releases in 4 weeks</span></div>
+    <div class="card kpi k-checks rv"><div class="kg morph"><span class="m-a">40+</span><span class="m-arrow">→</span><span class="m-b">1</span></div><b data-count="40" data-suffix="+">40+</b><span>checks behind one button</span></div>
+
+    <div class="card kpi k-zero rv dark"><div class="kg zero"><i></i></div><b data-count="0">0</b><span>changes without your click</span></div>
+
+    <div class="card kpi k-caught rv wide"><div class="kg nine"><i class="b9 fx" style="--i:0"></i><i class="b9 fx" style="--i:1"></i><i class="b9 fx" style="--i:2"></i><i class="b9 ok" style="--i:3"></i><i class="b9 ok" style="--i:4"></i><i class="b9 ok" style="--i:5"></i><i class="b9 no" style="--i:6"></i><i class="b9 no" style="--i:7"></i><i class="b9 no" style="--i:8"></i></div><div class="kt"><b><span data-count="6">6</span>/9</b><span>silent problems now caught</span><ul class="lg"><li><i class="fx"></i>caught + fixed</li><li><i class="ok"></i>caught</li><li><i class="no"></i>not yet or partly</li></ul></div></div>
+    <div class="card kpi k-fold rv"><div class="kg folders"><i class="you" style="--i:0"></i><i class="you" style="--i:1"></i><i class="you" style="--i:2"></i><i class="you" style="--i:3"></i><i class="you" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:14"></i><i class="" style="--i:15"></i></div><b data-count="16">16</b><span>folders per click · 11 unseen</span></div>
+
+    <div class="card kpi k-fix rv"><div class="kg pills"><span>Update</span><span>Server</span><span>Size</span></div><b data-count="3">3</b><span>one-click fixes</span></div>
+    <div class="card kpi k-scenes rv"><div class="kg grid11"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></div><b data-count="11">11</b><span>broken scenes repaired</span></div>
+    <div class="card kpi k-clock rv"><div class="kg clock"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="arc" cx="40" cy="40" r="34"/></svg></div><b data-count="10">10</b><span>minutes between server checks</span></div>
+    <div class="card kpi k-time rv wide"><div class="kg bars"><div><em>before</em><i class="long"></i><small>hours</small></div><div><em>now</em><i class="short"></i><small>minutes</small></div></div><b>hrs → min</b><span>from break to warning</span></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="wrap block" id="problem">
+  <div class="head rv"><p class="h">The problem</p><h2>9 breaks. Most failed silently.</h2></div>
+  <div class="card rows rv">
+    <div class="row"><i></i><span>Level too big after every macOS update</span><em>Caught</em></div>
+    <div class="row"><i></i><span>Update silently skipped folders</span><em>Caught + fixed</em></div>
+    <div class="row"><i></i><span>Working on art already replaced</span><em>Caught + fixed</em></div>
+    <div class="row"><i></i><span>Wrong frames on one device</span><em>Caught</em></div>
+    <div class="row"><i></i><span>Export stopped: scale 100× off</span><em>Caught</em></div>
+    <div class="row bad"><i></i><span>Bars cropped after an update</span><em>Not yet</em></div>
+  </div>
+  <div class="card flow rv">
+    <div class="flow-t"><p class="h">Where a break lives</p><p>Every break sits in one of three places. Upstream names the place, so you know who can fix it, and what happens if you skip it.</p></div>
+    <div class="places">
+      <div><i class="ball mac"></i><p class="h sm">Your Mac</p><span>Not shared yet</span></div>
+      <div><i class="ball server"></i><p class="h sm">Team server</p><span>Ahead of you</span></div>
+      <div><i class="ball game bad"></i><p class="h sm">The game</p><span>May break</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec grey">
-  <div class="wrap">
-    <h2>In short</h2>
-    <div class="story">
-      <div><i>Problem</i><p>Breaks failed silently. They showed up only in the game.</p></div>
-      <div><i>Constraint</i><p>I didn't own the broken tools. Artists won't open a dashboard.</p></div>
-      <div><i>Decision</i><p>An advisor beside the pipeline. Then cut it to one button.</p></div>
-      <div><i>Result</i><p><b>6 people, every day.</b></p></div>
+<!-- DEFINITION -->
+<section class="wrap block" id="definition">
+  <div class="head rv"><p class="h">How it was defined</p><h2>From nine silent breaks to a spec every screen follows.</h2><p class="lead">Ten steps, from framing the problem to the scenarios the prototype has to pass.</p></div>
+
+  <ol class="spec">
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">01</span><div><p class="h sm">Frame the problem</p><h3>Name the break, the place, the cost.</h3></div></div>
+      <div class="cols3">
+        <div><p class="k">What breaks</p><p>9 breaks found. Most failed silently.</p></div>
+        <div><p class="k">Where</p><p>Your Mac, the team server or the game. Every break lives in one of the three.</p></div>
+        <div><p class="k">Why it hurts</p><p>It shows up only in the game, after the work has moved on.</p></div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">02</span><div><p class="h sm">Users and constraints</p><h3>Design for people who won't open a dashboard.</h3></div></div>
+      <div class="tags"><span>Artists won't open a dashboard</span><span>I don't own the broken tools</span><span>6 people, every day</span><span>macOS + Unity</span><span>Install in two minutes</span><span>Value in days, not quarters</span></div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">03</span><div><p class="h sm">Product rules</p><h3>Five rules every screen must keep.</h3></div></div>
+      <ol class="rulelist">
+        <li><b>Advise. Never act alone.</b><span>Every change waits for your click.</span></li>
+        <li><b>Never silently overwrite.</b><span>Local work is checked before anything moves.</span></li>
+        <li><b>Red only for problems.</b><span>Healthy, neutral and inactive stay grey.</span></li>
+        <li><b>One card, one question.</b><span>No number appears twice.</span></li>
+        <li><b>A failed check is never “healthy”.</b><span>Unknown is shown as unknown, with a reason.</span></li>
+      </ol>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">04</span><div><p class="h sm">Information architecture</p><h3>Two layers became five pages.</h3></div></div>
+      <div class="ia">
+        <div class="ia-v1"><p class="k">Menu-bar version</p><div class="ia-box dark">Menu bar<small>every day: status, Update everything</small></div><i class="ia-down" aria-hidden="true">↓</i><div class="ia-box">Report window<small>details per folder, opened from the menu</small></div></div>
+        <div class="ia-v2"><p class="k">Redesign</p>
+          <div class="ia-box dark wide">Overview<small>health · flow · monitored folders · unshared changes · issues to fix</small></div>
+          <div class="ia-row"><div class="ia-box">Folders<small>scope, paths, status, subfolders</small></div><div class="ia-box">Changes<small>yours and incoming, review first</small></div><div class="ia-box">Integrations<small>connect the tools, examples</small></div><div class="ia-box">Settings<small>checks, notifications, motion</small></div></div>
+          <p class="note">Incoming changes live on Changes, not on the overview. The diamond appears once, in Health.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">05</span><div><p class="h sm">State model</p><h3>Seven states. Only two may be red.</h3></div></div>
+      <div class="states">
+        <div class="stl">
+          <div><i class="d"></i><b>Healthy</b><span>Grey. Nothing to do.</span></div>
+          <div class="r"><i class="d"></i><b>Needs attention</b><span>Red, with a count.</span></div>
+          <div><i class="d s"></i><b>Checking</b><span>The place being checked moves.</span></div>
+          <div><i class="d s"></i><b>Updating</b><span>The diamond turns. Buttons wait.</span></div>
+          <div><i class="d s"></i><b>Fixing</b><span>The place being fixed moves.</span></div>
+          <div><i class="d o"></i><b>Not monitored</b><span>Hollow. Not the same as healthy.</span></div>
+          <div class="r"><i class="d"></i><b>Error</b><span>“Check failed”, the reason, and Retry.</span></div>
+        </div>
+        <figure class="sm-diagram" aria-label="Diamond states: Update required, Updating, Up to date, Checking">
+          <svg viewBox="0 0 520 300" role="img">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#A6A6AE"/></marker></defs>
+            <g font-family="Outfit, sans-serif" text-anchor="middle">
+              <rect x="10" y="30" width="150" height="58" rx="29" fill="#FFE5E5"/><text x="85" y="56" font-size="15" fill="#E0140F" font-weight="500">Update required</text><text x="85" y="74" font-size="11.5" fill="#E0140F" opacity=".8">red · Update now</text>
+              <rect x="185" y="30" width="150" height="58" rx="29" fill="#FFFFFF" stroke="#E6E6EA"/><text x="260" y="56" font-size="15" fill="#17171A" font-weight="500">Updating…</text><text x="260" y="74" font-size="11.5" fill="#777780">turns · names each step</text>
+              <rect x="360" y="30" width="150" height="58" rx="29" fill="#EDEDF0"/><text x="435" y="56" font-size="15" fill="#17171A" font-weight="500">Up to date</text><text x="435" y="74" font-size="11.5" fill="#777780">grey · Check again</text>
+              <rect x="360" y="200" width="150" height="58" rx="29" fill="#FFFFFF" stroke="#E6E6EA"/><text x="435" y="226" font-size="15" fill="#17171A" font-weight="500">Checking…</text><text x="435" y="244" font-size="11.5" fill="#777780">looks for changes</text>
+              <path d="M160 59H183" stroke="#A6A6AE" stroke-width="1.4" marker-end="url(#ar)"/>
+              <path d="M335 59H358" stroke="#A6A6AE" stroke-width="1.4" marker-end="url(#ar)"/>
+              <path d="M260 88C260 140 85 140 85 92" fill="none" stroke="#FF6A60" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+              <text x="172" y="150" font-size="12" fill="#E0140F">items remain → stays red</text>
+              <path d="M455 88V198" stroke="#A6A6AE" stroke-width="1.4" marker-end="url(#ar)"/><path d="M415 200V90" stroke="#A6A6AE" stroke-width="1.4" marker-end="url(#ar)"/>
+              <text x="478" y="148" font-size="12" fill="#777780" text-anchor="start">Check</text><text x="392" y="148" font-size="12" fill="#777780" text-anchor="end">nothing new</text>
+              <path d="M360 229C200 229 85 200 85 92" fill="none" stroke="#FF6A60" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+              <text x="205" y="250" font-size="12" fill="#E0140F">something new → red</text>
+            </g>
+          </svg>
+          <figcaption>The diamond's states. It turns red → grey only when nothing is left.</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">06</span><div><p class="h sm">One shared state</p><h3>Every action recalculates everything.</h3></div></div>
+      <div class="hub">
+        <div class="hub-in"><span>Commit</span><span>Fix</span><span>Update now</span><span>Add or remove a folder</span></div>
+        <div class="hub-core"><b>One state</b><small>no hard-coded counters</small></div>
+        <div class="hub-out"><span>Unshared changes</span><span>Issues to fix</span><span>Folder counts</span><span>The three places</span><span>The diamond</span><span>Last checked</span></div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">07</span><div><p class="h sm">Key flows</p><h3>Every flow ends in a visible result.</h3></div></div>
+      <div class="flows">
+        <div class="fl"><p class="k">Update now</p><ol><li>Click</li><li>Getting the latest</li><li>Sharing what the game needs</li><li>Lands</li><li class="end">Up to date</li></ol></div>
+        <div class="fl"><p class="k">Fix an issue</p><ol><li>Fix</li><li>What happened</li><li>Files</li><li>The action</li><li>Your work is safe</li><li class="end">Confirm</li></ol></div>
+        <div class="fl"><p class="k">Commit</p><ol><li>Commit 1 change</li><li>Review the files</li><li>Confirm</li><li class="end">The team has it</li></ol></div>
+        <div class="fl"><p class="k">Remove a folder</p><ol><li>Remove</li><li>Confirm</li><li>Stops watching</li><li class="end">Files stay on disk</li></ol></div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">08</span><div><p class="h sm">Edge cases</p><h3>Defined before they happen.</h3></div></div>
+      <div class="edges">
+        <div><b>A check fails</b><span>“Check failed · drive not reachable”, and Retry. Never shown as healthy.</span></div>
+        <div><b>Items remain after an update</b><span>The diamond stays red, and says how many.</span></div>
+        <div><b>Nothing to share</b><span>The card keeps its shape; the Commit button goes.</span></div>
+        <div><b>Work is running</b><span>Buttons wait, so nothing runs twice.</span></div>
+        <div><b>Reduced motion</b><span>Nothing turns. Colours still change.</span></div>
+        <div><b>Folder removed</b><span>Only watching stops. No file is deleted.</span></div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">09</span><div><p class="h sm">Words</p><h3>The interface says what it does.</h3></div></div>
+      <div class="words">
+        <div class="wd"><span class="pillx">Commit <em>1</em> change</span><p>The number lives inside the button.</p></div>
+        <div class="wd"><span class="pillx ghost">Sharing spark_hit.eff with the team</span><p>Name the step while it runs.</p></div>
+        <div class="wd"><span class="pillx ghost">Nothing on your Mac was replaced.</span><p>End with what was not touched.</p></div>
+        <div class="wd"><span class="pillx ghost">If you skip it: your export overwrites their fix.</span><p>Say the cost of skipping.</p></div>
+      </div>
+    </li>
+
+    <li class="card stage rv">
+      <div class="st-h"><span class="num">10</span><div><p class="h sm">Validate</p><h3>Shipped, watched, then specified again.</h3></div></div>
+      <div class="cols2">
+        <div><p class="k">Menu-bar version</p><p>34 releases in 4 weeks. QA rounds showed people trust what they see happen, and come back to update.</p></div>
+        <div><p class="k">Redesign · scenarios the prototype passes</p>
+          <ol class="scen"><li>Opens in Update required</li><li>Refresh one place</li><li>Fix one issue</li><li>Commit a change</li><li>Add a folder</li><li>Run Update now</li><li>Red → grey once nothing is left</li><li>All five pages</li><li>Reset to the problem state</li></ol></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- STYLE FRAME · CAMERA -->
+<section class="sf sf-cam" aria-label="Style frame: the overview, seen by a camera">
+  <div class="cam-stage" id="camstage">
+    <div class="cam-plane" id="camplane">
+      <iframe class="cam-shot" src="../prototypes/upstream/index.html?shot=still" loading="lazy" tabindex="-1" aria-hidden="true" title="overview"></iframe>
+      <i class="hole h-gem"></i><i class="hole h-b1"></i><i class="hole h-b2"></i><i class="hole h-b3"></i><i class="hole h-btn"></i>
+      <div class="lift l-gem" data-z="300"><div class="gemloop"><b></b><b></b></div></div>
+      <div class="lift l-b1" data-z="110"><i class="ball mac"></i></div>
+      <div class="lift l-b2" data-z="150"><i class="ball server"></i></div>
+      <div class="lift l-b3" data-z="230"><i class="ball game bad"></i></div>
+      <div class="lift l-btn" data-z="90"><span class="xbtn red">Update now <em>→</em></span></div>
+    </div>
+  </div>
+  <p class="cam-cap h sm">The overview, lifted apart: health, places, one action.</p>
+</section>
+
+<!-- DECISIONS -->
+<section class="wrap block" id="decisions">
+  <div class="head rv"><p class="h">Key decisions</p><h2>Six decisions, six trade-offs.</h2></div>
+  <div class="decs">
+    <article class="card dec rv"><span class="n">01</span><h3>Show where the problem lives</h3><dl><dt>Gave up</dt><dd>Root fixes in other teams' tools</dd><dt>Got</dt><dd>Value in days, not quarters</dd></dl></article>
+    <article class="card dec rv"><span class="n">02</span><h3>Advise. Never act alone.</h3><dl><dt>Gave up</dt><dd>Full automation</dd><dt>Got</dt><dd>Trusted on every Mac</dd></dl></article>
+    <article class="card dec rv"><span class="n">03</span><h3>Notify only what's new</h3><dl><dt>Gave up</dt><dd>A full list of every finding</dd><dt>Got</dt><dd>One glance: can I export?</dd></dl></article>
+    <article class="card dec rv"><span class="n">04</span><h3>Update what the game needs, not what you see</h3><dl><dt>Gave up</dt><dd>Picking every folder yourself</dd><dt>Got</dt><dd>16 folders per click</dd></dl></article>
+    <article class="card dec rv"><span class="n">05</span><h3>One owner decides “Not a problem”</h3><dl><dt>Gave up</dt><dd>Personal control</dd><dt>Got</dt><dd>False alarms filtered once, for all</dd></dl></article>
+    <article class="card dec rv"><span class="n">06</span><h3>Install in two minutes</h3><dl><dt>Gave up</dt><dd>Setup per role</dd><dt>Got</dt><dd>The whole team on it</dd></dl></article>
+  </div>
+
+  <div class="card hardest rv">
+    <div class="hard-t"><p class="h">The hardest decision</p><p class="big"><span>40+ checks</span><span class="arrow">→</span><span>1 button</span></p><p>The QA rounds showed what people came back for: updating.</p></div>
+    <div class="menus">
+      <div class="menu"><p class="h sm">Week 4</p><ul><li>level-1 ›</li><li>level-2 ›</li><li>meta ›</li><li class="sep">Check all now</li><li>Add Unity project…</li><li>Add SVN folder…</li><li>Machine size fix…</li><li>Update + export, all…</li><li class="sep">Pause notifications</li><li>Open settings folder</li><li>Software update…</li><li>Quit</li></ul></div>
+      <div class="menu final"><p class="h sm">Final</p><div class="one"><b>Update everything</b><span>Folders, dependencies, code, export</span></div><ul><li>Report</li><li class="sep">level-1</li><li>level-2</li><li>meta</li><li class="sep">Settings…</li><li>Software update…</li><li>Quit</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="problem" class="sec">
-  <div class="wrap">
-    <p class="label">The problem</p>
-    <h2>9 breaks. Most failed silently.</h2>
-    <div class="breaks">
-      <div><b>Level too big after every macOS update</b><span class="st" style="--c:var(--good)">Caught</span></div>
-      <div><b>Update silently skipped folders</b><span class="st" style="--c:var(--good)">Caught + fixed</span></div>
-      <div><b>Working on art already replaced</b><span class="st" style="--c:var(--good)">Caught + fixed</span></div>
-      <div><b>Wrong frames on one device</b><span class="st" style="--c:var(--good)">Caught</span></div>
-      <div><b>Export stopped: scale 100× off</b><span class="st" style="--c:var(--good)">Caught</span></div>
-      <div><b>Bars cropped after an update</b><span class="st" style="--c:var(--frame)">Not yet</span></div>
+<!-- EVOLUTION -->
+<section class="wrap block" id="evolution">
+  <div class="head rv"><p class="h">Evolution</p><h2>34 releases in 4 weeks. Then a second look.</h2></div>
+  <ol class="card timeline rv">
+    <li><span class="h sm">Oct 25</span><b>A checker for one</b></li>
+    <li><span class="h sm">Oct 29</span><b>First Fix it button</b></li>
+    <li><span class="h sm">Nov 2</span><b>Open to the team</b></li>
+    <li><span class="h sm">Nov 8</span><b>The button becomes the product</b></li>
+    <li><span class="h sm">Nov 20</span><b>Pulls the code too</b></li>
+    <li><span class="h sm">Shipped</span><b>Cut to one button</b></li>
+    <li class="now"><span class="h sm">Redesign</span><b>One overview, one signal</b></li>
+  </ol>
+  <div class="card learn rv">
+    <p class="h">What the QA rounds changed</p>
+    <h3>People trust what they see happen.</h3>
+    <div class="ba"><span>Fix it ran silently</span><i>→</i><b>Every fix ends in a visible result</b></div>
+    <div class="ba"><span>The update started quietly</span><i>→</i><b>“Updating” the moment you click</b></div>
+    <div class="ba"><span>Updated the folders you see</span><i>→</i><b>Update what the game needs</b></div>
+  </div>
+</section>
+
+<!-- STYLE FRAME · RED TO GREY -->
+<section class="sf sf-land" aria-label="Style frame: the diamond lands">
+  <div class="sf-in">
+    <div class="half red"><img src="../prototypes/upstream/assets/gem_red.webp" alt="" data-depth="-0.06"><p class="big-s">Update required</p><p class="h sm">2 items need your attention</p></div>
+    <div class="half grey"><img src="../prototypes/upstream/assets/gem_white.webp" alt="" data-depth="0.06"><p class="big-s">Up to date</p><p class="h sm">No action needed</p></div>
+    <div class="mid" aria-hidden="true"><span>Update now</span></div>
+  </div>
+</section>
+
+<!-- REDESIGN -->
+<section class="wrap block" id="redesign">
+  <div class="head rv"><p class="h">The redesign</p><h2>One world, one signal.</h2><p class="lead">The menu bar proved the behaviour. The redesign keeps every rule people trusted and gives the product a face: one overview where each card answers one question.</p></div>
+
+  <figure class="shot rv"><div class="live" style="aspect-ratio:1670/942" role="img" aria-label="Upstream overview: project health diamond in red, project flow with three circles, monitored folders, unshared changes and issues to fix"><iframe src="../prototypes/upstream/index.html?shot=still" loading="lazy" tabindex="-1" aria-hidden="true" title="overview"></iframe></div><figcaption>Overview. Health, the three places, your folders, what you haven't shared, and what to fix.</figcaption></figure>
+
+  <div class="card changes rv">
+    <p class="h">What changed this round</p>
+    <div class="ba"><span>Red, blue and green states</span><i>→</i><b>Red only. Red means act; everything else stays calm grey.</b></div>
+    <div class="ba"><span>A report per folder</span><i>→</i><b>One overview. Five cards, five questions, no repeated numbers.</b></div>
+    <div class="ba"><span>“Updating” text in a menu</span><i>→</i><b>The diamond turns only while work runs, then lands and takes the result's colour.</b></div>
+    <div class="ba"><span>Update what the game needs</span><i>→</i><b>Update now names each step: getting the latest, then sharing what the game is missing.</b></div>
+    <div class="ba"><span>“Find the issue”, a concept</span><i>→</i><b>Issues to fix. Every fix opens what happened, the files, the action, and why your work is safe.</b></div>
+    <div class="ba"><span>Never act alone</span><i>→</i><b>Nothing is overwritten without your OK. Removing a folder only stops watching it.</b></div>
+  </div>
+
+  <div class="duo">
+    <figure class="shot rv"><div class="live" style="aspect-ratio:1670/942" role="img" aria-label="Updating state: the diamond turns while the status line reads Sharing spark_hit.eff with the team"><iframe src="../prototypes/upstream/index.html?shot=updating" loading="lazy" tabindex="-1" aria-hidden="true" title="updating"></iframe></div><figcaption>While it works. The diamond turns and the line under it names the step.</figcaption></figure>
+    <figure class="shot rv"><div class="live" style="aspect-ratio:1670/942" role="img" aria-label="Up to date state: the diamond is light grey, no issues left"><iframe src="../prototypes/upstream/index.html?shot=uptodate" loading="lazy" tabindex="-1" aria-hidden="true" title="uptodate"></iframe></div><figcaption>When it's done. It lands, turns grey, and the list is empty.</figcaption></figure>
+  </div>
+  <figure class="shot rv"><div class="live" style="aspect-ratio:1670/942" role="img" aria-label="Fix dialog: what happened, files affected, what Upstream will do, and a note that local work is safe"><iframe src="../prototypes/upstream/index.html?shot=fix" loading="lazy" tabindex="-1" aria-hidden="true" title="fix"></iframe></div><figcaption>One door for “something isn't working”. Read what happened, then confirm.</figcaption></figure>
+  <div class="duo">
+    <figure class="shot rv"><div class="live" style="aspect-ratio:2000/767" role="img" aria-label="Folders page: monitored folders with local path, shared location, status and issues"><iframe src="../prototypes/upstream/index.html?shot=folders" loading="lazy" tabindex="-1" aria-hidden="true" title="folders"></iframe></div><figcaption>Folders. A failed check says why, and offers a retry.</figcaption></figure>
+    <figure class="shot rv"><div class="live" style="aspect-ratio:2000/564" role="img" aria-label="Changes page: one file on your Mac waiting to be committed"><iframe src="../prototypes/upstream/index.html?shot=changes" loading="lazy" tabindex="-1" aria-hidden="true" title="changes"></iframe></div><figcaption>Changes. Review before anything moves.</figcaption></figure>
+  </div>
+
+  <div class="card dropped rv">
+    <p class="h">Explored on the way</p>
+    <ul>
+      <li><b>Clear glass panels</b><span>Kept: soft, solid cards.</span></li>
+      <li><b>A robot character</b><span>Kept: one abstract object for health.</span></li>
+      <li><b>A dense data dashboard</b><span>Kept: big, divided cards with fewer numbers.</span></li>
+      <li><b>3D spheres</b><span>Kept: flat circles.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ART DIRECTION -->
+<section class="wrap block" id="look">
+  <div class="head rv"><p class="h">Art direction</p><h2>One object for health. Three circles for places.</h2></div>
+  <div class="look">
+    <div class="card gems rv">
+      <div class="trio">
+        <figure><img src="../prototypes/upstream/assets/gem_red.webp" alt=""><figcaption class="h sm">Needs you</figcaption></figure>
+        <figure><div class="gemloop" aria-hidden="true"><b></b><b></b></div><figcaption class="h sm">Working</figcaption></figure>
+        <figure><img src="../prototypes/upstream/assets/gem_white.webp" alt=""><figcaption class="h sm">Up to date</figcaption></figure>
+      </div>
+      <p>The diamond is the only thing that turns. A rendered quarter turn loops while work runs; at rest it is still.</p>
+    </div>
+    <div class="card tokens rv">
+      <div class="sw"><i style="background:#F3F3F5"></i><i style="background:#FAFAFB"></i><i style="background:#E6E6EA"></i><i style="background:#777780"></i><i style="background:#17171A"></i><i style="background:#FF2020"></i></div>
+      <p class="type">Outfit<span>Calm geometric type, spaced uppercase labels, no bold in buttons.</span></p>
+      <p>Red is functional, never decorative. Black is for primary actions and navigation.</p>
+      <a class="pill" href="design-system.html">Open the design system →</a>
     </div>
   </div>
 </section>
 
-<section id="decisions" class="sec grey">
-  <div class="wrap">
-    <p class="label">Key decisions</p>
-    <h2>Six decisions, six trade-offs.</h2>
-    <div class="decs">
-      <div class="d"><span class="n">01</span><h3>Show where the problem lives</h3><dl><div><dt>Gave up</dt><dd>Root fixes in other teams' tools</dd></div><div><dt>Got</dt><dd class="got">Value in days, not quarters</dd></div></dl></div>
-      <div class="d"><span class="n">02</span><h3>Advise. Never act alone.</h3><dl><div><dt>Gave up</dt><dd>Full automation</dd></div><div><dt>Got</dt><dd class="got">Trusted on every Mac</dd></div></dl></div>
-      <div class="d"><span class="n">03</span><h3>Red, blue, green. Notify only what's new.</h3><dl><div><dt>Gave up</dt><dd>A full list of every finding</dd></div><div><dt>Got</dt><dd class="got">One glance: can I export?</dd></div></dl></div>
-      <div class="d"><span class="n">04</span><h3>Update what the game needs, not what you see</h3><dl><div><dt>Gave up</dt><dd>Picking every folder yourself</dd></div><div><dt>Got</dt><dd class="got">16 folders per click</dd></div></dl></div>
-      <div class="d"><span class="n">05</span><h3>One owner decides “Not a problem”</h3><dl><div><dt>Gave up</dt><dd>Personal control</dd></div><div><dt>Got</dt><dd class="got">False alarms filtered once, for all</dd></div></dl></div>
-      <div class="d"><span class="n">06</span><h3>Install in two minutes</h3><dl><div><dt>Gave up</dt><dd>Setup per role</dd></div><div><dt>Got</dt><dd class="got">The whole team on it</dd></div></dl></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap cut">
-    <div><p class="label">The hardest decision</p><p class="big"><s>40+ checks</s><br>1 button</p><p>The QA rounds showed what people came back for: updating.</p></div>
-    <div class="vs">
-      <div><p>Week 4</p><div class="menu old"><span class="mi">level-1 ›</span><span class="mi">level-2 ›</span><span class="mi">meta ›</span><hr><span class="mi">Check all now</span><span class="mi">Add Unity project…</span><span class="mi">Add SVN folder…</span><span class="mi">Machine size fix…</span><span class="mi">Update + export, all…</span><span class="mi">Pause notifications</span><span class="mi">Open settings folder</span><span class="mi">Software update…</span><span class="mi">Quit</span></div></div>
-      <div><p>Final</p><div class="menu"><span class="mi main"><b>Update everything</b><small>Folders, dependencies, code, export</small></span><span class="mh">Report</span><span class="mi">level-1</span><span class="mi">level-2</span><span class="mi">meta</span><hr><span class="mi">Settings…</span><span class="mi">Software update…</span><span class="mi">Quit</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="evolution" class="sec grey">
-  <div class="wrap">
-    <p class="label">Evolution</p>
-    <h2>34 releases in 4 weeks.</h2>
-    <ol class="evo">
-      <li><span>Oct 25</span><b>A checker for one</b></li>
-      <li><span>Oct 29</span><b>First Fix it button</b></li>
-      <li><span>Nov 2</span><b>Open to the team</b></li>
-      <li><span>Nov 8</span><b>The button becomes the product</b></li>
-      <li><span>Nov 20</span><b>Pulls the code too</b></li>
-      <li class="end"><span>Final</span><b>Cut to one button</b></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <p class="label">What the QA rounds changed</p>
-    <h2>People trust what they see happen.</h2>
-    <div class="lessons">
-      <div><s>Fix it ran silently</s><i>→</i><b>Every fix ends in green</b></div>
-      <div><s>The update started quietly</s><i>→</i><b>“Updating” the moment you click</b></div>
-      <div><s>Updated the folders you see</s><i>→</i><b>Update what the game needs</b></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec grey">
-  <div class="wrap">
-    <div class="next">
-      <div><p class="label">Next · concept</p><h2>Find the issue.</h2><p>One door for “something isn't working”: diagnose every step, repair after you confirm.</p></div>
-      <a class="cta" href="#mock" id="try-find">Try it above</a>
-    </div>
+<section class="wrap block end">
+  <div class="finale rv">
+    <div class="fin-gem" aria-hidden="true"><div class="gemloop"><b></b><b></b></div></div>
+    <p class="h">Try it</p>
+    <h2>Press Update now.<br>Watch it land.</h2>
+    <p class="fin-sub">Every rule on this page is running in the prototype.</p>
+    <div class="ctas"><a class="pill" href="#prototype">Back to the prototype</a><a class="pill glass" href="../prototypes/upstream/index.html" target="_blank" rel="noopener">Open full screen</a></div>
   </div>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>Meshi Malkin · Studio, game and tool names left out.</span><a href="#mock">Back to top</a></div></footer>
-
-<script>
-{
-const root = document.getElementById('mock');
-const FOLDERS = [{ id: 'b1', name: 'level-1' }, { id: 'b2', name: 'level-2' }, { id: 'meta', name: 'meta' }];
-const FIND = {
-  b1: [{ id: 'a', where: 'srv', title: '2 files are newer on the server', skip: 'Your export overwrites their fix.' },
-       { id: 'b', where: 'mac', title: 'An effect is not committed', skip: 'It won’t play on anyone else’s build.' }],
-  b2: [],
-  meta: [{ id: 'c', where: 'mac', title: 'An update stopped halfway', skip: 'The launcher says a folder is missing.' }]
-};
-const ROWS = [
-  ['boss-battles/level-1', 1, 0], ['boss-battles/level-1_env', 1, 1], ['boss-battles/level-2', 1, 0], ['boss-battles/level-2_env', 1, 0], ['boss-battles/meta', 1, 0],
-  ['asset-index.json', 0, 0], ['shared/popups/exit-popup', 0, 1], ['bonus/round-bonus', 0, 0], ['bonus/round-bonus-ui', 0, 0], ['shared/state-machines/cabinet', 0, 0],
-  ['shared/state-machines/callouts', 0, 1], ['shared/high-res/casino', 0, 0], ['shared/jackpot-collection', 0, 0], ['launcher/players', 0, 0], ['launcher/outfits/1', 0, 0], ['launcher/outfits/2', 0, 0]
-];
-const DIAG = [
-  { n: 'The team server answers' }, { n: 'No conflicts in your folders' },
-  { n: 'No update stopped halfway', bad: 1, f: '2 folders locked by a stopped update' },
-  { n: 'Every folder the game needs is here' }, { n: 'The developers’ code is up to date' },
-  { n: 'The exporter runs on this Mac', bad: 1, f: 'Broke after the last macOS update' }
-];
-const S = { view: 'report', folder: 'b1', fixed: {}, menu: true, tick: ROWS.length, run: false, diag: null, dt: 0,
-  note: { c: 'bad', t: '3 things may break the game', s: 'New in level-1: files newer on the server, an effect not committed.' } };
-let timer = null;
-const ic = (k) => '<svg><use href="#i-' + k + '"/></svg>';
-const col = (k) => 'var(--' + k + ')';
-const open = (id) => FIND[id].filter((f) => !S.fixed[f.id]);
-const total = () => FOLDERS.reduce((a, f) => a + open(f.id).length, 0);
-
-function report() {
-  const live = open(S.folder), n = live.length, all = FIND[S.folder];
-  const at = (w) => live.filter((f) => f.where === w).length;
-  const st = (name, k, ok, bad) => '<div style="--c:' + col(k ? 'bad' : 'good') + '"><i>' + (k || '✓') + '</i><strong>' + name + '</strong>' + (k ? bad : ok) + '</div>';
-  return '<div class="tabs">' + FOLDERS.map((f) => '<button class="tab' + (f.id === S.folder ? ' on' : '') + '" data-act="folder:' + f.id + '"><span class="dot" style="--c:' + col(open(f.id).length ? 'bad' : 'good') + '"></span>' + f.name + '</button>').join('') + '</div>'
-    + '<div class="verdict"><div><h4>' + (n ? n + (n > 1 ? ' things may' : ' thing may') + ' break the game' : 'All clear') + '</h4><p>boss-battles / ' + FOLDERS.find((f) => f.id === S.folder).name + ' · checked just now</p></div><b style="--c:' + col(n ? 'bad' : 'good') + '">' + n + '</b></div>'
-    + '<div class="track">' + st('Your Mac', at('mac'), 'In step', 'Not shared yet') + st('Team server', at('srv'), 'Up to date', 'Ahead of you') + st('The game', n, 'Safe to test', 'May break') + '</div>'
-    + (n ? '' : '<div class="clear"><i>' + ic('ok') + '</i>Nothing here can break the game.</div>')
-    + live.map((f) => '<div class="rcard"><span class="chip">May break</span><h5>' + f.title + '</h5><p><b>If you skip it:</b> ' + f.skip + '</p><div class="btns"><button class="b" data-act="fix:' + f.id + '">Fix it</button><button class="b ghost" data-act="fix:' + f.id + '">Not a problem</button></div></div>').join('')
-    + all.filter((f) => S.fixed[f.id]).map((f) => '<div class="fixed">✓ Fixed: ' + f.title + '</div>').join('');
-}
-function update() {
-  const N = ROWS.length;
-  return '<div class="verdict"><div><h4>' + (S.run ? 'Updating ' + Math.min(S.tick + 1, N) + ' of ' + N + '…' : 'Everything the game needs is up to date') + '</h4><p>5 folders you picked · 11 the game needs that you never see</p></div></div>'
-    + '<div class="bar"><i style="width:' + Math.round(S.tick / N * 100) + '%"></i></div>'
-    + '<div class="rows">' + ROWS.map((r, i) => {
-      const done = i < S.tick, now = S.run && i === S.tick;
-      const txt = done ? (r[2] ? 'Exported' : 'Up to date') : (now ? 'Updating…' : 'Waiting');
-      const c = done ? (r[2] ? 'busy' : 'good') : 'ink3';
-      return '<div class="' + (r[1] ? 'you' : '') + '"><span class="dot" style="--c:' + (r[1] ? 'var(--busy)' : '#B4B4BB') + '"></span><span>' + r[0] + '</span><em style="--c:' + col(c) + '">' + txt + '</em></div>';
-    }).join('') + '</div>';
-}
-function diag() {
-  const d = S.diag;
-  const head = d === 'run' ? 'Looking for the issue…' : d === 'found' ? '2 issues found' : d === 'fixing' ? 'Repairing…' : 'Fixed. You can update now.';
-  return '<span class="concept">Concept, not built</span><div class="verdict"><div><h4>' + head + '</h4><p>Every step between your Mac, the server and the game.</p></div></div>'
-    + '<div class="checks">' + DIAG.map((k, i) => {
-      const done = i < S.dt, fixed = k.bad && d === 'done', bad = k.bad && done && !fixed;
-      const c = !done ? 'frame' : bad ? 'bad' : 'good';
-      const txt = !done ? (i === S.dt && d === 'run' ? 'Checking…' : '') : fixed ? 'Repaired' : bad ? 'Found' : 'OK';
-      return '<div><i style="--c:' + col(c) + '">' + (done ? (bad ? '!' : '✓') : '') + '</i><span>' + k.n + (bad ? '<small>' + k.f + '</small>' : '') + '</span><em style="--c:' + col(c === 'frame' ? 'ink3' : c) + '">' + txt + '</em></div>';
-    }).join('') + '</div>'
-    + (d === 'found' ? '<button class="b" data-act="fixall">Fix both (your files are backed up first)</button>' : '')
-    + (d === 'done' ? '<button class="b green" data-act="update">Update everything</button>' : '');
-}
-function render() {
-  const n = total();
-  const pill = S.run ? ['busy', 'up', 'Updating…'] : n ? ['bad', 'alert', n + ' may break'] : ['good', 'ok', 'All clear'];
-  const title = S.view === 'report' ? 'Report' : S.view === 'update' ? 'Update everything' : 'Find the issue';
-  const body = S.view === 'report' ? report() : S.view === 'update' ? update() : diag();
-  const note = S.note ? '<div class="notif" style="--c:' + col(S.note.c) + '"><i>' + ic(S.note.c === 'bad' ? 'alert' : S.note.c === 'busy' ? 'up' : 'ok') + '</i><small>UPSTREAM · now</small><b>' + S.note.t + '</b><span>' + S.note.s + '</span><button class="x" data-act="x" aria-label="Dismiss">×</button></div>' : '';
-  const menu = S.menu ? '<div class="menu"><button class="mi main" data-act="update"><b>Update everything</b><small>Folders, dependencies and code, then export</small></button>'
-    + '<button class="mi find" data-act="find"><b>Find the issue</b><small>Something isn’t working? Diagnose and repair</small></button>'
-    + '<span class="mh">Report</span>' + FOLDERS.map((f) => { const k = open(f.id).length; return '<button class="mi' + (S.view === 'report' && S.folder === f.id ? ' on' : '') + '" data-act="folder:' + f.id + '">' + f.name + '<span class="st" style="--c:' + col(k ? 'bad' : 'good') + '">' + (k ? k + ' may break' : 'clear') + '</span></button>'; }).join('')
-    + '<hr><span class="mi">Settings…</span><span class="mi">Software update…</span><span class="mi">Quit Upstream</span></div>' : '';
-  const drop = S.menu ? '<div class="drop">' + menu + '<p class="tag"><b>1</b>Menu bar · one click, every day</p></div>' : '';
-  root.innerHTML = '<div class="mbar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span><span>Wi-Fi</span><span class="pw"><button class="pill' + (S.menu ? ' on' : '') + '" data-act="pill" style="--c:' + col(pill[0]) + '" aria-label="Upstream status, toggle menu">' + ic(pill[1]) + pill[2] + '</button>' + drop + '</span><span>Mon 09:12</span></div>'
-    + '<div class="desk"><div><p class="tag"><b>2</b>Report window · opens from the menu, for details</p><div class="win"><div class="win-h"><i></i><i></i><i></i><span>Upstream · ' + title + '</span></div><div class="win-b">' + body + '</div></div></div>'
-    + '<div class="side">' + (S.menu ? '' : note || '<p class="hint">Click the status in the menu bar.</p>') + '</div></div>';
-}
-function stop() { if (timer) { clearInterval(timer); timer = null; } }
-function runUpdate() {
-  stop(); Object.assign(S, { menu: false, view: 'update', tick: 0, run: true, note: { c: 'busy', t: 'Updating everything', s: '16 folders and the code, then export.' } }); render();
-  timer = setInterval(() => { S.tick++; if (S.tick >= ROWS.length) { stop(); S.run = false; S.note = { c: 'good', t: 'Up to date', s: '16 folders updated, 3 exported. Ready to test.' }; } render(); }, 200);
-}
-function runDiag() {
-  stop(); Object.assign(S, { menu: false, view: 'diag', diag: 'run', dt: 0, note: null }); render();
-  timer = setInterval(() => { S.dt++; if (S.dt >= DIAG.length) { stop(); S.diag = 'found'; S.note = { c: 'bad', t: 'Found 2 issues', s: 'A stopped update and the exporter. Both fixable here.' }; } render(); }, 380);
-}
-root.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const [a, v] = el.dataset.act.split(':');
-  if (a === 'pill') { S.menu = !S.menu; }
-  else if (a === 'x') { S.note = null; }
-  else if (a === 'folder') { S.view = 'report'; S.folder = v; S.menu = false; }
-  else if (a === 'fix') { S.fixed[v] = true; const n = total(); S.note = n ? { c: 'good', t: 'Fixed', s: n + ' still may break.' } : { c: 'good', t: 'All clear', s: 'Nothing in your folders can break the game.' }; }
-  else if (a === 'update') { runUpdate(); return; }
-  else if (a === 'find') { runDiag(); return; }
-  else if (a === 'fixall') { S.diag = 'fixing'; render(); setTimeout(() => { S.diag = 'done'; S.note = { c: 'good', t: 'Repaired', s: 'Both issues fixed. Your files were backed up first.' }; render(); }, 1000); return; }
-  render();
-});
-document.getElementById('try-find').addEventListener('click', () => { setTimeout(runDiag, 400); });
-render();
-}
-</script>
+<footer class="foot"><div class="wrap"><span>Meshi Malkin · Studio, game and tool names left out. Prototype data is simulated.</span><a href="#top">Back to top</a></div></footer>
+<script src="case.js?v=2" defer></script>
 <script src="../pf-nav.js" data-current="qa" data-theme="light" defer></script>
 </body>
 </html>
