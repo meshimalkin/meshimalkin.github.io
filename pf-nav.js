@@ -8,7 +8,7 @@
   const list = [
     { id: 'node',  name: 'Node Editor', short: 'Node Editor', read: '4 min read + film', line: 'Animators build what plays; developers get code to review.', href: '../node-editor/index.html', acc: '#c2ff60' },
     { id: 'bazan', name: 'Bazan Operations Center', short: 'Bazan', read: '9 min read', line: 'Road closures and gear for an oil refinery, on one live map.', href: '../bazan/index.html', acc: '#3461ff' },
-    { id: 'qa',    name: 'Upstream', short: 'Upstream', read: '3 min read', line: 'A menu-bar tool that catches pipeline breaks before the game does.', href: '../qa/index.html', acc: '#1a8f5f' },
+    { id: 'qa',    name: 'Upstream', short: 'Upstream', read: '5 min read', line: 'Catches silent pipeline breaks before the game does.', href: '../qa/index.html', acc: '#FF2020' },
     { id: 'infome', name: 'infome', short: 'infome', read: '6 min read', line: 'The test you hire with becomes the training plan.', href: '../infome/index.html', acc: '#7E68D8' }
   ];
   const i = list.findIndex((p) => p.id === cur);
