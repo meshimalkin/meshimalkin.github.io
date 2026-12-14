@@ -26,3 +26,16 @@ html.intro .editorial-project:nth-child(4) { --i: 3; }
 @media (prefers-reduced-motion: reduce) {
   html.intro * { animation: none !important; }
 }
+
+/* Node Editor: the most relevant project gets a quiet idle swing, every few seconds, so it is the first card people try */
+@keyframes idle-nudge {
+  0%, 80% { rotate: 0deg; }
+  84% { rotate: 1.8deg; }
+  89% { rotate: -1.3deg; }
+  94% { rotate: .6deg; }
+  97% { rotate: -.2deg; }
+  100% { rotate: 0deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.intro) .editorial-node:not(:hover):not(:focus-within):not(.is-turned) { animation: idle-nudge 7s ease-in-out 1.2s infinite; }
+}
