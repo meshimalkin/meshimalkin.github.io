@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="../transitions.css">
 <link rel="stylesheet" href="case-study.css?v=24">
+<link rel="stylesheet" href="platform.css?v=1">
 <script src="launch.js?v=24" defer></script>
 </head>
 <body>
@@ -82,6 +83,34 @@
       <p class="switch-panel" id="solution-play" data-panel="play"><strong>Test from the launcher.</strong> Run the flow on the live machine and follow the active step as the game responds.</p>
       <p class="switch-panel" id="solution-commit" data-panel="commit"><strong>Hand off a concrete change.</strong> Send the generated Lua to review on a remote Git branch. The workflow also accounts for game art stored in SVN.</p>
       <p class="switch-panel" id="solution-review" data-panel="review"><strong>Work in the language of code.</strong> Inspect the Lua diff, trace a problem to its node and edit code when needed. Approve the change or return it to the animator.</p>
+    </div>
+  </section>
+
+
+  <section id="platform" class="case-section platform-scene" data-reveal aria-labelledby="platform-title">
+    <header class="readable">
+      <p class="chapter-label">One platform</p>
+      <h2 id="platform-title">One shared flow. A workspace for each role.</h2>
+      <p>Animators and programmers work on the same flow, in the same tool, connected to the pipeline they already use. Each one opens it in a workspace built for their job.</p>
+    </header>
+    <div class="platform-map" aria-label="Diagram: two role workspaces around one shared flow, connected to the existing tools">
+      <article class="ws ws-animator">
+        <p class="ws-role"><i></i>Animator workspace</p>
+        <h3>Build and play.</h3>
+        <ul><li>Graph of game events, states, effects and sounds</li><li>Timing in the inspector, sequence on a timeline</li><li>Play on the live machine</li><li>Commit a change for review</li></ul>
+        <p class="ws-lang">Speaks animation</p>
+      </article>
+      <div class="core">
+        <svg class="core-wires" viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M0 150 H95"/><path pathLength="1" d="M205 150 H300"/><path pathLength="1" d="M150 205 V300"/></svg>
+        <div class="core-node"><span class="product-icon" aria-hidden="true"></span><strong>One flow</strong><small>The code is the source of truth. A fix in code redraws the graph.</small></div>
+      </div>
+      <article class="ws ws-programmer">
+        <p class="ws-role"><i></i>Programmer workspace</p>
+        <h3>Read and approve.</h3>
+        <ul><li>The same flow with the Lua it writes</li><li>Trace a problem to its node</li><li>Edit code when needed</li><li>Approve, or send it back</li></ul>
+        <p class="ws-lang">Speaks code</p>
+      </article>
+      <div class="pipeline"><span>Game launcher</span><span>Animation assets</span><span>Git · code</span><span>SVN · art</span></div>
     </div>
   </section>
 
@@ -246,6 +275,12 @@ setState2D("win_callout", "big_win")</code></pre>
 
   <section id="outcome" class="case-section result-scene" data-reveal>
     <header class="readable"><h2>Results</h2><p>The biggest change was who could move the work forward: an animator could iterate without a programmer reopening the code for each timing tweak.</p></header>
+    <div class="headline-metric" aria-label="From idea to seeing it in the game: at least a week before, one to two hours of work with the editor">
+      <p class="hm-label">From idea to seeing it in the game</p>
+      <div class="hm-row before"><span>Before</span><i></i><strong>A week or more</strong></div>
+      <div class="hm-row after"><span>With the editor</span><i></i><strong>1–2 hours of work</strong></div>
+      <p class="hm-note">Including making the assets in other tools, exporting them and checking the result in the game.</p>
+    </div>
     <div class="result-layout" data-scroll-scene="results">
       <dl class="result-metrics">
         <div><dt>Flow load</dt><dd>1 s</dd></div>
