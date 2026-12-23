@@ -409,20 +409,22 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
 .editorial-prism .badge-portrait {
   background: #f8d1b9 url("prism/media/analyst-badge-v3.jpg") center 43% / cover no-repeat;
 }
-.editorial-prism .badge-back img { object-position: center 28%; filter: saturate(1.04); }
+.editorial-prism .badge-back img { object-position: center 43%; filter: saturate(1.06) brightness(1.02); }
 .editorial-prism .badge-back::before {
-  background: linear-gradient(112deg, transparent 36%, #ffffffaf 46%, #e8e0ff96 50%, transparent 62%),
-    linear-gradient(145deg, #eff8ff45, transparent 45%, #c8b2ff4d);
-  background-size: 280% 100%, 100% 100%;
+  background: linear-gradient(112deg, transparent 35%, #fffffff0 46%, #e9ddff9c 50%, transparent 62%),
+    repeating-linear-gradient(102deg, #fff2 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #bcb6ff5c, #fff0 46%, #bca7f563);
+  background-size: 280% 100%, auto, 240% 240%;
   mix-blend-mode: screen;
-  opacity: .86;
+  opacity: .62;
 }
 .editorial-prism .badge-back::after {
-  background: linear-gradient(180deg, transparent 43%, #fcfbff70 65%, #fcfbffeb 83%, #fcfbff 100%);
+  background: radial-gradient(ellipse at 82% 0%, #faf5ff70, transparent 55%),
+    linear-gradient(180deg, #fff0 0%, #fff0 43%, #fcfcffb8 70%, #fcfcffeb 100%);
 }
 .prism-card-glints { position: absolute; inset: 0; pointer-events: none; }
 .prism-card-glints i {
-  --glint-size: 18px;
+  --glint-size: 14px;
   position: absolute;
   top: 23%; left: 68%;
   width: var(--glint-size); height: var(--glint-size);
@@ -431,8 +433,8 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
   opacity: .72;
 }
-.prism-card-glints i:nth-child(2) { --glint-size: 12px; top: 38%; left: 27%; }
-.prism-card-glints i:nth-child(3) { --glint-size: 9px; top: 17%; left: 39%; }
+.prism-card-glints i:nth-child(2) { --glint-size: 10px; top: 38%; left: 27%; }
+.prism-card-glints i:nth-child(3) { --glint-size: 7px; top: 17%; left: 39%; }
 @media (prefers-reduced-motion: no-preference) {
   .prism-card-glints i { opacity: .26; }
   .editorial-prism.is-turned .prism-card-glints i,
