@@ -403,3 +403,20 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
 @media (min-width: 741px) and (max-width: 1000px) {
   .intro-meta { flex-direction: column; align-items: start; gap: 4px; }
 }
+
+/* PRISM follows the same two-sided role badge as the other projects. */
+.editorial-prism { --back-light: #b4a0ec8c; --project-hue: 0deg; }
+.editorial-prism .badge-portrait {
+  background: #f8d1b9 url("prism/media/analyst-badge-v3.jpg") center 43% / cover no-repeat;
+}
+.editorial-prism .badge-back img { object-position: 76% 35%; filter: saturate(1.05); }
+@media (min-width: 960px) {
+  .editorial-projects { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 741px) and (max-width: 959px) {
+  .editorial-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+  .editorial-work .hanging-line { display: none; }
+}
+@media (max-width: 959px) {
+  .editorial-projects .editorial-project:nth-child(n+4)::before { height: 25px; }
+}
