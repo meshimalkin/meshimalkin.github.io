@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.600
+Two asset inspectors. The right one is pinned to payments-logs.
+
+00:00:02.600 --> 00:00:05.300
+Widen and lengthen the left inspector. The other window stays in place.
+
+00:00:05.300 --> 00:00:07.200
+Switch to Findings for the same asset.
+
+00:00:07.200 --> 00:00:12.000
+Open Details on both sides. Public access is disabled on payments-db and enabled on payments-logs.

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PRISM · A spatial workspace for cloud security investigations. Proof of concept, product spec, and working MVP.">
+  <title>PRISM · Cloud security investigation workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <script type="module" src="case-story.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-nav">
+    <a class="wordmark" href="../index.html">meshi.</a>
+    <a class="back" href="../index.html">← All work</a>
+    <nav aria-label="Chapters">
+      <a href="#live-demo">The case</a><a href="#design">UX decisions</a><a href="#design-system">Design system</a><a href="#process">The build</a><a href="#proof">Validation</a><a href="#roadmap">What’s next</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> PRISM · Cloud security prototype · WIP</p>
+      <h1 id="title">Two sources disagree. <span>What do you do next?</span></h1>
+      <p class="lead">A cloud security finding can send an analyst across asset, evidence and owner pages. Each move can cost a filter, a reference or the next step. I designed PRISM to keep those views together while the analyst investigates.</p>
+      <dl class="hero-facts">
+        <div><dt>My role</dt><dd>Product definition, UX and prototyping</dd></div>
+        <div><dt>Working scope</dt><dd>POC → product spec → synthetic MVP</dd></div>
+      </dl>
+    </section>
+    <section class="wrap chapter" id="live-demo" aria-labelledby="case-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">The case · PR‑1042</p>
+        <h2 id="case-title">The second reading changes the decision.</h2>
+        <p>After the owner sent a policy trace, a newer evaluation reached the opposite conclusion about anonymous access to <code>payments-logs</code>. The case goes back to clarification.</p>
+      </div>
+      <ol class="signal-track" aria-label="Timeline of conflicting evidence">
+        <li><time datetime="2026-12-17T12:22:00Z">12:22 UTC</time><b>Owner policy trace</b><span>Anonymous access denied</span></li>
+        <li><time datetime="2026-12-17T12:34:00Z">12:34 UTC</time><b>Effective-access evaluation</b><span>Anonymous access allowed</span></li>
+        <li class="signal-decision"><span class="signal-label">Decision · Investigator</span><b>Keep PR‑1042 open</b><span>Ask the owner to explain the newer result.</span></li>
+      </ol>
+      <div class="panel demo-panel">
+        <header class="panel-bar">
+          <h2><i class="glyph layers" aria-hidden="true"></i> Live investigation</h2>
+          <span>Synthetic data · Isolated session</span>
+        </header>
+        <ol class="demo-guide" aria-label="Try this in the demo">
+          <li>Open PR‑1042 from a red marker in <strong>Exposure</strong>.</li>
+          <li>Find the conflict in <strong>Investigation queue</strong>.</li>
+          <li>Choose <strong>Resume canvas</strong>.</li>
+        </ol>
+        <iframe src="demo/" title="Interactive PRISM workspace with two synthetic investigations" aria-describedby="demo-caption"></iframe>
+      </div>
+      <p class="caption demo-caption" id="demo-caption">Starts at 55% zoom. The demo keeps changes in this tab. Reset demo restores the original cases.</p>
+    </section>
+
+    <section class="wrap chapter" id="process" aria-labelledby="process-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">The build · POC → Product spec → MVP</p>
+        <h2 id="process-title">From a spatial idea to a testable workflow.</h2>
+        <p>I explored ways to lay out evidence, wrote the rules for how context travels, then built a demo to exercise those rules across two cases.</p>
+      </div>
+      <div class="build-track">
+        <article class="step panel">
+          <h3><i class="glyph layers" aria-hidden="true"></i> Proof of concept</h3>
+          <strong>Give analysts control of placement.</strong>
+          <p>I explored graph, flat canvas and shallow 3D. I chose a flat canvas with floating windows after design feedback. Analysts could keep evidence side by side and move one window without displacing its neighbors.</p>
+          <details><summary>See the original canvas</summary><a href="media/04-poc-workspace.png"><img src="media/04-poc-workspace.png" width="1440" height="900" loading="lazy" alt="Early PRISM proof of concept with a blue palette and independent windows."></a></details>
+        </article>
+        <article class="step panel">
+          <h3><i class="glyph spec" aria-hidden="true"></i> Product specification</h3>
+          <strong>Define what each action preserves.</strong>
+          <p>Opening a view preserves placement. Zoom preserves records and filters. A pin preserves its own scope. I carried those rules into the UX flows, design system and acceptance checks.</p>
+          <a class="process-link" href="#acceptance-summary">See the acceptance checks ↓</a>
+        </article>
+        <article class="step panel">
+          <h3><i class="glyph grid" aria-hidden="true"></i> Working MVP</h3>
+          <strong>Exercise the full investigation.</strong>
+          <p>Find a critical exposure, compare assets, resume a parallel case, ask the owner for evidence and run a simulated verification.</p>
+          <div class="totals"><span><b>12</b> window types</span><span><b>12,480</b> synthetic assets</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="design" aria-labelledby="design-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">The workspace · UX decisions</p>
+        <h2 id="design-title">Change the view. Keep the investigation.</h2>
+        <p>I used <code>payments-db</code>, a modeled dependency, as a reference for comparing configuration with the flagged <code>payments-logs</code>. The conflicting anonymous-access readings on <code>payments-logs</code> still go to the owner for clarification.</p>
+      </div>
+      <div class="ux-story" data-ux-story>
+        <div class="ux-stage" data-ux-stage hidden>
+          <div class="ux-display" data-ux-display hidden></div>
+          <ol class="story-step-buttons" aria-label="Asset comparison steps">
+            <li><button type="button" data-ux-jump aria-controls="ux-resize-frame"><i class="glyph resize" aria-hidden="true"></i> Window size</button></li>
+            <li><button type="button" data-ux-jump aria-controls="ux-tabs-frame"><i class="glyph tabs" aria-hidden="true"></i> Tabs</button></li>
+            <li><button type="button" data-ux-jump aria-controls="ux-zoom-frame"><i class="glyph zoom" aria-hidden="true"></i> Zoom</button></li>
+            <li><button type="button" data-ux-jump aria-controls="ux-pins-frame"><i class="glyph pin" aria-hidden="true"></i> Pinning</button></li>
+          </ol>
+        </div>
+        <div class="ux-decisions">
+          <article class="ux-decision" data-ux-step aria-labelledby="ux-resize">
+            <div class="ux-copy">
+              <h3 id="ux-resize"><i class="glyph resize" aria-hidden="true"></i> Resize one window</h3>
+              <p class="ux-purpose">Make room for evidence without rebuilding the layout.</p>
+              <dl>
+                <div><dt>Changes</dt><dd>The left inspector gets wider and taller.</dd></div>
+                <div><dt>Stays</dt><dd>The right window and 100% zoom. One resize is one undo step.</dd></div>
+              </dl>
+            </div>
+            <div class="panel ux-frame" id="ux-resize-frame" data-ux-frame>
+              <div class="panel-bar"><span>Window size</span><span class="ux-progress">Step 1 of 4</span></div>
+              <div class="ux-pair">
+                <figure class="ux-state">
+                  <a href="media/compare-resize-before.png" aria-label="Open larger before image: Compact inspector"><img src="media/compare-resize-before.png" width="1000" height="576" loading="lazy" alt="Two inspectors showing payments-logs at 100 percent zoom, with a compact inspector on the left."></a>
+                  <figcaption><strong>Before</strong><span>Compact inspector</span></figcaption>
+                </figure>
+                <figure class="ux-state">
+                  <a href="media/compare-resize-after.png" aria-label="Open larger after image: Larger inspector"><img src="media/compare-resize-after.png" width="1000" height="576" loading="lazy" alt="The left inspector is wider and taller. The right inspector is in the same position."></a>
+                  <figcaption><strong>After</strong><span>Larger inspector</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="ux-decision" data-ux-step aria-labelledby="ux-tabs">
+            <div class="ux-copy">
+              <h3 id="ux-tabs"><i class="glyph tabs" aria-hidden="true"></i> Switch the information</h3>
+              <p class="ux-purpose">Put the same fields side by side before comparing values.</p>
+              <dl>
+                <div><dt>Changes</dt><dd>Details opens configuration on both sides.</dd></div>
+                <div><dt>Stays</dt><dd>Both assets and window sizes. Each inspector keeps its own scope.</dd></div>
+              </dl>
+            </div>
+            <div class="panel ux-frame" id="ux-tabs-frame" data-ux-frame>
+              <div class="panel-bar"><span>Inspector tabs</span><span class="ux-progress">Step 2 of 4</span></div>
+              <div class="ux-pair">
+                <figure class="ux-state">
+                  <a href="media/compare-resize-after.png" aria-label="Open larger before image: Overview"><img src="media/compare-resize-after.png" width="1000" height="576" loading="lazy" alt="Both inspectors showing Overview for payments-logs."></a>
+                  <figcaption><strong>Before</strong><span>Overview</span></figcaption>
+                </figure>
+                <figure class="ux-state">
+                  <a href="media/compare-details.png" aria-label="Open larger after image: Details"><img src="media/compare-details.png" width="1000" height="576" loading="lazy" alt="Both inspectors showing the Details tab for payments-logs, with the same window sizes."></a>
+                  <figcaption><strong>After</strong><span>Details</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="ux-decision" data-ux-step aria-labelledby="ux-zoom">
+            <div class="ux-copy">
+              <h3 id="ux-zoom"><i class="glyph zoom" aria-hidden="true"></i> Step back to see the workspace</h3>
+              <p class="ux-purpose">Show enough to navigate while keeping critical findings accessible.</p>
+              <dl>
+                <div><dt>Changes</dt><dd>Full configuration gives way to summaries.</dd></div>
+                <div><dt>Stays</dt><dd>Same assets and pin. Details returns when you zoom back in.</dd></div>
+              </dl>
+            </div>
+            <div class="panel ux-frame" id="ux-zoom-frame" data-ux-frame>
+              <div class="panel-bar"><span>Semantic zoom</span><span class="ux-progress">Step 3 of 4</span></div>
+              <div class="ux-pair">
+                <figure class="ux-state">
+                  <a href="media/compare-details.png" aria-label="Open larger before image: 100% · Full detail"><img src="media/compare-details.png" width="1000" height="576" loading="lazy" alt="Both inspectors show configuration details at 100 percent zoom."></a>
+                  <figcaption><strong>Before</strong><span>100% · Full detail</span></figcaption>
+                </figure>
+                <figure class="ux-state">
+                  <a href="media/compare-zoom-out.png" aria-label="Open larger after image: 58% · Summary"><img src="media/compare-zoom-out.png" width="1000" height="576" loading="lazy" alt="The same two payments-logs inspectors in summary view, with the right inspector still labeled pinned."></a>
+                  <figcaption><strong>After</strong><span>58% · Summary</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="ux-decision" data-ux-step aria-labelledby="ux-pins">
+            <div class="ux-copy">
+              <h3 id="ux-pins"><i class="glyph pin" aria-hidden="true"></i> Change only the linked asset</h3>
+              <p class="ux-purpose">Hold one reference steady as you inspect other assets.</p>
+              <dl>
+                <div><dt>Changes</dt><dd>The left inspector switches to payments-db.</dd></div>
+                <div><dt>Stays</dt><dd>The right inspector stays pinned to payments-logs.</dd></div>
+              </dl>
+            </div>
+            <div class="panel ux-frame" id="ux-pins-frame" data-ux-frame>
+              <div class="panel-bar"><span>Linked vs. pinned</span><span class="ux-progress">Step 4 of 4</span></div>
+              <div class="ux-pair">
+                <figure class="ux-state">
+                  <a href="media/compare-details.png" aria-label="Open larger before image: 100% · Before choosing the second asset"><img src="media/compare-details.png" width="1000" height="576" loading="lazy" alt="Back at 100 percent zoom, both inspectors show payments-logs in Details."></a>
+                  <figcaption><strong>Before</strong><span>100% · Before choosing the second asset</span></figcaption>
+                </figure>
+                <figure class="ux-state">
+                  <a href="media/compare-pin-after.png" aria-label="Open larger after image: 100% · payments-db vs. payments-logs"><img src="media/compare-pin-after.png" width="1000" height="576" loading="lazy" alt="The left inspector is now payments-db and shows public access disabled. The right inspector stays on payments-logs and shows public access enabled."></a>
+                  <figcaption><strong>After</strong><span>100% · payments-db vs. payments-logs</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <section class="workspace-controls" id="workspace-controls" aria-labelledby="workspace-controls-title">
+        <div class="chapter-intro">
+          <p class="eyebrow">PR‑1042 · Workspace controls</p>
+          <h3 id="workspace-controls-title">Zoom for detail. Choose which windows stay open.</h3>
+          <p>Follow the same finding and pinned asset through both changes.</p>
+        </div>
+        <div class="workspace-motion" data-workspace-motion hidden>
+          <figure class="panel workspace-motion-sticky">
+            <video id="workspace-motion-clip" data-src="media/workspace-scroll.mp4" width="1200" height="720" muted playsinline preload="auto" poster="media/12-canvas-zoom-in.png" aria-label="Scroll animation of zooming out and in on PR-1042, then opening and hiding Ownership while the other windows stay in place"></video>
+            <ol class="story-step-buttons" aria-label="Workspace actions">
+              <li><button type="button" data-frame="20" aria-controls="workspace-motion-clip"><span aria-hidden="true">−</span>58% · Summaries</button></li>
+              <li><button type="button" data-frame="44" aria-controls="workspace-motion-clip"><span aria-hidden="true">+</span>100% · Evidence and configuration</button></li>
+              <li><button type="button" data-frame="66" aria-controls="workspace-motion-clip"><span aria-hidden="true">+</span>Open Ownership</button></li>
+              <li><button type="button" data-frame="92" aria-controls="workspace-motion-clip"><span aria-hidden="true">×</span>Hide Ownership</button></li>
+            </ol>
+          </figure>
+        </div>
+        <div class="workspace-control-grid" data-workspace-stills>
+          <article class="panel ux-frame" aria-labelledby="workspace-zoom-title">
+            <header class="panel-bar"><h4 id="workspace-zoom-title"><i class="glyph zoom" aria-hidden="true"></i> Zoom out and in</h4></header>
+            <div class="ux-pair">
+              <figure class="ux-state">
+                <a href="media/11-canvas-zoom-out.png" aria-label="Enlarge the PR-1042 workspace at 58 percent zoom"><img src="media/11-canvas-zoom-out.png" width="1200" height="720" loading="lazy" alt="Zoomed-out workspace at 58 percent with a summary for PR-1042 and the pinned payments-logs inspector."></a>
+                <figcaption><strong>− 58%</strong><span>Finding and asset summaries</span></figcaption>
+              </figure>
+              <figure class="ux-state">
+                <a href="media/12-canvas-zoom-in.png" aria-label="Enlarge the PR-1042 workspace at 100 percent zoom"><img src="media/12-canvas-zoom-in.png" width="1200" height="720" loading="lazy" alt="The same workspace at 100 percent shows the finding evidence and the pinned asset's configuration."></a>
+                <figcaption><strong>+ 100%</strong><span>Evidence and configuration</span></figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="panel ux-frame" aria-labelledby="workspace-windows-title">
+            <header class="panel-bar"><h4 id="workspace-windows-title"><i class="glyph layers" aria-hidden="true"></i> Add and hide information</h4></header>
+            <div class="ux-pair">
+              <figure class="ux-state">
+                <a href="media/13-canvas-add-ownership.png" aria-label="Enlarge the workspace with Ownership open"><img src="media/13-canvas-add-ownership.png" width="1200" height="720" loading="lazy" alt="Ownership opens between PR-1042 and the pinned payments-logs inspector, showing the asset owner and approval route."></a>
+                <figcaption><strong>+ Open</strong><span>Ownership beside the finding</span></figcaption>
+              </figure>
+              <figure class="ux-state">
+                <a href="media/14-canvas-hide-ownership.png" aria-label="Enlarge the workspace after hiding Ownership"><img src="media/14-canvas-hide-ownership.png" width="1200" height="720" loading="lazy" alt="Ownership is hidden. Both original windows are in the same locations and the workspace remains at 100 percent."></a>
+                <figcaption><strong>× Hide</strong><span>Same layout, zoom and pin</span></figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+        <p class="caption"><a href="#live-demo">Try it in the live demo</a></p>
+      </section>
+      <details class="case-detail panel">
+        <summary>Watch a window resize and switch from Findings to Details</summary>
+        <figure class="panel interaction-media">
+          <div class="panel-bar"><span><i class="glyph resize" aria-hidden="true"></i> Window &amp; tab behavior</span><span>Working MVP</span></div>
+          <video controls playsinline preload="metadata" poster="media/05-window-tabs-comparison.png" aria-label="Resize an inspector and switch tabs while comparing two pinned or linked assets">
+            <source src="media/resize-and-compare.mp4" type="video/mp4">
+            <track default kind="captions" srclang="en" label="English" src="media/resize-and-compare.vtt">
+            <a href="media/resize-and-compare.mp4">Open the interaction clip</a>
+          </video>
+          <figcaption>Resize the left inspector → open Findings → open Details on both assets.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section class="wrap chapter" id="context" aria-labelledby="context-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">The system · Context and evidence</p>
+        <h2 id="context-title">Bring evidence into the workspace.</h2>
+        <p>I designed three ways to inspect a result, depending on how much of the investigation the analyst wants to change.</p>
+      </div>
+      <dl class="context-actions panel">
+        <div><dt>Peek</dt><dd>Preview the record without opening a window or changing the workspace selection.</dd></div>
+        <div><dt>Open</dt><dd>Reuse a compatible view or open one nearby. Existing windows keep their placement.</dd></div>
+        <div><dt>Compare</dt><dd>Pin the current asset as a reference. A linked inspector can then follow a second selection.</dd></div>
+      </dl>
+      <figure class="panel lens-example">
+        <div class="panel-bar"><span><i class="glyph layers" aria-hidden="true"></i> Impact Lens · PR‑1042</span><span>Synthetic data</span></div>
+        <a href="media/08-impact-lens.png" aria-label="Open the full Impact Lens screenshot"><img src="media/08-impact-lens.png" width="1440" height="900" loading="lazy" alt="PR-1042 Impact Lens showing a flagged Payments asset, a modeled dependency and an independently pinned Identity inspector."></a>
+        <figcaption>
+          <ul class="evidence-key" aria-label="How to read the highlighted assets">
+            <li><i class="key flag" aria-hidden="true"></i><strong>Flagged asset</strong> <code>payments-logs</code></li>
+            <li><i class="key modeled" aria-hidden="true"></i><strong>Modeled dependency</strong> <code>payments-db</code></li>
+            <li><i class="key independent" aria-hidden="true"></i><strong>Independent pin</strong> Identity scope</li>
+          </ul>
+          <p>The Lens distinguishes the flagged asset, modeled dependencies and the rest of the workspace. The camera and pins stay in place. Exit to restore the prior shared scope. Confirm access using evidence with a named source and time.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap chapter prism-system" id="design-system" aria-labelledby="design-system-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">Visual language · PRISM</p>
+        <h2 id="design-system-title">Design system</h2>
+        <p>Neutral surfaces make evidence easy to scan. Lavender marks interaction. Red is reserved for critical risk.</p>
+      </div>
+      <div class="system-grid">
+        <div class="system-specimens">
+          <section class="panel system-specimen" aria-labelledby="system-color">
+            <h3 id="system-color">Color and meaning</h3>
+            <dl class="system-swatches">
+              <div><dt><i class="system-swatch swatch-canvas" aria-hidden="true"></i>Canvas</dt><dd>#F5F5F8</dd></div>
+              <div><dt><i class="system-swatch swatch-surface" aria-hidden="true"></i>Surface</dt><dd>#FFFFFF</dd></div>
+              <div><dt><i class="system-swatch swatch-selection" aria-hidden="true"></i>Selection</dt><dd>#F0EEFB</dd></div>
+              <div><dt><i class="system-swatch swatch-interaction" aria-hidden="true"></i>Interaction</dt><dd>#8174BD</dd></div>
+            </dl>
+
+          </section>
+          <section class="panel system-specimen" aria-labelledby="system-type">
+            <h3 id="system-type">Roboto</h3>
+            <dl class="system-type">
+              <div><dt>32–40 px · 300</dt><dd class="type-metric">12,480</dd><dd>Overview metric</dd></div>
+              <div><dt>14–16 px · 500</dt><dd class="type-title">Asset inspector</dd><dd>Window title</dd></div>
+              <div><dt>12 px · 400</dt><dd class="type-meta">Observed 11:58 UTC</dd><dd>Metadata</dd></div>
+            </dl>
+          </section>
+          <dl class="system-behavior panel" aria-label="Geometry, motion and accessibility rules">
+            <div><dt>Geometry</dt><dd>4 px spacing base · 9 px window radius</dd></div>
+            <div><dt>Motion</dt><dd>Animate the panel. Keep neighboring windows in place.</dd></div>
+            <div><dt>Accessibility</dt><dd>Pair color with labels. Support keyboard focus and reduced motion.</dd></div>
+          </dl>
+        </div>
+        <figure class="panel system-component">
+          <div class="panel-bar"><span><i class="glyph layers" aria-hidden="true"></i> Window anatomy</span><span>Asset inspector · MVP</span></div>
+          <div class="system-component-view">
+            <a class="system-window-image" href="media/15-design-asset-inspector.png" aria-label="Enlarge the asset inspector with its pin, tabs and evidence metadata">
+              <img src="media/15-design-asset-inspector.png" width="340" height="450" loading="lazy" alt="PRISM Asset inspector showing a labeled Payments pin, Overview, Findings and Details tabs, and separate source and observation time rows.">
+              <span class="system-marker mark-scope" aria-hidden="true">1</span>
+              <span class="system-marker mark-tabs" aria-hidden="true">2</span>
+              <span class="system-marker mark-origin" aria-hidden="true">3</span>
+            </a>
+            <figcaption>
+              <ol>
+                <li><span class="system-marker" aria-hidden="true">1</span><div><strong>Scope label and pin</strong><p>Keep the asset identity visible as the shared scope changes.</p></div></li>
+                <li><span class="system-marker" aria-hidden="true">2</span><div><strong>Tabs inside the window</strong><p>Change the information in place.</p></div></li>
+                <li><span class="system-marker" aria-hidden="true">3</span><div><strong>Source and timestamp</strong><p>Show where the observation came from and when it was made.</p></div></li>
+              </ol>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+      <section class="panel system-states" id="design-system-states" aria-labelledby="system-states-title" data-system-states>
+        <header class="panel-bar"><h3 id="system-states-title">States in PR‑1042</h3><span>Synthetic demo</span></header>
+        <div class="system-state-layout">
+          <ul class="system-statuses" aria-label="Choose a status to see in the demo" hidden>
+            <li><button type="button" aria-pressed="true" aria-controls="system-state-critical"><span class="system-status system-critical">Critical</span><span>Severity</span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="system-state-conflicting"><span class="system-status system-conflict">Conflicting</span><span>Evidence</span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="system-state-failed"><span class="system-status system-conflict">Verification failed</span><span>Finding open</span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="system-state-verified"><span class="system-status system-verified">Demo verified</span><span>Passing check</span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="system-state-unknown"><span class="system-status system-unknown">Unknown</span><span>Coverage</span></button></li>
+          </ul>
+          <div class="system-state-stage">
+            <figure class="system-state" id="system-state-critical">
+              <a href="media/16-system-critical.png" aria-label="Enlarge the Critical finding state">
+                <img src="media/16-system-critical.png" width="400" height="333" loading="lazy" alt="Finding details for PR-1042 with a red Critical badge and the flagged payments-logs asset.">
+                <span class="system-state-marker marker-critical" aria-hidden="true"></span>
+              </a>
+              <figcaption><strong>Finding details</strong> · Critical severity</figcaption>
+            </figure>
+            <figure class="system-state" id="system-state-conflicting">
+              <a href="media/17-system-conflicting.png" aria-label="Enlarge the conflicting evidence state">
+                <img src="media/17-system-conflicting.png" width="340" height="414" loading="lazy" alt="PR-1042 investigation update with an amber conflict label and two observations with timestamps.">
+                <span class="system-state-marker marker-conflicting" aria-hidden="true"></span>
+              </a>
+              <figcaption><strong>Investigation update</strong> · Clarification needed</figcaption>
+            </figure>
+            <figure class="system-state" id="system-state-failed">
+              <a href="media/20-system-verification-failed.png" aria-label="Enlarge the failed verification for PR-1042">
+                <img src="media/20-system-verification-failed.png" width="476" height="180" loading="lazy" alt="PR-1042 simulated verification shows a failed check and the finding status still open.">
+                <span class="system-state-marker marker-failed" aria-hidden="true"></span>
+              </a>
+              <figcaption><strong>Simulated verification</strong> · Finding stays open</figcaption>
+            </figure>
+            <figure class="system-state" id="system-state-verified">
+              <a href="media/18-system-verified.png" aria-label="Enlarge the passing verification for PR-1042">
+                <img src="media/18-system-verified.png" width="340" height="178" loading="lazy" alt="PR-1042 investigation update after a passing simulated check. Public access is disabled and expected access is preserved.">
+                <span class="system-state-marker marker-verified" aria-hidden="true"></span>
+              </a>
+              <figcaption><strong>Investigation update</strong> · Simulated check passed</figcaption>
+            </figure>
+            <figure class="system-state" id="system-state-unknown">
+              <a href="media/19-system-unknown.png" aria-label="Enlarge the workspace coverage state">
+                <img src="media/19-system-unknown.png" width="400" height="228" loading="lazy" alt="Security coverage for all services in the PR-1042 workspace, with 399 assets marked unknown.">
+                <span class="system-state-marker marker-unknown" aria-hidden="true"></span>
+              </a>
+              <figcaption><strong>Security coverage</strong> · All services</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap chapter" id="resume" aria-labelledby="resume-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">The handoff · Return after an interruption</p>
+        <h2 id="resume-title">The queue tells you where to pick up.</h2>
+        <p>Same finding, same synthetic evidence. Both paths start with no investigation open.</p>
+      </div>
+      <div class="return-comparison" id="return-comparison">
+        <article class="panel return-card" aria-labelledby="return-baseline">
+          <header class="panel-bar">
+            <h3 id="return-baseline">Conventional baseline</h3>
+            <span>3 actions from closed</span>
+          </header>
+          <ol class="return-route" aria-label="Conventional return steps">
+            <li>Investigation handoff</li><li>Open PR‑1042</li><li>Return to record</li>
+          </ol>
+          <div class="return-dialogs">
+            <figure>
+              <a href="media/09-return-conventional-evidence.png" aria-label="Enlarge the conventional clarification view"><img src="media/09-return-conventional-evidence.png" width="540" height="660" loading="lazy" alt="Clarification dialog with the 12:22 and 12:34 readings and a request for a newer owner observation."></a>
+              <figcaption>Clarification · evidence and next step</figcaption>
+            </figure>
+            <figure>
+              <a href="media/10-return-conventional-record.png" aria-label="Enlarge the conventional saved record"><img src="media/10-return-conventional-record.png" width="540" height="660" loading="lazy" alt="The subsequent read-only record shows finding details and payments-logs as a stacked asset inspector."></a>
+              <figcaption>Saved record · finding and asset</figcaption>
+            </figure>
+          </div>
+          <div class="return-outcome">
+            <span class="status review">Reconstruct the working view</span>
+            <p>Carry the evidence and next step across to the asset record. Reopen the views you need.</p>
+          </div>
+        </article>
+        <article class="panel return-card return-prism" aria-labelledby="return-prism">
+          <header class="panel-bar">
+            <h3 id="return-prism">PRISM</h3>
+            <span>2 actions from closed</span>
+          </header>
+          <ol class="return-route" aria-label="PRISM return steps">
+            <li><a href="media/02-investigation-queue.png" aria-label="View the investigation queue with PR-1042 and PR-1038">Investigation queue</a></li><li><strong>Resume canvas · 55%</strong></li>
+          </ol>
+          <figure class="return-canvas">
+            <a href="media/03-resumed-canvas.png" aria-label="Enlarge the restored PRISM workspace"><img src="media/03-resumed-canvas.png" width="1440" height="900" loading="lazy" alt="Restored PR-1042 canvas showing the pinned payments-logs inspector, 55 percent zoom, and the conflicting readings and next step beside it."><span class="return-marker return-pin" aria-hidden="true">1</span><span class="return-marker return-zoom" aria-hidden="true">2</span><span class="return-marker return-update" aria-hidden="true">3</span></a>
+            <figcaption><ol class="return-key"><li><span>1</span> Asset pin</li><li><span>2</span> Canvas &amp; 55% zoom</li><li><span>3</span> Evidence &amp; next step</li></ol></figcaption>
+          </figure>
+          <div class="return-outcome">
+            <span class="status check">Restore with one click from the queue</span>
+            <p>Pick up with <code>payments-logs</code> pinned and both readings beside the workspace.</p>
+          </div>
+        </article>
+      </div>
+      <dl class="context-actions panel recovery-actions">
+        <div><dt>Layout undo</dt><dd>Reverses a canvas gesture. Case decisions and verification history are preserved.</dd></div>
+        <div><dt>Investigation Trail</dt><dd>Saves the layout, zoom, selection and data revision for a read-only review.</dd></div>
+        <div><dt>Resume canvas</dt><dd>Restores the saved workspace with the latest evidence and next action for that case.</dd></div>
+      </dl>
+      <section class="panel case-gates" aria-labelledby="gates-title">
+        <h3 id="gates-title">What it takes to close PR‑1042</h3>
+        <ol>
+          <li><span class="status review">Clarification · Open</span><strong>Review the owner’s reply</strong><p>Keep both readings with source and time. Ask for the missing evidence if the conflict persists.</p></li>
+          <li><span class="status review">Treatment recorded · Open</span><strong>Check the updated state</strong><p>The analyst records the change. The finding stays open until the separate check passes.</p></li>
+          <li><span class="status check">Verification · Simulated</span><strong>Require both conditions</strong><p>Anonymous access is disabled and expected access still works. A failed check leaves the finding open.</p></li>
+        </ol>
+      </section>
+      <details class="walkthrough" id="walkthrough">
+        <summary>Watch the investigation walkthrough</summary>
+        <video controls playsinline preload="none" poster="media/01-exposure.png" aria-label="PRISM investigation walkthrough at 55 percent zoom">
+          <source src="media/prism-walkthrough.mp4" type="video/mp4">
+          <track default kind="captions" srclang="en" label="English" src="media/prism-walkthrough.vtt">
+        </video>
+      </details>
+    </section>
+
+    <section class="wrap chapter" id="proof" aria-labelledby="proof-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">Validation · Scripted workflows</p>
+        <h2 id="proof-title">Where the canvas helped, and where it cost time.</h2>
+        <p>In the scripted return task, the queue surfaced the next decision one action earlier. Restoring a full workspace was slower at first, so I prepared the top case when the queue opened.</p>
+      </div>
+      <div class="target-strip panel">
+        <div><strong>−30%</strong><span>Task time, with accuracy preserved</span></div>
+        <div><strong>≤60 s</strong><span>Understand the core controls on first use</span></div>
+        <p class="eyebrow">Participant study targets</p>
+      </div>
+      <div class="metrics-grid">
+        <figure class="panel chart" aria-labelledby="actions-title">
+          <h3 id="actions-title">Actions per task</h3>
+          <figcaption class="chart-legend"><span><i class="key" aria-hidden="true"></i> PRISM</span><span><i class="key baseline" aria-hidden="true"></i> Conventional</span></figcaption>
+          <div class="chart-row" role="img" aria-label="Compare assets: PRISM 6 actions, conventional 6 actions"><h4>Compare assets</h4><div class="bar"><i style="--n:6"></i><span>6</span></div><div class="bar baseline"><i style="--n:6"></i><span>6</span></div></div>
+          <div class="chart-row" role="img" aria-label="See conflict and next step: PRISM 1 action, conventional 2 actions"><h4>See conflict &amp; next step</h4><div class="bar"><i style="--n:1"></i><span>1</span></div><div class="bar baseline"><i style="--n:2"></i><span>2</span></div></div>
+          <div class="chart-row" role="img" aria-label="Return to saved work: PRISM 2 actions, conventional 3 actions"><h4>Return to saved work</h4><div class="bar"><i style="--n:2"></i><span>2</span></div><div class="bar baseline"><i style="--n:3"></i><span>3</span></div></div>
+        </figure>
+        <div class="panel timing">
+          <table>
+            <caption>Median browser time</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">PRISM</th><th scope="col">Conventional</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Compare assets</th><td>161 ms</td><td>152 ms</td></tr>
+              <tr><th scope="row">See next step</th><td>52 ms</td><td>73 ms</td></tr>
+              <tr><th scope="row">Resume case</th><td>105 ms</td><td>104 ms</td></tr>
+            </tbody>
+          </table>
+          <p class="bench-note">Saved-canvas return in PRISM <strong>128 → 105 ms</strong> after preparing the top case when the queue opens.</p>
+        </div>
+      </div>
+      <p class="caption">Automated Chromium runs against a list-to-detail baseline on identical synthetic data. Six runs per interface for comparison, five for the queue tasks.</p>
+      <div class="panel iterations">
+        <h3>What the comparison benchmark changed</h3>
+        <ol>
+          <li><span class="iteration-value">378 ms</span><strong>Six-action starting point</strong><span>The pin and comparison worked. Opening the first asset still took most of the time.</span></li>
+          <li><span class="iteration-value">189 ms</span><strong>Remove the search delay</strong><span>Show indexed search results on input so the analyst can select the asset sooner.</span></li>
+          <li><span class="iteration-value">161 ms</span><strong>Render the first asset once</strong><span>Batch selection, window creation and camera update. The conventional rerun took 152 ms.</span></li>
+        </ol>
+      </div>
+      <p class="caption">These runs isolate interaction costs. Analyst decision accuracy, first-use learning and the −30% task-time target still need a participant study.</p>
+      <details class="spec-notes panel" id="acceptance">
+        <summary id="acceptance-summary">Read the acceptance criteria</summary>
+        <table class="rules-table">
+          <thead><tr><th scope="col">Requirement</th><th scope="col">Acceptance check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Scope</th><td>Changing a service updates linked windows. Pinned views retain their own record and filters.</td></tr>
+            <tr><th scope="row">Canvas</th><td>One resize produces one undo step. Opening a view leaves neighboring windows where the analyst placed them.</td></tr>
+            <tr><th scope="row">Evidence</th><td>Separate a modeled dependency from an observation. Label unknown coverage and conflicting readings explicitly.</td></tr>
+            <tr><th scope="row">Recovery</th><td>Return to the saved selection, camera and zoom alongside the case's latest evidence.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="wrap chapter" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="chapter-intro">
+        <p class="eyebrow">Next test</p>
+        <h2 id="roadmap-title">Can a new analyst make the call unaided?</h2>
+        <p>Start after an interruption. Ask an analyst to pick the case that needs action, name the conflicting source and choose what to do next.</p>
+      </div>
+      <ol class="roadmap">
+        <li><span class="sequence">Next</span><div><h3>Test a cold return with analysts</h3><p>Can they spot what changed and choose the right action without help? Measure accuracy, time and repeated navigation.</p></div></li>
+        <li><span class="sequence">Then</span><div><h3>Make setups reusable</h3><p>Save investigation layouts as templates. Reuse windows and placement with a new asset or service.</p></div></li>
+        <li><span class="sequence">After</span><div><h3>Test a busier investigation queue</h3><p>Add more parallel cases and stale evidence. Check whether investigators still see the right case first.</p></div></li>
+      </ol>
+      <p class="caption">The current MVP uses synthetic evidence, simulated verification and tab-local state. These are proposed next steps for the prototype.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../index.html">← All work</a><span>Meshi Malkin · PRISM · Work in progress</span></footer>
+</body>
+</html>

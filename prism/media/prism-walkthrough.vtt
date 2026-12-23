@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+The PRISM workspace at 55% zoom. Red markers identify critical findings.
+
+00:00:04.000 --> 00:00:09.000
+A red marker opens PR-1042 without changing the canvas zoom.
+
+00:00:09.000 --> 00:00:17.000
+The queue puts the case with conflicting evidence first. PR-1038 has passed demo verification.
+
+00:00:17.000 --> 00:00:24.500
+Resume canvas restores the pinned asset and the saved 55% view. The next step appears beside the canvas.
