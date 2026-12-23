@@ -410,48 +410,6 @@ button.editorial-contact { padding: 0; border: 0; background: transparent; text-
   background: #f8d1b9 url("prism/media/analyst-badge-v3.jpg") center 43% / cover no-repeat;
 }
 .editorial-prism .badge-back img { object-position: center 43%; filter: saturate(1.06) brightness(1.02); }
-.editorial-prism .badge-back::before {
-  background: linear-gradient(112deg, transparent 35%, #fffffff0 46%, #e9ddff9c 50%, transparent 62%),
-    repeating-linear-gradient(102deg, #fff2 0 1px, transparent 1px 5px),
-    linear-gradient(145deg, #bcb6ff5c, #fff0 46%, #bca7f563);
-  background-size: 280% 100%, auto, 240% 240%;
-  mix-blend-mode: screen;
-  opacity: .62;
-}
-.editorial-prism .badge-back::after {
-  background: radial-gradient(ellipse at 82% 0%, #faf5ff70, transparent 55%),
-    linear-gradient(180deg, #fff0 0%, #fff0 43%, #fcfcffb8 70%, #fcfcffeb 100%);
-}
-.prism-card-glints { position: absolute; inset: 0; pointer-events: none; }
-.prism-card-glints i {
-  --glint-size: 14px;
-  position: absolute;
-  top: 23%; left: 68%;
-  width: var(--glint-size); height: var(--glint-size);
-  transform: translate(-50%, -50%);
-  background: #fff;
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
-  opacity: .72;
-}
-.prism-card-glints i:nth-child(2) { --glint-size: 10px; top: 38%; left: 27%; }
-.prism-card-glints i:nth-child(3) { --glint-size: 7px; top: 17%; left: 39%; }
-@media (prefers-reduced-motion: no-preference) {
-  .prism-card-glints i { opacity: .26; }
-  .editorial-prism.is-turned .prism-card-glints i,
-  .editorial-prism a:focus-visible .prism-card-glints i {
-    animation: prism-card-glint .8s var(--glint-delay, .22s) ease-out both;
-  }
-  .prism-card-glints i:nth-child(2) { --glint-delay: .31s; }
-  .prism-card-glints i:nth-child(3) { --glint-delay: .39s; }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .editorial-prism:hover .prism-card-glints i { animation: prism-card-glint .8s var(--glint-delay, .22s) ease-out both; }
-}
-@keyframes prism-card-glint {
-  0% { opacity: .18; transform: translate(-50%, -50%) scale(.45) rotate(-12deg); }
-  46% { opacity: 1; transform: translate(-50%, -50%) scale(1.4) rotate(12deg); }
-  100% { opacity: .65; transform: translate(-50%, -50%) scale(.92) rotate(0); }
-}
 @media (min-width: 960px) {
   .editorial-projects { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
