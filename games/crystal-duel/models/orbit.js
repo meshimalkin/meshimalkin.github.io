@@ -79,8 +79,17 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
   const p=new T.Vector3().fromBufferAttribute(position,i)
   planes.push(new T.Vector4(n.x,n.y,n.z,n.dot(p)))
  }
+ // Pack the Blender core into a small array of triangle origins and edge vectors.
+ const triangles=[]
+ const {inner,tones}=stone.userData
+ for(let i=0;i<tones.length;i++){
+  const a=new T.Vector3().fromArray(inner,i*9)
+  const e=new T.Vector3().fromArray(inner,i*9+3).sub(a)
+  const g=new T.Vector3().fromArray(inner,i*9+6).sub(a)
+  triangles.push(new T.Vector4(...a,tones[i]),new T.Vector4(...e,0),new T.Vector4(...g,0))
+ }
  jewel.material=new T.ShaderMaterial({
-  uniforms:{facets:{value:planes},phase:{value:0}},
+  uniforms:{panels:{value:triangles},facets:{value:planes},phase:{value:0}},
   vertexShader:`
    varying vec3 pt,f;
    void main(){
@@ -88,6 +97,7 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,
   fragmentShader:`
+   uniform vec4 panels[${triangles.length}];
    uniform float phase;
    uniform vec4 facets[${planes.length}];
    varying vec3 pt,f;
@@ -102,6 +112,41 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
      }
     }
     return vec4(hit,dist);
+   }
+   // Find the first internal cut on the refracted path.
+   vec3 innerReturn(vec3 p,vec3 dir,vec3 base,mat3 camera){
+    float distanceAlong=3.,tone=0.;
+    vec3 face=vec3(0.),weights=vec3(0.);
+    for(int j=0;j<${triangles.length};j+=3){
+     vec3 a=panels[j].xyz,e=panels[j+1].xyz,g=panels[j+2].xyz;
+     vec3 crossRay=cross(dir,g);
+     float det=dot(e,crossRay);
+     if(det<.000001)continue;
+     vec3 delta=p-a;
+     float u=dot(delta,crossRay)/det;
+     vec3 q=cross(delta,e);
+     float v=dot(dir,q)/det;
+     float t=dot(g,q)/det;
+     if(min(min(u,v),1.-u-v)>=-.00001&&t>0.&&t<distanceAlong){
+      distanceAlong=t;face=cross(e,g);weights=vec3(1.-u-v,u,v);tone=panels[j].w;
+     }
+    }
+    if(distanceAlong>2.)return base;
+    vec3 normal=normalize(face);
+    vec3 refl=camera*reflect(dir,normal);
+    vec3 pt2=camera*(p+dir*distanceAlong);
+    float panel=spot(refl.x+.29*refl.y-.24+.24*sin(phase),.29);
+    float ribbon=spot(pt2.y-.62*pt2.x+.36*refl.x+.13*cos(phase),.039);
+    float shine=smoothstep(.08,.96,weights.y+.44*weights.z+.39*panel);
+    vec3 ink=vec3(.009,.022,.32),azure=vec3(.045,.21,1.);
+    vec3 ice=vec3(.51,.74,1.),bright=vec3(1.,1.,1.);
+    vec3 result=tone<.5?mix(ink,azure,shine):
+                tone<1.5?mix(vec3(.21,.37,1.),bright,shine):
+                tone<2.5?mix(ink,vec3(.092,.10,.83),shine):mix(azure,ice,shine);
+    float rim=spot(min(weights.x,min(weights.y,weights.z)),.027);
+    result+=vec3(.52,.79,1.)*(.30*ribbon+.10*rim+.21*panel);
+    float mask=(1.-smoothstep(.107,.165,distanceAlong));
+    return mix(base,result,mask*mix(.48,.31,1.-smoothstep(-.04,.05,p.y)));
    }
    void main(){
     mat3 camera=mat3(viewMatrix);
@@ -175,6 +220,18 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float flare=spot(farHit.x-.28*farHit.y+.06+shift,.035);
     c+=vec3(.83,.92,1.)*(.23*stepLight+.15*flare*secondary);
     c=mix(c,ink,.28*smoothstep(.04,.065,facetCut)*spot(h-.39,.097)*lower);
+    c=innerReturn(pt,ray,c,camera);
+    float whitePoint=smoothstep(.42,.89,max(c.r,c.g));
+    c=mix(c,vec3(.003,.032,.40),.16*(1.-whitePoint));
+    c+=vec3(.009,.026,.127)*(1.-whitePoint);
+    c+=vec3(.32,.35,.43)*whitePoint*whitePoint;
+    // Keep the triangular blue return distinct from the white reflected rim.
+    float kite=1.-smoothstep(.105,.136,abs(w-.226)*.48+h*.49);
+    float pool=spot(h-.315,.21)*lower*(1.-smoothstep(.30,.50,w));
+    c=mix(c,vec3(.021,.023,.34),.62*pool);
+    c=mix(c,mix(vec3(.117,.28,1.),vec3(.53,.81,1.),.50*secondary+.27*keyLight),.74*kite*lower);
+    c+=white*(.35*skim*lower+.22*smoothstep(.53,.88,h)*lower);
+    c+=white*crown*(.105*soft+.125*spot(midline,.051)+.115*outside*ghost);
     float ribs=spot(min(abs(pt.x),abs(pt.z)),.008);
     float belt=spot(pt.y,.009);
     c+=white*(.74*ribs+.67*belt+.36*smoothstep(.65,1.,h));

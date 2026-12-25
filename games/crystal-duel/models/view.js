@@ -1,15 +1,15 @@
-import {orbitMaterials,crystalGlints} from './orbit.js?v=lumen1'
+import {orbitMaterials,crystalGlints} from './orbit.js?v=lapis1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=lumen1',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=lapis1',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
  }
- g.userData.ior=raw.ior;g.setIndex(raw.indices)
+ g.userData.ior=raw.ior;g.userData.inner=raw.inner;g.userData.tones=raw.tones;g.setIndex(raw.indices)
  return g
 }
 function studio(host){
@@ -214,6 +214,10 @@ function models(geo){
  }).observe(host)
  document.addEventListener('visibilitychange',resume)
  reduce.addEventListener('change',()=>{render();resume()})
+ const core=new T.BufferGeometry()
+ core.setAttribute('position',new T.Float32BufferAttribute(geo[2].userData.inner,3))
+ const coreEdges=new T.LineSegments(new T.EdgesGeometry(core,.1),new T.LineBasicMaterial({color:0x60d5ff,transparent:true,opacity:.49,depthTest:false,depthWrite:false}))
+ diamond.add(coreEdges)
  const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],3),new T.LineBasicMaterial({color:0xf4faff,transparent:true,opacity:.01,depthWrite:false}))
  diamond.add(trace)
  function render(){
@@ -222,7 +226,7 @@ function models(geo){
   const phase=reduce.matches?0:((performance.now()-origin)%6000)*Math.PI/3000
   lit[2].uniforms.phase.value=phase
   glints(phase,!wire&&index===2)
-  trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
+  coreEdges.visible=wire;trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
   s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?.15:.72,widths[index],widths[index]*.9)
  }
  s.bind(render)
