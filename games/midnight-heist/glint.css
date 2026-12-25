@@ -1,0 +1,21 @@
+.emblem{display:block;position:relative;isolation:isolate;aspect-ratio:1402/1122}
+.emblem.logo{position:absolute}
+.emblem img{width:100%;display:block}
+.emblem .brass{filter:url(#brass) brightness(1.12) drop-shadow(0 0 7px #ffac352b)}
+body.satin .emblem .brass{filter:brightness(1.08) drop-shadow(0 0 6px #ffc15633)}
+.shine,.bloom{position:absolute;inset:0;pointer-events:none;mask:url(Midnight-Heist-Satin.png) center/contain no-repeat}
+.shine{background:linear-gradient(111deg,transparent 40%,#ffcd652e 45%,#fff8d4d9 49%,white 50%,#fff8c6aa 51%,#ffc25021 54%,transparent 59%) 115% 50%/330% 100% no-repeat;animation:sweep 6s infinite}
+.bloom{background:linear-gradient(111deg,transparent 39%,#ffb03b 50%,transparent 61%) 115% 50%/330% 100% no-repeat;animation:sweep 6s infinite}
+.aura{position:absolute;inset:0;filter:blur(11px);opacity:.73;mix-blend-mode:screen}
+@keyframes sweep{0%,6%{background-position:114% 50%}40%,100%{background-position:-14% 50%}}
+.jewel{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;translate:-50% -50%;color:#ffbd58;opacity:0;animation:glint 6s var(--delay) infinite;pointer-events:none;mix-blend-mode:screen}
+.jewel:before,.jewel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent);clip-path:polygon(0 50%,45% 46%,50% 0,54% 46%,100% 50%,54% 54%,50% 100%,45% 54%);filter:drop-shadow(0 0 3px white)}
+.jewel:after{transform:rotate(45deg) scale(.45)}
+.jewel{background:radial-gradient(closest-side,white 2%,currentColor 6%,transparent 59%)}
+.jewel.turquoise{color:#1ef7e0}
+@keyframes glint{0%,17%,100%{opacity:0;transform:scale(.15) rotate(-12deg)}6%{opacity:1;transform:scale(1.08) rotate(0)}11%{opacity:.56;transform:scale(.76) rotate(7deg)}17%{transform:scale(.23) rotate(14deg)}}
+.pause{font:inherit;color:var(--gold);padding:0 6px}
+.lab{border-top:1px solid var(--line);padding-top:36px;margin-top:52px}.lab video{margin:0}.lab .toggle{flex-wrap:wrap;gap:16px}.lab h3{margin-top:0}.lab .grid{margin-top:28px}.lab button{min-height:36px}.lab .speed{color:#74ece6}
+@media(prefers-reduced-motion:reduce){.emblem *{animation:none}}
+body.paused .emblem *{animation:none}
+.lab video{aspect-ratio:16/9;cursor:pointer}

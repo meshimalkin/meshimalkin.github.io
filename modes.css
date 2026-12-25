@@ -1,0 +1,5 @@
+.modes{display:inline-flex;justify-self:start;grid-column:2/4;gap:2px;padding:3px;background:#eeeef3;border-radius:30px;white-space:nowrap}
+.modes a{display:inline-flex;align-items:center;font:500 14px/1.2 "Inter Tight",Arial,sans-serif;color:#34323d;padding:9px 16px;border-radius:30px;text-decoration:none}
+.modes a[aria-current]{background:#201f29;color:white}
+.modes a:hover{box-shadow:inset 0 0 0 1px #898895}
+@media(max-width:740px){.homepage-scroll .site-header{flex-wrap:wrap;padding-bottom:12px}.modes{order:3;width:100%;justify-content:center}.modes a{justify-content:center;flex:1}}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Heist — Meshi Malkin</title><meta name="description" content="A playable museum heist by Meshi Malkin. A look at the controls, character animation and effects behind a twenty-second descent.">
+<link rel="icon" href="media/PrismInk.png"><link rel="stylesheet" href="glint.css"><link rel="stylesheet" href="case.css"></head>
+<body class="satin">
+<header id="top"><a class="brand" href="../index.html">← Game Design</a><nav><a href="#play">Game</a><a href="#ui">Interface</a><a href="#fx">Effects</a><a href="#acting">Animation</a><a href="#assembly">Process</a></nav></header>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brass" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.07" offset="0"/><feFuncG type="gamma" amplitude=".97" exponent="1.38" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.61" offset="0"/></feComponentTransfer></filter></svg>
+<figure class="hero"><img src="media/plate046.jpg" alt="A masked thief reaches for a diamond in the moonlit gallery"><div class="emblem logo"><img class="brass" src="Midnight-Heist-Satin.png" alt="Midnight Heist"><span aria-hidden="true" class="aura"><b class="bloom"></b></span><span class="shine"></span><i class="jewel " style="--x:14.7%;--y:28.6%;--w:19%;--delay:0.57s"></i><i class="jewel " style="--x:35%;--y:54.8%;--w:12%;--delay:0.94s"></i><i class="jewel turquoise" style="--x:65.4%;--y:20.6%;--w:26%;--delay:1.46s"></i><i class="jewel " style="--x:85%;--y:42%;--w:13%;--delay:1.75s"></i><i class="jewel " style="--x:23.6%;--y:73%;--w:11%;--delay:3.44s"></i><i class="jewel " style="--x:63%;--y:90.9%;--w:9%;--delay:4.51s"></i></div><div class="intro"><h1>Midnight Heist</h1><p>Seven diamonds. One way down.</p><div class="actions"><a class="button" id="jump" href="#play">Play the game</a><a class="watch" id="watch" href="#play">▶ &nbsp; Watch 20s</a></div></div></figure>
+<div class="credit"><span>Independent game study</span><span>Art direction &nbsp; / &nbsp; UX & UI &nbsp; / &nbsp; Animation & VFX</span><span>Unity &nbsp; · &nbsp; 2D</span></div>
+<section id="play">
+<div class="lead"><div><small>01 &nbsp; / &nbsp; Game design</small><h2>How far would you swing<br> for one more diamond?</h2></div><p>I built a descent that keeps moving until you choose to stop. The diamonds pull you off the safest path. A red scanner asks you to wait, while the narrow gaps reward a well-timed tuck.</p></div>
+<div class="stage" id="stage">
+<video id="film" src="media/film.mp4" playsinline controls preload="none" poster="media/f042.jpg" aria-label="Full Unity run to the glass vault"></video>
+<div id="game" hidden><canvas id="screen" width="1280" height="720" tabindex="0" aria-label="Midnight Heist game"></canvas><div id="load" role="status"><span>Opening the museum</span><progress max="1" value="0"></progress></div></div>
+</div>
+<div class="bar"><div class="actions"><button class="button" id="start">Play the game</button><button hidden id="holdRun">Pause</button><button id="back" hidden>Watch the run</button><button id="expand" hidden>Full screen</button></div><small id="status">Gameplay &nbsp; / &nbsp; 20 seconds</small></div>
+<div class="keys"><span><b>Drag</b> Steer</span><span><b>Shift</b> Hold at a scanner</span><span><b>Space</b> Tuck</span><span><b>W</b> Brake</span><span><b>R</b> Restart</span></div>
+</section>
+<section id="ui">
+<div class="lead"><div><small>02 &nbsp; / &nbsp; Interface & interaction</small><h2>Inside the thief’s kit</h2></div><p>I carried the visor’s dark glass and cyan light into the controls. Each button uses the same metal rim, side lights and amber indicator as the steering pad. On press, the indicator turns cyan and the button sinks into its rim.</p></div>
+<div class="kit">
+<div class="device"><small>Control study &nbsp; / &nbsp; Select an action</small>
+<div class="buttons"><button id="stopKey" aria-label="Show Stop" aria-pressed="false"></button><button id="tuckKey" aria-label="Show Tuck" aria-pressed="false"></button></div>
+<div class="steer" aria-hidden="true"><i></i></div>
+</div>
+<div class="sample"><video id="inputClip" muted loop playsinline controls preload="none" poster="media/f145.jpg" src="media/scan.mp4" aria-label="Stop and tuck input examples"></video>
+<div class="cap"><b id="actionName">Stop</b><p id="actionText" aria-live="polite">The red button reads HELD while the scanner sweeps past. CLEAR tells you when to let go.</p></div></div>
+</div>
+<div class="signals" aria-label="Scanner prompts"><span><i></i>Approach</span><span><i></i>Maintain pressure</span><span><i></i>Release</span></div><div class="palette"><div style="--tone:#112846"><b>Visor glass</b>HUD surface</div><div style="--tone:#4de9ff"><b>Electric cyan</b>Control &amp; collection</div><div style="--tone:#ff3349"><b>Signal red</b>Danger &amp; stop</div><div style="--tone:#ffb849"><b>Warm brass</b>Museum machinery</div><div style="--tone:#ff409d"><b>Hot pink</b>Final prize</div></div>
+</section>
+<section id="fx">
+<div class="lead"><div><small>03 &nbsp; / &nbsp; VFX breakdown</small><h2>Follow the sparkle</h2></div><p>In an early pass the diamond lingered in the thief’s hand. It made the descent feel interrupted. I moved the effect into screen space so it can race straight to the counter while the thief keeps falling.</p></div>
+<div class="compare"><figure><div><img id="pass" src="media/p067.jpg" alt="Isolated shards, glint and particle trail from Unity"></div><figcaption>Effect only</figcaption></figure><figure><div><img id="composite" src="media/f067.jpg" alt="The same frame in the gallery with the counter"></div><figcaption>In game</figcaption></figure></div>
+<div class="timeline"><button id="loop" aria-label="Play pickup in slow motion">▶</button><input type="range" min="60" max="84" value="67" id="scrub" aria-label="Scrub the pickup effect"><output id="time">+133 ms</output></div>
+<div class="steps"><button data-at="63"><em>01</em><b>Contact</b>A flash and a burst of facets mark the pickup.</button><button data-at="67" class="on"><em>02</em><b>Flight</b>Two strands of light trace the 0.29 second trip.</button><button data-at="74"><em>03</em><b>Arrival</b>The slot lights up and the number pops on arrival.</button></div>
+<div class="pair studies"><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f035.jpg" src="media/glint.mp4"></video><figcaption>Idle shimmer &nbsp; / &nbsp; Pickup</figcaption></figure><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f550.jpg" src="media/relief.mp4"></video><figcaption>Brake timing &nbsp; / &nbsp; Recovery</figcaption></figure><div class="rewards">
+<div><img class="stone" src="media/PrismInk.png" alt="Cyan faceted pickup gem"><div><small>Local cue</small><h3>Pick up a gem</h3><p>I shifted the inner facets and swept light across the rim to suggest a turn. Each diamond catches the light at a different moment.</p></div></div>
+<div><i class="award" role="img" aria-label="Perfect Brake"></i><div><small>End of the run</small><h3>Time the brake</h3><p>I placed the reward below the thief. A glint on the lettering confirms the brake while the shoulders drop in relief.</p></div></div>
+</div>
+</section>
+<section id="acting">
+<div class="lead"><div><small>04 &nbsp; / &nbsp; Character animation</small><h2>What moves first?</h2></div><p>The thief looks toward the next diamond, then draws back from the scanner. I kept the eyes round and used the tilt of the head and the reach of the arms to show what the thief is thinking.</p></div>
+<figure class="poses"><img loading="lazy" src="media/EclipseFold.png" alt="Three illustrated key poses showing the thief drawing their legs in and raising their hands"><figcaption><span>Anticipate</span><span>Draw in</span><span>Protect</span></figcaption></figure>
+<div class="pair"><figure><video class="motion" controls muted playsinline loop preload="none" poster="media/f298.jpg" src="media/fold.mp4"></video><figcaption><b>Squeeze through</b> &nbsp; / &nbsp; ½ speed</figcaption></figure>
+<figure><video class="motion" controls muted playsinline loop preload="none" poster="media/f499.jpg" src="media/Flip.mp4"></video><figcaption><b>Open into the landing</b> &nbsp; / &nbsp; 0.4× speed</figcaption></figure></div>
+<p class="note">One knee opens first, then the hands follow. The leading foot takes the weight while the scarf overshoots. I kept both boots planted for the last beat, a long breath out over the glass.</p>
+</section>
+<section id="light">
+<div class="lead"><div><small>05 &nbsp; / &nbsp; Art direction · 0.4× speed</small><h2>One descent, three moods</h2></div><p>I used light to tell you how far you’ve dropped. Moonlight gives way to amber gears, then the diamond lights the vault from below. Through every change, the cyan eyes give you a point to follow.</p></div>
+<div class="reels"><figure><video class="motion" muted loop playsinline controls preload="none" poster="media/f121.jpg" src="media/turn.mp4"></video><figcaption><h3>Gallery</h3><p>Watch the mask as the player changes direction. A brief front view links the two profiles. The scarf finishes the turn a beat later.</p></figcaption></figure><figure><video class="motion" muted loop playsinline controls preload="none" poster="media/f301.jpg" src="media/gate.mp4"></video><figcaption><h3>Clockwork</h3><p>The gears leave a narrow gap. I kept the head the same size and folded the legs underneath, so the player can judge the opening.</p></figcaption></figure><figure><video class="motion" muted loop playsinline controls preload="none" poster="media/f525.jpg" src="media/glass.mp4"></video><figcaption><h3>Vault</h3><p>The pink light reveals the scale of the prize. The boots meet the glass first. The shoulders settle while the scarf is still in motion.</p></figcaption></figure></div></section>
+<section id="assembly">
+<div class="lead"><div><small>06 &nbsp; / &nbsp; Unity integration</small><h2>One moment, four layers</h2></div><p>At the pendulum, the player has a fraction of a second to react. Select a layer to see how I connected the hazard, the pose, the button and the response in a single frame.</p></div>
+<div class="build"><figure><img id="plate" src="media/plate301.jpg" alt="The illustrated clockwork gate without controls"><div id="pin" aria-hidden="true"></div></figure>
+<div class="layers"><button data-layer="0" class="on"><em>01</em>World</button><button data-layer="1"><em>02</em>Character</button><button data-layer="2"><em>03</em>Input</button><button data-layer="3"><em>04</em>Feedback</button><p id="explain" aria-live="polite">Warm brass makes the moving cutters stand out against the softer gears in the distance.</p></div></div>
+<figure class="end"><img loading="lazy" src="media/plate581.jpg" alt="The thief lands on the glass over the enormous pink diamond"></figure>
+<div class="origin"><small>Project origins</small><p>I worked on the 3D animation for <i>POP! Slots — Casino Heist: The Museum Job</i>. For <i>Midnight Heist</i>, I took the museum heist premise and designed a new character, illustrated world, playable descent, interface and effects in Unity.</p></div>
+</section>
+</main><footer><a class="brand" href="../index.html">← Game Design</a><a href="#play">Return to game ↑</a></footer>
+<script src="case.js"></script><script src="player.js"></script></body></html>
