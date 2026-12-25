@@ -166,3 +166,7 @@ figcaption{padding:9px 0;font-size:10px;letter-spacing:.09em}.poses{margin-botto
 #decisions{margin-top:30px}
 @media(max-width:800px){#design{grid-template-columns:repeat(2,1fr)}#design a{font-size:13px;padding:11px 9px}}
 @media(max-width:540px){.duet{grid-template-columns:1fr;gap:4px}.duet figcaption{padding:5px 0 12px}.duet video{max-height:27vh;object-fit:contain}}
+.back-projects{display:inline-flex;align-items:center;gap:10px;border:1px solid #476580;border-radius:40px;background:#102039;color:var(--ice);padding:9px 16px;min-height:44px;font-size:11px;letter-spacing:.12em}
+.back-projects span{font:20px/1 system-ui;color:var(--gold)}
+.back-projects:is(:hover,:focus-visible){border-color:var(--ice);background:#173449}
+@media(max-width:420px){footer{gap:6px;flex-wrap:wrap}.back-projects{padding:8px 11px;font-size:10px}}
