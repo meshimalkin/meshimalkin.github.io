@@ -3,9 +3,9 @@
  const snow='<svg viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">'+Array.from({length:6},(_,i)=>'<path transform="rotate('+60*i+')" d="M0 0V-26M-7 -20L0 -14L7 -20"/>').join('')+'</svg>'
  const powers=[
  ['Shield','shield-violet','Protect a tile for 3 turns','Tap a blue tile to protect it.','A heavier landing hints at the shield’s weight. After I choose a blue tile, the dome shows where protection lasts for three turns.'],
- ['Double','double-charged','Two jumps in one turn','Choose the first of two jumps.','I repeated the arrow to suggest a second move. The charge is spent on the first jump, and the prompt keeps the extra jump visible.'],
- ['Lock','lock-violet','Block a tile for both players','Choose an open tile to block.','The violet lock stays on the tile. Both players lose that route for the rest of the duel.'],
- ['Snow','','Freeze your next 3 tracks','Tap a tile to make an icy jump.','Before activation, 1 means a stored power. After activation, 3 counts down the jumps that leave a frozen track.']
+ ['Double','double-charged','Two jumps in one turn','Choose the first of two jumps.','The arrows lift off the tile together. Two streaks shoot past the button, a preview of the two jumps to come.'],
+ ['Lock','lock-violet','Block a tile for both players','Choose an open tile to block.','The lock clicks shut with a flash. I let the light fall away quickly so the closed silhouette stays legible.'],
+ ['Snow','','Freeze your next 3 tracks','Tap a tile to make an icy jump.','The snowflake floats longer than the other symbols. A little frost grows around its button, then melts away.']
  ]
  const home=q('#powerText').textContent, reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const stock=[0,0,0,0],path=[0,0,0,0],tiles=[],slots=[]
@@ -35,25 +35,20 @@
  function animate(el,frames,duration){
   return el.animate(frames,{duration:reduced.matches?1:duration,fill:'forwards',easing:'linear'}).finished.catch(()=>{})
  }
- function burst(i,el){
-  const r=el.getBoundingClientRect(),s=q('.tableau').getBoundingClientRect()
-  const fx=document.createElement('i');fx.className='ring fx'+i;fx.style.left=r.left+r.width/2-s.left+'px';fx.style.top=r.top+r.height/2-s.top+'px'
-  q('.tableau').append(fx)
-  animate(fx,[{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate(-50%,-50%) scale(1.65)',opacity:0}],i===0?520:400).then(()=>fx.remove())
- }
+ function burst(i,el){window.powerImpact(i,el)}
  async function collect(i){
   const token=tiles[i].querySelector('.token'),dest=slots[i].querySelector('.hex')
   if(!token)return
-  const id=++round;path.fill(0);busy=true;describe(i);note('01   /   Collect',powers[i][0]+' is heading to your hand.')
+  const id=++round;path.fill(0);busy=true;describe(i);note('01   /   Collect',powers[i][0]+' is charging.')
   const a=token.getBoundingClientRect(),b=dest.getBoundingClientRect(),r=q('.tableau').getBoundingClientRect()
   const x=a.left+a.width/2-r.left,y=a.top+a.height/2-r.top,dy=b.top+b.height/2-r.top-y,dx=b.left+b.width/2-r.left-x
   token.style.visibility='hidden'
   const fx=document.createElement('div');fx.className='flier fx'+i;fx.innerHTML=glyph(i);fx.style.left=x+'px';fx.style.top=y+'px';q('.tableau').append(fx)
-  const duration=[895,650,790,890][i],dir=i<2?1:-1
+  const duration=[970,670,825,1030][i],dir=i<2?1:-1
   const lift=Math.min(55,r.width*.078)*[.75,1,1.03,1.12][i]
   const width=Math.min(85,r.width*.125)*[.78,.94,1,.9][i]
   const smooth=t=>t*t*(3-2*t)
-  const peak=[1.29,1.36,1.44,1.34][i]
+  const peak=[1.36,1.43,1.52,1.39][i]
   const points=[]
   const frames=Array.from({length:81},(_,j)=>{
    const t=j/80,prep=Math.min(1,t/.1),pop=smooth(Math.min(1,Math.max(0,(t-.1)/.21)))
@@ -85,7 +80,7 @@
      const end=dist[Math.min(80,j)],start=dist[Math.max(0,j-18)]
      return {strokeDasharray:(end-start)+'px '+(total+10)+'px',strokeDashoffset:-start+'px',opacity:Math.min(1,Math.max(0,(j-23)/14),(98-j)/18)*(layer?.88:.7)}
     })
-    path.animate(keys,{duration:duration*98/80,fill:'both'}).finished.then(()=>trail.remove())
+    path.animate(keys,{duration:duration*98/80,fill:'both'}).finished.then(()=>trail.remove()).catch(()=>{})
    }
    for(let j=29;j<80;j+=i===3?6:9){
     const dot=document.createElement('i');dot.className='spark fx'+i;dot.style.left=points[j][0]+'px';dot.style.top=points[j][1]+'px'
@@ -134,8 +129,12 @@
  })
  function reset(){
   round++;busy=false;active=-1;stock.fill(0);path.fill(0);at=-1
-  root.querySelectorAll('.flier,.spark,.ring,.ribbon').forEach(e=>e.remove())
+  root.querySelectorAll('.flier,.spark,.ring,.ribbon,.powerImpact').forEach(e=>e.remove())
   note('01   /   Collect','Tap a symbol on the glass.');describe(-1);draw()
+ }
+ for(const n of [1,2,3]){
+  const sprite=new Image()
+  sprite.src='media/hud/Ready'+n+'.png'
  }
  q('#again').onclick=reset;reset()
 })()

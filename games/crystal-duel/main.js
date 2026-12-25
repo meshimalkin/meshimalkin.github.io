@@ -7,7 +7,7 @@ function openStage(play,film='Trailer60'){
  modal.classList.toggle("game",play);player.pause();zoom.pause();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
  el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
- el.src=play?'play/index.html':'media/'+film+'.mp4';
+ el.src=play?'play/index.html?v=rim2':'media/'+film+'.mp4?v=rim2';
  if(!play){el.controls=true;el.playsInline=true}
  stage.append(el);modal.showModal();if(!play)el.play().catch(()=>{});
 }
@@ -34,7 +34,7 @@ const moments=[
  ['Frost','A flurry on contact','The snowflake lifts higher than the shield. Six small flakes spread around the rim on impact.','Lift','Drift','Frost ring'],
  ['Double','Two beats, one turn','A small dip gives the first jump weight. I kept the landing short so the cube can spring straight into the next jump.','Wind up','Take off','Jump again'],
  ['Capture','Follow the diamond','The last side turns blue. I kept the flight path straight so the eye can follow the diamond all the way to the score.','Close the gap','Lift','Score'],
- ['Victory','Give the winner the stage','Blue takes two quick hops and flips. Orange stays still. Each diamond lights up under Blue on its own beat.','First hop','Flip','Count up'],
+ ['Victory','Give the winner the stage','Blue takes two quick hops and flips. Orange stays still. After the count, light splits along the glass rim and reaches both crystals on Next.','First hop','Flip','Count up'],
  ['Glass','Follow a facet','The diamond drifts slowly. Its highlights move at a different pace, catching one face at a time.','Edge light','Reflection','Glint'],
  ['Idle','A breath before the jump','The cube stretches slightly while it waits. A brighter edge on the next tile shows where it can land.','Rest','Breathe in','Release'],
 ];
@@ -42,7 +42,7 @@ let speed=1, momentTag='';
 function setStudySpeed(){
  const nativeSlow=speed===.5&&['Pickup','Arrows','Shield','Frost'].includes(momentTag);
  const file=['Pickup','Arrows','Shield','Frost'].includes(momentTag)?'solo/'+momentTag+(nativeSlow?'Slow':''):momentTag==='Victory'?'champion':'studies/'+momentTag;
- const src='media/'+file+'.mp4';
+ const src='media/'+file+'.mp4?v=rim2';
  if(zoom.getAttribute('src')!==src){
   const playing=!zoom.hidden&&!zoom.paused;
   const progress=Number.isFinite(zoom.duration)?zoom.currentTime/zoom.duration:0;
@@ -111,41 +111,6 @@ scenes.forEach(v=>{
  for(const name of ['play','pause','ended'])v.addEventListener(name,label);
  b.onclick=v.onclick=()=>v.paused?v.play().catch(label):v.pause();
 });
-{
-const pass=$('#lightpass'), toggle=$('#togglePass'), cues=all('#cues button');
-const notes=['A quiet glint moves across the facets to keep the diamond alive between turns.',
-'The light opens out from the point of contact. The sparks fade as the cube settles.',
-'One bright trail carries the reward to its counter. A pulse marks its arrival.',
-'The sparks spread into a wide arc above the winner. The pause after the burst gives the flip room.'];
-let solo=-1, active=-1, running=false, visible=false, tick;
-function updatePass(){
- const start=solo<0?0:solo*2;
- if(pass.currentTime>=(solo<0?7.99:start+1.99)||pass.ended){running=false;pass.pause();toggle.textContent='Replay';return}
- const n=Math.min(3,Math.floor(pass.currentTime/2));
- if(active!==n){
-  active=n;pass.style.transform=n===0?"scale(1.95)":"scale(1.38)";
-  $('#effectName').textContent='0'+(n+1)+' / '+cues[n+1].textContent;
-  $('#effectNote').textContent=notes[n];
- }
- $('.passview progress').value=pass.currentTime-n*2;
- if(!pass.paused)tick=requestAnimationFrame(updatePass);
-}
-function syncPass(){
- if(visible&&running)pass.play().catch(()=>toggle.textContent='Play');
- else pass.pause();
-}
-pass.onplay=()=>{toggle.textContent='Pause';cancelAnimationFrame(tick);updatePass()};
-pass.onpause=()=>{toggle.textContent=pass.ended||pass.currentTime>=(solo<0?7.98:solo*2+1.98)?"Replay":"Play";cancelAnimationFrame(tick)};
-pass.onended=()=>{running=false;toggle.textContent="Replay"};
-toggle.onclick=()=>{if(pass.ended||pass.currentTime>=(solo<0?7.98:solo*2+1.98))pass.currentTime=Math.max(0,solo*2);running=pass.paused;syncPass()};
-cues.forEach((b,i)=>b.onclick=()=>{
- solo=i-1;cues.forEach(e=>e.setAttribute('aria-pressed',String(e===b)));
- pass.currentTime=Math.max(0,solo*2);running=true;syncPass();
-});
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncPass()}).observe($('#vfx'));
-}
-
-
 const walkthrough=[
  [18,56,28,'A lit tile beside the blue cube shows the first jump.','A destination tap lets the player choose a route without a directional pad.'],
  [65,87,28,'Snow is available with one charge.','I keep the shape upright along the arc so the eye can recognize it at both ends.'],

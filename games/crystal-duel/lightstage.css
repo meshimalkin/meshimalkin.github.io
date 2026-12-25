@@ -1,0 +1,49 @@
+#vfx{background:radial-gradient(ellipse at 80% 40%,#162064,transparent 62%),#070b21}
+.fxLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr auto 1fr;gap:0 7%;align-items:center}
+.fxIntro{align-self:end}
+.fxIntro h2{margin:16px 0 22px}
+#vfx #cues{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0;gap:6px}
+#vfx button{box-sizing:border-box;font:inherit;min-height:44px;padding:8px 12px;border:1px solid #b2d1ff50;border-radius:30px;color:#e1edff;background:#12234a66;transition:background .2s}
+#vfx button:hover{border-color:#b8faff}
+#vfx button[aria-pressed=true],#vfx #togglePass{background:var(--cyan);color:#081430;border-color:transparent}
+.fxNote{align-self:start}
+#effectNote{font-size:clamp(16px,1.27vw,20px);min-height:5em;color:#ebedff}
+.fxNote a{color:var(--cyan);display:inline-block;padding:16px 0}
+.fxDemo{grid-area:1/2/4/3;position:relative;background:radial-gradient(ellipse at center,#101855 0%,#080d2c 53%,#06091b 90%);border:1px solid #8cb7ff42;border-radius:28px;overflow:hidden;box-shadow:0 24px 72px #01031955;isolation:isolate}
+.fxDemo canvas{display:block;width:100%;aspect-ratio:1}
+.fxHeader,.fxControls{display:flex;align-items:center;gap:12px;position:absolute;inset:auto 5% 4%;justify-content:space-between}
+.fxHeader{inset:4% 5% auto}
+.fxControls input{min-width:0;flex:1;accent-color:var(--cyan);height:40px;cursor:ew-resize}
+.fxControls output{color:#c4d8ff;font-variant-numeric:tabular-nums;min-width:48px}
+#togglePass{min-width:86px}
+.powerImpact{position:absolute;pointer-events:none;z-index:5;translate:-50% -50%;mix-blend-mode:screen}
+@media(prefers-reduced-motion:no-preference){
+ .kind0 .token,.kind2 .token{animation:driftSymbol 5.2s ease-in-out infinite}
+ .kind2 .token{animation-delay:-2.3s}
+ @keyframes driftSymbol{50%{translate:-50% -57%}}
+ .loaded .hex b{animation:chargeFlash .65s ease-out}
+ @keyframes chargeFlash{30%{box-shadow:0 0 14px #93fbff}}
+}
+@media(max-width:960px){
+ .fxLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;max-width:630px;margin:auto}
+ .fxDemo{grid-area:auto}
+ .fxNote{margin-top:18px}
+ #effectNote{min-height:0}
+}
+@media(max-width:520px){
+ #vfx button{padding:5px 8px;font-size:14px}
+ #vfx #cues{margin:18px 0 14px}
+ .fxHeader,.fxControls{gap:6px;left:4%;right:4%}
+ .fxHeader{top:2%}.fxControls{bottom:2%}
+ .fxDemo{border-radius:19px}
+ .fxHeader small{font-size:10px;letter-spacing:.12em}
+ #togglePass{min-width:64px}
+ .fxControls output{font-size:13px;min-width:40px}
+}
+/* Reserve the exact HUD texture bounds before the charged sprite decodes. */
+#powers .hex{aspect-ratio:218/231}
+#powers .powerImpact{z-index:3;opacity:.88}
+#powers .inventory{position:relative}
+#powers .flier{z-index:6}
+#powers .loaded .hex svg{filter:drop-shadow(0 0 4px #37dfff)}
+@media(min-width:961px) and (max-width:1120px){#vfx #cues button{padding:8px 7px}}

@@ -2,41 +2,23 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crystal Duel · Game Design & Art Direction — Meshi Malkin</title>
-<meta name="description" content="How I created Crystal Duel, a turn-based game about claiming light. Explore the rules, rotate the 3D models and play the opening level in Unity.">
+<meta name="description" content="Explore the art direction, glass materials, character animation and interactive effects I created for Crystal Duel. Play the opening duel in Unity.">
 <meta name="theme-color" content="#080c23">
 <link rel="stylesheet" href="style.css?v=flow3">
 <link rel="stylesheet" href="story.css?v=cycles2">
-<header id="top"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><nav><a href="#rules">Game design</a><a href="#art">Art direction</a><a href="#models">3D</a><a href="#ux">UI/UX</a><a href="#motion">Motion</a></nav><button class="topplay" data-play>Play demo <i>↗</i></button></header>
+<link rel="stylesheet" href="lightstage.css?v=light1">
+<header id="top"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><nav><a href="#art">Art direction</a><a href="#models">3D</a><a href="#vfx">VFX</a><a href="#effects">Motion</a><a href="#ux">UI/UX</a><a href="#rules">Game design</a></nav><button class="topplay" data-play>Play demo <i>↗</i></button></header>
 <main>
 <section class="intro">
 <div class="keyart"><video id="orbit" muted playsinline preload="none" poster="media/Home.png" src="media/prologue.mp4" aria-label="Opening camera move across the Unity glass board"></video><b></b><b></b><b></b></div>
 <div class="copy"><small>Meshi Malkin &nbsp; / &nbsp; Original game</small>
 <h1>Crystal<br><em>Duel</em></h1>
-<p>What if every jump drew part of a border, and your opponent could redraw it?</p>
+<p>Two glass cubes, a floating board and a fight for the light.</p>
 <div class="buttons"><button class="primary" data-play>Play the game <i>↗</i></button><button class="outline" data-trailer><span class="triangle"></span>Trailer <span>0:31</span></button></div>
-<div class="buttons reel-link"><button class="outline" data-reel><span class="triangle"></span>Motion reel <span>0:19</span></button><a href="#rules">Read the story ↓</a></div></div>
+<div class="buttons reel-link"><button class="outline" data-reel><span class="triangle"></span>Motion reel <span>0:19</span></button><a href="#art">Explore the art ↓</a></div></div>
 </section>
-<div class="authorship"><small>From the first rule<br>to the playable game</small><p>I created Crystal Duel from scratch, starting with the rules of a turn-based duel. I designed the arenas, modeled the pieces and built the game in Unity. One question guided my art direction, interface and animation. How much of the game could I teach through light?</p></div>
-<section id="rules">
-<div class="split"><div><small>01 &nbsp; / &nbsp; Game design</small><h2>Four sides.<br>One diamond.</h2>
-<p>You play Blue. Take turns with Orange jumping to neighboring tiles. Each landing paints a tile in your color. The four tiles touching a diamond decide who owns it. Corners don’t count.</p>
-<p>I let players steal diamonds back. On boards with several diamonds, you have to hold all of them at once. How far can you afford to move away from the one you just took?</p></div>
-<div class="diagram"><div class="scene" id="ruleBoard" role="img" aria-label="Three-dimensional diagram of the four tiles surrounding a diamond"><img src="media/Board.jpg" alt="Original Citadel board"></div>
-<div id="state" aria-live="polite">Blue holds three sides. One jump to the clear tile beside the diamond would complete the set.</div>
-<div class="picker" role="group" aria-label="Illustrated positions in a duel">
-<button class="rule-step" data-state="Blue holds three sides. One jump to the clear tile beside the diamond would complete the set." aria-pressed="true">Three sides</button>
-<button class="rule-step" data-state="One jump closes the gap. Blue claims the diamond." aria-pressed="false">Jump &amp; claim</button>
-<button class="rule-step" data-state="Several turns later, Orange has repainted all four sides and taken the diamond back." aria-pressed="false">Orange replies</button>
-</div></div></div></section>
-<section id="world"><div class="split"><div><small>Level design &nbsp; / &nbsp; The journey</small><h2>One rule,<br>five challenges.</h2></div>
-<div><p>I designed a five-stage journey. In First Light, a player can win by staying near one diamond. In Double Spark, the two diamonds are far apart. As soon as you leave the first, it becomes vulnerable.</p>
-<p>I wanted players to plan ahead instead of chasing each other around the same loop. Each tile stays protected for two opposing turns after you leave it. Snow extends that protection to four turns for your next three jumps.</p></div></div>
-<div class="arena-strip">
-<figure><img loading="lazy" src="media/Stage-3.png" alt="The Fork with two diamonds on separate branches"><figcaption>03 &nbsp; The Fork</figcaption><p>Two branches share a crossing. I put a shield on the board so you can defend one side while racing for the other.</p></figure>
-<figure><img loading="lazy" src="media/Stage-4.png" alt="A field of small crystals on the solo board"><figcaption>04 &nbsp; Starfall</figcaption><p>I gave the player a break from the duel. With twelve jumps and no rival, the puzzle becomes finding a route through the most crystals.</p></figure>
-<figure><img loading="lazy" src="media/Stage-5.png" alt="Crown Duel with three diamonds across the glass board"><figcaption>05 &nbsp; Crown Duel</figcaption><p>The rival returns. Three diamonds bring the lessons together. You need a route back as much as a route forward.</p></figure>
-</div></section>
-<section id="art"><div class="art-copy"><small>02 &nbsp; / &nbsp; Art direction</small><h2>A game of light.</h2><p>I wanted every jump to leave a trace. Blue and amber tell you who owns a tile. White marks tell you where you can land.</p><p>I kept the strongest reflections low on the glass so the marks stay legible on top. Switch between the four states to see how a single tile carries both signals.</p></div>
+<div class="authorship"><small>Game design &amp; art direction<br>3D, motion &amp; VFX</small><p>I created Crystal Duel from scratch, designing the rules, modeling the pieces and bringing them to life in Unity. My favorite challenge was giving a glass cube a personality. A pause before a jump, a flash at its feet and a little flip when it wins became its way of speaking.</p></div>
+<section id="art"><div class="art-copy"><small>01 &nbsp; / &nbsp; Art direction</small><h2>A game of light.</h2><p>I started with a midnight blue field and two pools of color. Blue belongs to you, amber to your rival. I reserved white for the next jump.</p><p>Glass can get noisy on a phone. I pushed the brightest reflections down to the lower bevel and kept the top clear for a single mark.</p></div>
 <div class="light-tool">
 <div class="scene" id="lightDemo" role="img" aria-label="How a tile changes with its game state"><img src="media/Board.jpg" loading="lazy" alt="A board of clear, blue and orange tiles"></div>
 <div class="picker" role="group" aria-label="Choose a tile state">
@@ -45,7 +27,7 @@
 <button data-light="When Blue lands, the color fills the glass all the way down to the base." aria-pressed="false">Blue</button>
 <button data-light="Amber carries the same edge light. The color changes hands while the shape stays familiar." aria-pressed="false">Orange</button></div>
 <p id="lightNote" aria-live="polite"></p></div></section>
-<section id="models"><small>03 &nbsp; / &nbsp; Modeling &amp; lighting</small><h2>Building the pieces.</h2>
+<section id="models"><small>02 &nbsp; / &nbsp; Modeling &amp; lighting</small><h2>Building the pieces.</h2>
 <div class="split">
 <div class="meshbox"><div class="scene" id="mesh" role="img" aria-label="Rotatable 3D game model"><img src="media/Home.png" loading="lazy" alt="Blue and orange cubes on glass tiles"></div>
 <div class="meshcontrol"><label for="angle">Rotate</label><input aria-label="Rotate model" type="range" id="angle" min="-180" max="180" value="0"><button id="spin" aria-pressed="false">Spin</button><button id="wire" aria-pressed="false">Face edges</button></div></div>
@@ -56,23 +38,23 @@
 <button data-model="I gave both rivals the same silhouette so neither looks stronger. Light bends through the inner faces while a slim highlight traces the outside edge." aria-pressed="false">Cube</button>
 <button data-model="Eight outer faces keep the silhouette simple. Inside, 48 smaller facets catch and split the light. Watch the pale blue reflection slip below the center as the diamond turns." aria-pressed="false">Diamond</button>
 </div><div class="meshinfo"><small id="meshCount"></small><p id="meshNote" aria-live="polite"></p></div></div></div></section>
-<section id="ux">
-<div class="ux-head"><div><small>04 &nbsp; / &nbsp; UI &amp; UX</small><h2>A board for<br>one thumb.</h2></div>
-<p>I divided the portrait screen by what the player needs to do. Read the score at the top, tap a destination in the middle, choose a power at the bottom. The player can reach the controls without covering the next jump.</p></div>
-<div class="walk">
-<div class="steps" role="group" aria-label="First Light interface states">
-<button aria-pressed="true" data-screen="Dawn"><span>01</span><strong>Where can I go?</strong><p>The player taps a destination. I light the tile beside Blue and use the first move to teach two things at once. Jumping paints a tile and landing on the arrows collects Double.</p></button>
-<button aria-pressed="false" data-screen="Case-Stored"><span>02</span><strong>What did I get?</strong><p>The snowflake lights up and its counter reads 1. Only powers available on this board appear here, so the first level needs just two buttons.</p></button>
-<button aria-pressed="false" data-screen="Case-Active"><span>03</span><strong>How long will it last?</strong><p>Tap Snow and the same counter changes from one charge to three protected jumps. The label changes with it, so the number has a clear meaning.</p></button>
-<button aria-pressed="false" data-screen="Case-FinalScore"><span>04</span><strong>Who won?</strong><p>I use scale and height as well as color. The winner stands taller, the score confirms the result, and a single button gives the player a clear next step.</p></button>
-</div>
-<figure class="phone-demo"><img loading="lazy" id="uxframe" alt="First Light with a glowing tile beside Blue" src="media/Dawn.png"><span id="uxspot" aria-hidden="true"></span></figure>
-</div>
-<div class="ux-notes"><p id="uxcaption" aria-live="polite"></p><button class="outline" data-play>Try First Light ↗</button></div>
-</section>
+<section id="vfx">
+<div class="fxLayout">
+<div class="fxIntro"><small>03 &nbsp; / &nbsp; Symbol animation &amp; VFX</small>
+<h2>Four powers.<br>Four rhythms.</h2>
+<p>I gave every symbol a brief windup, a bright point of contact and a softer afterglow. What happens between those beats gives each power its character.</p></div>
+<div id="cues" role="group" aria-label="Animate a power">
+<button>Shield</button><button>Double</button><button>Lock</button><button>Snow</button></div>
+<figure class="fxDemo">
+<canvas id="fxCanvas" width="1200" height="1200" role="img"></canvas>
+<div class="fxHeader"><small id="effectName"></small><button id="isolate" aria-pressed="false">FX only</button></div>
+<div class="fxControls"><button id="togglePass">Play</button><input id="fxTime" aria-label="Scrub the effect" type="range" min="0" max="1000" value="520"><output id="fxClock" for="fxTime"></output><button id="fxSlow" aria-pressed="false">0.5×</button></div>
+</figure>
+<div class="fxNote"><p id="effectNote" aria-live="polite"></p><a href="#powers">Try the pickups ↓</a></div>
+</div></section>
 <section id="powers">
-<div class="split"><div><small>Interaction design &nbsp; / &nbsp; The power bar</small><h2>Pick it up.<br>Play it later.</h2></div>
-<p>I wanted players to feel the difference between finding a power and spending it. The symbol flies into the matching button. Its color and counter tell you what’s in your hand. Try all four, then tap a charged button to use it.</p></div>
+<div class="split"><div><small>Symbol design &nbsp; / &nbsp; In the interface</small><h2>From glass<br>to fingertip.</h2></div>
+<p>I kept each silhouette upright in flight. A trail leads the eye to its button, where a smaller version of the effect confirms the catch. Tap a symbol, then its charged button and a tile.</p></div>
 <div class="powerLab">
 <div class="tableau">
 <div class="prompt" aria-live="polite"><small id="phase"></small><strong id="instruction"></strong></div>
@@ -81,19 +63,10 @@
 </div>
 <div class="explainer"><button class="outline" id="again">↻ &nbsp; Reset</button><small id="powerTitle">Symbol design</small><p id="powerText">I laid Double and Snow flat like road markings. The shield and lock stand upright so their outlines stay distinct against the glass.</p></div>
 </div>
-<button class="watch" data-powers>▶ &nbsp; Watch all four pickups · 0.5×</button>
+<button class="watch" data-powers>▶ &nbsp; In-game pickups · 0.5×</button>
 </section>
-<section id="motion"><small>05 &nbsp; / &nbsp; Gameplay &amp; animation</small><h2>Watch a duel unfold.</h2>
-<p class="lead">Follow Blue through a full match, or jump to a moment. Watch how the cube gathers itself before a leap and how the light marks the instant a tile changes hands.</p>
-<div class="reel"><div class="film"><video id="player" playsinline muted preload="none" poster="media/Board.jpg" src="media/Victory.mp4"></video></div>
-<div class="beats"><small>Original Citadel &nbsp; / &nbsp; Jump to a moment</small>
-<button data-time="0"><span>01</span><strong>Light on the cut</strong><p>A slow glint travels through the diamond while the board waits for the first move.</p></button>
-<button data-time="5.05"><span>02</span><strong>Takeoff & landing</strong><p>A small dip, a spring off the tile and a soft rebound. Double shortens the second beat to keep the pair of jumps connected.</p></button>
-<button data-time="7.62"><span>03</span><strong>Two rewards, one jump</strong><p>The diamond flies up to the score. I give it a head start so the eye can follow the snowflake down to the power bar.</p></button>
-<button data-time="23.38"><span>04</span><strong>The victory flip</strong><p>Two quick hops wind up the flip. Light stays inside the glass letters as the winner takes off. The last spark lands with the cube.</p></button>
-<div class="transport"><button id="pp">Play</button><input type="range" id="seek" min="0" max="27.383" step=".016667" value="0" aria-label="Scrub animation"><button id="speed">1×</button></div></div></div><div class="playback"><button class="watch" data-match>▶ &nbsp; Full duel with sound · 0:27</button><p class="fine">Original Citadel · Recorded in Unity against the in-game opponent.</p></div></section>
 <section id="effects">
-<small>Motion studies &nbsp; / &nbsp; Timing and poses</small>
+<small>04 &nbsp; / &nbsp; Timing and poses</small>
 <h2>Giving glass weight.</h2>
 <p class="lead">A cube has no face or limbs. I gave it a short dip before takeoff, a stretch in the air and a quick recovery on landing. The powers follow a different rhythm. I keep them upright along the arc and give each one a distinct landing.</p>
 
@@ -106,21 +79,16 @@
 </div>
 <div id="markers" role="group" aria-label="Choose a key pose"></div>
 </section>
-<section id="vfx">
-<small>VFX &nbsp; / &nbsp; Isolated passes</small>
-<h2>Light has timing.</h2>
-<div class="passgrid"><div>
-<p class="lead">I use the size and duration of a flash to tell the player how much a moment matters. A glint invites a move, a pulse confirms it, and the widest burst belongs to victory. Watch each effect on its own.</p>
-<div id="cues" role="group" aria-label="Play an effect once">
-<button aria-pressed="true">All effects</button><button aria-pressed="false">Glint</button><button aria-pressed="false">Landing</button><button aria-pressed="false">Collection</button><button aria-pressed="false">Victory</button>
-</div>
-<p class="passnote">Unity effects in isolation · Enlarged and slowed for study</p>
-</div>
-<figure><div class="passview"><video id="lightpass" muted playsinline preload="none" poster="media/Pass.jpg" src="media/Isolated.mp4" aria-label="Isolated light effects"></video>
-<div><small id="effectName">01 / Glint</small><button id="togglePass">Play</button></div><progress max="2" value="0" aria-label="Effect progress"></progress></div>
-<figcaption id="effectNote">A quiet glint moves across the facets to keep the diamond alive between turns.</figcaption></figure></div>
-</section>
-
+<section id="motion"><small>In play &nbsp; / &nbsp; Unity capture</small><h2>Watch a duel unfold.</h2>
+<p class="lead">Follow Blue through a full match, or jump to a moment. Watch how the cube gathers itself before a leap and how the light marks the instant a tile changes hands.</p>
+<div class="reel"><div class="film"><video id="player" playsinline muted preload="none" poster="media/Board.jpg" src="media/Victory.mp4?v=rim2"></video></div>
+<div class="beats"><small>Original Citadel &nbsp; / &nbsp; Jump to a moment</small>
+<button data-time="0"><span>01</span><strong>Light on the cut</strong><p>A slow glint travels through the diamond while the board waits for the first move.</p></button>
+<button data-time="5.05"><span>02</span><strong>Takeoff & landing</strong><p>A small dip, a spring off the tile and a soft rebound. Double shortens the second beat to keep the pair of jumps connected.</p></button>
+<button data-time="7.62"><span>03</span><strong>Two rewards, one jump</strong><p>The diamond flies up to the score. I give it a head start so the eye can follow the snowflake down to the power bar.</p></button>
+<button data-time="11.76"><span>04</span><strong>Snow takes hold</strong><p>The same six branches that lit up the button now spread across the board. Each of the next three jumps leaves a smaller crystal behind.</p></button>
+<button data-time="23.38"><span>05</span><strong>The victory flip</strong><p>Two hops, a flip, then a rising chime for each diamond. I let the score settle before the two crystals on Next catch the light.</p></button>
+<div class="transport"><button id="pp">Play</button><input type="range" id="seek" min="0" max="27.383" step=".016667" value="0" aria-label="Scrub animation"><button id="speed">1×</button></div></div></div><div class="playback"><button class="watch" data-match>▶ &nbsp; Full duel with sound · 0:27</button><p class="fine">Original Citadel · Recorded in Unity against the in-game opponent.</p></div></section>
 <section id="screens">
 <small>Direction &nbsp; / &nbsp; Opening and results</small>
 <h2>A victory with no dialogue.</h2>
@@ -132,13 +100,45 @@
 <figure><video muted playsinline preload="none" poster="media/Flip.jpg" src="media/champion.mp4" aria-label="Victory animation"></video><figcaption>03 &nbsp; Victory</figcaption><p>Blue springs up twice and flips. The three jewels over the title catch the light in sequence.</p></figure>
 </div>
 </section>
+<section id="ux">
+<div class="ux-head"><div><small>05 &nbsp; / &nbsp; UI &amp; UX</small><h2>A board for<br>one thumb.</h2></div>
+<p>I divided the portrait screen by what the player needs to do. Read the score at the top, tap a destination in the middle, choose a power at the bottom. The player can reach the controls without covering the next jump.</p></div>
+<div class="walk">
+<div class="steps" role="group" aria-label="First Light interface states">
+<button aria-pressed="true" data-screen="Dawn"><span>01</span><strong>Where can I go?</strong><p>The player taps a destination. I light the tile beside Blue and use the first move to teach two things at once. Jumping paints a tile and landing on the arrows collects Double.</p></button>
+<button aria-pressed="false" data-screen="Case-Stored"><span>02</span><strong>What did I get?</strong><p>The snowflake lights up and its counter reads 1. Only powers available on this board appear here, so the first level needs just two buttons.</p></button>
+<button aria-pressed="false" data-screen="Case-Active"><span>03</span><strong>How long will it last?</strong><p>Tap Snow and the same counter changes from one charge to three protected jumps. The label changes with it, so the number has a clear meaning.</p></button>
+<button aria-pressed="false" data-screen="Case-FinalScore"><span>04</span><strong>Who won?</strong><p>I use scale and height as well as color. The winner stands taller, the score confirms the result, and a single button gives the player a clear next step.</p></button>
+</div>
+<figure class="phone-demo"><img loading="lazy" id="uxframe" alt="First Light with a glowing tile beside Blue" src="media/Dawn.png"><span id="uxspot" aria-hidden="true"></span></figure>
+</div>
+<div class="ux-notes"><p id="uxcaption" aria-live="polite"></p><button class="outline" data-play>Try First Light ↗</button></div>
+</section>
+<section id="rules">
+<div class="split"><div><small>06 &nbsp; / &nbsp; Game design</small><h2>Four sides.<br>One diamond.</h2>
+<p>Each jump colors a tile. Surround a diamond on four sides to claim it. I built the board around one decision. Do you defend the diamond you have or jump toward the next one?</p></div>
+<div class="diagram"><div class="scene" id="ruleBoard" role="img" aria-label="Three-dimensional diagram of the four tiles surrounding a diamond"><img src="media/Board.jpg" alt="Original Citadel board"></div>
+<div id="state" aria-live="polite">Blue holds three sides. One jump to the clear tile beside the diamond would complete the set.</div>
+<div class="picker" role="group" aria-label="Illustrated positions in a duel">
+<button class="rule-step" data-state="Blue holds three sides. One jump to the clear tile beside the diamond would complete the set." aria-pressed="true">Three sides</button>
+<button class="rule-step" data-state="One jump closes the gap. Blue claims the diamond." aria-pressed="false">Jump &amp; claim</button>
+<button class="rule-step" data-state="Several turns later, Orange has repainted all four sides and taken the diamond back." aria-pressed="false">Orange replies</button>
+</div></div></div></section>
+<section id="world"><div class="split"><div><small>Level design &nbsp; / &nbsp; The journey</small><h2>Composing the board.</h2></div>
+<p>I sketched the arenas as silhouettes. A narrow crossing draws the eye to a decision, a field of small glints invites exploration, and three bright diamonds pull the eye across the final board.</p></div>
+<div class="arena-strip">
+<figure><img loading="lazy" src="media/Stage-3.png" alt="The Fork with two diamonds on separate branches"><figcaption>03 &nbsp; The Fork</figcaption><p>The gap between the paths makes the fork readable on a phone.</p></figure>
+<figure><img loading="lazy" src="media/Stage-4.png" alt="A field of small crystals on the solo board"><figcaption>04 &nbsp; Starfall</figcaption><p>I scattered smaller crystals across the board to change the rhythm between duels.</p></figure>
+<figure><img loading="lazy" src="media/Stage-5.png" alt="Crown Duel with three diamonds across the glass board"><figcaption>05 &nbsp; Crown Duel</figcaption><p>I left space around the three diamonds so each can hold its own pool of light.</p></figure>
+</div></section>
 <section id="play" class="finish"><small>Play &nbsp; / &nbsp; First Light</small><h2>Your turn.</h2><p>Take Blue through the opening duel. Jump to the arrows, collect Double and find a way around the diamond before Orange gets there.</p><div class="buttons"><button class="primary" data-play>Play First Light ↗</button><button class="outline" data-reel>Watch the reel · 0:19</button></div>
 <p class="fine">One playable level · Touch or mouse · Unity Web · 63 MB</p>
 <div class="facts"><div><em>5</em>Journey stages</div><div><em>17</em>Free Play arenas</div><div><em>21</em>Winning routes verified</div></div></section>
 </main>
 <footer><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><span>Meshi Malkin · Game design, art direction, 3D &amp; animation<br>Development and production support with Codex</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Crystal Duel"><div class="direct-nav"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><button id="to-case">View case ↗</button></div><button id="close" aria-label="Close">×</button><div id="stage"></div></dialog>
-<script src="main.js?v=cycles1"></script>
-<script src="powers.js?v=cycles1"></script>
+<script src="main.js?v=rim2"></script>
+<script src="lightstage.js?v=light1"></script>
+<script src="powers.js?v=light1"></script>
 <script type="module" src="models/view.js?v=edge1"></script>
 </html>

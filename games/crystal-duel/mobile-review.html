@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crystal Duel · Mobile preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-content:center;min-height:100dvh;background:radial-gradient(ellipse at 55% 46%,#212f79,#070a21 67%);color:#e9ffff;font-family:system-ui}
+main{width:min(100vw,430px,calc((100dvh - 62px)*.5625));margin:auto}
+nav{display:flex;gap:4px;justify-content:center;margin:0 0 8px}
+button{color:#d8dfff;background:#0e1747;font:600 14px system-ui;border:1px solid #43559a;border-radius:60px;min-height:44px;flex:auto;cursor:pointer}button[aria-pressed=true]{background:#98f1ff;color:#06123e}
+video,iframe{display:block;width:100%;height:calc(100dvh - 62px);max-height:876px;border:0;object-fit:contain;background:#060b25;border-radius:15px;box-shadow:0 12px 36px #02062188}
+</style>
+<main><nav><button>Reel</button><button>Trailer</button><button>Play</button><button>Case</button></nav><div></div></main>
+<script>
+const host=document.querySelector('div'), buttons=[...document.querySelectorAll('button')]
+function select(i){
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
+ const el=document.createElement(i<2?'video':'iframe')
+ host.replaceChildren(el)
+ if(i<2){el.controls=true;el.playsInline=true;el.muted=true;el.autoplay=true}
+ el.src='./'+['media/CrystalDuel-Reel.mp4?v=rim2','media/Trailer60.mp4?v=rim2','?play=1','#motion'][i]
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0)
+</script></html>
