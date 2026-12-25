@@ -70,52 +70,96 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
    #include <colorspace_fragment>
  }`
  cube.fragmentShader=cube.fragmentShader.replaceAll('1.52',String(player.userData.ior)).replace('vec3 inv=sign(ray)/','vec3 inv=mix(vec3(-1.),vec3(1.),step(vec3(0.),ray))/')
- // Each flat cut has independent corner weights. The equator and ribs
- // follow the surface through the full orbit, including the back.
+ // Convex hull planes in object space. The back hit moves with the refracted ray.
  jewel.clear()
- const coords=[]
- for(let j=0;j<stone.attributes.position.count;j++)coords.push(j%3===0?1:0,j%3===1?1:0,j%3===2?1:0)
- stone.setAttribute('corners',new T.Float32BufferAttribute(coords,3))
+ const planes=[],corners=[],edgeLight=[]
+ const {position,normal}=stone.attributes
+ for(let i=0;i<position.count;i+=3){
+  const n=new T.Vector3().fromBufferAttribute(normal,i)
+  const p=new T.Vector3().fromBufferAttribute(position,i)
+  planes.push(new T.Vector4(n.x,n.y,n.z,n.dot(p)))
+  for(let k=0;k<3;k++){
+   corners.push(+(k===0),+(k===1),+(k===2))
+   const a=(k+1)%3+i,b=(k+2)%3+i
+   edgeLight.push(Math.max(Math.abs(position.getY(a)),Math.abs(position.getY(b)))<.09?1:0)
+  }
+ }
+ stone.setAttribute('corners',new T.Float32BufferAttribute(corners,3))
+ const weights=[]
+ for(let i=0;i<edgeLight.length;i+=3)for(let k=0;k<3;k++)weights.push(...edgeLight.slice(i,i+3))
+ stone.setAttribute('belt',new T.Float32BufferAttribute(weights,3))
  jewel.material=new T.ShaderMaterial({
+  uniforms:{facets:{value:planes}},
   vertexShader:`
-   attribute vec3 corners;
-   attribute float transmission,spectrum;
-   varying vec3 v,f,pt,bc;
+   attribute vec3 corners,belt;
+   varying vec3 pt,bc,waist,f;
    void main(){
-    pt=position;bc=corners;f=normalMatrix*normal;
-    v=vec3(transmission,spectrum,0.);
+    pt=position;bc=corners;waist=belt;f=normal;
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,
   fragmentShader:`
-   varying vec3 v,f,pt,bc;
+   uniform vec4 facets[${planes.length}];
+   varying vec3 pt,bc,waist,f;
    float spot(float d,float w){return exp(-d*d/(w*w));}
+   vec4 exitCut(vec3 p,vec3 ray){
+    float dist=4.;vec3 hit=vec3(0.);
+    for(int j=0;j<${planes.length};j++){
+     vec4 plane=facets[j];float speed=dot(plane.xyz,ray);
+     if(speed>.0001){
+      float t=(plane.w-dot(plane.xyz,p))/speed;
+      if(t>0.00001&&t<dist){dist=t;hit=plane.xyz;}
+     }
+    }
+    return vec4(hit,dist);
+   }
    void main(){
-    vec3 n=normalize(f);
-    vec3 ray=refract(vec3(0.,0.,-1.),n,1./${stone.userData.ior});
-    vec3 r=reflect(vec3(0.,0.,-1.),n);
-    float key=spot(r.x+.49,.28)*spot(r.y-.72,.43);
-    float fill=spot(ray.x-.22,.1)*spot(ray.y-.23,.22);
-    vec3 d=bc/max(fwidth(bc),vec3(.00001));
-    float line=1.-smoothstep(.0,1.35,min(d.x,min(d.y,d.z)));
-    float rib=spot(min(abs(pt.x),abs(pt.z)),.01);
-    float waist=spot(pt.y+.024-abs(pt.x)*.205,.010)*smoothstep(.353,.38,length(pt.xz));
-    float edge=pow(1.-clamp(n.z,0.,1.),2.);
-    float cut=spot(pt.y+.16,.16);
-    float intensity=clamp(.13+v.x*.61+.16*key+.105*fill-.06*n.x+.02*n.y-.18*cut,0.,1.);
-    vec3 blue=mix(vec3(.049,.042,.33),vec3(.31,.42,1.),smoothstep(.04,.56,intensity));
-    vec3 c=mix(blue,vec3(1.,.99,1.),smoothstep(.32,.91,intensity));
-    c=mix(c,vec3(.18,.35,1.),max(0.,v.y)*.54);
-    // Return a narrower, inverted kite inside each large cut.
-    float band=bc.x-.48*bc.y+.2*bc.z;
-    float inner=smoothstep(.015,.07,min(bc.x,min(bc.y,bc.z)));
-    float shadow=smoothstep(.0,.12,band)*inner;
-    float sliver=spot(band,.11)*inner;
-    c=mix(c,vec3(.016,.013,.28),(.24*shadow+.42*cut)*(1.-edge));
-    c+=vec3(.47,.66,1.)*(.095*sliver+.19*fill*inner+.045*spot(band-.18,.08)*inner);
-    c+=vec3(.36,.43,.76)*.34*spot(length(pt.xz)-.33,.044)*edge;
-    c+=vec3(.62,.63,1.)*.13*smoothstep(.25,.63,pt.y);
-    c+=vec3(.92,.94,1.)*(.065*line+.58*rib+.59*waist+.84*edge+.14*key+.13*fill);
-    c+=vec3(.36,.45,1.)*.10*smoothstep(.4,.62,abs(pt.y));
+    mat3 camera=mat3(viewMatrix);
+    vec3 toEye=vec3(camera[0].z,camera[1].z,camera[2].z);
+    vec3 N=normalize(f),n=camera*N;
+    vec3 ray=refract(-toEye,N,1./${stone.userData.ior});
+    vec4 back=exitCut(pt,ray);
+    vec3 hit=pt+back.w*ray;
+    vec3 reflected=reflect(ray,back.xyz);
+    vec3 bounce=camera*reflected;
+    vec3 local=camera*pt;
+    vec3 rear=camera*hit;
+    float lower=1.-smoothstep(-.06,.055,pt.y);
+    float edge=1.-smoothstep(0.,.59,n.z);
+    float path=smoothstep(.04,.69,back.w);
+    float key=spot(bounce.x+.28,.36);
+    float sky=spot(bounce.x-.54,.31);
+    float apex=spot(pt.y+.59,.15);
+    float depth=spot(pt.y+.205,.194);
+    float split=spot(rear.x+.21*rear.y,.07);
+    float flash=spot(rear.x+.28*rear.y-.026,.016);
+    float reflection=spot(n.x+.33,.29)*spot(n.y-.54,.32);
+    vec3 indigo=vec3(.029,.024,.255),ice=vec3(.27,.32,.98),white=vec3(.98,.97,1.);
+    float a=.43+.15*key+.14*sky+.12*reflection+.084*split+.09*n.y-.078*n.x;
+    a+=.30*edge+.22*apex-.255*depth*path-.095*path+.074*flash;
+    vec3 c=mix(indigo,ice,smoothstep(.03,.51,a));
+    c=mix(c,white,smoothstep(.38,.96,a));
+    float width=min(abs(pt.x),abs(pt.z));
+    float spine=spot(width,.009);
+    // The folded return under the girdle is anchored to the four long ribs.
+    float mid=length(pt.xz);
+    float limit=.414*max(0.,(.64-abs(pt.y))/.64);
+    float x=width/max(.035,limit);
+    float v=mid-.414;
+    float fold=1.-smoothstep(.0,.014,abs(x-.26)*.33-.089-v*.76);
+    float tint=spot(x-.29,.19)*spot(v+.06,.071);
+    float shade=smoothstep(.22,.34,x)*spot(v+.132,.096);
+    c=mix(c,vec3(.035,.023,.27),.50*shade*lower);
+    c=mix(c,mix(vec3(.10,.28,.93),vec3(.24,.46,1.),tint),.66*fold*lower);
+    c+=vec3(.04,.09,.18)*spot(v+.065,.033)*tint*lower;
+    c+=vec3(.62,.68,1.)*spot(x-.71,.145)*.54*lower;
+    vec3 dist=bc/max(fwidth(bc),vec3(.0001));
+    float cut=min(dist.x,min(dist.y,dist.z));
+    float seam=dot(waist,exp(-dist*dist/5.));
+    float stripe=spot(bc.y-.46*bc.z,.09);
+    float caustic=spot(rear.x-.32*rear.y-.14,.042);
+    c+=white*(.055*stripe+.067*caustic+.022*spot(cut,1.4)+.50*seam+.62*spine+.84*edge);
+    c+=vec3(.41,.52,1.)*.09*spot(pt.y+.116,.045)*lower*sky;
+    c+=white*.27*smoothstep(.41,.64,abs(pt.y));
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
    }`

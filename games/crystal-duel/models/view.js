@@ -1,10 +1,10 @@
-import {orbitMaterials} from './orbit.js?v=facet2'
+import {orbitMaterials} from './orbit.js?v=iris2'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=facet2',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=iris2',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
@@ -196,7 +196,7 @@ function models(geo){
  models[0].position.y=.221
  let index=0,angle=0,wire=false
  const bar=$('#angle')
- const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],3),new T.LineBasicMaterial({color:0xf4faff,transparent:true,opacity:.05,depthWrite:false}))
+ const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],3),new T.LineBasicMaterial({color:0xf4faff,transparent:true,opacity:.01,depthWrite:false}))
  diamond.add(trace)
  function render(){
   models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
