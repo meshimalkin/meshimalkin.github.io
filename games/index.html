@@ -12,8 +12,23 @@ article{border-radius:24px;overflow:hidden;background:#071125;color:white;margin
 .info,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.info{justify-content:space-between;padding:26px 4% 34px}h2{font:normal clamp(30px,3vw,44px) Georgia;margin:0}p{color:#bfd0e2;margin:8px 0 0}
 .links a{border-radius:32px;border:1px solid #658096;padding:12px 21px;font-size:15px}.links a:first-child{color:#08152b;background:#96f8f3}.links a:hover{border-color:white;box-shadow:0 0 20px #60f2ff38}
 @media(max-width:740px){header{display:flex;justify-content:space-between;flex-wrap:wrap;padding-top:14px}h1{margin:38px 0 22px}.cover{aspect-ratio:1.65}.info{padding:22px;gap:24px}.links a{padding:10px 14px}.links{gap:8px}p{font-size:14px}}
+@font-face{font-family:Citadel;src:url(crystal-duel/media/Cinzel730.ttf)}
+#crystal-duel{background:#0a0f30}
+.cover.duel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 16% 80%,#311978,transparent 49%),linear-gradient(115deg,#060c30,#121957 68%,#0d2368)}
+.duel:before{content:"";position:absolute;inset:0 0 0 37%;background:url(crystal-duel/media/Home.png) center 51%/cover;mask-image:linear-gradient(90deg,transparent,black 22%);z-index:-1;transition:transform .6s}
+.duel:hover:before{transform:scale(1.035)}
+.duel span{display:block;margin-left:7%;font:clamp(32px,5.5vw,76px)/.97 Citadel,Georgia;letter-spacing:.045em;text-align:center;text-shadow:0 0 23px #91a4ff88}
+.duel b{display:block;color:#abdeff;font-weight:400;letter-spacing:.18em;padding-left:.18em}
+#crystal-duel .links a:first-child{background:#a6e8ff}
+@media(max-width:740px){.duel:before{left:34%;background-position:center 51%}.duel span{margin-left:5%;font-size:6vw}#crystal-duel .info{gap:18px}}
+@media(prefers-reduced-motion:reduce){.cover:hover:before,.cover:hover img{transform:none}}
 </style></head>
 <body><header><a href="mailto:silkmbi@gmail.com">Meshi Malkin</a><div role="navigation" aria-label="Portfolio" class="modes"><a href="../index.html">Product</a><a aria-current="page" href="index.html">Game Design</a></div><a href="mailto:silkmbi@gmail.com">Contact ↗</a></header>
 <main><h1>Game Design</h1><article><a class="cover" href="midnight-heist/index.html"><img src="midnight-heist/Midnight-Heist-Satin.png" alt="Midnight Heist case study"></a>
 <div class="info"><div><h2>Midnight Heist</h2><p>Game design · Character animation · UI &amp; VFX · Unity</p></div>
-<div class="links"><a href="midnight-heist/index.html?play=1">▶ &nbsp;Play game</a><a href="midnight-heist/index.html">View case ↗</a></div></div></article></main></body></html>
+<div class="links"><a href="midnight-heist/index.html?play=1">▶ &nbsp;Play game</a><a href="midnight-heist/index.html">View case ↗</a></div></div></article>
+<article id="crystal-duel">
+<a class="cover duel" href="crystal-duel/" aria-label="Crystal Duel case study"><span>Crystal<b>Duel</b></span></a>
+<div class="info"><div><h2>Crystal Duel</h2><p>Art direction · Game design · UI/UX · Animation &amp; VFX · Unity</p></div>
+<div class="links"><a href="crystal-duel/?play=1">▶ &nbsp;Play game</a><a href="crystal-duel/">View case ↗</a></div></div>
+</article></main></body></html>
