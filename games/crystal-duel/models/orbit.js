@@ -139,14 +139,18 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float ribbon=spot(pt2.y-.62*pt2.x+.36*refl.x+.13*cos(phase),.039);
     float shine=smoothstep(.08,.96,weights.y+.44*weights.z+.39*panel);
     vec3 ink=vec3(.009,.022,.32),azure=vec3(.045,.21,1.);
-    vec3 ice=vec3(.51,.74,1.),bright=vec3(1.,1.,1.);
+    vec3 ice=vec3(.34,.70,1.),bright=vec3(.68,.865,1.);
     vec3 result=tone<.5?mix(ink,azure,shine):
                 tone<1.5?mix(vec3(.21,.37,1.),bright,shine):
                 tone<2.5?mix(ink,vec3(.092,.10,.83),shine):mix(azure,ice,shine);
     float rim=spot(min(weights.x,min(weights.y,weights.z)),.027);
-    result+=vec3(.52,.79,1.)*(.30*ribbon+.10*rim+.21*panel);
-    float mask=(1.-smoothstep(.107,.165,distanceAlong));
-    return mix(base,result,mask*mix(.48,.31,1.-smoothstep(-.04,.05,p.y)));
+    result+=vec3(.32,.66,1.)*(.26*ribbon+.065*rim+.20*panel);
+    float mask=(1.-smoothstep(.083,.183,distanceAlong));
+    // Let the pale return spread across adjoining lower cuts.
+    float lowerCut=1.-smoothstep(-.09,.02,p.y);
+    float inside=smoothstep(.0,.16,min(weights.x,min(weights.y,weights.z)));
+    float blend=mix(.46,.22+.105*inside,lowerCut);
+    return mix(base,result,mask*blend);
    }
    void main(){
     mat3 camera=mat3(viewMatrix);
@@ -170,17 +174,17 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float u=abs(pt.x)/max(.001,abs(pt.x)+abs(pt.z));
     float w=min(u,1.-u);
     float crown=1.-lower;
-    vec3 ink=vec3(.032,.028,.259),sky=vec3(.22,.34,1.),white=vec3(1.,.99,1.);
+    vec3 ink=vec3(.019,.039,.31),sky=vec3(.18,.32,1.),white=mix(vec3(.81,.89,1.),vec3(.43,.68,1.),lower);
     float fold=abs(rear.y+.38*abs(rear.x));
     float cut=spot(fold,.096);
     float secondary=spot(farHit.x+.36*farHit.y-.05,.135);
     float soft=spot(bounce.x+.4,.36);
     float strip=spot(farHit.y+.56*farHit.x-.16,.043);
-    float deep=spot(h-.32,.31);
+    float deep=spot(h-.32,.34);
     float intensity=.45+.118*crown-.074*n.x-.25*path+.125*cut+.092*secondary+.052*soft-.30*deep*lower;
     vec3 c=mix(ink,sky,smoothstep(.045,.49,intensity));
     c=mix(c,white,smoothstep(.33,.94,intensity));
-    float band=1.-smoothstep(.094,.123,abs(w-.245)*.48+h*.51);
+    float band=1.-smoothstep(.074,.146,abs(w-.245)*.48+h*.51);
     c=mix(c,mix(vec3(.16,.27,.87),vec3(.27,.44,1.),secondary),lower*band*.72);
     float midline=abs(h-.54+.74*w);
     float split=1.-smoothstep(-.02,.02,h-.54+.74*w);
@@ -191,7 +195,7 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     c+=white*lower*(.115*smoothstep(.28,.49,w)+.067*spot(w-.36,.05));
     float rim=abs(local.x)/max(.05,.414*(1.-h));
     float skim=smoothstep(.44,.98,rim);
-    c+=white*lower*(.58*skim+.14*spot(rim-.73,.074));
+    c+=white*lower*(.49*skim+.12*spot(rim-.73,.104));
     c+=vec3(.28,.35,1.)*lower*.12*spot(h-.49,.077)*secondary;
     float prism=spot(h-.43*w,.051);
     float outer=spot(w-.39,.08);
@@ -206,8 +210,8 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float fracture=h+.64*w-.47-.022*sin(phase);
     float shard=smoothstep(-.02,.018,fracture)*(1.-smoothstep(.08,.16,fracture));
     float outside=smoothstep(.027,.16,w);
-    float shadow=lower*(.38+.51*deep)*spot(w-.25,.196)*smoothstep(.16,.28,h);
-    c=mix(c,vec3(.02,.035,.32),shadow);
+    float shadow=lower*(.28+.47*deep)*spot(w-.25,.245)*smoothstep(.11,.34,h);
+    c=mix(c,vec3(.015,.042,.37),shadow);
     c=mix(c,vec3(.076,.112,.53),.60*crown*shard*outside);
     c+=vec3(.22,.54,1.)*lower*band*(.12+.13*secondary);
     c+=white*(.21*spot(fracture,.019)*outside*crown+.07*keyLight+.11*cool);
@@ -218,24 +222,39 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float facetCut=h-.62*w-.064*n.x;
     float stepLight=spot(facetCut-.083,.024)*smoothstep(.16,.31,w);
     float flare=spot(farHit.x-.28*farHit.y+.06+shift,.035);
-    c+=vec3(.83,.92,1.)*(.23*stepLight+.15*flare*secondary);
-    c=mix(c,ink,.28*smoothstep(.04,.065,facetCut)*spot(h-.39,.097)*lower);
+    c+=vec3(.57,.78,1.)*(.21*stepLight+.14*flare*secondary);
+    c=mix(c,ink,.20*smoothstep(.006,.102,facetCut)*spot(h-.39,.118)*lower);
     c=innerReturn(pt,ray,c,camera);
     float whitePoint=smoothstep(.42,.89,max(c.r,c.g));
     c=mix(c,vec3(.003,.032,.40),.16*(1.-whitePoint));
     c+=vec3(.009,.026,.127)*(1.-whitePoint);
-    c+=vec3(.32,.35,.43)*whitePoint*whitePoint;
+    c+=mix(vec3(.25,.32,.40),vec3(.12,.245,.43),lower)*whitePoint*whitePoint;
     // Keep the triangular blue return distinct from the white reflected rim.
-    float kite=1.-smoothstep(.105,.136,abs(w-.226)*.48+h*.49);
-    float pool=spot(h-.315,.21)*lower*(1.-smoothstep(.30,.50,w));
-    c=mix(c,vec3(.021,.023,.34),.62*pool);
-    c=mix(c,mix(vec3(.117,.28,1.),vec3(.53,.81,1.),.50*secondary+.27*keyLight),.74*kite*lower);
-    c+=white*(.35*skim*lower+.22*smoothstep(.53,.88,h)*lower);
+    float kite=1.-smoothstep(.081,.158,abs(w-.226)*.48+h*.49);
+    float pool=spot(h-.32,.236)*lower*(1.-smoothstep(.245,.52,w));
+    c=mix(c,vec3(.019,.032,.32),.61*pool);
+    c=mix(c,mix(vec3(.115,.265,1.),vec3(.42,.755,1.),.50*secondary+.27*keyLight),.74*kite*lower);
+    // Cobalt to ice to cool white, with the hottest color limited to the rim.
+    float returnLight=lower*(.40*skim+.34*smoothstep(.47,.93,h));
+    c+=vec3(.38,.63,1.)*returnLight;
+    c=mix(c,vec3(.70,.86,1.04),lower*.52*smoothstep(.67,.975,rim));
+    c+=vec3(.15,.19,.32)*lower*spot(w-.37,.12)*spot(h-.58,.2);
     c+=white*crown*(.105*soft+.125*spot(midline,.051)+.115*outside*ghost);
+    // A broad frosted key on the crown and an indigo return in the pavilion.
+    float coolKey=spot(local.x+.115,.14)*smoothstep(.04,.5,h)*crown;
+    c+=vec3(.27,.36,.53)*coolKey;
+    c+=vec3(.33,.46,.82)*spot(midline,.039)*crown*(.39+.2*soft);
+    float interior=lower*spot(h-.30,.19)*spot(w-.245,.17);
+    c=mix(c,vec3(.017,.025,.29),interior*.42*(1.-kite));
+    c+=vec3(.28,.48,.98)*.22*spot(h-.55,.135)*lower*skim;
+    float keyEdge=smoothstep(.66,.96,rim)*lower;
+    c+=vec3(.13,.19,.32)*keyEdge;
+    c+=vec3(.11,.22,.45)*lower*spot(w-.22,.107)*spot(h-.18,.09);
     float ribs=spot(min(abs(pt.x),abs(pt.z)),.008);
     float belt=spot(pt.y,.009);
-    c+=white*(.74*ribs+.67*belt+.36*smoothstep(.65,1.,h));
-    c+=vec3(.48,.61,1.)*(.18*spot(h-.24,.04)*secondary);
+    c+=vec3(.64,.83,1.)*(.68*ribs+.58*belt+.38*smoothstep(.61,1.,h));
+    c+=vec3(.38,.53,1.)*lower*(.13*spot(pt.y,.044)+.15*spot(min(abs(pt.x),abs(pt.z)),.033));
+    c+=vec3(.25,.53,1.)*(.13*spot(h-.24,.077)*secondary);
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
    }`
@@ -269,7 +288,7 @@ export function crystalGlints(jewel){
      float glow=exp(-9.*r)+.18*exp(-4.4*r);
      float core=exp(-73.*r*r);
      float power=(1.-smoothstep(.72,1.,r))*intensity;
-     vec3 c=vec3(.46,.67,1.)*glow+vec3(1.,.92,.85)*(core+2.7*rays);
+     vec3 c=vec3(.46,.67,1.)*glow+vec3(.86,.95,1.)*(core+2.7*rays);
      vec3 rgb=min(vec3(1.),c*power);gl_FragColor=vec4(rgb,max(rgb.r,max(rgb.g,rgb.b)));
     }`
   })

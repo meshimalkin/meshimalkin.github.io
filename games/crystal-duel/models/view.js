@@ -1,10 +1,10 @@
-import {orbitMaterials,crystalGlints} from './orbit.js?v=lapis1'
+import {orbitMaterials,crystalGlints} from './orbit.js?v=icefall1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=lapis1',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=icefall1',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
