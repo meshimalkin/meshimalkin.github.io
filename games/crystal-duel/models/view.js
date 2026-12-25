@@ -1,10 +1,11 @@
-import {orbitMaterials,crystalGlints} from './orbit.js?v=icefall1'
+import {turntable} from './turntable.js?v=cycles1'
+import {orbitMaterials,crystalGlints} from './orbit.js?v=edge1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=icefall1',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=cycles1',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
@@ -197,13 +198,30 @@ function models(geo){
  let index=0,angle=0,wire=false
  const bar=$('#angle')
  const glints=crystalGlints(diamond)
+ const show=turntable(host,render)
+ const play=$('#spin')
+ let playing=false
+ function stop(){
+  playing=false
+  play.textContent='Spin'
+  play.setAttribute('aria-pressed','false')
+ }
+ play.onclick=()=>{
+  if(playing)return stop()
+  playing=true;last=performance.now()
+  play.textContent='Pause';play.setAttribute('aria-pressed','true');resume()
+ }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let inView=false, request=0, origin=performance.now(),last=0
  function animate(now){
   request=0
-  if(!inView||wire||index!==2||reduce.matches||document.hidden)return
-  if(now-last>32){last=now;render()}
+  if(!inView||!playing||document.hidden)return
+  if(now-last>=33){
+   angle=((angle+Math.min(now-last,65)*.06+540)%360)-180
+   last=now;render()
+  }
   request=requestAnimationFrame(animate)
+
  }
  function resume(){
   if(!request)request=requestAnimationFrame(animate)
@@ -227,24 +245,27 @@ function models(geo){
   lit[2].uniforms.phase.value=phase
   glints(phase,!wire&&index===2)
   coreEdges.visible=wire;trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
+  const captured=show(index===2&&!wire,angle)
+  host.classList.toggle('captured',captured)
+  if(captured)return
   s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?.15:.72,widths[index],widths[index]*.9)
  }
  s.bind(render)
  const buttons=[...document.querySelectorAll('[data-model]')]
  buttons.forEach((b,i)=>b.onclick=()=>{
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
-  index=i;angle=0;origin=performance.now();resume()
+  stop();index=i;angle=0;origin=performance.now();resume()
   $('#meshNote').textContent=b.dataset.model
-  $('#meshCount').textContent=['Beveled rim','Inner reflections','Faceted crown'][i]
+  $('#meshCount').textContent=['Beveled rim','Inner reflections','Blender · Cycles'][i]
   render()
  })
  $('#wire').onclick=e=>{wire=!wire;resume();e.currentTarget.setAttribute('aria-pressed',String(wire));render()}
- bar.oninput=()=>{angle=Number(bar.value);render()}
+ bar.oninput=()=>{stop();angle=Number(bar.value);render()}
  let start=null
- s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
+ s.canvas.onpointerdown=e=>{stop();start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
  s.canvas.onpointermove=e=>{if(start){angle=((start[1]+(e.clientX-start[0])*300/host.clientWidth)%360+540)%360-180;render()}}
  s.canvas.onlostpointercapture=()=>start=null
- buttons[new URLSearchParams(location.search).get("model")==="diamond"?2:0].click();host.classList.add('ready')
+ buttons[({tile:0,cube:1,diamond:2})[new URLSearchParams(location.search).get('model')]??2].click();host.classList.add('ready')
 }
 try{
  if(document.querySelector('dialog.game[open]'))await new Promise(done=>document.querySelector('dialog').addEventListener('close',done,{once:true}))

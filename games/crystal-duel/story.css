@@ -191,3 +191,8 @@ section{padding-block:clamp(62px,7.3vw,122px)}
 .ribbon path:first-child{filter:blur(3px)}
 .flier{will-change:transform}
 .spark:not(.fx3){clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+#mesh canvas.cycles{pointer-events:none;z-index:2;filter:none;mask-image:radial-gradient(ellipse 40% 50%,black 79%,transparent 100%)}
+#mesh canvas.cycles[hidden]{display:none}
+#mesh.captured canvas:first-of-type{opacity:0}
+.meshcontrol input{flex:1}
+.meshcontrol button{white-space:nowrap}

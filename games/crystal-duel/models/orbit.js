@@ -35,7 +35,14 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
    float internal=max(min(abs(core.x),abs(core.y)),min(abs(core.z),max(abs(core.x),abs(core.y))));
    float key=gauss(internal-.144,.006)*mask;
    float outerRay=dot(P.xz,normalize(eye.xz));
-   float behind=(1.-smoothstep(-.156,-.124,outerRay))*smoothstep(.03,.25,abs(eye.x*eye.z));
+   // Project the rear vertical bevel through the lid along the refracted ray.
+   vec2 backCorner=-.228*sign(eye.xz);
+   vec2 offset=P.xz-backCorner;
+   vec2 forward=normalize(eye.xz);
+   float rearDistance=abs(dot(offset,vec2(forward.y,-forward.x)));
+   float reach=dot(offset,forward);
+   float behind=smoothstep(-.006,.006,reach)*(1.-smoothstep(.166,.198,reach))
+                *smoothstep(.04,.26,abs(eye.x*eye.z));
 
 
    float border=gauss(span,.038);
@@ -52,7 +59,7 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
    float outward=smoothstep(.03,.21,outerRay);
    vec3 inset=mix(vec3(.002,.17,.54),sky,smoothstep(-.014,.004,.144-frame));
    inset=mix(inset,sky,outward);
-   inset+=vec3(.22,.67,1.)*(.67*gauss(frame-.144,.005)*(1.-outward)+.45*gauss(across,.006)*behind);
+   inset+=vec3(.22,.67,1.)*(.67*gauss(frame-.144,.005)*(1.-outward)+.45*gauss(rearDistance,.006)*behind);
    inset+=vec3(.25,.53,.81)*1.08*gauss(across+.153,.12)*gauss(outerRay+.117,.08);
    c=mix(c,inset,cap*.92);
    float width=mix(P.x*sign(eye.x),P.z*sign(eye.z),flank);
@@ -255,6 +262,11 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     c+=vec3(.64,.83,1.)*(.68*ribs+.58*belt+.38*smoothstep(.61,1.,h));
     c+=vec3(.38,.53,1.)*lower*(.13*spot(pt.y,.044)+.15*spot(min(abs(pt.x),abs(pt.z)),.033));
     c+=vec3(.25,.53,1.)*(.13*spot(h-.24,.077)*secondary);
+    // Periwinkle bounce from the pavilion. Keep the narrow blue return under the belt.
+    float veil=.28+.21*lower-.27*lower*band;
+    c.r=mix(c.r,.82*c.g+.18*c.b,veil);
+    c.g=mix(c.g,.82*c.g+.18*c.b,veil*.20);
+    c.b*=1.-veil*.054;
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
    }`
