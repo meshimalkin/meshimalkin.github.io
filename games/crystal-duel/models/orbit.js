@@ -80,7 +80,7 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
   planes.push(new T.Vector4(n.x,n.y,n.z,n.dot(p)))
  }
  jewel.material=new T.ShaderMaterial({
-  uniforms:{facets:{value:planes}},
+  uniforms:{facets:{value:planes},phase:{value:0}},
   vertexShader:`
    varying vec3 pt,f;
    void main(){
@@ -88,6 +88,7 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,
   fragmentShader:`
+   uniform float phase;
    uniform vec4 facets[${planes.length}];
    varying vec3 pt,f;
    float spot(float d,float w){return exp(-d*d/(w*w));}
@@ -151,6 +152,29 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     float outer=spot(w-.39,.08);
     c+=vec3(.50,.55,1.)*(.14*prism+.026*outer*lower+.11*strip);
     c+=white*(.073*spot(fold,.013)+.083*spot(rear.x-.48*rear.y,.034)+.47*edge);
+    // Moving studio cards are sampled on the back and second return.
+    float shift=.072*sin(phase+.41);
+    float mirror=rear.x-.57*rear.y+shift;
+    float ribbon=farHit.y+.46*farHit.x-.19-.08*cos(phase);
+    float keyLight=spot(mirror,.072)*(.47+.53*secondary);
+    float cool=spot(ribbon,.041);
+    float fracture=h+.64*w-.47-.022*sin(phase);
+    float shard=smoothstep(-.02,.018,fracture)*(1.-smoothstep(.08,.16,fracture));
+    float outside=smoothstep(.027,.16,w);
+    float shadow=lower*(.38+.51*deep)*spot(w-.25,.196)*smoothstep(.16,.28,h);
+    c=mix(c,vec3(.02,.035,.32),shadow);
+    c=mix(c,vec3(.076,.112,.53),.60*crown*shard*outside);
+    c+=vec3(.22,.54,1.)*lower*band*(.12+.13*secondary);
+    c+=white*(.21*spot(fracture,.019)*outside*crown+.07*keyLight+.11*cool);
+    c+=vec3(.34,.53,1.)*.08*spot(rear.y+.31*rear.x-shift,.038);
+    float sweep=spot(local.y+.55*local.x-.56*sin(phase-.46),.048);
+    c+=white*sweep*(.09+.19*secondary)*(.5+.5*cos(phase+1.15));
+    c+=white*.45*spot(local.y-.57,.063)*pow(.5+.5*cos(phase),18.);
+    float facetCut=h-.62*w-.064*n.x;
+    float stepLight=spot(facetCut-.083,.024)*smoothstep(.16,.31,w);
+    float flare=spot(farHit.x-.28*farHit.y+.06+shift,.035);
+    c+=vec3(.83,.92,1.)*(.23*stepLight+.15*flare*secondary);
+    c=mix(c,ink,.28*smoothstep(.04,.065,facetCut)*spot(h-.39,.097)*lower);
     float ribs=spot(min(abs(pt.x),abs(pt.z)),.008);
     float belt=spot(pt.y,.009);
     c+=white*(.74*ribs+.67*belt+.36*smoothstep(.65,1.,h));
@@ -159,4 +183,50 @@ export function orbitMaterials(tile,cube,jewel,[slab,player,stone]){
     #include <colorspace_fragment>
    }`
  })
+}
+
+// A lens glint stays on a vertex. The depth buffer occludes the rear vertices.
+export function crystalGlints(jewel){
+ const quad=new T.PlaneGeometry(1,1)
+ const marks=[[0,.62,0,.32,0],[.414,0,0,.22,1.04],[0,0,-.414,.21,3.16],[0,-.62,0,.185,4.83]]
+ const sprites=marks.map(([x,y,z,size,delay])=>{
+  const mat=new T.ShaderMaterial({
+   transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor,
+   uniforms:{intensity:{value:0}},
+   vertexShader:`
+    varying vec2 xy;
+    void main(){
+     xy=uv*2.-1.;
+     vec4 v=modelViewMatrix*vec4(0.,0.,0.,1.);
+     v.xy+=position.xy*length(modelMatrix[0].xyz);
+     v.z+=.009;
+     gl_Position=projectionMatrix*v;
+    }`,
+   fragmentShader:`
+    uniform float intensity;
+    varying vec2 xy;
+    void main(){
+     vec2 p=abs(mat2(.998,.064,-.064,.998)*xy);
+     float r=length(p);
+     float rays=exp(-46.*min(p.x,p.y)-3.3*r);
+     float glow=exp(-9.*r)+.18*exp(-4.4*r);
+     float core=exp(-73.*r*r);
+     float power=(1.-smoothstep(.72,1.,r))*intensity;
+     vec3 c=vec3(.46,.67,1.)*glow+vec3(1.,.92,.85)*(core+2.7*rays);
+     vec3 rgb=min(vec3(1.),c*power);gl_FragColor=vec4(rgb,max(rgb.r,max(rgb.g,rgb.b)));
+    }`
+  })
+  const sprite=new T.Mesh(quad,mat)
+  sprite.position.set(x,y,z);sprite.renderOrder=4
+  jewel.add(sprite)
+  return {sprite,size,delay}
+ })
+ return (phase,visible)=>{
+  for(const {sprite,size,delay} of sprites){
+   const pulse=Math.pow(.5+.5*Math.cos(phase-delay),18)
+   sprite.visible=visible&&pulse>.003
+   sprite.scale.setScalar(size*(.34+.66*Math.sqrt(pulse)))
+   sprite.material.uniforms.intensity.value=pulse
+  }
+ }
 }

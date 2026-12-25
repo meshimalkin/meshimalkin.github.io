@@ -1,10 +1,10 @@
-import {orbitMaterials} from './orbit.js?v=octa1'
+import {orbitMaterials,crystalGlints} from './orbit.js?v=lumen1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=octa1',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=lumen1',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
@@ -196,11 +196,32 @@ function models(geo){
  models[0].position.y=.221
  let index=0,angle=0,wire=false
  const bar=$('#angle')
+ const glints=crystalGlints(diamond)
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let inView=false, request=0, origin=performance.now(),last=0
+ function animate(now){
+  request=0
+  if(!inView||wire||index!==2||reduce.matches||document.hidden)return
+  if(now-last>32){last=now;render()}
+  request=requestAnimationFrame(animate)
+ }
+ function resume(){
+  if(!request)request=requestAnimationFrame(animate)
+ }
+ new IntersectionObserver(([e])=>{
+  inView=e.isIntersecting
+  if(inView){origin=performance.now();resume()}
+ }).observe(host)
+ document.addEventListener('visibilitychange',resume)
+ reduce.addEventListener('change',()=>{render();resume()})
  const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],3),new T.LineBasicMaterial({color:0xf4faff,transparent:true,opacity:.01,depthWrite:false}))
  diamond.add(trace)
  function render(){
   models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
   wires.forEach(w=>w.visible=wire)
+  const phase=reduce.matches?0:((performance.now()-origin)%6000)*Math.PI/3000
+  lit[2].uniforms.phase.value=phase
+  glints(phase,!wire&&index===2)
   trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
   s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?.15:.72,widths[index],widths[index]*.9)
  }
@@ -208,12 +229,12 @@ function models(geo){
  const buttons=[...document.querySelectorAll('[data-model]')]
  buttons.forEach((b,i)=>b.onclick=()=>{
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
-  index=i;angle=0
+  index=i;angle=0;origin=performance.now();resume()
   $('#meshNote').textContent=b.dataset.model
   $('#meshCount').textContent=['Beveled rim','Inner reflections','Faceted crown'][i]
   render()
  })
- $('#wire').onclick=e=>{wire=!wire;e.currentTarget.setAttribute('aria-pressed',String(wire));render()}
+ $('#wire').onclick=e=>{wire=!wire;resume();e.currentTarget.setAttribute('aria-pressed',String(wire));render()}
  bar.oninput=()=>{angle=Number(bar.value);render()}
  let start=null
  s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
