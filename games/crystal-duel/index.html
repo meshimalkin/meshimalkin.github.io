@@ -5,7 +5,7 @@
 <meta name="description" content="How I created Crystal Duel, a turn-based game about claiming light. Explore the rules, rotate the 3D models and play the opening level in Unity.">
 <meta name="theme-color" content="#080c23">
 <link rel="stylesheet" href="style.css?v=flow3">
-<link rel="stylesheet" href="story.css?v=hands1">
+<link rel="stylesheet" href="story.css?v=orbit1">
 <header id="top"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><nav><a href="#rules">Game design</a><a href="#art">Art direction</a><a href="#models">3D</a><a href="#ux">UI/UX</a><a href="#motion">Motion</a></nav><button class="topplay" data-play>Play demo <i>↗</i></button></header>
 <main>
 <section class="intro">
@@ -48,9 +48,9 @@
 <section id="models"><small>03 &nbsp; / &nbsp; Modeling &amp; lighting</small><h2>Building the pieces.</h2>
 <div class="split">
 <div class="meshbox"><div class="scene" id="mesh" role="img" aria-label="Rotatable 3D game model"><img src="media/Home.png" loading="lazy" alt="Blue and orange cubes on glass tiles"></div>
-<div class="meshcontrol"><label for="angle">Rotate</label><input aria-label="Rotate model" type="range" id="angle" min="-15" max="15" value="0"><button id="wire" aria-pressed="false">Face edges</button></div></div>
+<div class="meshcontrol"><label for="angle">Rotate</label><input aria-label="Rotate model" type="range" id="angle" min="-180" max="180" value="0"><button id="wire" aria-pressed="false">Face edges</button></div></div>
 <div class="modeltext"><p>I modeled the tile and player in Blender. I used a broad bevel on the tile to catch light along the path, and kept the cube’s edges tighter so it would stand out on its own color.</p>
-<p>Drag to turn each piece slightly around its game view. Switch on Face edges to see where the surface changes direction.</p>
+<p>Drag to explore all 360° of each piece. Tap its name to return to the opening angle. Switch on Face edges to see where the surface changes direction.</p>
 <div class="picker" role="group" aria-label="Inspect a game model">
 <button data-model="The thick side walls give a reflection room to travel. The top stays flat so neighboring tiles form a continuous path." aria-pressed="true">Tile</button>
 <button data-model="I gave both rivals the same silhouette so neither looks stronger. Light bends through the inner faces while a slim highlight traces the outside edge." aria-pressed="false">Cube</button>
@@ -138,7 +138,7 @@
 </main>
 <footer><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><span>Meshi Malkin · Game design, art direction, 3D &amp; animation<br>Development and production support with Codex</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Crystal Duel"><div class="direct-nav"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><button id="to-case">View case ↗</button></div><button id="close" aria-label="Close">×</button><div id="stage"></div></dialog>
-<script src="main.js?v=hands1"></script>
-<script src="powers.js?v=hands1"></script>
-<script type="module" src="models/view.js?v=hands1"></script>
+<script src="main.js?v=orbit1"></script>
+<script src="powers.js?v=orbit1"></script>
+<script type="module" src="models/view.js?v=orbit1"></script>
 </html>

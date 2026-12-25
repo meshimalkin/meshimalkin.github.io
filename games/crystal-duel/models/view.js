@@ -1,14 +1,15 @@
+import {orbitMaterials} from './orbit.js?v=orbit1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
-const load=async id=>{
- const raw=await (await fetch(new URL(id+'Shape.json',import.meta.url))).json()
+const load=async (id,suffix="Shape")=>{
+ const raw=await (await fetch(new URL(id+suffix+'.json',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
  }
- g.setIndex(raw.indices)
+ g.userData.ior=raw.ior;g.setIndex(raw.indices)
  return g
 }
 function studio(host){
@@ -184,6 +185,7 @@ function models(geo){
  const host=$('#mesh'),s=studio(host)
  const diamond=makeDiamond("#ffffff").gem;diamond.geometry=geo[2]
  const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],s.cubes[0]),diamond]
+ orbitMaterials(s.tiles[0],s.cubes[0],diamond,geo)
  const widths=[1.82,1.04,1.75]
  const lit=models.map(m=>m.material)
  const solid=new T.MeshBasicMaterial({color:0x182d68,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
@@ -194,11 +196,12 @@ function models(geo){
  models[0].position.y=.221
  let index=0,angle=0,wire=false
  const bar=$('#angle')
- const trace=diamond.children[0]
+ const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],3),new T.LineBasicMaterial({color:0xf4faff,transparent:true,opacity:.38,depthWrite:false}))
+ diamond.add(trace)
  function render(){
   models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
   wires.forEach(w=>w.visible=wire)
-  trace.visible=!wire;bar.value=angle
+  trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
   s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?0:.59,widths[index],widths[index]*.9)
  }
  s.bind(render)
@@ -214,14 +217,14 @@ function models(geo){
  bar.oninput=()=>{angle=Number(bar.value);render()}
  let start=null
  s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
- s.canvas.onpointermove=e=>{if(start){angle=Math.max(-15,Math.min(15,start[1]+(e.clientX-start[0])*.16));render()}}
+ s.canvas.onpointermove=e=>{if(start){angle=((start[1]+(e.clientX-start[0])*300/host.clientWidth)%360+540)%360-180;render()}}
  s.canvas.onlostpointercapture=()=>start=null
  buttons[0].click();host.classList.add('ready')
 }
 try{
  if(document.querySelector('dialog.game[open]'))await new Promise(done=>document.querySelector('dialog').addEventListener('close',done,{once:true}))
- const shapes=await Promise.all(['Slab','Crystal','Jewel'].map(load))
- board(shapes);models(shapes);lightDemo(shapes)
+ const shapes=await Promise.all(['Slab','Crystal','Jewel'].map(id=>load(id)))
+ board(shapes);lightDemo(shapes);models(await Promise.all(["Slab","Crystal","Jewel"].map(id=>load(id,"360"))))
 }catch(err){
  console.warn('Static artwork mode',err)
  document.body.classList.add('static-art')

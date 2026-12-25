@@ -186,3 +186,8 @@ section{padding-block:clamp(62px,7.3vw,122px)}
 #again{border-radius:28px;padding:11px 18px;color:var(--cyan)}
 #powers .hex b{font-size:clamp(12px,3vw,19px)}
 @media(max-width:520px){.rack{margin:15px auto 22px}.hex{width:96%}.socket>span:last-child{max-width:6.7em}.token{width:54%}}
+.tableau .ribbon{position:absolute;inset:0;height:100%;width:100%;fill:none;pointer-events:none;stroke-linecap:round;z-index:2;color:#5effff;filter:drop-shadow(0 0 8px currentColor)}
+.tableau .ribbon.fx0,.tableau .ribbon.fx2{color:#ce86ff}
+.ribbon path:first-child{filter:blur(3px)}
+.flier{will-change:transform}
+.spark:not(.fx3){clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
