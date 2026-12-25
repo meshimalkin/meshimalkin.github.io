@@ -3,7 +3,7 @@
 <title>Midnight Heist — Meshi Malkin</title><meta name="description" content="A playable museum heist by Meshi Malkin. A look at the controls, character animation and effects behind a twenty-second descent.">
 <link rel="icon" href="media/PrismInk.png"><link rel="stylesheet" href="glint.css"><link rel="stylesheet" href="case.css"></head>
 <body class="satin">
-<header id="top"><a class="brand" href="../index.html">← Game Design</a><nav><a href="#play">Game</a><a href="#ui">Interface</a><a href="#fx">Effects</a><a href="#acting">Animation</a><a href="#assembly">Process</a></nav></header>
+<header id="top"><a class="brand" href="../index.html">← Game Design</a><nav><a href="#play">Game</a><a href="#design">UI / UX</a><a href="#fx">Effects</a><a href="#acting">Animation</a><a href="#assembly">Process</a></nav></header>
 <main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brass" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.07" offset="0"/><feFuncG type="gamma" amplitude=".97" exponent="1.38" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.61" offset="0"/></feComponentTransfer></filter></svg>
 <figure class="hero"><img src="media/plate046.jpg" alt="A masked thief reaches for a diamond in the moonlit gallery"><div class="emblem logo"><img class="brass" src="Midnight-Heist-Satin.png" alt="Midnight Heist"><span aria-hidden="true" class="aura"><b class="bloom"></b></span><span class="shine"></span><i class="jewel " style="--x:14.7%;--y:28.6%;--w:19%;--delay:0.57s"></i><i class="jewel " style="--x:35%;--y:54.8%;--w:12%;--delay:0.94s"></i><i class="jewel turquoise" style="--x:65.4%;--y:20.6%;--w:26%;--delay:1.46s"></i><i class="jewel " style="--x:85%;--y:42%;--w:13%;--delay:1.75s"></i><i class="jewel " style="--x:23.6%;--y:73%;--w:11%;--delay:3.44s"></i><i class="jewel " style="--x:63%;--y:90.9%;--w:9%;--delay:4.51s"></i></div><div class="intro"><h1>Midnight Heist</h1><p>Seven diamonds. One way down.</p><div class="actions"><a class="button" id="jump" href="#play">Play the game</a><a class="watch" id="watch" href="#play">▶ &nbsp; Watch 20s</a></div></div></figure>
@@ -16,17 +16,28 @@
 </div>
 <div class="bar"><div class="actions"><button class="button" id="start">Play the game</button><button hidden id="holdRun">Pause</button><button id="back" hidden>Watch the run</button><button id="expand" hidden>Full screen</button></div><small id="status">Gameplay &nbsp; / &nbsp; 20 seconds</small></div>
 <div class="keys"><span><b>Drag</b> Steer</span><span><b>Shift</b> Hold at a scanner</span><span><b>Space</b> Tuck</span><span><b>W</b> Brake</span><span><b>R</b> Restart</span></div>
-</section>
+<div id="design" role="navigation" aria-label="Design studies"><a href="#decisions">Player decisions</a><a href="#evolution">UX evolution</a><a href="#ui">UI states</a><a href="#feedback">Game feedback</a></div>
+<div class="decision" id="decisions">
+<div class="story"><small>Player decisions</small><h3>Where would you go?</h3><p>I placed gems just off the easy route. Follow three choices from the same run and watch what happens to the rope, the thief and the counter.</p>
+<div role="group" aria-label="Player decisions"><button data-shot="risk" aria-pressed="true"><span>01</span>Reach for the gem</button><button data-shot="wait" aria-pressed="false"><span>02</span>Wait out the scan</button><button data-shot="squeeze" aria-pressed="false"><span>03</span>Slip through the gap</button></div></div>
+<figure><video muted playsinline controls preload="none" class="motion" loop poster="media/risk.jpg" src="media/risk.mp4" aria-label="Reach for the gem"></video>
+<div aria-live="polite" class="reading"><b></b><p></p></div></figure></div><div id="evolution"><small>UX evolution</small><h3>Who puts on the brakes?</h3>
+<div class="logic"><div><strong>First pass</strong><p>The thief stopped automatically. When the rope went still, it looked like the game had stalled. Timing belonged to the game.</p><div>Scanner <i>→</i> Auto stop <i>→</i> Resume</div></div>
+<div><strong>Playable version</strong><p>I gave the player the brake. The warning appears before the beam reaches the thief. Hold through the sweep and let go on CLEAR.</p><div>Warning <i>→</i> Hold <i>→</i> Release</div></div></div>
+<div class="duet"><figure><video muted playsinline preload="metadata" poster="media/wait.jpg" src="media/wait.mp4" aria-label="Holding Stop through the scanner"></video><figcaption>Hold Stop &nbsp; / &nbsp; Safe passage</figcaption></figure>
+<figure><video muted playsinline preload="metadata" poster="media/caught.jpg" src="media/caught.mp4" aria-label="Crossing the scanner without braking"></video><figcaption>Keep moving &nbsp; / &nbsp; Detected</figcaption></figure></div>
+<div class="timeline"><button id="twins" aria-label="Play both scanner outcomes">▶</button><input id="splitTime" type="range" min="0" max="395" value="0" aria-label="Compare scanner outcomes at the same moment"><output id="splitLabel">Approach</output></div></div></section>
 <section id="ui">
-<div class="lead"><div><small>02 &nbsp; / &nbsp; Interface & interaction</small><h2>Inside the thief’s kit</h2></div><p>I carried the visor’s dark glass and cyan light into the controls. Each button uses the same metal rim, side lights and amber indicator as the steering pad. On press, the indicator turns cyan and the button sinks into its rim.</p></div>
+<div class="lead"><div><small>02 &nbsp; / &nbsp; UI states & interaction</small><h2>Inside the thief’s kit</h2></div><p>I carried the visor’s dark glass and cyan light into the controls. Each button uses the same metal rim, side lights and amber indicator as the steering pad. On press, the indicator turns cyan and the button sinks into its rim.</p></div>
 <div class="kit">
-<div class="device"><small>Control study &nbsp; / &nbsp; Select an action</small>
+<div class="device"><small>Choose Stop or Tuck</small>
 <div class="buttons"><button id="stopKey" aria-label="Show Stop" aria-pressed="false"></button><button id="tuckKey" aria-label="Show Tuck" aria-pressed="false"></button></div>
 <div class="steer" aria-hidden="true"><i></i></div>
 </div>
 <div class="sample"><video id="inputClip" muted loop playsinline controls preload="none" poster="media/f145.jpg" src="media/scan.mp4" aria-label="Stop and tuck input examples"></video>
 <div class="cap"><b id="actionName">Stop</b><p id="actionText" aria-live="polite">The red button reads HELD while the scanner sweeps past. CLEAR tells you when to let go.</p></div></div>
 </div>
+<div class="stateRow" role="group" aria-label="Inspect the control animation"><button>Rest</button><button>Press</button><button>Hold</button><button>Release</button><button id="statePlay">▶ Replay</button></div><p class="stateNote" aria-live="polite"></p>
 <div class="signals" aria-label="Scanner prompts"><span><i></i>Approach</span><span><i></i>Maintain pressure</span><span><i></i>Release</span></div><div class="palette"><div style="--tone:#112846"><b>Visor glass</b>HUD surface</div><div style="--tone:#4de9ff"><b>Electric cyan</b>Control &amp; collection</div><div style="--tone:#ff3349"><b>Signal red</b>Danger &amp; stop</div><div style="--tone:#ffb849"><b>Warm brass</b>Museum machinery</div><div style="--tone:#ff409d"><b>Hot pink</b>Final prize</div></div>
 </section>
 <section id="fx">
@@ -34,11 +45,15 @@
 <div class="compare"><figure><div><img id="pass" src="media/p067.jpg" alt="Isolated shards, glint and particle trail from Unity"></div><figcaption>Effect only</figcaption></figure><figure><div><img id="composite" src="media/f067.jpg" alt="The same frame in the gallery with the counter"></div><figcaption>In game</figcaption></figure></div>
 <div class="timeline"><button id="loop" aria-label="Play pickup in slow motion">▶</button><input type="range" min="60" max="84" value="67" id="scrub" aria-label="Scrub the pickup effect"><output id="time">+133 ms</output></div>
 <div class="steps"><button data-at="63"><em>01</em><b>Contact</b>A flash and a burst of facets mark the pickup.</button><button data-at="67" class="on"><em>02</em><b>Flight</b>Two strands of light trace the 0.29 second trip.</button><button data-at="74"><em>03</em><b>Arrival</b>The slot lights up and the number pops on arrival.</button></div>
-<div class="pair studies"><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f035.jpg" src="media/glint.mp4"></video><figcaption>Idle shimmer &nbsp; / &nbsp; Pickup</figcaption></figure><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f550.jpg" src="media/relief.mp4"></video><figcaption>Brake timing &nbsp; / &nbsp; Recovery</figcaption></figure><div class="rewards">
+<div class="pair studies"><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f035.jpg" src="media/glint.mp4"></video><figcaption>Idle shimmer &nbsp; / &nbsp; Pickup</figcaption></figure><figure><video class="motion" muted playsinline loop controls preload="none" poster="media/f550.jpg" src="media/relief.mp4"></video><figcaption>Brake timing &nbsp; / &nbsp; Recovery</figcaption></figure></div><div class="rewards">
 <div><img class="stone" src="media/PrismInk.png" alt="Cyan faceted pickup gem"><div><small>Local cue</small><h3>Pick up a gem</h3><p>I shifted the inner facets and swept light across the rim to suggest a turn. Each diamond catches the light at a different moment.</p></div></div>
 <div><i class="award" role="img" aria-label="Perfect Brake"></i><div><small>End of the run</small><h3>Time the brake</h3><p>I placed the reward below the thief. A glint on the lettering confirms the brake while the shoulders drop in relief.</p></div></div>
 </div>
-</section>
+<div class="decision" id="feedback">
+<div class="story"><small>Game feedback</small><h3>What just happened?</h3><p>I gave each outcome a different rhythm. Compare the abrupt recoil at the gears with the motion of a clean escape and the longer pause on the glass.</p>
+<div role="group" aria-label="Game feedback"><button data-shot="impact" aria-pressed="true"><span>01</span>Impact</button><button data-shot="escape" aria-pressed="false"><span>02</span>Close call</button><button data-shot="brake" aria-pressed="false"><span>03</span>Perfect brake</button></div></div>
+<figure><video muted playsinline controls preload="none" class="motion" loop poster="media/impact.jpg" src="media/impact.mp4" aria-label="Impact"></video>
+<div aria-live="polite" class="reading"><b></b><p></p></div></figure></div></section>
 <section id="acting">
 <div class="lead"><div><small>04 &nbsp; / &nbsp; Character animation</small><h2>What moves first?</h2></div><p>The thief looks toward the next diamond, then draws back from the scanner. I kept the eyes round and used the tilt of the head and the reach of the arms to show what the thief is thinking.</p></div>
 <figure class="poses"><img loading="lazy" src="media/EclipseFold.png" alt="Three illustrated key poses showing the thief drawing their legs in and raising their hands"><figcaption><span>Anticipate</span><span>Draw in</span><span>Protect</span></figcaption></figure>

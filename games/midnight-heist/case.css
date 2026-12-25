@@ -121,3 +121,48 @@ figcaption{padding:9px 0;font-size:10px;letter-spacing:.09em}.poses{margin-botto
 .reels p{font:16px/1.55 system-ui;color:#c2cdd7;margin:0}
 .bar,.actions{flex-wrap:wrap}
 @media(max-width:760px){.reels{grid-template-columns:1fr;gap:32px}}
+
+/* Playable design notes */
+.decision,#evolution{margin-top:clamp(54px,7vw,96px);border-top:1px solid var(--line);padding-top:48px}
+.decision{display:grid;grid-template-columns:32% 1fr;gap:6%;align-items:center}
+.story h3,#evolution h3{font:normal clamp(30px,3.2vw,48px)/1.07 Georgia;letter-spacing:-.035em;margin:12px 0 18px}
+.story p,.logic p,.reading p,.stateNote{font-size:16px;color:#b7c8df;margin:0}
+.story [role=group]{margin-top:22px;display:grid;gap:6px}
+.story button,.stateRow button{border:1px solid var(--line);border-radius:12px;padding:12px 16px;transition:background .2s,color .2s}
+.story button{text-align:left;display:flex;align-items:center;gap:16px}
+.story button span{font:12px monospace;color:var(--gold)}
+.story button:after{content:'▶';margin-left:auto;font-size:11px}
+.story button[aria-pressed=true],.stateRow button[aria-pressed=true]{background:#103042;border-color:#438a99;color:var(--ice)}
+.decision figure,.duet figure{min-width:0}
+.decision video,.duet video{display:block;width:100%;aspect-ratio:16/9;border-radius:15px;background:#0b192c}
+.reading{padding:18px 0 0;min-height:105px}
+.reading b,.logic strong{color:var(--ice);font-weight:600}
+.logic,.duet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%}
+.logic{margin:30px 0 18px}
+.logic>div{display:flex;flex-direction:column;align-items:start}
+.logic p{margin:8px 0 18px;max-width:53ch}
+.logic>div>div{margin-top:auto;padding:10px 0;color:var(--gold);font-size:15px}
+.logic i{color:#718aa5;padding:0 8px;font-style:normal}
+.logic>div:first-child strong{color:#c1cce0}
+.duet figcaption{text-align:center;padding-top:12px}
+#evolution .timeline{max-width:810px;margin:12px auto 0}
+#splitTime{accent-color:var(--ice);min-width:0;flex:1;cursor:ew-resize}
+#splitLabel{width:100px;text-align:right;color:var(--ice)}
+.stateRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:28px}
+.stateRow button{min-width:100px;padding:9px 16px;border-radius:40px}
+.stateNote{text-align:center;margin:14px auto;min-height:3.2em;max-width:58ch}
+#statePlay{color:var(--gold)}
+.kit .buttons button[data-phase="press"]{transform:scale(.86) translateY(4px);filter:drop-shadow(0 0 14px #48faffaa)}
+.kit .buttons button[data-phase="release"]{transform:scale(1.05)}
+@media(max-width:800px){
+.decision,.logic{grid-template-columns:1fr;gap:22px}.decision,#evolution{padding-top:30px}.logic>div>div{padding:0}.reading{min-height:0}
+.stateRow{gap:5px}.stateRow button{min-width:0;font-size:14px;padding:9px 11px}
+.duet figcaption{font-size:10px;letter-spacing:.07em}.duet video{border-radius:7px}
+}
+#design{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;scroll-margin-top:28px}
+#design a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:13px 15px;background:#101f35;border-radius:10px;font-size:15px}
+#design a:after{content:'↘';color:var(--gold)}
+#design a:hover{background:#153648}
+#decisions{margin-top:30px}
+@media(max-width:800px){#design{grid-template-columns:repeat(2,1fr)}#design a{font-size:13px;padding:11px 9px}}
+@media(max-width:540px){.duet{grid-template-columns:1fr;gap:4px}.duet figcaption{padding:5px 0 12px}.duet video{max-height:27vh;object-fit:contain}}
