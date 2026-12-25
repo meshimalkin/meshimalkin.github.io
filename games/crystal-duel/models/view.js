@@ -1,10 +1,10 @@
-import {orbitMaterials} from './orbit.js?v=iris2'
+import {orbitMaterials} from './orbit.js?v=octa1'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
- const raw=await (await fetch(new URL(id+suffix+'.json?v=iris2',import.meta.url))).json()
+ const raw=await (await fetch(new URL(id+suffix+'.json?v=octa1',import.meta.url))).json()
  const g=new T.BufferGeometry()
  for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
   if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
@@ -202,7 +202,7 @@ function models(geo){
   models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
   wires.forEach(w=>w.visible=wire)
   trace.visible=!wire;bar.value=angle;bar.setAttribute("aria-valuetext",Math.round(angle)+" degrees")
-  s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?0:.72,widths[index],widths[index]*.9)
+  s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?.15:.72,widths[index],widths[index]*.9)
  }
  s.bind(render)
  const buttons=[...document.querySelectorAll('[data-model]')]
@@ -219,7 +219,7 @@ function models(geo){
  s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
  s.canvas.onpointermove=e=>{if(start){angle=((start[1]+(e.clientX-start[0])*300/host.clientWidth)%360+540)%360-180;render()}}
  s.canvas.onlostpointercapture=()=>start=null
- buttons[0].click();host.classList.add('ready')
+ buttons[new URLSearchParams(location.search).get("model")==="diamond"?2:0].click();host.classList.add('ready')
 }
 try{
  if(document.querySelector('dialog.game[open]'))await new Promise(done=>document.querySelector('dialog').addEventListener('close',done,{once:true}))
