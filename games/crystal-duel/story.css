@@ -1,0 +1,107 @@
+:root{--mist:#b5c3e4}
+body{background:#070b1f}
+h2{font-size:clamp(38px,4.1vw,74px);letter-spacing:-.04em;line-height:1.08}
+section{padding-block:clamp(62px,7.3vw,122px)}
+.copy>p{max-width:440px}
+.authorship,.split,#art{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:7%}
+.authorship{padding:clamp(38px,4vw,74px) var(--g);background:#0d1331;grid-template-columns:1fr 2.55fr;border-bottom:1px solid var(--edge)}
+.authorship p{color:#e5e9ff;max-width:880px;font-size:clamp(19px,1.72vw,27px);line-height:1.48}
+.authorship small{line-height:1.8}
+#rules,#models{background:radial-gradient(ellipse at 78% 50%,#20277266,transparent 54%)}
+.scene{position:relative;width:100%;aspect-ratio:1.4;isolation:isolate;overflow:hidden}
+.scene>img,.scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 22px #1614a699)}
+.scene.ready img{display:none}
+.scene img{border:none}
+.scene canvas{z-index:1}
+.diagram{text-align:center;min-width:0}
+#ruleBoard{aspect-ratio:1.26;max-height:500px}
+#ruleBoard:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#4335ca4f,transparent)}
+#state{margin:4px auto 16px;max-width:425px;line-height:1.45;color:#cad7fa;min-height:3em}
+.picker,.meshcontrol,.playback{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.diagram .picker,.playback,.finish .buttons{justify-content:center}
+.picker button,.meshcontrol button,.watch{border:1px solid #889bed66;border-radius:32px;padding:12px 20px;color:#d3daff;font-size:16px;min-height:44px}
+.picker [aria-pressed=true],.meshcontrol [aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#081431}
+.watch{color:var(--cyan);padding:14px 24px}
+.picker button:hover,.meshcontrol button:hover,.watch:hover{border-color:var(--cyan)}
+#world,#art,.powers,#motion{background:#0b102a}
+#world .split{align-items:start}
+#world h2{margin-bottom:0}
+.arena-strip,.symbols{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:52px}
+.arena-strip figure{margin:0}
+.arena-strip img{max-width:295px;margin:auto}
+.arena-strip figcaption{font-size:clamp(19px,1.7vw,27px);margin:23px 0 10px;color:white}
+.arena-strip p,.meshinfo p,.symbols p{font-size:clamp(16px,1.21vw,19px);color:var(--mist);line-height:1.5}
+#art{background:radial-gradient(ellipse at 12% 40%,#2b195d,#080e35 62%);grid-template-columns:1fr 1.2fr}
+#art .study{aspect-ratio:1.52;border:0;background:#080f30}
+#art .study video{transform:translateY(-47%)}
+#art figcaption{font-size:15px;line-height:1.52;color:#b0c1eb}
+#models{background:radial-gradient(ellipse at 25% 58%,#1f2d79,transparent 47%)}
+#models .split{grid-template-columns:1.18fr 1fr;margin-top:46px}
+.meshbox{min-width:0}
+#mesh{aspect-ratio:1.23}
+#mesh canvas{cursor:grab;touch-action:pan-y}
+#mesh canvas:active{cursor:grabbing}
+.meshcontrol{flex-wrap:nowrap;justify-content:center;gap:18px;font-size:14px;color:#d3e9ff}
+.meshcontrol input{min-width:0;max-width:230px;width:44%;accent-color:var(--cyan);cursor:pointer}
+.meshcontrol button{font-size:14px;padding:10px 16px}
+.modeltext .picker{margin:28px 0 20px}
+.meshinfo{min-height:116px;border-top:1px solid var(--edge);padding-top:16px}
+.meshinfo small{margin-bottom:8px}
+.static-art .meshcontrol,.static-art .modeltext p+p,.static-art .meshinfo,.static-art .picker,.static-art #state{display:none}
+.powers{background:linear-gradient(115deg,#091631,#18133c);text-align:center}
+.powers .split{text-align:left}
+.symbols{grid-template-columns:repeat(4,1fr);gap:34px;margin:32px 0 42px}
+.symbols img,.symbols svg{width:clamp(90px,9vw,144px);height:clamp(90px,9vw,144px);object-fit:contain;filter:drop-shadow(0 0 20px #62bcff77);color:#c7fcff}
+.symbols svg{padding:10px}
+.symbols article:nth-child(n+3) img{filter:drop-shadow(0 0 20px #b360ff88)}
+.symbols h3{margin:14px 0 8px;font-size:24px;font-weight:400}
+.symbols p{max-width:230px;margin:auto}
+#motion .reel{margin-top:36px}
+.playback{justify-content:flex-start;gap:20px;margin-top:32px}
+.playback .fine{margin:0}
+.finish{text-align:center;background:radial-gradient(ellipse at top,#242269,transparent 72%)}
+.finish p{max-width:620px;margin:0 auto}
+.finish .fine{margin:19px auto 45px}
+#detailFilm{max-height:65vh}
+@media(max-width:900px){
+ .authorship,.split,#art,#models .split{grid-template-columns:1fr;gap:26px}
+ .authorship small br{display:none}.authorship small br+*{margin-left:6px}
+ .authorship small br{display:block}
+ .scene{max-width:600px;margin:auto}
+ #ruleBoard{max-height:400px}
+ .symbols{gap:22px;grid-template-columns:1fr 1fr}
+ .arena-strip{gap:22px}
+ #models .split{margin-top:10px}
+ .copy>p{max-width:44vw}
+ .meshinfo{min-height:98px}
+}
+@media(max-width:700px){
+ .copy>p{max-width:none}
+ header nav{font-size:clamp(12px,3.25vw,15px)}
+ .picker{gap:6px}.picker button{font-size:14px;padding:10px 14px}
+ .diagram .picker button{padding:9px 11px;font-size:13px}
+ .authorship{gap:14px}
+ .arena-strip{display:flex;overflow:auto;scroll-snap-type:x mandatory;margin:34px calc(-1 * var(--g)) 0;padding:0 var(--g) 22px;scroll-padding:var(--g)}
+ .arena-strip figure{flex:0 0 min(68vw,290px);scroll-snap-align:start}
+ .arena-strip img{width:100%}
+ .arena-strip figcaption{margin-top:14px}
+ .symbols{gap:18px 14px}.symbols p{font-size:15px}
+ .symbols h3{font-size:20px}
+ .modeltext .picker{margin-top:18px}
+ #state{font-size:15px}
+ #art .study{aspect-ratio:1.25}
+ .meshcontrol{gap:10px}
+ #motion .film{max-height:58vh;max-width:27vh}
+ #motion .reel{gap:22px}
+ .steps strong{font-size:14px}
+ .playback{margin-top:18px}
+}
+@media(max-width:370px){.diagram .picker button{padding:8px;font-size:12px}.picker button{padding:9px 10px}.meshcontrol button{padding:8px 11px}}
+
+@media(max-width:700px){
+ #models .split{display:flex;flex-direction:column;align-items:stretch}
+ .modeltext{display:contents}.modeltext p:first-child{order:-3}.modeltext p:nth-child(2){order:-2;margin:0;font-size:16px}
+ .modeltext .picker{order:-1;margin:0}.meshbox{order:0}.meshinfo{order:1}
+ .diagram .picker button{padding-inline:9px}
+}
+@media(max-width:380px){.diagram .picker{gap:4px}.diagram .picker button{padding-inline:6px;font-size:11px}}

@@ -17,8 +17,6 @@ all('[data-reel]').forEach(b=>b.onclick=()=>openStage(false,'CrystalDuel-Reel'))
 all('[data-trailer]').forEach(b=>b.onclick=()=>openStage(false));
 $('#close').onclick=()=>modal.close();
 modal.onclose=()=>{if(modal.classList.contains("game")&&location.search.includes("play=1"))history.replaceState(null,"",location.pathname);stage.replaceChildren();if(!studyPaused&&visible(study))study.play().catch(()=>{})};
-const studies=[['Citadel-Glass-Detail',$('#note').textContent],['Citadel-Diamond-Detail','A bright edge alone made the diamond look hollow. I varied the blue inside each facet and left space between highlights.'],['Blue-Cube-and-Shield','The reference and the Blender test. The shield needed a thicker violet rim to separate it from the glass below.'],['Optics-Review','Reference, Cycles render and an early 2.5D experiment. The shield survived. I eventually removed Leap to keep each power distinct.']];
-all('#studies button').forEach((b,i)=>b.onclick=()=>{all('#studies button').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#detail').src='media/'+studies[i][0]+'.png';$('#detail').alt=b.textContent+' design comparison';$('#note').textContent=studies[i][1]});
 const pause=$('.pause');
 function pauseState(){pause.textContent=study.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',study.paused?'Play glass study':'Pause glass study')}
 study.onpause=study.onplay=pauseState;pauseState();
@@ -35,7 +33,7 @@ new IntersectionObserver(([e])=>{if(!e.isIntersecting)player.pause()}).observe(p
 const zoom=$('#detailFilm'),showPose=$('#showPose'),rate=$('#rate');
 all('[data-match]').forEach(b=>b.onclick=()=>openStage(false,'Victory'));
 const moments=[
- ['Pickup','From tile to hand','The lock springs up, hangs for a beat, then trails violet light into the button. A single hexagonal pulse marks the catch.','Approach','Lift','Receive'],
+ ['Pickup','A lock that clicks into place','I let the lock hang for a beat before it follows a violet arc down to its button. A single hexagonal pulse marks the catch.','Approach','Lift','Receive'],
  ['Arrows','One path, two streaks','Two cyan lines trace the same arc. I kept the arrows upright so they read as a pair even at the fastest point of the flight.','Leave the tile','Twin trails','Double ready'],
  ['Shield','A heavier landing','The shield dips deeper and rises a little less. It holds its weight through the descent, then presses into the blue socket.','Anticipation','Descent','Impact'],
  ['Frost','A flurry on contact','The snowflake lifts higher than the shield. Six small flakes spread around the rim as the counter changes.','Lift','Drift','Frost ring'],
@@ -89,7 +87,7 @@ function selectMoment(n){
  choosePose(0);
 }
 moments.forEach(([tag],i)=>{const b=document.createElement('button');b.textContent=({Pickup:'Lock',Arrows:'Double',Frost:'Snow',Double:'Double jump',Snow:'Snow trail'})[tag]||tag;b.onclick=()=>selectMoment(i);$('.choices').append(b)});
-selectMoment(0);
+selectMoment(4);
 rate.onclick=()=>{speed=speed===1?.5:1;setStudySpeed();rate.setAttribute('aria-pressed',speed===.5)};
 showPose.onclick=()=>{
  if(!zoom.hidden){stills();return}

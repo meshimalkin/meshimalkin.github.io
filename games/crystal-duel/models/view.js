@@ -1,0 +1,142 @@
+import * as T from './three.module.min.js'
+import {slab,gem} from './glass.js'
+import {makeDiamond} from './diamond.js'
+const $=sel=>document.querySelector(sel)
+const load=async id=>{
+ const raw=await (await fetch(new URL(id+'Shape.json',import.meta.url))).json()
+ const g=new T.BufferGeometry()
+ for(const [key,prop,n] of [['vertices','position',3],['normals','normal',3],['light','transmission',1],['blue','spectrum',1]]){
+  if(raw[key]?.length)g.setAttribute(prop,new T.Float32BufferAttribute(raw[key],n))
+ }
+ g.setIndex(raw.indices)
+ return g
+}
+function studio(host){
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})
+ const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,40)
+ const eye={value:new T.Vector3()}
+ const blank=new T.DataTexture(new Uint8Array(16),2,2)
+ blank.needsUpdate=true
+ const shared={eye,players:{value:[new T.Vector3(6,0,6),new T.Vector3(-6,0,-6)]},mirror:{value:blank}}
+ const tiles=[0,1,2].map(owner=>{const m=slab(shared,.442);m.uniforms.owner.value=owner;return m})
+ const cubes=[false,true].map(warm=>gem(eye,warm))
+ let render=()=>{}
+ const canvas=renderer.domElement
+ host.append(canvas)
+ function draw(angle,pitch,width,height){
+  const w=host.clientWidth,h=host.clientHeight
+  if(!w||!h)return
+  const aspect=w/h
+  const half=Math.max(height,width/aspect)/2
+  cam.top=half;cam.bottom=-half;cam.right=half*aspect;cam.left=-cam.right
+  const dir=eye.value.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch))
+  cam.position.copy(dir).multiplyScalar(7);cam.lookAt(0,0,0);cam.updateProjectionMatrix()
+  renderer.render(scene,cam)
+ }
+ const resize=new ResizeObserver(()=>{
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+  renderer.setSize(host.clientWidth,host.clientHeight,false)
+  render()
+ })
+ resize.observe(host)
+ return {scene,tiles,cubes,draw,canvas,bind(fn){render=fn;fn()}}
+}
+function board([tile,cube,jewel]){
+ const host=$('#ruleBoard'),s=studio(host)
+ const target=makeDiamond('#ffffff').gem;target.geometry=jewel
+ const cells=[]
+ for(let i=0;i<9;i++){
+  const t=new T.Mesh(tile,s.tiles[0])
+  t.position.set((i%3-1)*1.036,0,(Math.floor(i/3)-1)*1.036)
+  s.scene.add(t);cells.push(t)
+ }
+ const objects=s.cubes.map(m=>new T.Mesh(cube,m))
+ s.scene.add(target,...objects)
+ target.scale.setScalar(.82);target.position.y=.65
+ const rim=new T.LineBasicMaterial({color:0xffffff})
+ for(let n=0;n<4;n++){
+  const edge=new T.Mesh(new T.BoxGeometry(.53,.022,.026),rim)
+  const pivot=new T.Group();edge.position.set(0,.015,.405);pivot.add(edge)
+  pivot.rotation.y=n*Math.PI/2;s.scene.add(pivot)
+ }
+ let step=0,frame=0
+ function render(){
+  target.quaternion.setFromEuler(new T.Euler(-.75,.785,0,'YXZ'))
+  s.draw(.785,.75,4.85,3.92)
+ }
+ function paint(next,animate){
+  cancelAnimationFrame(frame)
+  const hops=step===0&&next===1&&animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  step=next
+  const p=next===0?2:next===1?1:8,r=next===2?3:6
+  objects[0].position.copy(cells[p].position);objects[1].position.copy(cells[r].position)
+  objects.forEach(o=>o.position.y=.245)
+  function finish(){
+   const owners=[[0,0,1,1,0,1,2,1,0],[0,1,1,1,0,1,2,1,0],[2,2,2,2,0,2,0,2,1]][next]
+   cells.forEach((t,i)=>t.material=s.tiles[owners[i]])
+   target.material.uniforms.tint.value.set(['#ffffff','#08aaff','#ff7308'][next])
+   render()
+  }
+  if(!hops)return finish()
+  const start=performance.now()
+  function hop(now){
+   const t=Math.min(1,(now-start)/310)
+   objects[0].position.x=1.036*(1-t*t*(3-2*t))
+   objects[0].position.y=.245+.55*4*t*(1-t)
+   if(t<1){render();frame=requestAnimationFrame(hop)}else finish()
+  }
+  frame=requestAnimationFrame(hop)
+ }
+ s.bind(render);paint(0)
+ const steps=[...document.querySelectorAll('.rule-step')]
+ steps.forEach((button,i)=>button.onclick=()=>{
+  steps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  $('#state').textContent=button.dataset.state;paint(i,true)
+ })
+ host.classList.add('ready')
+}
+function models(geo){
+ const host=$('#mesh'),s=studio(host)
+ const diamond=makeDiamond('#ffffff').gem;diamond.geometry=geo[2]
+ const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],s.cubes[0]),diamond]
+ const widths=[1.82,1.04,1.75]
+ const lit=models.map(m=>m.material)
+ const solid=new T.MeshBasicMaterial({color:0x182d68,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
+ const wires=models.map((m,i)=>{
+  const line=new T.Mesh(geo[i],new T.MeshBasicMaterial({color:'#c5faff',wireframe:true,transparent:true,opacity:.86,depthWrite:false}))
+  m.add(line);s.scene.add(m);return line
+ })
+ models[0].position.y=.221
+ let index=0,angle=45,wire=false
+ const bar=$('#angle')
+ function render(){
+  models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];m.children[0].visible=!wire})
+  wires.forEach(w=>w.visible=wire)
+  bar.value=angle
+  s.draw(angle*Math.PI/180,index===2?.06:.53,widths[index],widths[index]*.9)
+ }
+ s.bind(render)
+ const buttons=[...document.querySelectorAll('[data-model]')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
+  index=i;angle=i===2?0:45
+  $('#meshNote').textContent=b.dataset.model
+  $('#meshCount').textContent=(geo[i].index.count/3)+' triangles'
+  render()
+ })
+ $('#wire').onclick=e=>{wire=!wire;e.currentTarget.setAttribute('aria-pressed',String(wire));render()}
+ bar.oninput=()=>{angle=Number(bar.value);render()}
+ let start=null
+ s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
+ s.canvas.onpointermove=e=>{if(start){angle=((start[1]+(e.clientX-start[0])*.68+1800+180)%360)-180;render()}}
+ s.canvas.onlostpointercapture=()=>start=null
+ buttons[0].click();host.classList.add('ready')
+}
+try{
+ if(document.querySelector('dialog.game[open]'))await new Promise(done=>document.querySelector('dialog').addEventListener('close',done,{once:true}))
+ const shapes=await Promise.all(['Slab','Crystal','Jewel'].map(load))
+ board(shapes);models(shapes)
+}catch(err){
+ console.warn('Static artwork mode',err)
+ document.body.classList.add('static-art')
+}
