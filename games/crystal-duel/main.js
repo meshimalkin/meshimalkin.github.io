@@ -4,7 +4,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function visible(v){let r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
 function openStage(play,film='Trailer60'){
- modal.classList.toggle("game",play);player.pause();stopSymbols();zoom.pause();stage.replaceChildren();
+ modal.classList.toggle("game",play);player.pause();zoom.pause();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
  el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
  el.src=play?'play/index.html':'media/'+film+'.mp4';
@@ -17,23 +17,6 @@ all('[data-reel]').forEach(b=>b.onclick=()=>openStage(false,'CrystalDuel-Reel'))
 all('[data-trailer]').forEach(b=>b.onclick=()=>openStage(false));
 $('#close').onclick=()=>modal.close();
 modal.onclose=()=>{if(modal.classList.contains("game")&&location.search.includes("play=1"))history.replaceState(null,"",location.pathname);stage.replaceChildren();};
-const soloButtons=all('.solo');
-function stopSymbols(except){
- for(const b of soloButtons){
-  const v=b.querySelector('video');
-  if(v!==except&&!v.paused)v.pause();
- }
-}
-soloButtons.forEach(b=>{
- const v=b.querySelector('video'),label=b.querySelector('span'),name=label.textContent.slice(1).trim();
- function status(){
-  label.textContent=(v.paused?'▶  ':'Ⅱ  ')+name;
-  b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+name+' pickup');
- }
- v.onplay=v.onpause=v.onended=status;
- b.onclick=()=>{stopSymbols(v);if(!v.paused){v.pause();return}if(v.ended)v.currentTime=0;v.play().catch(status)};
-});
-new IntersectionObserver(([e])=>{if(!e.isIntersecting)stopSymbols()}).observe($('.symbols'));
 const beats=all('.beats>button'),seek=$('#seek');
 function sync(){seek.value=player.currentTime;const current=beats.filter(b=>+b.dataset.time<=player.currentTime).pop();beats.forEach(b=>b.classList.toggle('on',b===current));$('#pp').textContent=player.paused?'Play':'Pause'}
 beats.forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.time;player.play();if(innerWidth<701||!visible(player))player.scrollIntoView({block:'center'})});

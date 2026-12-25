@@ -1,4 +1,3 @@
-import {glassTurntable} from './turntable.js'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
@@ -40,7 +39,7 @@ function studio(host){
   render()
  })
  resize.observe(host)
- return {scene,tiles,cubes,draw,canvas,bind(fn){render=fn;fn()}}
+ return {scene,tiles,cubes,draw,canvas,renderer,bind(fn){render=fn;fn()}}
 }
 function board([tile,cube,jewel]){
  const host=$('#ruleBoard'),s=studio(host)
@@ -149,6 +148,20 @@ function board([tile,cube,jewel]){
 function lightDemo(geo){
  const host=$('#lightDemo'),s=studio(host)
  const piece=new T.Mesh(geo[0],s.tiles[0]);piece.position.y=.221;s.scene.add(piece)
+ // Share the tile material and camera with the power interaction.
+ const preview=s.renderer, shot=new T.OrthographicCamera(-.76,.76,.59,-.59,.01,40)
+ shot.position.set(1,.95,1);shot.lookAt(0,0,0)
+ s.tiles[0].uniforms.eye.value.copy(shot.position).normalize()
+ preview.setSize(512,398,false)
+ for(const i of [0,1]){
+  piece.material=s.tiles[i];preview.render(s.scene,shot)
+  document.querySelector('#powers').style.setProperty(i?'--claimed':'--bare','url('+s.canvas.toDataURL()+')')
+ }
+ const pawn=new T.Mesh(geo[1],s.cubes[0])
+ piece.visible=false;s.scene.add(pawn)
+ shot.zoom=1.48;shot.updateProjectionMatrix();preview.render(s.scene,shot)
+ document.querySelector('#powers').style.setProperty('--pawn','url('+s.canvas.toDataURL()+')')
+ s.scene.remove(pawn);piece.visible=true
  const lines=new T.Group();s.scene.add(lines)
  for(let j=0;j<4;j++){
   const line=new T.Mesh(new T.BoxGeometry(.68,.014,.029),new T.MeshBasicMaterial({color:0xd2ffff}))
@@ -169,40 +182,39 @@ function lightDemo(geo){
 }
 function models(geo){
  const host=$('#mesh'),s=studio(host)
- const diamond=new T.Mesh(geo[2],glassTurntable(true))
- const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],glassTurntable(false)),diamond]
+ const diamond=makeDiamond("#ffffff").gem;diamond.geometry=geo[2]
+ const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],s.cubes[0]),diamond]
  const widths=[1.82,1.04,1.75]
  const lit=models.map(m=>m.material)
  const solid=new T.MeshBasicMaterial({color:0x182d68,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
  const wires=models.map((m,i)=>{
-  const line=new T.Mesh(geo[i],new T.MeshBasicMaterial({color:'#c5faff',wireframe:true,transparent:true,opacity:.86,depthWrite:false}))
+  const line=new T.LineSegments(new T.EdgesGeometry(geo[i],i===2?.25:2),new T.LineBasicMaterial({color:'#b3eeff'}))
   m.add(line);s.scene.add(m);return line
  })
  models[0].position.y=.221
- let index=0,angle=45,wire=false
+ let index=0,angle=0,wire=false
  const bar=$('#angle')
- const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],6),new T.LineBasicMaterial({color:0xeffbff,opacity:.61,transparent:true,depthWrite:false}))
- diamond.add(trace)
+ const trace=diamond.children[0]
  function render(){
   models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
   wires.forEach(w=>w.visible=wire)
   trace.visible=!wire;bar.value=angle
-  s.draw(angle*Math.PI/180,index===2?.06:.53,widths[index],widths[index]*.9)
+  s.draw((angle+(index===2?0:45))*Math.PI/180,index===2?0:.59,widths[index],widths[index]*.9)
  }
  s.bind(render)
  const buttons=[...document.querySelectorAll('[data-model]')]
  buttons.forEach((b,i)=>b.onclick=()=>{
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
-  index=i;angle=i===2?0:45
+  index=i;angle=0
   $('#meshNote').textContent=b.dataset.model
-  $('#meshCount').textContent=(geo[i].index.count/3)+' triangles'
+  $('#meshCount').textContent=['Beveled rim','Inner reflections','Faceted crown'][i]
   render()
  })
  $('#wire').onclick=e=>{wire=!wire;e.currentTarget.setAttribute('aria-pressed',String(wire));render()}
  bar.oninput=()=>{angle=Number(bar.value);render()}
  let start=null
  s.canvas.onpointerdown=e=>{start=[e.clientX,angle];s.canvas.setPointerCapture(e.pointerId)}
- s.canvas.onpointermove=e=>{if(start){angle=((start[1]+(e.clientX-start[0])*.68+1800+180)%360)-180;render()}}
+ s.canvas.onpointermove=e=>{if(start){angle=Math.max(-15,Math.min(15,start[1]+(e.clientX-start[0])*.16));render()}}
  s.canvas.onlostpointercapture=()=>start=null
  buttons[0].click();host.classList.add('ready')
 }

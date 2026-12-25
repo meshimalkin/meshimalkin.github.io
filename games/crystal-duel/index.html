@@ -5,7 +5,7 @@
 <meta name="description" content="How I created Crystal Duel, a turn-based game about claiming light. Explore the rules, rotate the 3D models and play the opening level in Unity.">
 <meta name="theme-color" content="#080c23">
 <link rel="stylesheet" href="style.css?v=flow3">
-<link rel="stylesheet" href="story.css?v=3">
+<link rel="stylesheet" href="story.css?v=hands1">
 <header id="top"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><nav><a href="#rules">Game design</a><a href="#art">Art direction</a><a href="#models">3D</a><a href="#ux">UI/UX</a><a href="#motion">Motion</a></nav><button class="topplay" data-play>Play demo <i>↗</i></button></header>
 <main>
 <section class="intro">
@@ -48,22 +48,14 @@
 <section id="models"><small>03 &nbsp; / &nbsp; Modeling &amp; lighting</small><h2>Building the pieces.</h2>
 <div class="split">
 <div class="meshbox"><div class="scene" id="mesh" role="img" aria-label="Rotatable 3D game model"><img src="media/Home.png" loading="lazy" alt="Blue and orange cubes on glass tiles"></div>
-<div class="meshcontrol"><label for="angle">Rotate</label><input aria-label="Rotate model" type="range" id="angle" min="-180" max="180" value="45"><button id="wire" aria-pressed="false">Wireframe</button></div></div>
+<div class="meshcontrol"><label for="angle">Rotate</label><input aria-label="Rotate model" type="range" id="angle" min="-15" max="15" value="0"><button id="wire" aria-pressed="false">Face edges</button></div></div>
 <div class="modeltext"><p>I modeled the tile and player in Blender. I used a broad bevel on the tile to catch light along the path, and kept the cube’s edges tighter so it would stand out on its own color.</p>
-<p>Drag to rotate the models I use in Unity. Switch on the wireframe to see where the surfaces break into facets.</p>
+<p>Drag to turn each piece slightly around its game view. Switch on Face edges to see where the surface changes direction.</p>
 <div class="picker" role="group" aria-label="Inspect a game model">
 <button data-model="The thick side walls give a reflection room to travel. The top stays flat so neighboring tiles form a continuous path." aria-pressed="true">Tile</button>
 <button data-model="I gave both rivals the same silhouette so neither looks stronger. Light bends through the inner faces while a slim highlight traces the outside edge." aria-pressed="false">Cube</button>
 <button data-model="I divided the diamond into triangular facets. Each cut catches a different mix of blue and white, so a tiny shift in light is enough to make it sparkle." aria-pressed="false">Diamond</button>
 </div><div class="meshinfo"><small id="meshCount"></small><p id="meshNote" aria-live="polite"></p></div></div></div></section>
-<section class="powers"><div class="split"><div><small>Symbol design &nbsp; / &nbsp; Four powers</small><h2>Read it in<br>one jump.</h2></div>
-<p>I drew the arrows and snowflake on the glass. The shield and lock hover above it. Each silhouette travels intact to its matching button, so the player can follow a power from the board to their hand.</p></div>
-<div class="symbols">
-<article><button class="solo" aria-label="Play Double pickup"><video preload="none" muted playsinline poster="media/solo/Arrows0.jpg" src="media/solo/ArrowsSlow.mp4"></video><span>▶ &nbsp; Double</span></button><p>Two jumps in one turn. A pair of light trails follows the arrows.</p></article>
-<article><button class="solo" aria-label="Play Snow pickup"><video preload="none" muted playsinline poster="media/solo/Frost0.jpg" src="media/solo/FrostSlow.mp4"></video><span>▶ &nbsp; Snow</span></button><p>Three protected jumps. A small flurry settles around the snowflake.</p></article>
-<article><button class="solo" aria-label="Play Shield pickup"><video preload="none" muted playsinline poster="media/solo/Shield0.jpg" src="media/solo/ShieldSlow.mp4"></video><span>▶ &nbsp; Shield</span></button><p>Protect one tile for three opposing turns. A low arc gives the shield weight.</p></article>
-<article><button class="solo" aria-label="Play Lock pickup"><video preload="none" muted playsinline poster="media/solo/Pickup0.jpg" src="media/solo/PickupSlow.mp4"></video><span>▶ &nbsp; Lock</span></button><p>Close a tile to both players. A single violet pulse seals it shut.</p></article>
-</div><button class="watch" data-powers>▶ &nbsp; Play all four · 0.5×</button></section>
 <section id="ux">
 <div class="ux-head"><div><small>04 &nbsp; / &nbsp; UI &amp; UX</small><h2>A board for<br>one thumb.</h2></div>
 <p>I divided the portrait screen by what the player needs to do. Read the score at the top, tap a destination in the middle, choose a power at the bottom. The player can reach the controls without covering the next jump.</p></div>
@@ -78,9 +70,19 @@
 </div>
 <div class="ux-notes"><p id="uxcaption" aria-live="polite"></p><button class="outline" data-play>Try First Light ↗</button></div>
 </section>
-<section class="snowUI"><small>Interaction design &nbsp; / &nbsp; The power bar</small>
-<div class="split"><h2>One button,<br>three meanings.</h2><p>The most important choice with Snow is when to spend it. I separated collection from activation. A player can pick it up now and save it for a contested stretch of the path.</p></div>
-<div class="snowStates"><figure><div class="uxCrop"><img src="media/Dawn.png" loading="lazy" alt="Uncharged snowflake, zero in reserve"></div><figcaption>01 &nbsp; Available on this map</figcaption><p>An empty counter sets an expectation. Powers that never appear here stay out of the bar.</p></figure><figure><div class="uxCrop"><img src="media/Case-Stored.png" loading="lazy" alt="One Snow charge, tap to activate"></div><figcaption>02 &nbsp; Ready to use</figcaption><p>The symbol lights up and the label becomes an invitation to tap. The 1 means one stored power.</p></figure><figure><div class="uxCrop"><img src="media/Case-Active.png" loading="lazy" alt="Three protected jumps remaining"></div><figcaption>03 &nbsp; In effect</figcaption><p>After a tap, the label changes to “jumps left.” The 3 counts down with each jump, so the player can plan where to spend the last one.</p></figure></div></section>
+<section id="powers">
+<div class="split"><div><small>Interaction design &nbsp; / &nbsp; The power bar</small><h2>Pick it up.<br>Play it later.</h2></div>
+<p>I wanted players to feel the difference between finding a power and spending it. The symbol flies into the matching button. Its color and counter tell you what’s in your hand. Try all four, then tap a charged button to use it.</p></div>
+<div class="powerLab">
+<div class="tableau">
+<div class="prompt" aria-live="polite"><small id="phase"></small><strong id="instruction"></strong></div>
+<div class="rack" aria-label="Powers on the board"></div>
+<div class="inventory" aria-label="Your power bar"></div>
+</div>
+<div class="explainer"><button class="outline" id="again">↻ &nbsp; Reset</button><small id="powerTitle">Symbol design</small><p id="powerText">I laid Double and Snow flat like road markings. The shield and lock stand upright so their outlines stay distinct against the glass.</p></div>
+</div>
+<button class="watch" data-powers>▶ &nbsp; Watch all four pickups · 0.5×</button>
+</section>
 <section id="motion"><small>05 &nbsp; / &nbsp; Gameplay &amp; animation</small><h2>Watch a duel unfold.</h2>
 <p class="lead">Follow Blue through a full match, or jump to a moment. Watch how the cube gathers itself before a leap and how the light marks the instant a tile changes hands.</p>
 <div class="reel"><div class="film"><video id="player" playsinline muted preload="none" poster="media/Board.jpg" src="media/Victory.mp4"></video></div>
@@ -136,6 +138,7 @@
 </main>
 <footer><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><span>Meshi Malkin · Game design, art direction, 3D &amp; animation<br>Development and production support with Codex</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Crystal Duel"><div class="direct-nav"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><button id="to-case">View case ↗</button></div><button id="close" aria-label="Close">×</button><div id="stage"></div></dialog>
-<script src="main.js?v=flow3"></script>
-<script type="module" src="models/view.js?v=3"></script>
+<script src="main.js?v=hands1"></script>
+<script src="powers.js?v=hands1"></script>
+<script type="module" src="models/view.js?v=hands1"></script>
 </html>
