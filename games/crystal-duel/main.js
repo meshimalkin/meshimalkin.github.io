@@ -1,27 +1,39 @@
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-const modal=$('dialog'),stage=$('#stage'),player=$('#player'),study=$('.study video');
+const modal=$('dialog'),stage=$('#stage'),player=$('#player');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let studyPaused=calm;
+
 function visible(v){let r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
 function openStage(play,film='Trailer60'){
- modal.classList.toggle("game",play);player.pause();study.pause();zoom.pause();stage.replaceChildren();
+ modal.classList.toggle("game",play);player.pause();stopSymbols();zoom.pause();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
- el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='Four-Powers'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
+ el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
  el.src=play?'play/index.html':'media/'+film+'.mp4';
  if(!play){el.controls=true;el.playsInline=true}
  stage.append(el);modal.showModal();if(!play)el.play().catch(()=>{});
 }
 all('[data-play]').forEach(b=>b.onclick=()=>openStage(true));
-$('[data-powers]').onclick=()=>openStage(false,'Four-Powers');
+$('[data-powers]').onclick=()=>openStage(false,'solo/AllSlow');
 all('[data-reel]').forEach(b=>b.onclick=()=>openStage(false,'CrystalDuel-Reel'));
 all('[data-trailer]').forEach(b=>b.onclick=()=>openStage(false));
 $('#close').onclick=()=>modal.close();
-modal.onclose=()=>{if(modal.classList.contains("game")&&location.search.includes("play=1"))history.replaceState(null,"",location.pathname);stage.replaceChildren();if(!studyPaused&&visible(study))study.play().catch(()=>{})};
-const pause=$('.pause');
-function pauseState(){pause.textContent=study.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',study.paused?'Play glass study':'Pause glass study')}
-study.onpause=study.onplay=pauseState;pauseState();
-pause.onclick=()=>{studyPaused=!study.paused;if(studyPaused)study.pause();else study.play()};
-new IntersectionObserver(([e])=>{if(e.isIntersecting&&!studyPaused&&!modal.open)study.play().catch(()=>{});else study.pause()}).observe(study);
+modal.onclose=()=>{if(modal.classList.contains("game")&&location.search.includes("play=1"))history.replaceState(null,"",location.pathname);stage.replaceChildren();};
+const soloButtons=all('.solo');
+function stopSymbols(except){
+ for(const b of soloButtons){
+  const v=b.querySelector('video');
+  if(v!==except&&!v.paused)v.pause();
+ }
+}
+soloButtons.forEach(b=>{
+ const v=b.querySelector('video'),label=b.querySelector('span'),name=label.textContent.slice(1).trim();
+ function status(){
+  label.textContent=(v.paused?'▶  ':'Ⅱ  ')+name;
+  b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+name+' pickup');
+ }
+ v.onplay=v.onpause=v.onended=status;
+ b.onclick=()=>{stopSymbols(v);if(!v.paused){v.pause();return}if(v.ended)v.currentTime=0;v.play().catch(status)};
+});
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)stopSymbols()}).observe($('.symbols'));
 const beats=all('.beats>button'),seek=$('#seek');
 function sync(){seek.value=player.currentTime;const current=beats.filter(b=>+b.dataset.time<=player.currentTime).pop();beats.forEach(b=>b.classList.toggle('on',b===current));$('#pp').textContent=player.paused?'Play':'Pause'}
 beats.forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.time;player.play();if(innerWidth<701||!visible(player))player.scrollIntoView({block:'center'})});
@@ -35,21 +47,18 @@ all('[data-match]').forEach(b=>b.onclick=()=>openStage(false,'Victory'));
 const moments=[
  ['Pickup','A lock that clicks into place','I let the lock hang for a beat before it follows a violet arc down to its button. A single hexagonal pulse marks the catch.','Approach','Lift','Receive'],
  ['Arrows','One path, two streaks','Two cyan lines trace the same arc. I kept the arrows upright so they read as a pair even at the fastest point of the flight.','Leave the tile','Twin trails','Double ready'],
- ['Shield','A heavier landing','The shield dips deeper and rises a little less. It holds its weight through the descent, then presses into the blue socket.','Anticipation','Descent','Impact'],
- ['Frost','A flurry on contact','The snowflake lifts higher than the shield. Six small flakes spread around the rim as the counter changes.','Lift','Drift','Frost ring'],
+ ['Shield','A heavier landing','The shield dips deeper and rises a little less. It holds its weight through the descent, then presses into a low ring of light.','Anticipation','Descent','Impact'],
+ ['Frost','A flurry on contact','The snowflake lifts higher than the shield. Six small flakes spread around the rim on impact.','Lift','Drift','Frost ring'],
  ['Double','Two beats, one turn','A small dip gives the first jump weight. I kept the landing short so the cube can spring straight into the next jump.','Wind up','Take off','Jump again'],
  ['Capture','Follow the diamond','The last side turns blue. I kept the flight path straight so the eye can follow the diamond all the way to the score.','Close the gap','Lift','Score'],
- ['Snow','Time on the ice','The snowflake counts down with each jump. A thin glint marks the tiles that Orange can no longer paint.','Ready','Freeze','Protected trail'],
  ['Victory','Give the winner the stage','Blue takes two quick hops and flips. Orange stays still. Each diamond lights up under Blue on its own beat.','First hop','Flip','Count up'],
- ['Hover','A quiet invitation','The shield rises a little above the glass. I kept the pool of light steady to show exactly which tile holds the power.','Rest','Rise','Settle'],
  ['Glass','Follow a facet','The diamond drifts slowly. Its highlights move at a different pace, catching one face at a time.','Edge light','Reflection','Glint'],
  ['Idle','A breath before the jump','The cube stretches slightly while it waits. A brighter edge on the next tile shows where it can land.','Rest','Breathe in','Release'],
- ['Markings','Keep the arrows grounded','A narrow highlight travels over the arrows. They stay flat on the surface so the player can read the direction of the path.','Paint','Catch light','Fade']
 ];
 let speed=1, momentTag='';
 function setStudySpeed(){
  const nativeSlow=speed===.5&&['Pickup','Arrows','Shield','Frost'].includes(momentTag);
- const file=nativeSlow?(momentTag==='Pickup'?'Lock-Pop':'studies/'+momentTag+'Slow'):momentTag==='Victory'?'champion':'studies/'+momentTag;
+ const file=['Pickup','Arrows','Shield','Frost'].includes(momentTag)?'solo/'+momentTag+(nativeSlow?'Slow':''):momentTag==='Victory'?'champion':'studies/'+momentTag;
  const src='media/'+file+'.mp4';
  if(zoom.getAttribute('src')!==src){
   const playing=!zoom.hidden&&!zoom.paused;
@@ -80,7 +89,7 @@ function selectMoment(n){
  $('#poses').replaceChildren();$('#markers').replaceChildren();
  labels.forEach((text,i)=>{
   const fig=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption'),b=document.createElement('button');
-  img.alt=tag+' — '+text;img.src='media/poses/'+tag+i+'.jpg';
+  img.alt=tag+' — '+text;img.src='media/'+(['Pickup','Arrows','Shield','Frost'].includes(tag)?'solo':'poses')+'/'+tag+i+'.jpg';
   cap.textContent='0'+(i+1)+'   /   '+text;b.textContent=text;b.onclick=()=>choosePose(i);
   fig.append(img,cap);$('#poses').append(fig);$('#markers').append(b);
  });
@@ -155,10 +164,10 @@ new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncPass()}).observe($
 
 
 const walkthrough=[
- [18,56,28,'A lit tile beside the blue cube shows the first jump.','The prompt and the light point to the same tile.'],
- [65,87,28,'Snow is available with one charge.','The button holds the same symbol that left the board.'],
- [65,87,28,'The Snow counter shows three protected jumps remaining.','The button now shows time left in jumps.'],
- [50,68,46,'The final diamond count is one for Blue and zero for Orange.','A larger podium shows who won. The count explains why.']
+ [18,56,28,'A lit tile beside the blue cube shows the first jump.','A destination tap lets the player choose a route without a directional pad.'],
+ [65,87,28,'Snow is available with one charge.','I keep the shape upright along the arc so the eye can recognize it at both ends.'],
+ [65,87,28,'The Snow counter shows three protected jumps remaining.','Jumps are a more useful clock here than seconds. The player can take time to think.'],
+ [50,68,46,'The final diamond count is one for Blue and zero for Orange.','The powers disappear at the finish, leaving only the result and the next action.']
 ];
 const steps=all('.steps button');
 function uxStep(i){

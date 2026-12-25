@@ -1,3 +1,4 @@
+import {glassTurntable} from './turntable.js'
 import * as T from './three.module.min.js'
 import {slab,gem} from './glass.js'
 import {makeDiamond} from './diamond.js'
@@ -59,6 +60,27 @@ function board([tile,cube,jewel]){
   const pivot=new T.Group();edge.position.set(0,.015,.405);pivot.add(edge)
   pivot.rotation.y=n*Math.PI/2;s.scene.add(pivot)
  }
+ const pulse=(t)=>t<=0||t>=1?0:Math.sin(Math.PI*t)**2
+ const ease=t=>t*t*(3-2*t)
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const effect=new T.Group();s.scene.add(effect)
+ const arc=new T.Mesh(new T.RingGeometry(.95,1,64),new T.MeshBasicMaterial({color:0x96fbff,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}))
+ arc.rotation.x=-Math.PI/2;effect.add(arc)
+ const shade=new T.Mesh(new T.CircleGeometry(.29,32),new T.MeshBasicMaterial({color:0x00104c,transparent:true,depthWrite:false}))
+ shade.rotation.x=-Math.PI/2;effect.add(shade)
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=128
+ const ctx=canvas.getContext('2d'),glow=ctx.createRadialGradient(64,64,0,64,64,64)
+ for(const [x,c] of [[0,'#ffffff'],[.18,'#a6f6ff'],[.5,'#297dff77'],[1,'#1440ff00']])glow.addColorStop(x,c)
+ ctx.fillStyle=glow;ctx.fillRect(0,0,128,128)
+ const tex=new T.CanvasTexture(canvas)
+ const sparks=Array.from({length:24},()=>{
+  const sprite=new T.Sprite(new T.SpriteMaterial({map:tex,blending:T.AdditiveBlending,transparent:true,depthWrite:false}))
+  effect.add(sprite);return sprite
+ })
+ function reset(){
+  effect.visible=false;target.scale.setScalar(.82);target.position.y=.65;rim.color.set(0xffffff)
+  objects[0].scale.setScalar(1)
+ }
  let step=0,frame=0
  function render(){
   target.quaternion.setFromEuler(new T.Euler(-.75,.785,0,'YXZ'))
@@ -66,8 +88,8 @@ function board([tile,cube,jewel]){
  }
  function paint(next,animate){
   cancelAnimationFrame(frame)
-  const hops=step===0&&next===1&&animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
-  step=next
+  const hops=next===1&&animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  step=next;reset()
   const p=next===0?2:next===1?1:8,r=next===2?3:6
   objects[0].position.copy(cells[p].position);objects[1].position.copy(cells[r].position)
   objects.forEach(o=>o.position.y=.245)
@@ -78,12 +100,41 @@ function board([tile,cube,jewel]){
    render()
   }
   if(!hops)return finish()
+  cells.forEach((cell,i)=>cell.material=s.tiles[[0,0,1,1,0,1,2,1,0][i]])
+  target.material.uniforms.tint.value.set(0xffffff)
+  effect.visible=true
   const start=performance.now()
   function hop(now){
-   const t=Math.min(1,(now-start)/310)
-   objects[0].position.x=1.036*(1-t*t*(3-2*t))
-   objects[0].position.y=.245+.55*4*t*(1-t)
-   if(t<1){render();frame=requestAnimationFrame(hop)}else finish()
+   const ms=now-start,u=clamp((ms-96)/340),land=(ms-436)/448
+   const h=1-.166*pulse(ms/124)+.138*pulse((ms-80)/165)+.064*pulse((ms-320)/115)-.18*pulse((ms-431)/136)+.048*pulse((ms-525)/155)
+   const w=1/Math.sqrt(h)
+   const x=1.036*(1-ease(u)),y=.237*h+.61*4*u*(1-u)
+   objects[0].scale.set(w,h,w);objects[0].position.set(x,y,-1.036)
+   shade.position.set(x,.014,-1.036);shade.material.opacity=(1-.8*4*u*(1-u))*.52*(1-clamp(land*3))
+   shade.scale.setScalar(.94-.33*4*u*(1-u))
+   const v=clamp(land)
+   if(land>=0){
+    cells[1].material=s.tiles[1]
+    target.material.uniforms.tint.value.set(0xffffff).lerp(new T.Color('#08aaff'),ease(clamp(land*2.3)))
+    target.scale.setScalar(.82+.105*pulse(land*1.45));target.position.y=.65+.115*pulse(land*1.2)
+    rim.color.set(0xffffff).lerp(new T.Color(0x52faff),pulse(land))
+   }
+   arc.position.set(0,.024,-1.036);arc.scale.setScalar(.16+.52*(1-(1-v)**3));arc.material.opacity=pulse(v*1.25)
+   sparks.forEach((sp,j)=>{
+    const a=j*2.39996,q=clamp((ms-436-j%4*14)/365)
+    if(j<8){
+     const t=clamp(u-j*.024)
+     sp.position.set(1.036*(1-ease(t)),.15+.60*4*t*(1-t),-1.036)
+     sp.scale.setScalar(.35-j*.024);sp.material.opacity=.56*pulse(u)
+    }else if(j===8){
+     sp.position.set(0,.30,-1.036);sp.scale.setScalar(1.21);sp.material.opacity=.9*pulse(v*3.2)
+    }else{
+     const r=.16+.52*q
+     sp.position.set(Math.cos(a)*r,.06+4*q*(1-q)*(.20+.085*(j%4)),Math.sin(a)*r-1.036)
+     sp.scale.setScalar(.095+.066*pulse(q));sp.material.opacity=pulse(q)
+    }
+   })
+   if(ms<900){render();frame=requestAnimationFrame(hop)}else{reset();finish()}
   }
   frame=requestAnimationFrame(hop)
  }
@@ -95,10 +146,31 @@ function board([tile,cube,jewel]){
  })
  host.classList.add('ready')
 }
+function lightDemo(geo){
+ const host=$('#lightDemo'),s=studio(host)
+ const piece=new T.Mesh(geo[0],s.tiles[0]);piece.position.y=.221;s.scene.add(piece)
+ const lines=new T.Group();s.scene.add(lines)
+ for(let j=0;j<4;j++){
+  const line=new T.Mesh(new T.BoxGeometry(.68,.014,.029),new T.MeshBasicMaterial({color:0xd2ffff}))
+  const group=new T.Group();group.rotation.y=j*Math.PI/2;group.add(line)
+  line.position.set(0,.23,.396);lines.add(group)
+ }
+ const tabs=[...document.querySelectorAll('[data-light]')]
+ const draw=()=>s.draw(Math.PI/4,.59,1.83,1.42)
+ s.bind(draw)
+ tabs.forEach((b,i)=>b.onclick=()=>{
+  tabs.forEach(k=>k.setAttribute('aria-pressed',String(k===b)))
+  piece.material=s.tiles[[0,0,1,2][i]]
+  lines.visible=i===1
+  $('#lightNote').textContent=b.dataset.light
+  draw()
+ })
+ tabs[0].click();host.classList.add('ready')
+}
 function models(geo){
  const host=$('#mesh'),s=studio(host)
- const diamond=makeDiamond('#ffffff').gem;diamond.geometry=geo[2]
- const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],s.cubes[0]),diamond]
+ const diamond=new T.Mesh(geo[2],glassTurntable(true))
+ const models=[new T.Mesh(geo[0],s.tiles[0]),new T.Mesh(geo[1],glassTurntable(false)),diamond]
  const widths=[1.82,1.04,1.75]
  const lit=models.map(m=>m.material)
  const solid=new T.MeshBasicMaterial({color:0x182d68,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
@@ -109,10 +181,12 @@ function models(geo){
  models[0].position.y=.221
  let index=0,angle=45,wire=false
  const bar=$('#angle')
+ const trace=new T.LineSegments(new T.EdgesGeometry(geo[2],6),new T.LineBasicMaterial({color:0xeffbff,opacity:.61,transparent:true,depthWrite:false}))
+ diamond.add(trace)
  function render(){
-  models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];m.children[0].visible=!wire})
+  models.forEach((m,i)=>{m.visible=i===index;m.material=wire?solid:lit[i];})
   wires.forEach(w=>w.visible=wire)
-  bar.value=angle
+  trace.visible=!wire;bar.value=angle
   s.draw(angle*Math.PI/180,index===2?.06:.53,widths[index],widths[index]*.9)
  }
  s.bind(render)
@@ -135,7 +209,7 @@ function models(geo){
 try{
  if(document.querySelector('dialog.game[open]'))await new Promise(done=>document.querySelector('dialog').addEventListener('close',done,{once:true}))
  const shapes=await Promise.all(['Slab','Crystal','Jewel'].map(load))
- board(shapes);models(shapes)
+ board(shapes);models(shapes);lightDemo(shapes)
 }catch(err){
  console.warn('Static artwork mode',err)
  document.body.classList.add('static-art')

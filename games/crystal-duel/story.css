@@ -105,3 +105,29 @@ section{padding-block:clamp(62px,7.3vw,122px)}
  .diagram .picker button{padding-inline:9px}
 }
 @media(max-width:380px){.diagram .picker{gap:4px}.diagram .picker button{padding-inline:6px;font-size:11px}}
+.light-tool{min-width:0}
+#lightDemo{aspect-ratio:1.45;max-height:420px}
+.light-tool .picker{justify-content:center}
+#lightNote{font-size:16px;line-height:1.48;text-align:center;max-width:440px;min-height:4.6em;margin:16px auto 0}
+.symbols{gap:clamp(14px,2.2vw,42px);align-items:start}
+.solo{display:block;width:100%;border-radius:19px;overflow:hidden;background:#030e27;position:relative;border:1px solid var(--edge);margin-bottom:15px}
+.solo video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.solo:hover,.solo:focus-visible{border-color:var(--cyan)}
+.solo span{display:block;padding:12px 0 16px;font-size:clamp(16px,1.4vw,22px);background:#0c1736}
+.snowUI{background:linear-gradient(160deg,#0e183d,transparent)}
+.snowStates{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:36px}
+.uxCrop{aspect-ratio:1.10;position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--edge)}
+.uxCrop img{position:absolute;width:230%;max-width:none;height:auto;top:50%;left:50%;transform:translate(-65.6%,-89%);border:0;border-radius:0}
+.snowStates figcaption{font-size:clamp(17px,1.5vw,22px);color:var(--cyan);margin:22px 0 10px}
+.snowStates p{font-size:clamp(16px,1.2vw,19px)}
+.static-art .light-tool{display:none}
+@media(max-width:700px){
+ .light-tool .picker{gap:6px}.light-tool .picker button{padding-inline:9px;font-size:13px}
+ .snowStates{grid-template-columns:1fr;gap:28px;margin-top:26px}
+ .snowStates figure{display:grid;grid-template-columns:35% 1fr;column-gap:16px}
+ .snowStates figcaption{margin:0 0 8px;font-size:16px}
+ .snowStates p{font-size:15px}
+ .uxCrop{grid-row:1/3;aspect-ratio:.8;align-self:center}
+ .uxCrop img{width:338%}
+ .snowUI h2{margin-bottom:0}.symbols p{font-size:14px}
+}

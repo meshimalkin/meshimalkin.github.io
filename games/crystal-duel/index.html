@@ -4,8 +4,8 @@
 <title>Crystal Duel · Game Design & Art Direction — Meshi Malkin</title>
 <meta name="description" content="How I created Crystal Duel, a turn-based game about claiming light. Explore the rules, rotate the 3D models and play the opening level in Unity.">
 <meta name="theme-color" content="#080c23">
-<link rel="stylesheet" href="style.css?v=origin2">
-<link rel="stylesheet" href="story.css?v=2">
+<link rel="stylesheet" href="style.css?v=flow3">
+<link rel="stylesheet" href="story.css?v=3">
 <header id="top"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><nav><a href="#rules">Game design</a><a href="#art">Art direction</a><a href="#models">3D</a><a href="#ux">UI/UX</a><a href="#motion">Motion</a></nav><button class="topplay" data-play>Play demo <i>↗</i></button></header>
 <main>
 <section class="intro">
@@ -28,7 +28,7 @@
 <button class="rule-step" data-state="One jump closes the gap. Blue claims the diamond." aria-pressed="false">Jump &amp; claim</button>
 <button class="rule-step" data-state="Several turns later, Orange has repainted all four sides and taken the diamond back." aria-pressed="false">Orange replies</button>
 </div></div></div></section>
-<section id="world"><div class="split"><div><small>Level design &nbsp; / &nbsp; The journey</small><h2>When do you<br>leave home?</h2></div>
+<section id="world"><div class="split"><div><small>Level design &nbsp; / &nbsp; The journey</small><h2>One rule,<br>five challenges.</h2></div>
 <div><p>I designed a five-stage journey. In First Light, a player can win by staying near one diamond. In Double Spark, the two diamonds are far apart. As soon as you leave the first, it becomes vulnerable.</p>
 <p>I wanted players to plan ahead instead of chasing each other around the same loop. Each tile stays protected for two opposing turns after you leave it. Snow extends that protection to four turns for your next three jumps.</p></div></div>
 <div class="arena-strip">
@@ -36,9 +36,15 @@
 <figure><img loading="lazy" src="media/Stage-4.png" alt="A field of small crystals on the solo board"><figcaption>04 &nbsp; Starfall</figcaption><p>I gave the player a break from the duel. With twelve jumps and no rival, the puzzle becomes finding a route through the most crystals.</p></figure>
 <figure><img loading="lazy" src="media/Stage-5.png" alt="Crown Duel with three diamonds across the glass board"><figcaption>05 &nbsp; Crown Duel</figcaption><p>The rival returns. Three diamonds bring the lessons together. You need a route back as much as a route forward.</p></figure>
 </div></section>
-<section id="art"><div class="art-copy"><small>02 &nbsp; / &nbsp; Art direction</small><h2>A game of light.</h2><p>I wanted the board to remember every jump. Blue and amber light settle inside the glass, drawing a path that belongs to each player.</p><p>To keep the route visible, I put the brightest reflections along the lower edges of the tiles. The surfaces above them carry the players’ colors. I reserved the sharpest white glints for the diamonds.</p></div>
-<div class="samples"><div class="study"><video muted playsinline loop preload="none" poster="media/Studio-Trio.png" src="media/Glass-Studio.mp4" aria-label="Blue and amber light reflecting into the glass during a jump"></video><button class="pause" aria-label="Pause glass study">Ⅱ</button></div>
-<figcaption>Watch the shadow separate from the cube as it jumps. The pool of colored light stays on the glass.</figcaption></div></section>
+<section id="art"><div class="art-copy"><small>02 &nbsp; / &nbsp; Art direction</small><h2>A game of light.</h2><p>I wanted every jump to leave a trace. Blue and amber tell you who owns a tile. White marks tell you where you can land.</p><p>I kept the strongest reflections low on the glass so the marks stay legible on top. Switch between the four states to see how a single tile carries both signals.</p></div>
+<div class="light-tool">
+<div class="scene" id="lightDemo" role="img" aria-label="How a tile changes with its game state"><img src="media/Board.jpg" loading="lazy" alt="A board of clear, blue and orange tiles"></div>
+<div class="picker" role="group" aria-label="Choose a tile state">
+<button data-light="A dark center leaves room for the next player’s color." aria-pressed="true">Open</button>
+<button data-light="Four white marks point to a possible landing, even before a tile has a color." aria-pressed="false">Next jump</button>
+<button data-light="When Blue lands, the color fills the glass all the way down to the base." aria-pressed="false">Blue</button>
+<button data-light="Amber carries the same edge light. The color changes hands while the shape stays familiar." aria-pressed="false">Orange</button></div>
+<p id="lightNote" aria-live="polite"></p></div></section>
 <section id="models"><small>03 &nbsp; / &nbsp; Modeling &amp; lighting</small><h2>Building the pieces.</h2>
 <div class="split">
 <div class="meshbox"><div class="scene" id="mesh" role="img" aria-label="Rotatable 3D game model"><img src="media/Home.png" loading="lazy" alt="Blue and orange cubes on glass tiles"></div>
@@ -53,36 +59,39 @@
 <section class="powers"><div class="split"><div><small>Symbol design &nbsp; / &nbsp; Four powers</small><h2>Read it in<br>one jump.</h2></div>
 <p>I drew the arrows and snowflake on the glass. The shield and lock hover above it. Each silhouette travels intact to its matching button, so the player can follow a power from the board to their hand.</p></div>
 <div class="symbols">
-<article><img src="models/double-charged.png" alt=""><h3>Double</h3><p>Two arrows, two jumps in a single turn.</p></article>
-<article><svg viewBox="-48 -48 96 96" aria-hidden="true"><defs><path id="arm" d="M0 0V-42M-12-29 0-17 12-29" fill="none" stroke="currentColor" stroke-width="5"/></defs><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg><h3>Snow</h3><p>A longer trail of protection for three jumps.</p></article>
-<article><img src="models/shield-violet.png" alt=""><h3>Shield</h3><p>Protect a blue tile for three opposing turns.</p></article>
-<article><img src="models/lock-violet.png" alt=""><h3>Lock</h3><p>Close a tile to both players for the rest of the duel.</p></article>
-</div><button class="watch" data-powers>▶ &nbsp; See all four in motion</button></section>
+<article><button class="solo" aria-label="Play Double pickup"><video preload="none" muted playsinline poster="media/solo/Arrows0.jpg" src="media/solo/ArrowsSlow.mp4"></video><span>▶ &nbsp; Double</span></button><p>Two jumps in one turn. A pair of light trails follows the arrows.</p></article>
+<article><button class="solo" aria-label="Play Snow pickup"><video preload="none" muted playsinline poster="media/solo/Frost0.jpg" src="media/solo/FrostSlow.mp4"></video><span>▶ &nbsp; Snow</span></button><p>Three protected jumps. A small flurry settles around the snowflake.</p></article>
+<article><button class="solo" aria-label="Play Shield pickup"><video preload="none" muted playsinline poster="media/solo/Shield0.jpg" src="media/solo/ShieldSlow.mp4"></video><span>▶ &nbsp; Shield</span></button><p>Protect one tile for three opposing turns. A low arc gives the shield weight.</p></article>
+<article><button class="solo" aria-label="Play Lock pickup"><video preload="none" muted playsinline poster="media/solo/Pickup0.jpg" src="media/solo/PickupSlow.mp4"></video><span>▶ &nbsp; Lock</span></button><p>Close a tile to both players. A single violet pulse seals it shut.</p></article>
+</div><button class="watch" data-powers>▶ &nbsp; Play all four · 0.5×</button></section>
 <section id="ux">
 <div class="ux-head"><div><small>04 &nbsp; / &nbsp; UI &amp; UX</small><h2>A board for<br>one thumb.</h2></div>
-<p>I put the score where a thumb can’t cover it and the powers where a thumb can reach them. In the middle, I let the board teach the first move. Select a moment to see what the player sees.</p></div>
+<p>I divided the portrait screen by what the player needs to do. Read the score at the top, tap a destination in the middle, choose a power at the bottom. The player can reach the controls without covering the next jump.</p></div>
 <div class="walk">
 <div class="steps" role="group" aria-label="First Light interface states">
-<button aria-pressed="true" data-screen="Dawn"><span>01</span><strong>Find the first jump</strong><p>Blue is yours. A short prompt points to the glowing arrows beside your cube. Tapping the tile teaches movement and introduces Double in one jump.</p></button>
-<button aria-pressed="false" data-screen="Case-Stored"><span>02</span><strong>Know what you collected</strong><p>The snowflake lights up and its counter reads 1. Only powers available on this board appear here, so the first level needs just two buttons.</p></button>
-<button aria-pressed="false" data-screen="Case-Active"><span>03</span><strong>Choose when to use it</strong><p>Tap Snow and the same counter changes from one charge to three protected jumps. The label changes with it, so the number has a clear meaning.</p></button>
-<button aria-pressed="false" data-screen="Case-FinalScore"><span>04</span><strong>Read the result</strong><p>I moved the winning cube forward and gave it the only flip. The score sits below the action, followed by a single invitation to play again.</p></button>
+<button aria-pressed="true" data-screen="Dawn"><span>01</span><strong>Where can I go?</strong><p>The player taps a destination. I light the tile beside Blue and use the first move to teach two things at once. Jumping paints a tile and landing on the arrows collects Double.</p></button>
+<button aria-pressed="false" data-screen="Case-Stored"><span>02</span><strong>What did I get?</strong><p>The snowflake lights up and its counter reads 1. Only powers available on this board appear here, so the first level needs just two buttons.</p></button>
+<button aria-pressed="false" data-screen="Case-Active"><span>03</span><strong>How long will it last?</strong><p>Tap Snow and the same counter changes from one charge to three protected jumps. The label changes with it, so the number has a clear meaning.</p></button>
+<button aria-pressed="false" data-screen="Case-FinalScore"><span>04</span><strong>Who won?</strong><p>I use scale and height as well as color. The winner stands taller, the score confirms the result, and a single button gives the player a clear next step.</p></button>
 </div>
 <figure class="phone-demo"><img loading="lazy" id="uxframe" alt="First Light with a glowing tile beside Blue" src="media/Dawn.png"><span id="uxspot" aria-hidden="true"></span></figure>
 </div>
 <div class="ux-notes"><p id="uxcaption" aria-live="polite"></p><button class="outline" data-play>Try First Light ↗</button></div>
 </section>
-<section id="motion"><small>05 &nbsp; / &nbsp; Unity development</small><h2>One turn in Unity.</h2>
-<p class="lead">I separated the rules from the animation. A landing updates the tile, checks the four sides of each diamond and awards any power. The animation tells that story in sequence. When a jump earns both a diamond and a power, I send the diamond first and delay the power by 120 milliseconds.</p>
+<section class="snowUI"><small>Interaction design &nbsp; / &nbsp; The power bar</small>
+<div class="split"><h2>One button,<br>three meanings.</h2><p>The most important choice with Snow is when to spend it. I separated collection from activation. A player can pick it up now and save it for a contested stretch of the path.</p></div>
+<div class="snowStates"><figure><div class="uxCrop"><img src="media/Dawn.png" loading="lazy" alt="Uncharged snowflake, zero in reserve"></div><figcaption>01 &nbsp; Available on this map</figcaption><p>An empty counter sets an expectation. Powers that never appear here stay out of the bar.</p></figure><figure><div class="uxCrop"><img src="media/Case-Stored.png" loading="lazy" alt="One Snow charge, tap to activate"></div><figcaption>02 &nbsp; Ready to use</figcaption><p>The symbol lights up and the label becomes an invitation to tap. The 1 means one stored power.</p></figure><figure><div class="uxCrop"><img src="media/Case-Active.png" loading="lazy" alt="Three protected jumps remaining"></div><figcaption>03 &nbsp; In effect</figcaption><p>After a tap, the label changes to “jumps left.” The 3 counts down with each jump, so the player can plan where to spend the last one.</p></figure></div></section>
+<section id="motion"><small>05 &nbsp; / &nbsp; Gameplay &amp; animation</small><h2>Watch a duel unfold.</h2>
+<p class="lead">Follow Blue through a full match, or jump to a moment. Watch how the cube gathers itself before a leap and how the light marks the instant a tile changes hands.</p>
 <div class="reel"><div class="film"><video id="player" playsinline muted preload="none" poster="media/Board.jpg" src="media/Victory.mp4"></video></div>
 <div class="beats"><small>Original Citadel &nbsp; / &nbsp; Jump to a moment</small>
-<button data-time="0"><span>01</span><strong>Light on the cut</strong><p>Three glints cross different facets over 8.4 seconds. Quiet intervals keep the target legible.</p></button>
+<button data-time="0"><span>01</span><strong>Light on the cut</strong><p>A slow glint travels through the diamond while the board waits for the first move.</p></button>
 <button data-time="5.05"><span>02</span><strong>Takeoff & landing</strong><p>A small dip, a spring off the tile and a soft rebound. Double shortens the second beat to keep the pair of jumps connected.</p></button>
-<button data-time="7.62"><span>03</span><strong>Two rewards, one jump</strong><p>The diamond flies up to the score. A beat later the snowflake drops into the power bar.</p></button>
+<button data-time="7.62"><span>03</span><strong>Two rewards, one jump</strong><p>The diamond flies up to the score. I give it a head start so the eye can follow the snowflake down to the power bar.</p></button>
 <button data-time="23.38"><span>04</span><strong>The victory flip</strong><p>Two quick hops wind up the flip. Light stays inside the glass letters as the winner takes off. The last spark lands with the cube.</p></button>
-<div class="transport"><button id="pp">Play</button><input type="range" id="seek" min="0" max="27.383" step=".016667" value="0" aria-label="Scrub animation"><button id="speed">1×</button></div></div></div><div class="playback"><button class="watch" data-match>▶ &nbsp; Full duel with sound · 0:27</button><p class="fine">Unity gameplay at 60 fps. I recorded a planned route against the in-game opponent.</p></div></section>
+<div class="transport"><button id="pp">Play</button><input type="range" id="seek" min="0" max="27.383" step=".016667" value="0" aria-label="Scrub animation"><button id="speed">1×</button></div></div></div><div class="playback"><button class="watch" data-match>▶ &nbsp; Full duel with sound · 0:27</button><p class="fine">Original Citadel · Recorded in Unity against the in-game opponent.</p></div></section>
 <section id="effects">
-<small>06 &nbsp; / &nbsp; Animation</small>
+<small>Motion studies &nbsp; / &nbsp; Timing and poses</small>
 <h2>Giving glass weight.</h2>
 <p class="lead">A cube has no face or limbs. I gave it a short dip before takeoff, a stretch in the air and a quick recovery on landing. The powers follow a different rhythm. I keep them upright along the arc and give each one a distinct landing.</p>
 
@@ -127,6 +136,6 @@
 </main>
 <footer><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><span>Meshi Malkin · Game design, art direction, 3D &amp; animation<br>Development and production support with Codex</span><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Crystal Duel"><div class="direct-nav"><a class="back-projects" href="../index.html#crystal-duel" aria-label="Back to Game Design projects"><span aria-hidden="true">←</span> Game Projects</a><button id="to-case">View case ↗</button></div><button id="close" aria-label="Close">×</button><div id="stage"></div></dialog>
-<script src="main.js?v=origin2"></script>
-<script type="module" src="models/view.js"></script>
+<script src="main.js?v=flow3"></script>
+<script type="module" src="models/view.js?v=3"></script>
 </html>
