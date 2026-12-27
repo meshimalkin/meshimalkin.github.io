@@ -1,5 +1,5 @@
 (()=>{
-const $=id=>document.getElementById(id),screen=$('screen'),stage=$('stage'),film=$('film'),game=$('game'),start=$('start'),back=$('back'),load=$('load'),full=$('expand'),status=$('status'),meter=load.querySelector('progress'),message=load.querySelector('span')
+const $=id=>document.getElementById(id),screen=$('screen'),stage=$('stage'),film=$('film'),game=$('gameFrame'),start=$('start'),back=$('back'),load=$('load'),full=$('expand'),status=$('status'),meter=load.querySelector('progress'),message=load.querySelector('span')
 let instance,busy=false,epoch=0
 const urls=[],hold=$('holdRun')
 let paused=false
@@ -29,7 +29,17 @@ async function localFiles(token){
 }
 function focusGame(){stage.scrollIntoView({block:'center',behavior:'instant'});screen.focus({preventScroll:true})}
 function send(method,value=''){if(instance)instance.SendMessage('Museum | Gameplay',method,value)}
-function controls(playing){game.hidden=!playing;film.hidden=playing;back.hidden=!playing;hold.hidden=!playing||!instance;full.hidden=!playing||!game.requestFullscreen;status.textContent=playing?'Unity WebGL  /  Best on desktop':'Gameplay  /  20 seconds'}
+const cues=$('runCues'), slowRun=$('runSlow')
+cues.querySelectorAll('[data-cue]').forEach(button=>button.onclick=()=>{
+ film.currentTime=Number(button.dataset.cue)
+ film.play().catch(()=>{})
+})
+film.addEventListener('ratechange',()=>slowRun.setAttribute('aria-pressed',String(film.playbackRate===.5)))
+slowRun.onclick=()=>{
+ film.playbackRate=film.playbackRate===.5?1:.5
+ film.play().catch(()=>{})
+}
+function controls(playing){game.hidden=!playing;film.hidden=playing;$('runCues').hidden=playing;if(playing)film.pause();back.hidden=!playing;hold.hidden=!playing||!instance;full.hidden=!playing||!game.requestFullscreen;status.textContent=playing?'Unity WebGL  /  Best on desktop':'Gameplay · 20s'}
 async function play(){
  if(busy)return
  document.querySelectorAll('video').forEach(v=>v.pause());controls(true);focusGame()
