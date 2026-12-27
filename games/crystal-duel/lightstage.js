@@ -168,42 +168,8 @@
   }
   c.globalAlpha=1
  }
- const panel=document.querySelector('#vfx'),q=s=>panel.querySelector(s),cv=q('canvas')
- const names=['Shield','Double','Lock','Snow'],lengths=[1980,1410,1690,2300]
- const captions=['I dropped the shield into a low wave. The rim of light spreads first, then the glass canopy rises over it.','I split the trail into two quick sweeps. The second arrow catches the first just as its light starts to fade.','Six pieces snap inward at once. A thin flash across the middle marks the instant the lock closes.','I grew six branches from one point. The tips light up last, leaving a few loose crystals to drift down.']
- const buttons=[...panel.querySelectorAll('#cues button')],bar=q('#fxTime'),play=q('#togglePass'),solo=q('#isolate')
- let index=0,time=.52,iconsOn=true,raf=0,slow=false,prev=0,seen=false
- function draw(){
-  paint(cv,index,time,iconsOn)
-  bar.value=Math.round(time*1000)
-  q('#fxClock').textContent=(time*lengths[index]/1000).toFixed(2)+' s'
- }
- function pause(){cancelAnimationFrame(raf);raf=0;play.textContent=time>=1?'Replay':'Play'}
- function tick(now){
-  time=Math.min(1,time+Math.min(70,now-prev)/lengths[index]*(slow?.5:1));prev=now;draw()
-  if(time>=1){pause();if(!iconsOn){time=.52;draw()}return}
-  raf=requestAnimationFrame(tick)
- }
- function run(){seen=true;pause();if(time>=1)time=0;prev=performance.now();play.textContent='Pause';raf=requestAnimationFrame(tick)}
- function select(n,start){
-  pause();index=n;time=.52
-  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
-  q('#effectName').textContent=['Shield  /  Weight','Double  /  Speed','Lock  /  Tension','Snow  /  Drift'][n]
-  cv.setAttribute('aria-label',names[n]+' light effect')
-  q('#effectNote').textContent=captions[n];draw()
-  if(start&&!reduced.matches){time=0;run()}
- }
- buttons.forEach((b,n)=>b.onclick=()=>select(n,true))
- bar.oninput=()=>{seen=true;pause();time=bar.value/1000;draw()}
- solo.onclick=()=>{iconsOn=!iconsOn;solo.setAttribute('aria-pressed',!iconsOn);select(index,true)}
- q('#fxSlow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow)}
- play.onclick=()=>{if(raf)pause();else{if(time===.52)time=0;run()}}
- icons.forEach(icon=>icon.onload=draw)
- select(0,false)
- new IntersectionObserver(([e])=>{
-  if(e.intersectionRatio>.6&&!seen&&!reduced.matches){time=0;run()}
-  else if(!e.isIntersecting&&raf){pause();time=.52;draw()}
- },{threshold:[0,.65]}).observe(cv)
+ const lengths=[1980,1410,1690,2300]
+ window.drawPower=(cv,i,t)=>paint(cv,i,t,false)
  window.powerImpact=(i,el)=>{
   if(reduced.matches)return
   const host=el.closest('.tableau'),base=host.getBoundingClientRect(),r=el.getBoundingClientRect()
