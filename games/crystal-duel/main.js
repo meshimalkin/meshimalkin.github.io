@@ -7,7 +7,7 @@ function openStage(play,film='Trailer60'){
  modal.classList.toggle("game",play);player.pause();window.pauseTheatres?.();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
  el.title=play?'Crystal Duel — Journey & Free Play':film==='CrystalDuel-Reel'?'Crystal Duel — 22 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
- el.src=play?'play/index.html?v=quiet3':'media/'+film+'.mp4?v=quiet3';
+ el.src=play?'play/index.html?v=quiet3':'media/'+film+'.mp4?v=finalcut4';
  if(!play){el.controls=true;el.playsInline=true}
  stage.append(el);modal.showModal();if(!play)el.play().catch(()=>{});
 }
@@ -56,7 +56,7 @@ function uxStep(i){
  const [x,y,w,alt,note]=walkthrough[i];
  steps.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
  const frame=$('#uxframe');
- frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.png?v=quiet3';
+ frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.'+(steps[i].dataset.ext || 'png')+'?v=finalcut4';
  $('#uxspot').hidden=i===3;
  $('#uxspot').style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%';
  $('#uxcaption').textContent=matchMedia('(max-width:680px)').matches?steps[i].querySelector('p').textContent:note;

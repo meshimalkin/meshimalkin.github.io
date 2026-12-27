@@ -131,7 +131,7 @@ section.blackRoom,#effects.blackRoom,#vfx.blackRoom,#buttons.blackRoom{backgroun
 .duelStudy p{font:clamp(17px,1.36vw,21px)/1.5 Outfit;color:#c8d3f0;max-width:46ch}
 .duelStudy figure,.duelStudy>div{min-width:0}
 .citadelFrame{aspect-ratio:1;overflow:hidden;border-radius:20px;background:#101e68}
-.citadelFrame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:transform .6s cubic-bezier(.2,.65,.24,1), transform-origin .6s}
+.citadelFrame>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:transform .6s cubic-bezier(.2,.65,.24,1), transform-origin .6s}
 #boardDesign figcaption{margin-top:12px;color:#a3b6db;font-size:14px}
 .lookAt{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 16px}
 .lookAt button{padding:10px 15px;min-height:44px;border:1px solid #6382bc80;border-radius:30px;color:#e1ebff;font:16px Outfit;cursor:pointer}
@@ -143,7 +143,7 @@ section.blackRoom,#effects.blackRoom,#vfx.blackRoom,#buttons.blackRoom{backgroun
 .uiSample img{position:absolute;display:block;width:100%;height:auto;max-width:none;top:0;left:0}
 .uiSample.meter{background:linear-gradient(105deg,#180e50,#081858)}.uiSample.meter img{width:144%;left:-22%;transform:translateY(.28%);mask-image:linear-gradient(transparent,#000 2%,#000 10%,transparent 11.2%)}
 .uiSample.bar img{transform:translateY(-80%)}
-.uiSample.retry img{transform:translateY(-77.2%)}
+
 .controlRows h3{font:clamp(24px,2.1vw,36px) Outfit;margin:20px 0 9px;color:#f2f8ff}
 .controlRows p{font-size:clamp(16px,1.2vw,19px)}
 @media(max-width:960px){.trailNav{display:grid;grid-template-columns:repeat(3,1fr)}}
@@ -153,4 +153,33 @@ section.blackRoom,#effects.blackRoom,#vfx.blackRoom,#buttons.blackRoom{backgroun
  #boardReading{min-height:0}.lookAt button{font-size:14px;padding:9px 10px}.duelStudy h2{margin-bottom:18px}
 }
 @media(max-width:680px){.trailNav{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){.citadelFrame img{transition:none}}
+@media(prefers-reduced-motion:reduce){.citadelFrame>img{transition:none}}
+
+.citadelFrame{position:relative}
+.pathStudy,.shapeStudy{position:absolute;inset:0;width:100%;height:100%}
+.pathStudy{opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #072967) drop-shadow(0 0 5px #57ecff)}
+.pathVisible .pathStudy{opacity:1}
+.pathVisible #crossPath{stroke-dasharray:1;animation:drawCross 1.45s .48s ease-in-out both}
+.pathVisible .pathStudy g{animation:routeDots .55s 1.45s both}
+@keyframes drawCross{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes routeDots{from{opacity:0}to{opacity:1}}
+.shapeStudy:not([hidden]){display:grid;place-items:center;background:radial-gradient(ellipse at center,#102477,#070c2b 80%)}
+.shapeIcons{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;width:95%;color:#e0eeff;font-size:clamp(14px,1.3vw,19px);text-align:center}
+.shapeIcons span{display:grid;justify-items:center;align-items:center;gap:14px}
+.shapeIcons span>*{width:78%;aspect-ratio:1;object-fit:contain}
+.shapeIcons span:first-child img{transform:scale(1.15)}
+.shapeIcons svg{fill:none;stroke:#d8f8ff;stroke-width:5;filter:drop-shadow(0 0 6px #31baff)}
+.shapeStudy button{position:absolute;top:7%;padding:10px 18px;min-height:44px;border:1px solid #8dddfc99;border-radius:30px;color:white;background:#071643ed;font:16px Outfit;cursor:pointer}
+.onBoard .shapeStudy{background:radial-gradient(ellipse 27% 21% at 55% 82%,transparent 65%,#040c32a6 100%)}
+.onBoard .shapeIcons{visibility:hidden}
+.resultPair{display:grid;grid-template-columns:1fr 1fr}
+.resultPair div{position:relative;overflow:hidden}
+.resultPair img{width:150%;left:-25%;top:50%;transform:translateY(-86.7%)}
+@media(prefers-reduced-motion:reduce){.pathVisible #crossPath,.pathVisible .pathStudy g{animation:none}}
+#boardDesign .shapeIcons img{background:none;box-shadow:none;border:0;outline:0;border-radius:0}
+.onBoard .shapeStudy button{left:4%;top:4%;font-size:14px;padding:8px 12px}
+.shapeIcons span:first-child img{mix-blend-mode:screen}
+@media(max-width:780px){#boardReading{min-height:7.5em}}
+.resultPair div{background:#111653;mask-image:linear-gradient(transparent 18%,#000 30%)}
+.resultPair{background:linear-gradient(110deg,#13185c,#10174a)}
+.shapeIcons span:first-child img{mask-image:none;clip-path:polygon(50% 4%,79% 50%,50% 95%,21% 50%);filter:contrast(1.15)}

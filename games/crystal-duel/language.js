@@ -231,10 +231,24 @@
  const notes=[
  'I placed the cubes at opposite ends of a diagonal. The three diamonds lead the eye from one starting corner to the other.',
  'I let Orange fill the entire tile while a narrow white edge separates adjacent squares. You can count the painted sides around a diamond even when the colors touch.',
- 'I gave the diamond a long point, the lock a rounded arch and Snow six branches. Their silhouettes separate a goal from two powers in a space barely three tiles wide.',
- 'I left a narrow crossing beside the middle diamond. A player heading across it has to decide how long to leave the other side unguarded.'
+ 'I gave the diamond two sharp tips, Lock a curved arch and Snow six branches. Even in a tight cluster, each has a distinct outline.',
+ 'The double arrows feed a narrow crossing. Follow the line toward Orange and you pass the middle diamond, leaving the lower one behind.'
  ]
+ const board=frame.parentElement
+ const shapes=board.querySelector('.shapeStudy')
+ const switchView=shapes.querySelector('button')
+ function showCluster(on){
+  board.classList.toggle('onBoard',on)
+  switchView.textContent=on?'Isolate shapes':'Show on board'
+  switchView.setAttribute('aria-pressed',String(on))
+ }
+ switchView.onclick=()=>showCluster(!board.classList.contains('onBoard'))
  function focus(i){
+  shapes.hidden=i!==2
+  showCluster(false)
+  board.classList.toggle('pathVisible',i===3)
+  frame.alt=i===3?'Route from the double arrows across the narrow bridge by the central diamond toward Orange.':'Blue and Orange on opposite sides of the three diamonds in Original Citadel.'
+  if(i===3)for(const animation of board.querySelector('.pathStudy').getAnimations({subtree:true})){animation.currentTime=0;animation.play()}
   options.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
   frame.style.transformOrigin=options[i].dataset.origin
   frame.style.transform='scale('+options[i].dataset.focus+')'
