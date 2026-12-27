@@ -119,7 +119,9 @@ section.blackRoom,#effects.blackRoom,#vfx.blackRoom,#buttons.blackRoom{backgroun
 
 .routeStudy{display:grid;grid-template-columns:1fr minmax(240px,36%);gap:6vw;align-items:center;margin:0 auto 8vw;max-width:1050px}
 .routeStudy p{max-width:31em;margin:1.3em 0 1.8em}
-.routeStudy img{width:100%;max-width:330px;height:auto;border-radius:22px;justify-self:center}
-@media(max-width:680px){.routeStudy{grid-template-columns:1fr;gap:32px;margin-bottom:72px}.routeStudy img{width:85%}}
+.routeStudy video{width:100%;max-width:min(330px,38svh);height:auto;border-radius:22px;justify-self:center;background:#081142}
+@media(max-width:680px){.routeStudy{grid-template-columns:1fr;gap:32px;margin-bottom:72px}.routeStudy video{width:85%}}
 @media(prefers-reduced-motion:no-preference){.cutKey .reflected{animation:routeLight 5.6s ease-in-out infinite alternate}.cutKey:nth-child(even) .reflected{animation-delay:-3s}}
 @keyframes routeLight{from{transform:translateX(-31px);opacity:.48}to{transform:translateX(35px);opacity:.92}}
+.routeStudy .outline{padding:12px 20px;min-height:46px;border-radius:24px;color:#e5faff;font:inherit;cursor:pointer}
+.routeStudy .outline:hover,.routeStudy .outline:focus-visible{background:#17295b}

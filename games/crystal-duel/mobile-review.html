@@ -14,7 +14,7 @@ function select(i){
  const el=document.createElement(i<2?'video':'iframe')
  host.replaceChildren(el)
  if(i<2){el.controls=true;el.playsInline=true;el.muted=true;el.autoplay=true}
- el.src='./'+['media/CrystalDuel-Reel.mp4?v=lastlight2','media/Trailer60.mp4?v=lastlight2','?play=1','#motion'][i]
+ el.src='./'+['media/CrystalDuel-Reel.mp4?v=cross60','media/Trailer60.mp4?v=cross60','?play=1','#motion'][i]
 }
 buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0)
 </script></html>
