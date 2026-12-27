@@ -196,3 +196,23 @@ section{padding-block:clamp(62px,7.3vw,122px)}
 #mesh.captured canvas:first-of-type{opacity:0}
 .meshcontrol input{flex:1}
 .meshcontrol button{white-space:nowrap}
+
+/* The two rewards travel to opposite ends of the portrait frame. */
+.duet{display:grid;grid-template-columns:1fr minmax(290px,.88fr);align-items:center;gap:6%;background:radial-gradient(ellipse at 73% 51%,#162e76 0,transparent 49%),#0d1331;padding-block:clamp(44px,6vw,94px)}
+.duet-copy{max-width:35rem;justify-self:end}
+.duet-copy h2{margin:20px 0}
+.duet-copy p{margin-top:14px;line-height:1.52}
+.duet figure{margin:0;display:grid;justify-items:center;gap:18px}
+#reward{display:block;width:min(100%,330px,34svh);height:auto;border-radius:22px;box-shadow:0 20px 54px #04062180,0 0 0 1px #7aaaff42}
+#rewardPlay{border-radius:28px;min-width:154px;min-height:46px;color:var(--cyan)}
+#motion .transport{gap:clamp(4px,1vw,14px);width:100%}
+#motion .transport button{min-width:44px;min-height:44px}
+#motion #seek{flex:1;min-width:36px;height:44px}
+#sound{display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%}
+#sound[aria-pressed=true]{background:#183a56;border-color:var(--cyan)}
+#sound[aria-pressed=true] .quiet,#sound[aria-pressed=false] .loud{display:none}
+@media(max-width:720px){
+ .duet{grid-template-columns:1fr;gap:28px;background:radial-gradient(ellipse at 50% 72%,#162e76,transparent 48%),#0d1331}
+ .duet-copy{justify-self:center}
+ #reward{width:min(86%,34svh)}
+}

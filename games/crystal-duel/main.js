@@ -17,12 +17,30 @@ all('[data-reel]').forEach(b=>b.onclick=()=>openStage(false,'CrystalDuel-Reel'))
 all('[data-trailer]').forEach(b=>b.onclick=()=>openStage(false));
 $('#close').onclick=()=>modal.close();
 modal.onclose=()=>{if(modal.classList.contains("game")&&location.search.includes("play=1"))history.replaceState(null,"",location.pathname);stage.replaceChildren();};
+const reward=$('#reward'), replay=$('#rewardPlay');
+let started=false;
+function playReward(){
+ started=true;
+ if(reward.ended)reward.currentTime=0;
+ reward.play().catch(()=>{replay.textContent='Play jump'});
+}
+reward.onplay=()=>replay.textContent='Pause';
+reward.onpause=()=>replay.textContent=reward.ended?'Replay jump':'Play jump';
+reward.onended=()=>replay.textContent='Replay jump';
+replay.onclick=()=>reward.paused?playReward():reward.pause();
+new IntersectionObserver(([e])=>{
+ if(!e.isIntersecting){reward.pause();return}
+ if(e.intersectionRatio>=.85&&!started&&!calm&&!modal.open&&!document.hidden)playReward();
+},{threshold:[0,.85]}).observe(reward);
+const audioSwitch=$('#sound');
+audioSwitch.onclick=()=>{player.muted=!player.muted};
+player.onvolumechange=()=>audioSwitch.setAttribute('aria-pressed',String(!player.muted));
 const beats=all('.beats>button'),seek=$('#seek');
 function sync(){seek.value=player.currentTime;const current=beats.filter(b=>+b.dataset.time<=player.currentTime).pop();beats.forEach(b=>b.classList.toggle('on',b===current));$('#pp').textContent=player.paused?'Play':'Pause'}
-beats.forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.time;player.play();if(innerWidth<701||!visible(player))player.scrollIntoView({block:'center'})});
+beats.forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.time;player.play();if(innerWidth<701||!visible(player))player.scrollIntoView({block:'center',behavior:'instant'})});
 seek.oninput=()=>{player.pause();player.currentTime=+seek.value};
 $('#pp').onclick=()=>player.paused?player.play():player.pause();
-$('#speed').onclick=()=>{player.playbackRate=player.playbackRate===1?.5:1;$('#speed').textContent=player.playbackRate+'×'};
+$('#speed').onclick=()=>{player.playbackRate=player.playbackRate===1?.5:1;$('#speed').textContent=player.playbackRate+'×';$('#speed').setAttribute('aria-label','Playback speed '+player.playbackRate+'×')};
 player.ontimeupdate=player.onpause=player.onplay=sync;sync();
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)player.pause()}).observe(player);
 const zoom=$('#detailFilm'),showPose=$('#showPose'),rate=$('#rate');
@@ -72,7 +90,7 @@ function selectMoment(n){
  $('#poses').replaceChildren();$('#markers').replaceChildren();
  labels.forEach((text,i)=>{
   const fig=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption'),b=document.createElement('button');
-  img.alt=tag+' — '+text;img.src='media/'+(['Pickup','Arrows','Shield','Frost'].includes(tag)?'solo':'poses')+'/'+tag+i+'.jpg';
+  img.alt=tag+' — '+text;img.src='media/'+(['Pickup','Arrows','Shield','Frost'].includes(tag)?'solo':'poses')+'/'+tag+i+'.jpg'+(tag==='Victory'?'?v=duet1':'');
   cap.textContent='0'+(i+1)+'   /   '+text;b.textContent=text;b.onclick=()=>choosePose(i);
   fig.append(img,cap);$('#poses').append(fig);$('#markers').append(b);
  });
@@ -115,14 +133,15 @@ const walkthrough=[
  [18,56,28,'A lit tile beside the blue cube shows the first jump.','A destination tap lets the player choose a route without a directional pad.'],
  [65,87,28,'Snow is available with one charge.','I keep the shape upright along the arc so the eye can recognize it at both ends.'],
  [65,87,28,'The Snow counter shows three protected jumps remaining.','Jumps are a more useful clock here than seconds. The player can take time to think.'],
- [50,68,46,'The final diamond count is one for Blue and zero for Orange.','The powers disappear at the finish, leaving only the result and the next action.']
+ [50,63,80,'The final diamond count is one for Blue and zero for Orange.','The powers disappear at the finish, leaving only the result and the next action.']
 ];
 const steps=all('.steps button');
 function uxStep(i){
  const [x,y,w,alt,note]=walkthrough[i];
  steps.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
  const frame=$('#uxframe');
- frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.png';
+ frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.png'+(i===3?'?v=duet1':'');
+ $('#uxspot').hidden=i===3;
  $('#uxspot').style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%';
  $('#uxcaption').textContent=matchMedia('(max-width:680px)').matches?steps[i].querySelector('p').textContent:note;
 }
