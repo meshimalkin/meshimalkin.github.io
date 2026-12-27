@@ -240,3 +240,26 @@ section{padding-block:clamp(62px,7.3vw,122px)}
  #models .studio img{width:100vw;max-width:none;margin:0;justify-self:center}
  #ux .phone-demo{width:min(58vw,30svh,255px)}
 }
+
+#studySelect{display:none}
+@media(max-width:750px){
+ #effects{display:flex;flex-direction:column;align-items:stretch}
+ #effects h2{font-size:clamp(26px,7.3vw,40px);margin:12px 0 18px}
+ #effects .choices{display:none}
+ #effects .poseIntro,#effects .poseIntro>div:first-child{display:contents}
+ #effects #counter{display:none}
+ #effects #studySelect{display:block;align-self:flex-start;box-sizing:border-box;background:#121f48;color:var(--cyan);border:1px solid #697fc0;border-radius:24px;font:inherit;font-size:16px;padding:0 12px;width:calc(100% - 158px);height:44px;min-width:0;text-overflow:ellipsis}
+ #effects .playPose{align-self:flex-end;margin-top:-44px;height:44px;gap:6px}
+ #effects .playPose button{font-size:14px;padding:0 9px;min-height:44px;white-space:nowrap}
+ #effects #showPose{min-width:0;width:98px;padding:0 4px}
+ #effects #showPose::before{display:none}
+ #effects #rate{width:47px}
+ #effects #lens{margin:16px 0 0;display:grid;place-items:center;height:min(82vw,45svh);background:#0b1330;border-radius:16px;overflow:hidden}
+ #effects #poses,#effects #poses figure{width:100%;margin:0}
+ #effects #poses img,#effects #detailFilm{height:min(82vw,45svh);max-height:none;width:100%;object-fit:contain;border-radius:0;box-shadow:none}
+ #effects #markers:not([hidden]){display:flex;margin-top:5px;gap:6px}
+ #effects #markers button{min-height:44px}
+ #effects #intent{order:4;margin:22px 0 8px;font-size:24px}
+ #effects #why{order:5;font-size:16px;margin:0}
+ #effects .lead{order:6;margin:16px 0 0;font-size:16px}
+}

@@ -7,7 +7,7 @@ function openStage(play,film='Trailer60'){
  modal.classList.toggle("game",play);player.pause();zoom.pause();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
  el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
- el.src=play?'play/index.html?v=corner3':'media/'+film+'.mp4?v=arcfilms1';
+ el.src=play?'play/index.html?v=corner3':'media/'+film+'.mp4?v=lastlight2';
  if(!play){el.controls=true;el.playsInline=true}
  stage.append(el);modal.showModal();if(!play)el.play().catch(()=>{});
 }
@@ -60,7 +60,7 @@ let speed=1, momentTag='';
 function setStudySpeed(){
  const nativeSlow=speed===.5&&['Pickup','Arrows','Shield','Frost'].includes(momentTag);
  const file=['Pickup','Arrows','Shield','Frost'].includes(momentTag)?'solo/'+momentTag+(nativeSlow?'Slow':''):momentTag==='Victory'?'champion':'studies/'+momentTag;
- const src='media/'+file+'.mp4?v=arcfilms1';
+ const src='media/'+file+'.mp4?v=lastlight2';
  if(zoom.getAttribute('src')!==src){
   const playing=!zoom.hidden&&!zoom.paused;
   const progress=Number.isFinite(zoom.duration)?zoom.currentTime/zoom.duration:0;
@@ -82,6 +82,7 @@ function choosePose(k){
 }
 function selectMoment(n){
  const [tag,title,copy,...labels]=moments[n];
+ $('#studySelect').value=String(n);
  stills();momentTag=tag;setStudySpeed();
  zoom.setAttribute('aria-label',title);
  $('#counter').textContent='Study '+String(n+1).padStart(2,'0')+'   /   '+(tag==='Pickup'?'Lock':tag);
@@ -90,13 +91,16 @@ function selectMoment(n){
  $('#poses').replaceChildren();$('#markers').replaceChildren();
  labels.forEach((text,i)=>{
   const fig=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption'),b=document.createElement('button');
-  img.alt=tag+' — '+text;img.src='media/'+(['Pickup','Arrows','Shield','Frost'].includes(tag)?'solo':'poses')+'/'+tag+i+'.jpg'+'?v=arcfilms1';
+  img.alt=tag+' — '+text;img.src='media/'+(['Pickup','Arrows','Shield','Frost'].includes(tag)?'solo':'poses')+'/'+tag+i+'.jpg?v=lastlight2';
   cap.textContent='0'+(i+1)+'   /   '+text;b.textContent=text;b.onclick=()=>choosePose(i);
   fig.append(img,cap);$('#poses').append(fig);$('#markers').append(b);
  });
  choosePose(0);
 }
 moments.forEach(([tag],i)=>{const b=document.createElement('button');b.textContent=({Pickup:'Lock',Arrows:'Double pickup',Frost:'Snow',Double:'Double jump',Snow:'Snow trail'})[tag]||tag;b.onclick=()=>selectMoment(i);$('.choices').append(b)});
+const picker=$('#studySelect');
+all('.choices button').forEach((b,i)=>picker.add(new Option(({1:'Double',4:'Two hops',6:'Win'})[i]||b.textContent,i)));
+picker.onchange=()=>selectMoment(Number(picker.value));
 selectMoment(4);
 rate.onclick=()=>{speed=speed===1?.5:1;setStudySpeed();rate.setAttribute('aria-pressed',speed===.5)};
 showPose.onclick=()=>{
@@ -104,7 +108,7 @@ showPose.onclick=()=>{
  $('#poses').hidden=true;$('#markers').hidden=true;zoom.hidden=false;zoom.currentTime=0;
  setStudySpeed();zoom.play().catch(stills);showPose.textContent='Show poses';
 };
-zoom.onended=stills;
+zoom.onended=()=>{stills();if(momentTag==='Capture')choosePose(2)};
 new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!zoom.hidden)stills()}).observe($('#lens'));
 const scenes=all('.cinema video'), sceneControl=$('#run-scenes');
 const smallScreen=matchMedia('(max-width:660px)');
