@@ -96,7 +96,7 @@ function selectMoment(n){
  });
  choosePose(0);
 }
-moments.forEach(([tag],i)=>{const b=document.createElement('button');b.textContent=({Pickup:'Lock',Arrows:'Double',Frost:'Snow',Double:'Double jump',Snow:'Snow trail'})[tag]||tag;b.onclick=()=>selectMoment(i);$('.choices').append(b)});
+moments.forEach(([tag],i)=>{const b=document.createElement('button');b.textContent=({Pickup:'Lock',Arrows:'Double pickup',Frost:'Snow',Double:'Double jump',Snow:'Snow trail'})[tag]||tag;b.onclick=()=>selectMoment(i);$('.choices').append(b)});
 selectMoment(4);
 rate.onclick=()=>{speed=speed===1?.5:1;setStudySpeed();rate.setAttribute('aria-pressed',speed===.5)};
 showPose.onclick=()=>{
@@ -107,28 +107,68 @@ showPose.onclick=()=>{
 zoom.onended=stills;
 new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!zoom.hidden)stills()}).observe($('#lens'));
 const scenes=all('.cinema video'), sceneControl=$('#run-scenes');
+const smallScreen=matchMedia('(max-width:660px)');
+let queue=-1;
 function sceneLabel(){
- sceneControl.textContent=scenes.some(v=>!v.paused)?'Pause all':'Play all three';
+ const playing=scenes.some(v=>!v.paused);
+ sceneControl.textContent=playing?(smallScreen.matches?'Pause sequence':'Pause all'):
+   queue>=0?'Resume sequence':'Play all three';
 }
-scenes.forEach(v=>{v.onplay=v.onpause=v.onended=sceneLabel});
+function focusScene(v){
+ v.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+}
+function runScene(i){
+ queue=i;
+ const v=scenes[i];
+ focusScene(v);
+ if(v.ended)v.currentTime=0;
+ v.play().catch(sceneLabel);
+}
 sceneControl.onclick=()=>{
  if(scenes.some(v=>!v.paused)){scenes.forEach(v=>v.pause());return}
- scenes.forEach(v=>{v.currentTime=0;v.play().catch(sceneLabel)});
- $('.cinema').scrollIntoView({block:'center',behavior:calm?'instant':'smooth'});
+ if(smallScreen.matches){
+  if(queue<0)scenes.forEach(v=>{v.currentTime=0;v.preload='auto'});
+  runScene(Math.max(queue,0));
+ }else{
+  $('.cinema').scrollIntoView({block:'center',behavior:'instant'});
+  if(queue<0)scenes.forEach(v=>v.currentTime=0);
+  queue=0;
+  scenes.forEach(v=>{if(!v.ended)v.play().catch(sceneLabel)});
+ }
 };
-
+smallScreen.addEventListener('change',()=>{
+ queue=-1;scenes.forEach(v=>v.pause());sceneLabel();
+});
 if(!calm && new URLSearchParams(location.search).get('play')!=='1')$("#orbit").play().catch(()=>{});
-
-scenes.forEach(v=>{
+scenes.forEach((v,i)=>{
  const b=document.createElement('button');
  b.className='replayScene';
- const label=()=>b.textContent=v.ended?'Replay':v.paused?'Play':'Pause';
+ const label=()=>{b.textContent=v.ended?'Replay':v.paused?'Play':'Pause';sceneLabel()};
  label();
  v.parentNode.querySelector('figcaption').append(b);
  b.setAttribute('aria-label','Play or pause '+v.getAttribute('aria-label'));
- for(const name of ['play','pause','ended'])v.addEventListener(name,label);
- b.onclick=v.onclick=()=>v.paused?v.play().catch(label):v.pause();
+ for(const name of ['play','pause','seeked'])v.addEventListener(name,label);
+ v.onended=()=>{
+  if(smallScreen.matches&&queue===i&&i+1<scenes.length)runScene(i+1);
+  else if(smallScreen.matches||scenes.every(el=>el.ended))queue=-1;
+  label();
+ };
+ b.onclick=v.onclick=()=>{
+  if(!v.paused){v.pause();return}
+  if(smallScreen.matches){
+   scenes.forEach(el=>{if(el!==v)el.pause()});
+   if(queue!==i)queue=-1;
+   focusScene(v);
+  }
+  v.play().catch(label);
+ };
 });
+// Stop a sequence the viewer has left instead of scrolling them back.
+const sceneVisibility=new IntersectionObserver(entries=>{
+ if(!smallScreen.matches)return;
+ for(const e of entries)if(!e.isIntersecting&&!e.target.paused)e.target.pause();
+});
+scenes.forEach(v=>sceneVisibility.observe(v));
 const walkthrough=[
  [18,56,28,'A lit tile beside the blue cube shows the first jump.','A destination tap lets the player choose a route without a directional pad.'],
  [65,87,28,'Snow is available with one charge.','I keep the shape upright along the arc so the eye can recognize it at both ends.'],
@@ -140,7 +180,7 @@ function uxStep(i){
  const [x,y,w,alt,note]=walkthrough[i];
  steps.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
  const frame=$('#uxframe');
- frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.png'+(i===3?'?v=duet1':'');
+ frame.alt=alt;frame.src='media/'+steps[i].dataset.screen+'.png?v=cut5';
  $('#uxspot').hidden=i===3;
  $('#uxspot').style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%';
  $('#uxcaption').textContent=matchMedia('(max-width:680px)').matches?steps[i].querySelector('p').textContent:note;

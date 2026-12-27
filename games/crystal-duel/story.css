@@ -216,3 +216,27 @@ section{padding-block:clamp(62px,7.3vw,122px)}
  .duet-copy{justify-self:center}
  #reward{width:min(86%,34svh)}
 }
+
+#models .studio{display:grid;grid-template-columns:1.57fr 1fr;gap:4%;align-items:center;margin:clamp(54px,8vw,120px) auto 0;padding-top:clamp(28px,4vw,68px);border-top:1px solid var(--edge);background:radial-gradient(ellipse 32% 45% at 17% 68%,#113d975c,transparent),radial-gradient(ellipse 25% 40% at 43% 43%,#5829ac50,transparent)}
+#models .studio img{border:0;height:auto;box-shadow:none}
+.studio h3{font:500 clamp(30px,3vw,56px)/1.09 Cinzel,serif;letter-spacing:-.032em;margin:18px 0 24px}
+.studio p{font-size:clamp(16px,1.19vw,19px);line-height:1.52;color:#c7d1f9;margin-top:14px;max-width:38ch}
+@media(max-width:800px){
+ #models .studio{grid-template-columns:1fr;gap:18px;background:radial-gradient(ellipse 65% 40% at 43% 25%,#1e409c61,transparent)}
+ .studio img{max-width:510px;margin:auto}
+ .studio figcaption{margin:auto;max-width:510px}
+ .studio p{max-width:none}
+}
+@media(max-width:660px){
+ .cinema{margin-top:26px;scroll-behavior:auto;overscroll-behavior-inline:contain}
+ .cinema figure{flex:0 0 100%;scroll-snap-align:center}
+ .cinema video{width:min(100%,31svh);margin:auto}
+ .cinema figcaption{margin-top:14px}
+ .cinema .replayScene{min-height:44px}
+ #screens .buttons{flex-wrap:wrap}
+}
+@media(max-width:600px){
+ #models .studio{overflow:visible;grid-template-columns:minmax(0,1fr)}
+ #models .studio img{width:100vw;max-width:none;margin:0;justify-self:center}
+ #ux .phone-demo{width:min(58vw,30svh,255px)}
+}
