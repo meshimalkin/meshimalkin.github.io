@@ -29,7 +29,7 @@
   if(moving){
    el.controls=true;el.muted=true;el.playsInline=true;el.loop=!film;el.setAttribute('aria-label',name)
   }else el.alt=name
-  el.src=film?'media/'+film+'.mp4?v=cross60':'media/room/take'+id+(moving?'.mp4':'.jpg')
+  el.src=film?'media/'+film+'.mp4?v=quiet3':'media/room/take'+id+(moving?'.mp4':'.jpg')+(id===16?'?v=quiet3':'')
   modal.classList.remove('game');modal.classList.add('blackModal')
   stage.replaceChildren(el);modal.showModal();update()
   if(moving){el.playbackRate=slow?.5:1;el.play().catch(()=>{})}
@@ -78,7 +78,7 @@
     view.append(media,make('span','expandMark','⤢'))
     if(moving){
      card.video=media
-     media.poster=url+'.jpg';media.muted=true;media.loop=true;media.playsInline=true;media.preload='none';media.src=url+'.mp4'
+     media.poster=url+'.jpg'+(id===16?'?v=quiet3':'');media.muted=true;media.loop=true;media.playsInline=true;media.preload='none';media.src=url+'.mp4'+(id===16?'?v=quiet3':'')
      const toggle=card.toggle=make('button','togglePiece')
      toggle.onclick=()=>{
       if(paused){paused=false;cards.forEach(c=>c.stopped=c!==card)}
@@ -87,7 +87,7 @@
      }
      label.append(toggle)
      new IntersectionObserver(([e])=>{card.visible=e.isIntersecting;refresh()},{threshold:0}).observe(fig)
-    }else{media.loading='lazy';media.alt=name;media.src=url+'.jpg'}
+    }else{media.loading='lazy';media.alt=name;media.src=url+'.jpg'+(id===16?'?v=quiet3':'')}
     cards.push(card)
     if(!group.classList.contains('journeyDemo')&&!group.classList.contains('wideKeys')&&!group.classList.contains('playKeys')||id===38||id===39)label.prepend(make('span','',name))
     fig.append(view);if(label.childNodes.length)fig.append(label)
@@ -166,7 +166,7 @@
      <linearGradient id="${k}rim" x2=".23" y2="1"><stop stop-color="#fff"/><stop offset=".13" stop-color="${color}"/><stop offset=".31" stop-color="#f9fdff"/><stop offset=".49" stop-color="${deep}"/><stop offset=".68" stop-color="${color}"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="${deep}"/></linearGradient>
      <radialGradient id="${k}light"><stop stop-color="#fff"/><stop offset=".14" stop-color="${color}"/><stop offset=".52" stop-color="${deep}" stop-opacity=".52"/><stop offset="1" stop-color="${deep}" stop-opacity="0"/></radialGradient>
      </defs>
-     <image href="media/room/lens${n}.png?v=cross60" width="420" height="180"/>
+     <image href="media/room/lens${n}.png?v=quiet3" width="420" height="180"/>
      <g clip-path="url(#${k}inside)"><g class="reflected" filter="url(#${k}silk)" fill="#9bdfff"><path opacity=".15" d="M79 26h35L25 159H5zM288 29h14l-92 120h-7zM340 37h46l-78 112h-18z"/><path opacity=".085" d="M130 36h7L52 148H38zM272 33h5l-90 121h-16z"/></g></g>
      ${beams}
      <text x="${[174,244,187,248][n]}" y="${[104,104,103,104][n]}" fill="#f5fbff" text-anchor="middle">${title}</text>
@@ -223,4 +223,23 @@
   $('#motion').scrollIntoView({behavior:'instant'})
   all('.beats>button')[Number(a.dataset.cue)].click()
  })
+})()
+
+;(()=>{
+ const frame=document.querySelector('.citadelFrame img')
+ const options=[...document.querySelectorAll('.lookAt button')]
+ const notes=[
+ 'I placed the cubes at opposite ends of a diagonal. The three diamonds lead the eye from one starting corner to the other.',
+ 'I let Orange fill the entire tile while a narrow white edge separates adjacent squares. You can count the painted sides around a diamond even when the colors touch.',
+ 'I gave the diamond a long point, the lock a rounded arch and Snow six branches. Their silhouettes separate a goal from two powers in a space barely three tiles wide.',
+ 'I left a narrow crossing beside the middle diamond. A player heading across it has to decide how long to leave the other side unguarded.'
+ ]
+ function focus(i){
+  options.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  frame.style.transformOrigin=options[i].dataset.origin
+  frame.style.transform='scale('+options[i].dataset.focus+')'
+  document.querySelector('#boardReading').textContent=notes[i]
+ }
+ options.forEach((b,i)=>b.onclick=()=>focus(i))
+ focus(0)
 })()
