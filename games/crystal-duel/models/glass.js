@@ -91,7 +91,16 @@ export function slab(shared,depth){
    vec3 c=mix(flank,top,lid)*(.54+.46*pass);
    
    c*=mix(.36,.85,lid);
-   c+=internal*pass*.037+reflected*min(.28,incidence);
+   vec3 card=reflected*min(.28,incidence);
+   if(!clear){
+     // Match the curved upper bevel on the two occupied Unity tiles.
+     vec2 arc=max(a-.429,vec2(0.));
+     outer=min(outer,.429)+length(arc);
+     float bevel=smoothstep(.424,.457,outer)*(1.-smoothstep(.036,.074,h));
+     vec3 satin=bright*gauss(h-.014,.011)*(.099+.042*smoothstep(-.25,.25,P.z-P.x));
+     card=mix(card,satin,bevel);
+   }
+   c+=internal*pass*.037+card;
    float back=1.-smoothstep(-.11,.09,P.x+P.z);
    float farEdge=gauss(outer-.46,.018+aa)*back*lid;
    float knee=gauss(inner-.438,.012)*gauss(h-depth*.5,.21);

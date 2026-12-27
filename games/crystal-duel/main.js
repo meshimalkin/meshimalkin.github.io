@@ -7,7 +7,7 @@ function openStage(play,film='Trailer60'){
  modal.classList.toggle("game",play);player.pause();zoom.pause();stage.replaceChildren();
  const el=document.createElement(play?'iframe':'video');
  el.title=play?'First Light — playable level':film==='CrystalDuel-Reel'?'Crystal Duel — 19 second reel':film==='Lock-Pop'?'Lock pickup at half speed':film==='solo/AllSlow'?'All four power pickups':film==='Victory'?'Citadel — full duel':'Crystal Duel trailer';
- el.src=play?'play/index.html?v=rim2':'media/'+film+'.mp4?v=rim2';
+ el.src=play?'play/index.html?v=corner3':'media/'+film+'.mp4?v=rim2';
  if(!play){el.controls=true;el.playsInline=true}
  stage.append(el);modal.showModal();if(!play)el.play().catch(()=>{});
 }

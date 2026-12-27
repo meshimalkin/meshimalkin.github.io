@@ -1,7 +1,7 @@
 import {turntable} from './turntable.js?v=cycles1'
 import {orbitMaterials,crystalGlints} from './orbit.js?v=edge1'
 import * as T from './three.module.min.js'
-import {slab,gem} from './glass.js'
+import {slab,gem} from './glass.js?v=corner3'
 import {makeDiamond} from './diamond.js'
 const $=sel=>document.querySelector(sel)
 const load=async (id,suffix="Shape")=>{
