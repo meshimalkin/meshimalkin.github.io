@@ -43,11 +43,11 @@ async function prepare(tags,title){
  for(const g of tags)if(!RD.loaded.has(g)){RD.groups.set(g,[]);for(const [name,size] of RD.packs[g])tasks.push([name,size,g])}
  let size=tasks.reduce((a,t)=>a+t[1],0),done=0;
  if(!size)return;
- show(title,0);
+ if(title!=="Loading the roster…")show(title,0);
  async function worker(){
-  while(tasks.length){let t=tasks.shift();await unpack(...t);done+=t[1];show(title,done/size)}
+  while(tasks.length){let t=tasks.shift();await unpack(...t);done+=t[1];if(title!=="Loading the roster…")show(title,done/size)}
  }
- await Promise.all([worker(),worker(),worker()]);
+ await Promise.all(Array.from({length:Math.min(tasks.length, navigator.connection?.saveData?2:6)},worker));
  tags.forEach(k=>RD.loaded.add(k))
 }
 RD.request=async(a,b)=>{
@@ -62,11 +62,11 @@ RD.request=async(a,b)=>{
  }catch(e){fail(e)}
 }
 async function start(){
- const manifest=await (await fetch('manifest.json')).json();Object.assign(RD,manifest);
+ const roster=(async()=>{const manifest=await (await fetch('manifest.json')).json();Object.assign(RD,manifest);
  await prepare(['base'],'Loading the roster…');
- RD.ready=true;
- const config={dataUrl:'Build/Royal.data.unityweb',frameworkUrl:'Build/Royal.framework.js.unityweb',codeUrl:'Build/Royal.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'Meshi Malkin',productName:'Royal Duel',productVersion:'113',devicePixelRatio:Math.min(2,devicePixelRatio,941/game.clientWidth),autoSyncPersistentDataPath:true};
- const unity=await createUnityInstance(game,config,p=>show('Loading Unity…',p));veil.hidden=true;game.focus()
+ RD.ready=true;})();
+ const config={preRun:[function(module){module.addRunDependency("roster");roster.then(()=>module.removeRunDependency("roster"))}],dataUrl:'Build/Royal.data.unityweb?v=115',frameworkUrl:'Build/Royal.framework.js.unityweb?v=115',codeUrl:'Build/Royal.wasm.unityweb?v=115',streamingAssetsUrl:'StreamingAssets',companyName:'Meshi Malkin',productName:'Royal Duel',productVersion:'115',cacheControl:url=>url.endsWith('?v=115')?'immutable':'must-revalidate',devicePixelRatio:Math.min(2,devicePixelRatio,941/game.clientWidth),autoSyncPersistentDataPath:true};
+ const unity=createUnityInstance(game,config,p=>show('Loading Unity…',p));await Promise.all([unity,roster]);veil.hidden=true;game.focus()
 }
 start().catch(fail)
 game.addEventListener('webglcontextlost',()=>fail('WebGL context lost'));
