@@ -1,9 +1,9 @@
 const $=id=>document.getElementById(id),names=['Gorilla King','Little Devil','Lucy','Wind Monkey'],colors=['#8433ea','#e73248','#ba2bde','#018f94'],actions=['idle','atk','hit','heal','block','win','lose'],labels=['Idle','Attack','Hit','Heal','Blocked','Win','Loss'];
 const bios=[
-['I kept the King’s head at a consistent scale as his fist came forward. His shoulders carry the punch and the crown bounces on the way back.','Shield breaker','The punch shatters a shield and still deals half damage. A blocked pair takes 175 HP.','Gorilla-King-Model'],
-['The throne stays put. The trident lifts before the charge arrives, then snaps out of his lap. His smirk comes back before the next spin.','Hellfire','The hit leaves two embers. Each of the next two rolls costs the rival 25 HP unless a shield stops the burn.','Prince-attack-v3'],
-['She casts with an open hand. Her hair follows the turn, while her spirit waits for a glance before answering with a wink.','Possession','On the roll after a hit, three different symbols can still make a pair. If Lucy lands in the middle, her spirit takes the right tile.','lucy-sheet'],
-['The fan is both a weapon and a hiding place. Keeping the grip fixed lets the eyes, beard and ribbon do the acting.','Gale combo','A pair shuffles all nine tiles. Pulling a third monkey in from another row adds 90 damage.','wind-sheet']];
+['I exaggerated the jaw to give the King weight even when only his face fits on a reel.','Shield breaker','A shield cuts his damage in half. He breaks it in return.','Gorilla-King-Model'],
+['I gave him a throne to make a tiny character feel powerful. The less effort he puts into an attack, the smugger he looks.','Hellfire','Burn costs the rival another 25 HP on each of the next two rolls unless shielded.','Prince-attack-v3'],
+['I gave the spirit its own reactions so Lucy could share a joke even in idle.','Possession','After a hit, her spirit can turn a mismatched row into a pair.','lucy-sheet'],
+['The fan doubles as a hiding place. I wanted the same prop to sell both confidence and panic.','Gale combo','A pair shuffles the board. Bringing in a third monkey adds 90 damage.','wind-sheet']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),cache=new Map();
 let meta,choice=0,action=1,playing=!reduce.matches,elapsed=0,previous=0,onscreen=false,still=reduce.matches;
 function image(k){if(!cache.has(k)){let im=new Image();im.src='play/'+k+'.webp';cache.set(k,im);if(cache.size>8)cache.delete(cache.keys().next().value)}return cache.get(k)}
@@ -45,12 +45,19 @@ $('motion').onclick=()=>{playing=!playing;motion()};motion()
 fetch('play/states.json').then(r=>r.json()).then(data=>{meta=data;cover();choose(0,1);requestAnimationFrame(step)})
 new IntersectionObserver(([e])=>onscreen=e.isIntersecting).observe($('perform'))
 $('scale').onclick=()=>{let tiny=$('icons').classList.toggle('tiny');$('scale').textContent=tiny?'Enlarge symbols':'See at 48 px'}
-const stories=[
-['king-heal','Gorilla King heals','He draws his fist to his chest. His crown bounces once as he settles.'],
-['lucy116','Lucy and her spirit','A glance from Lucy cues the little spirit to answer.'],
-['Monkey116','Wind Monkey hides','Watch the fan rise between Wind Monkey and Lucy’s spell.'],
-['Devil116','Little Devil gets hit','For a moment, the grin disappears. His throne stays perfectly still.']];
-for(let [file,title,body] of stories)$('scenarios').insertAdjacentHTML('beforeend','<figure><div class="focus"><video muted loop playsinline preload="none" poster="media/'+file+(file==='king-heal'?'.png':'.jpg')+'" src="media/'+file+'.mp4" aria-label="'+title+'"></video></div><h3>'+title+'</h3><p>'+body+'</p></figure>')
+const samples=[
+ [4,'Heal','#ff577a','A round silhouette keeps the heart distinct from the angular shield.'],
+ [5,'Guard','#55c4ff','The gold edge separates the shield from the dark reels.'],
+ [6,'Freeze','#a0faff','The gaps between the branches keep the snowflake readable at small sizes.'],
+ [0,'Attack','#c684ff','I kept the crown and jaw oversized so the King still reads inside the frame.']
+];
+function icon117(i){return i===6?'media/snow.webp':'play/sym'+i+'.webp'}
+function preview117(n){
+ const [id,name,tint,note]=samples[n],board=$('sample117');
+ board.style.setProperty('--tint',tint);board.innerHTML=[1,6,2,id,3,id,5,0,4].map((k,i)=>'<div class="'+([3,5].includes(i)?'chosen':'')+'"><img alt="" src="'+icon117(k)+'"></div>').join('');
+ board.setAttribute('aria-label',name+' pair on the centre row');$('why117').textContent=note;mark('tools117',n)
+}
+samples.forEach(([id,title],n)=>tab('tools117','<img alt="" src="'+icon117(id)+'">'+title,()=>preview117(n)));preview117(0);
 const seen=new Set(),sync=()=>seen.forEach(v=>{if(still||document.hidden)v.pause();else v.play().catch(()=>{})});
 const observer=new IntersectionObserver(entries=>{for(let e of entries){let v=e.target.firstElementChild;if(e.intersectionRatio>.28)seen.add(v);else{seen.delete(v);v.pause()}}sync()},{threshold:[0,.3]});
 document.querySelectorAll('.focus').forEach(d=>observer.observe(d));
