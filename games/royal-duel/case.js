@@ -15,13 +15,55 @@ function paint(c,k,t,cx,cy,scale,mirror=false){
  c.save();c.translate(cx,cy);c.scale(mirror?-scale:scale,scale);c.drawImage(im,...r.slice(1,5),r[5]-m,r[6]-295,r[7],r[8]);c.restore();return true
 }
 async function cover(){
- let ctx=$('cover').getContext('2d');
- await Promise.all(names.map((n,i)=>image(i+'idle').decode()));
- for(let i=0;i<4;i++){
- let x=i%2*560,y=Math.floor(i/2)*540;ctx.save();ctx.translate(x+278,y+267);
- ctx.beginPath();ctx.roundRect(-266,-255,532,510,58);let g=ctx.createLinearGradient(0,-255,0,255);g.addColorStop(0,['#126bff','#ff695f','#952ce7','#0a93d2'][i]);g.addColorStop(1,['#62ffff','#ffda5b','#ff90ee','#58fff0'][i]);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=13;ctx.strokeStyle='#18072c';ctx.stroke();ctx.clip();
- paint(ctx,i+'idle',0,0,[7,-16,-33,-37][i],[1.03,1.16,1.14,1.14][i],i>=2);ctx.restore()}
+ const sprites=[image('0idle'),image('1idle')],toggle=$('idleToggle');
+ const layers=Array.from(document.querySelectorAll('.opponent canvas'));
+ let visible=false,paused=reduce.matches,request=0,start=0,last=[];
+ function draw(time){
+  if(!start)start=time;
+  layers.forEach((layer,i)=>{
+   const [duration,seq]=meta[i+'idle'];
+   const f=((time-start)*.06)%(duration+(i?100:48));
+   const cell=f>=duration?seq[0]:seq.findLast(row=>row[0]<=f)||seq[0];
+   if(cell===last[i])return;
+   const ctx=layer.getContext('2d');
+   ctx.save();ctx.resetTransform();ctx.clearRect(0,0,layer.width,layer.height);ctx.restore();
+   ctx.drawImage(sprites[i],...cell.slice(1,5),cell[5],cell[6],cell[7],cell[8]);
+   layer.previousElementSibling.style.visibility='hidden';
+   last[i]=cell;
+  });
+  request=requestAnimationFrame(draw)
+ }
+ function refresh(){
+  cancelAnimationFrame(request);
+  toggle.textContent=paused?'▶':'Ⅱ';
+  toggle.setAttribute('aria-label',(paused?'Play':'Pause')+' character animation');
+  if(visible&&!paused&&!document.hidden)request=requestAnimationFrame(draw)
+ }
+ await Promise.all(sprites.map(img=>img.decode()));
+ layers.forEach((layer,i)=>{
+   const f=meta[i+'idle'][1][0];
+   layer.width=Math.ceil(f[7]);layer.height=Math.ceil(f[8]);
+   layer.getContext('2d').translate(-f[5],-f[6])
+ });
+ toggle.hidden=false;
+ toggle.onclick=()=>{paused=!paused;refresh()};
+ reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
+ document.addEventListener('visibilitychange',refresh);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(document.querySelector('.arena'))
 }
+const hook=document.querySelector('.hook span');
+function fitHook(){
+ const el=hook.parentElement;
+ const room=el.clientWidth-2*parseFloat(getComputedStyle(el).paddingLeft);
+ hook.style.transform='scaleX('+Math.min(1,room/hook.offsetWidth)+')'
+}
+new ResizeObserver(fitHook).observe(hook.parentElement);
+document.fonts.ready.then(fitHook);
+const boardObserver=new IntersectionObserver(entries=>{
+ let position=0;
+ for(const e of entries)if(e.isIntersecting){e.target.style.setProperty('--delay',(position++*.105)+'s');e.target.classList.add('arrived');boardObserver.unobserve(e.target)}
+},{threshold:.2});
+document.querySelectorAll('.comparison').forEach(row=>boardObserver.observe(row));
 function tab(parent,html,fn){let b=document.createElement('button');b.innerHTML=html;b.onclick=fn;$(parent).append(b)}
 function mark(parent,index){[...$(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
 function choose(i,a){

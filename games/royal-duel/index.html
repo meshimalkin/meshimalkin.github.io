@@ -65,11 +65,42 @@ img,video,canvas{display:block;width:100%}video,figure img{border-radius:15px}fi
 #art120::backdrop{background:#07040bf5}#art120 img{width:100%;max-height:80dvh;object-fit:contain}
 #art120 button{position:fixed;right:16px;top:12px;font-size:28px;padding:2px 14px;z-index:5}
 @media(max-width:680px){.grid120{grid-template-columns:1fr}.jump120 a{font-size:14px;padding:8px 12px}.grid120 figcaption{font-size:14px}.study120{padding:28px 0 34px}}
-</style></head><body>
-<header id="top"><nav><a href="../#royal-duel">← &nbsp; Game Design</a><b>Meshi Malkin</b></nav><section class="pair"><div><small>Art direction &nbsp; / &nbsp; 2D animation &nbsp; / &nbsp; UI</small><h1><img src="media/Royal-Duel-Logo.webp" width="1900" height="828" fetchpriority="high" alt="Royal Duel"></h1><p>I wanted every spin to feel risky. Even on your turn, the reels can give your rival the next punch.</p>
-<a class="button" href="play/">▶ &nbsp; Play Game</a><a class="link" href="#studio">Explore the art ↓</a><p class="note">Unity WebGL · Touch or mouse · Best on desktop</p></div>
-<canvas id="cover" width="1120" height="1080" aria-label="Gorilla King, Little Devil, Lucy and Wind Monkey"></canvas></section></header>
-<div class="paper"><section class="pair"><div><small>01 &nbsp; / &nbsp; Art direction</small><h2>Why portrait?</h2><p>I worked on animation and game integration for an unreleased POP! Slots concept. In landscape, bigger characters meant smaller reels.</p><p>Moving the fight above three full-width reels gave me room to exaggerate expressions without shrinking the symbols.</p></div><div><figure><img src="media/source.jpg" alt="Original POP! Slots landscape battle"><figcaption>Original concept · POP! Slots</figcaption></figure><figure><img src="media/C_PoseSketch_v02.png" alt="Pencil study with the fighters on either side of the five reels"><figcaption>Early composition · Five reels between the fighters</figcaption></figure>
+</style><link rel="stylesheet" href="arena.css?v=121"></head><body>
+<header id="top">
+<nav><b>MESHI MALKIN</b><a href="../#royal-duel">← GAME ART &nbsp; / &nbsp; ROYAL DUEL</a></nav>
+<div class="arena">
+<div class="rays"></div>
+<div class="opponent king"><img src="media/idle-pose-0.webp" fetchpriority="high" alt="Gorilla King"><canvas width="281" height="334" aria-hidden="true"></canvas></div>
+<div class="opponent devil"><img src="media/idle-pose-1.webp" fetchpriority="high" alt="Little Devil"><canvas width="241" height="334" aria-hidden="true"></canvas></div>
+<h1><img src="media/Royal-Duel-Logo.webp" width="1900" height="828" fetchpriority="high" alt="Royal Duel"></h1>
+<strong class="hook"><span>Your spin. Their punch?</span></strong>
+<a class="fight" href="play/"><span aria-hidden="true">▶</span> Play Game</a>
+</div>
+<div class="credits"><div>Art direction <span>/ &nbsp; Character design</span> / Animation / UI</div><b>Unity ✦ 2D</b><button id="idleToggle" aria-label="Pause character animation" hidden>Ⅱ</button></div>
+</header>
+<section id="direction">
+<small>01 &nbsp; / &nbsp; Art direction</small>
+<h2>Built for the reels</h2>
+<p>I kept one defining shape for each fighter, from the first silhouette down to 48 pixels.</p>
+<div class="stages"><span><i>01</i> Silhouette</span><span><i>02</i> Portrait</span><span><i>03</i> Reel icon</span><span><i>04</i> 48 px</span></div>
+<div class="comparison" style="--line:#9343ed;--panel:#62d5ff;--sw:68%;--pw:90%">
+<div class="shape"><img src="media/idle-pose-0.webp" alt="Gorilla King silhouette"></div>
+<div class="portrait"><img src="media/idle-pose-0.webp" alt="Gorilla King"></div>
+<div class="token"><img src="play/sym0.webp" alt="Gorilla King reel icon"></div>
+<div class="actual"><img src="play/sym0.webp" width="48" height="48" alt="Gorilla King at 48 pixels"></div></div><div class="comparison" style="--line:#f23949;--panel:#ff9865;--sw:54%;--pw:70%">
+<div class="shape"><img src="media/idle-pose-1.webp" alt="Little Devil silhouette"></div>
+<div class="portrait"><img src="media/idle-pose-1.webp" alt="Little Devil"></div>
+<div class="token"><img src="play/sym1.webp" alt="Little Devil reel icon"></div>
+<div class="actual"><img src="play/sym1.webp" width="48" height="48" alt="Little Devil at 48 pixels"></div></div><div class="comparison" style="--line:#dc5aff;--panel:#ffaddf;--sw:84%;--pw:96%">
+<div class="shape"><img src="media/idle-pose-2.webp" alt="Lucy silhouette"></div>
+<div class="portrait"><img src="media/idle-pose-2.webp" alt="Lucy"></div>
+<div class="token"><img src="play/sym2.webp" alt="Lucy reel icon"></div>
+<div class="actual"><img src="play/sym2.webp" width="48" height="48" alt="Lucy at 48 pixels"></div></div><div class="comparison" style="--line:#04aea7;--panel:#7eefe1;--sw:84%;--pw:95%">
+<div class="shape"><img src="media/idle-pose-3.webp" alt="Wind Monkey silhouette"></div>
+<div class="portrait"><img src="media/idle-pose-3.webp" alt="Wind Monkey"></div>
+<div class="token"><img src="play/sym3.webp" alt="Wind Monkey reel icon"></div>
+<div class="actual"><img src="play/sym3.webp" width="48" height="48" alt="Wind Monkey at 48 pixels"></div></div></section>
+<div class="paper"><section class="pair"><div><small>Design origins</small><h2>Why portrait?</h2><p>I worked on animation and game integration for an unreleased POP! Slots concept. In landscape, bigger characters meant smaller reels.</p><p>Moving the fight above three full-width reels gave me room to exaggerate expressions without shrinking the symbols.</p></div><div><figure><img src="media/source.jpg" alt="Original POP! Slots landscape battle"><figcaption>Original concept · POP! Slots</figcaption></figure><figure><img src="media/C_PoseSketch_v02.png" alt="Pencil study with the fighters on either side of the five reels"><figcaption>Early composition · Five reels between the fighters</figcaption></figure>
 </div></section></div>
 <section id="studio"><small>02 &nbsp; / &nbsp; Character direction</small><h2>Personality in a pose</h2>
 <div class="switch" id="cast"></div><div class="bench"><div><div class="show"><canvas id="perform" width="960" height="768" aria-label="Character animation viewer"></canvas><button id="motion">Pause</button></div><div class="tools" id="acts"></div></div>
@@ -103,4 +134,4 @@ img,video,canvas{display:block;width:100%}video,figure img{border-radius:15px}fi
 <figure><a href="media/marketing/Wind-Monkey.webp"><img src="media/marketing/Wind-Monkey.webp" width="936" height="1664" loading="lazy" alt="Unlock Wind Monkey. A swirl of wind surrounds his fan and three gold stars."></a><figcaption>Wind Monkey · Story · 9:16</figcaption></figure>
 </div></section></div>
 <footer><a href="../#royal-duel">← More game design</a><a href="#top">Back to top ↑</a></footer>
-<script src="case.js?v=120"></script></body></html>
+<script src="case.js?v=121"></script></body></html>
