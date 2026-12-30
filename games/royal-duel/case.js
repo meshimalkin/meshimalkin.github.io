@@ -167,3 +167,40 @@ if(gallery120?.showModal){
  gallery120.addEventListener('click',e=>{if(e.target===gallery120||e.target.tagName==='IMG')gallery120.close()});
  gallery120.addEventListener('close',sync)
 }
+
+;(()=>{
+ const clips=[...document.querySelectorAll('.fx-stage video')], visible=new Set();
+ let paused=reduce.matches,solo=false,slow=false;
+ function refresh(){
+  $('fxPause').textContent=paused?'Play':'Pause';
+  clips.forEach(v=>{
+   v.playbackRate=slow?.5:1;
+   if(!paused&&visible.has(v))v.play().catch(()=>{});
+   else v.pause();
+  });
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
+  refresh();
+ },{threshold:0});
+ clips.forEach((v,i)=>{
+  observer.observe(v);
+  v.onloadedmetadata=()=>{v.playbackRate=slow?.5:1};
+  v.closest('article').querySelector('button').onclick=()=>{
+   document.querySelectorAll('#chapters button')[i].click();
+   movie.scrollIntoView({block:'center',behavior:'instant'});
+  };
+ });
+ $('fxPause').onclick=()=>{paused=!paused;refresh()};
+ $('fxSlow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow);refresh()};
+ $('fxLayer').onclick=e=>{
+  solo=!solo;e.currentTarget.setAttribute('aria-pressed',solo);
+  clips.forEach((v,i)=>{
+   v.poster='media/power-'+i+(solo?'-solo':'')+'.jpg';
+   v.src='media/power-'+i+'-'+(solo?0:1)+'.mp4';
+  });
+  refresh();
+ };
+ reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
+ refresh();
+})();

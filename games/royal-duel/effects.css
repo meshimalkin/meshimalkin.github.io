@@ -1,0 +1,15 @@
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px}
+.fx-stage{background:black;aspect-ratio:876/1044;overflow:hidden}
+.fx-stage video{display:block;width:100%;height:100%;object-fit:contain}
+.fx-title,.fx-controls{display:flex;align-items:center;gap:12px}
+.fx-controls{position:sticky;top:6px;z-index:4;background:#0b0912;width:fit-content;padding:6px;border-radius:32px;gap:5px;margin:24px 0 20px}
+#vfx button{font-weight:600;font-family:inherit;font-size:14px;color:white;background:#24212e;border:0;border-radius:23px;padding:12px 16px;cursor:pointer}
+#vfx button:is(:hover,[aria-pressed=true]){background:#ffda76;color:#140f20}
+.fx-title{margin:20px 0 10px}
+.fx-title img{width:64px;height:64px;object-fit:contain}
+#vfx .fx-title small{color:var(--glow)}
+#vfx h3{margin:3px 0;font-size:clamp(24px,2.4vw,36px)}
+#vfx article p{margin:10px 0;max-width:46ch}
+#vfx .fx-context{background:none;color:var(--glow);padding:8px 0}
+#vfx .fx-context:hover{text-decoration:underline;color:white;background:none}
+@media(max-width:700px){.fx-grid{grid-template-columns:1fr;gap:28px}#vfx button{font-size:12px;padding:10px}.fx-controls{gap:2px}}
