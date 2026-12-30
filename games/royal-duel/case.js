@@ -97,3 +97,15 @@ function updateStamps(now){
  requestAnimationFrame(updateStamps)
 }
 atlas.onload=()=>requestAnimationFrame(updateStamps);atlas.src='media/type-atlas.png'
+const gallery120=$('art120');
+if(gallery120?.showModal){
+ document.querySelectorAll('#acting figure a').forEach(link=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const preview=gallery120.querySelector('img');
+  preview.src=link.href;preview.alt=link.querySelector('img').alt;
+  gallery120.showModal();seen.forEach(v=>v.pause())
+ }));
+ gallery120.addEventListener('click',e=>{if(e.target===gallery120||e.target.tagName==='IMG')gallery120.close()});
+ gallery120.addEventListener('close',sync)
+}
