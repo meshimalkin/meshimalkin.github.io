@@ -1,219 +1,60 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meshi Malkin · Product designer who builds</title>
-  <meta name="description" content="Meshi Malkin designs and builds tools for people doing complex work, from game animators to refinery teams.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
-  <link rel="stylesheet" href="directions/directions.css">
-  <link rel="stylesheet" href="home.css?v=wordmark">
-  <link rel="stylesheet" href="scroll-home.css?v=prism-card-shared-foil">
-  <link rel="stylesheet" href="intro.css?v=3">
-  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},3400)}</script>
-  <script src="portfolio-contact.js" type="module"></script>
-  <script src="approach-preview.js" type="module"></script>
-  <link rel="stylesheet" href="modes.css">
-</head>
-<body class="homepage homepage-scroll">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header" id="top">
-  <a class="identity identity-swap" href="mailto:silkmbi@gmail.com" aria-label="Email Meshi Malkin at silkmbi@gmail.com">
-    <span aria-hidden="true">Meshi Malkin</span>
-    <span aria-hidden="true">silkmbi@gmail.com</span>
-  </a>
-  <div class="modes" role="navigation" aria-label="Portfolio"><a aria-current="page" href="index.html">Product</a><a href="games/index.html">Game Design</a></div>
-  <nav aria-label="Main navigation">
-    <a href="approach.html">Approach</a>
-    <button type="button" data-contact aria-haspopup="dialog">Let’s chat</button>
-  </nav>
-</header>
-
-<main id="main" tabindex="-1">
-  <div class="home-stage">
-    <section class="home-intro" aria-labelledby="intro-title">
-      <h1 id="intro-title"><span class="display-line">Tools for complex work,</span> <span class="display-line">designed, built and shipped.</span></h1>
-      <div class="intro-meta">
-        <p class="intro-caption">Product Builder</p>
-        <a class="random-project" href="bazan/index.html">Random project <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <div id="work">
-      <section class="work editorial-work" id="projects" aria-label="Design and build projects">
-        <div class="hanging-line" aria-hidden="true"></div>
-        <ul class="editorial-projects" id="project-track">
-          <li class="editorial-project editorial-bazan" id="menu-bazan">
-            <a href="bazan/index.html" aria-labelledby="title-bazan" aria-describedby="summary-bazan">
-              <div class="badge-rotor">
-                <div class="badge-face badge-front">
-                  <div class="badge-portrait" aria-hidden="true"></div>
-                  <h3 id="title-bazan">Bazan Operations Center</h3>
-                  <p class="badge-role">Refinery operator</p>
-                </div>
-                <div class="badge-face badge-back" id="badge-back-bazan">
-                  <img src="assets/scroll-home/bazan.jpg" alt="" loading="lazy">
-                  <p class="editorial-tag">Refinery operations</p>
-                  <p class="project-summary" id="summary-bazan">Helps refinery teams coordinate road closures on a live map.</p>
-                </div>
-              </div>
-            </a>
-            <button class="badge-turn" type="button" aria-label="Preview Bazan Operations Center" aria-controls="badge-back-bazan" aria-expanded="false">↻</button>
-          </li>
-          <li class="editorial-project editorial-infome" id="menu-infome">
-            <a href="infome/index.html" aria-labelledby="title-infome" aria-describedby="summary-infome">
-              <div class="badge-rotor">
-                <div class="badge-face badge-front">
-                  <div class="badge-portrait" aria-hidden="true"></div>
-                  <h3 id="title-infome">infome</h3>
-                  <p class="badge-role">Hiring lead</p>
-                </div>
-                <div class="badge-face badge-back" id="badge-back-infome">
-                  <img src="assets/scroll-home/infome.jpg" alt="" loading="lazy">
-                  <p class="editorial-tag">Hiring &amp; onboarding</p>
-                  <p class="project-summary" id="summary-infome">Turns interview notes into onboarding plans for tech leads.</p>
-                </div>
-              </div>
-            </a>
-            <button class="badge-turn" type="button" aria-label="Preview infome" aria-controls="badge-back-infome" aria-expanded="false">↻</button>
-          </li>
-          <li class="editorial-project editorial-upstream" id="menu-upstream">
-            <a href="qa/index.html" aria-labelledby="title-upstream" aria-describedby="summary-upstream">
-              <div class="badge-rotor">
-                <div class="badge-face badge-front">
-                  <div class="badge-portrait" aria-hidden="true"></div>
-                  <h3 id="title-upstream">Upstream</h3>
-                  <p class="badge-role">Pipeline engineer</p>
-                </div>
-                <div class="badge-face badge-back" id="badge-back-upstream">
-                  <img src="assets/scroll-home/upstream.jpg" alt="" loading="lazy">
-                  <p class="editorial-tag">Pipeline quality assurance</p>
-                  <p class="project-summary" id="summary-upstream">Flags file and dependency changes that could break a shared build.</p>
-                </div>
-              </div>
-            </a>
-            <button class="badge-turn" type="button" aria-label="Preview Upstream" aria-controls="badge-back-upstream" aria-expanded="false">↻</button>
-          </li>
-          <li class="editorial-project editorial-node" id="menu-node">
-            <a href="node-editor/index.html" aria-labelledby="title-node" aria-describedby="summary-node">
-              <div class="badge-rotor">
-                <div class="badge-face badge-front">
-                  <div class="badge-portrait" aria-hidden="true"></div>
-                  <h3 id="title-node">Node Editor</h3>
-                  <p class="badge-role">Game developer</p>
-                </div>
-                <div class="badge-face badge-back" id="badge-back-node">
-                  <img src="assets/scroll-home/node-editor.jpg" alt="" loading="lazy">
-                  <p class="editorial-tag">Game flow editor</p>
-                  <p class="project-summary" id="summary-node">One platform: animators build game flows, developers review them as code.</p>
-                </div>
-              </div>
-            </a>
-            <button class="badge-turn" type="button" aria-label="Preview Node Editor" aria-controls="badge-back-node" aria-expanded="false">↻</button>
-          </li>
-          <li class="editorial-project editorial-prism" id="menu-prism">
-            <a href="prism/index.html" aria-labelledby="title-prism" aria-describedby="summary-prism">
-              <div class="badge-rotor">
-                <div class="badge-face badge-front">
-                  <div class="badge-portrait" aria-hidden="true"></div>
-                  <h3 id="title-prism">PRISM</h3>
-                  <p class="badge-role">Cloud security analyst</p>
-                </div>
-                <div class="badge-face badge-back" id="badge-back-prism">
-                  <img src="prism/media/prism-card-orange.jpg" alt="" loading="lazy" width="500" height="800">
-                  <p class="editorial-tag">Cloud security · WIP</p>
-                  <p class="project-summary" id="summary-prism">Helps cloud security analysts pick up an investigation where they left it.</p>
-                </div>
-              </div>
-            </a>
-            <button class="badge-turn" type="button" aria-label="Preview PRISM" aria-controls="badge-back-prism" aria-expanded="false">↻</button>
-          </li>
-        </ul>
-      </section>
-    </div>
-
-  </div>
-
-  <section class="editorial-closing" id="approach" aria-labelledby="closing-title">
-    <div class="skills-copy">
-      <h2 id="closing-title">Combine my skills</h2>
-      <p class="skills-hint">Choose any combination to change the shape’s finish.</p>
-      <div class="skill-controls" role="group" aria-label="Combine skills">
-        <button type="button" aria-pressed="false">Product &amp; UX</button>
-        <button type="button" aria-pressed="true">Art direction</button>
-        <button type="button" aria-pressed="false">Creative development</button>
-        <button type="button" aria-pressed="false">AI prototyping</button>
-      </div>
-      <p class="skills-selection" aria-live="polite">Art direction</p>
-      <button type="button" class="editorial-contact" id="contact" data-contact aria-haspopup="dialog">Get in touch <span aria-hidden="true">↗</span></button>
-    </div>
-    <div class="skills-visual">
-      <svg class="skills-shape" viewBox="0 0 420 260" aria-hidden="true">
-        <defs>
-          <linearGradient id="skills-paint" x2="0%" y2="100%">
-            <stop stop-color="#5546ac"/>
-            <stop offset=".49" stop-color="#7966d5"/>
-            <stop offset="1" stop-color="#accdef"/>
-          </linearGradient>
-          <radialGradient id="skills-glow" cx="72%" cy="28%" r="72%">
-            <stop stop-color="#ffe9ff" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#eeabef" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="skills-clay" cx="27%" cy="15%" r="98%">
-            <stop stop-color="#f9f7ff" stop-opacity=".82"/>
-            <stop offset=".53" stop-color="#fff" stop-opacity=".09"/>
-            <stop offset="1" stop-color="#2d1f58" stop-opacity=".42"/>
-          </radialGradient>
-        </defs>
-        <path class="skills-solid" d="M117 81 Q117 76 124 73 L232 47 Q239 46 246 51 L305 101 Q309 105 308 112 L305 178 Q305 183 299 187 L188 217 Q181 219 176 214 L120 164 Q116 160 116 154Z"/>
-        <path class="skills-clay" />
-        <path class="skills-glow" />
-        <path class="skills-outline" />
-      </svg>
-      <button class="skills-pause" type="button">Pause rotation</button>
-    </div>
-  </section>
-  <section class="approach-page approach-on-home" id="about" aria-labelledby="home-approach-title">
-    <header class="approach-intro">
-      <h2 class="approach-heading" id="home-approach-title"><span class="display-line">I’m Meshi. I design</span> <span class="display-line">products and build them.</span></h2>
-      <div class="approach-lede">
-        <p>I turn business goals and user needs into clear product decisions.</p>
-        <p>I define success early, then measure it with metrics that fit the goal, such as task time, error rate, or adoption.</p>
-      </div>
-    </header>
-    <section class="approach-row" aria-labelledby="home-working-title">
-      <h3 class="approach-label" id="home-working-title">How I work</h3>
-      <ol class="approach-steps">
-        <li><h4>Map the business and its users</h4><p>I learn what the business needs, who uses the product, and where they get stuck. Then I look for steps to remove, shorten, or automate.</p></li>
-        <li><h4>Design for clarity</h4><p>I simplify the workflow so people can scan what matters, see the system’s state, and know what to do next.</p></li>
-        <li><h4>Build the risky parts first</h4><p>I prototype in code and use AI to explore ideas quickly. Testing in context shapes each next version.</p></li>
-      </ol>
-    </section>
-    <section class="approach-row" aria-labelledby="home-skills-title">
-      <h3 class="approach-label" id="home-skills-title">Skills &amp; tools</h3>
-      <ul class="approach-skills">
-        <li><h4>Collaboration</h4><p>Close work with developers and cross-functional teams.</p></li>
-        <li><h4>AI-assisted development</h4><p>Prototyping and building with Claude and Codex.</p></li>
-        <li><h4>Design &amp; production</h4><p>Figma, Adobe tools, and 3D software.</p></li>
-      </ul>
-    </section>
-  </section>
-</main>
-
-<footer class="editorial-credits">
-  <span>© 2026 Meshi Malkin</span>
-  <a href="tel:+972546217994">Phone</a>
-  <a href="original-home.html">Previous portfolio homepage</a>
-</footer>
-<dialog class="contact-dialog" aria-labelledby="contact-title">
-  <form method="dialog"><button class="contact-close" aria-label="Close contact details">×</button></form>
-  <h2 id="contact-title">Let’s chat</h2>
-  <dl>
-    <div><dt>Email</dt><dd><a href="mailto:silkmbi@gmail.com">silkmbi@gmail.com</a></dd></div>
-    <div><dt>Phone</dt><dd><a href="tel:+972546217994">+972 54-621-7994</a></dd></div>
-  </dl>
-</dialog>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Royal Duel · Game art &amp; animation · Meshi Malkin</title><meta name="description" content="Play a three-reel battle and explore the characters, symbol design, UI and 2D animation behind Royal Duel.">
+<script>if(new URLSearchParams(location.search).get('play')==='1')location.replace('play/')</script>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;font:17px/1.55 system-ui;color:#fff9ed;background:#08080c;--cyan:#6de9ff;--ink:#170b28}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #fc4;outline-offset:5px}
+nav,section,footer{margin:auto;width:min(90%,1170px)}nav,footer{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}section{padding:clamp(56px,7vw,112px) 0}footer{border-top:1px solid #ffffff38}nav a:hover,footer a:hover,.link:hover{text-decoration:underline}
+header{background:radial-gradient(ellipse at 77% 45%,#7331b6,transparent 55%),#160d31;overflow:hidden}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.pair>*{min-width:0}
+h1,h2,h3{font:italic 1000 clamp(38px,5vw,74px)/1 system-ui;letter-spacing:-.055em;margin:18px 0 24px}h3{font-size:clamp(25px,3vw,40px)}h1{font-size:min(11.7vw,158px);line-height:.82;transform:rotate(-6deg);width:fit-content;text-align:center;letter-spacing:-.075em;margin:22px 0 52px;text-shadow:0 .055em #732dd4,0 .09em #130622;-webkit-text-stroke:.05em #180723;paint-order:stroke fill}h1 span{display:block;color:#ffcf25}p{max-width:51ch;opacity:.87}small{font:bold 12px system-ui;text-transform:uppercase;letter-spacing:.15em;color:var(--cyan)}
+header section{padding:5vh 0 9vh;min-height:77vh;grid-template-columns:.9fr 1.1fr}header p{max-width:40ch}.button,button{display:inline-block;background:none;font-weight:750;color:inherit;border:1px solid #ffffff50;border-radius:40px;padding:11px 19px;font-size:15px;margin:4px 3px 4px 0}button[aria-pressed=true],button:hover,.button{background:var(--cyan);color:var(--ink)}.button{box-shadow:0 5px #0787ae;font-size:18px;padding:15px 29px;margin-top:14px}.button:hover{background:#ffdb36;box-shadow:0 5px #dc7e00}.link{margin-left:15px;font-weight:700;font-size:15px}
+img,video,canvas{display:block;width:100%}video,figure img{border-radius:15px}figure{margin:0}figcaption,.note{font-size:14px;line-height:1.5;margin:10px 0 20px;opacity:.75}
+#cover{transform:rotate(4deg);filter:drop-shadow(0 19px 17px #0b001995)}
+.paper{color:#200e2d;background:#fff5df;--cyan:#772b98}.paper .pair+.pair{padding-top:0}.paper h2{max-width:12ch}
+.switch{display:flex;gap:9px;flex-wrap:wrap}.switch button{display:flex;align-items:center;padding:7px 15px 7px 8px;gap:8px}.switch img{width:52px;height:52px}.switch button[aria-pressed=true]{background:var(--accent);color:#fff;text-shadow:0 1px 4px #110620}
+#studio{--accent:#9152fa}.bench{display:grid;grid-template-columns:1.22fr 1fr;gap:5%;margin-top:34px;align-items:center}.show{background:radial-gradient(ellipse at 50% 85%,#211729,transparent 70%),#030305;border-radius:24px;overflow:hidden;position:relative}#perform{aspect-ratio:1.25}#motion{position:absolute;right:10px;top:9px;background:#100b1dbb;color:white;font-size:13px}.tools{margin-top:18px}.tools button{font-size:14px;padding:8px 12px}.bench h3{font-size:clamp(36px,4vw,60px)}.model{font-size:15px;font-weight:700;color:#87eafa}.rule{border-top:1px solid #ffffff30;margin-top:23px;padding-top:22px}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}.row figure{text-align:center}.row figure img{width:82%;margin:auto;transition:width .22s}.tiny figure img{width:48px}.row figcaption{font-weight:700;opacity:1;margin-bottom:4px}.pins{width:56%;aspect-ratio:1;margin:19px auto 0;background:url(play/pins.webp) 0 0/200% 200%}.row figure:nth-child(2) .pins{background-position:100% 0}.row figure:nth-child(3) .pins{background-position:0 100%}.row figure:nth-child(4) .pins{background-position:100% 100%}
+#symbols{border-top:1px solid #30273f}.split{display:flex;justify-content:space-between;gap:20px;align-items:center}.split p{margin:0}.band{background:#19112c}.focus{align-self:center;background:#000;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:1.68}.focus video{position:absolute;inset:0;border-radius:0;transition:transform .24s}.focus.hp video{transform:translateY(-30%)}.focus.reel video{transform:translateY(-42.5%)}.focus.reel{aspect-ratio:1.53}.focus.ctrl video{transform:translateY(-81%)}.focus.ctrl{aspect-ratio:3}.cuts{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}.cuts .focus{aspect-ratio:1.74}.cuts h3{margin-bottom:12px}.cuts p{margin-top:0}.sharp{border-top:1px solid #332942}.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:45px}.chart img,.chart svg{width:68px;height:68px;margin-bottom:14px}.chart b{display:block;font-size:19px}.chart p{font-size:15px;margin:4px 0}.watch{max-height:82vh;width:auto;max-width:100%;margin:auto;aspect-ratio:9/16;background:#080610}.more{margin-top:38px;border-top:1px solid #ffffff33;padding-top:18px}summary{cursor:pointer;color:var(--cyan);font-weight:700}.more a{display:block;padding:12px 0;border-bottom:1px solid #ffffff24}.more a:hover{color:#ffd938}
+@media(max-width:760px){.pair,.bench,.cuts{grid-template-columns:1fr;gap:26px}nav,footer{font-size:13px}.pair{min-height:0}header section{padding:26px 0 54px}h1{font-size:21vw;margin:20px auto 38px}#cover{width:94%;margin:auto}.switch{display:grid;grid-template-columns:1fr 1fr;gap:2px}.switch button{font-size:13px;gap:5px;padding:6px}.switch img{width:35px;height:35px}.row{gap:4px}.row figure img{width:100%}.tiny figure img{width:48px}.row figcaption{font-size:11px;min-height:32px}.pins{width:75%}.split{display:block}.split button{margin-top:16px}.chart{grid-template-columns:1fr}.chart div{display:grid;grid-template-columns:70px auto;column-gap:13px}.chart div>*:first-child{grid-row:1/3}.paper h2{max-width:none}.link{margin-left:8px}.button{padding:14px 21px}.bench h3{margin-top:0}.watch{width:min(83%,350px)}.tools button{padding:7px 10px}.cuts{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cuts figure:nth-child(2) .focus video{height:100%;object-fit:contain;background:#fff3d5}.cuts figure:nth-child(n+3) video{width:133%;left:-33%;top:-4%}.cuts figure:nth-child(n+3) .focus{aspect-ratio:1.36}.cuts figure:nth-child(1) video{height:100%;object-fit:contain;background:#fff3d5}.cuts figure:nth-child(-n+2) .focus{aspect-ratio:1.36}
+</style><style>
+.duelgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,27px);margin:32px 0 48px}
+.duelgrid figure{margin:0;min-width:0}.duelgrid img{display:block;width:100%;border-radius:12px}.duelgrid figcaption{font-size:clamp(14px,1.4vw,19px);margin-top:10px;line-height:1.25}
+.glyphs{background:#100920;padding:4% 3%;border-radius:22px;text-align:center}.glyphs img{object-fit:contain;height:clamp(58px,8vw,108px);border-radius:0}
+#callouts .glyphs img{height:clamp(38px,5vw,72px)}#callouts .focus{aspect-ratio:720/428}#callouts .focus video{width:100%;height:100%;object-fit:cover}
+#screens img{aspect-ratio:9/16;object-fit:cover}#screens a{display:block}#screens a:hover{transform:translateY(-4px)}
+@media(max-width:760px){.duelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.glyphs{padding:18px 8px}}
+</style><style>.duelgrid .focus{margin:14px 0}.duelgrid .focus video{width:100%;height:100%;object-fit:cover}#callouts .glyphs{padding:2%;grid-template-columns:repeat(2,minmax(0,1fr))}#callouts .glyphs img{height:clamp(32px,5vw,65px)}@media(max-width:550px){#callouts .glyphs{grid-template-columns:1fr;padding:6%}}</style><style>
+.details,.lettering,.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.details p,.ends p{font-size:17px;line-height:1.45;margin-top:8px}
+.details figcaption,.ends figcaption{font-size:22px;font-weight:800}
+.details .focus{aspect-ratio:1.72;background:#000}
+.details .focus video,#scenarios figure .focus video,.ends .focus video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;background:black}
+#scenarios figure .focus{aspect-ratio:810/470}#scenarios figure:nth-child(2) .focus{aspect-ratio:1.8}
+#scenarios figure:first-child .focus video{background:#fff3b6}
+.lettering canvas{display:block;width:100%;height:auto;background:black;border-radius:16px}
+.ends{max-width:790px;margin:36px auto}.ends figure{margin:0}.ends .focus{aspect-ratio:9/16;margin-bottom:18px}
+@media(max-width:680px){.details,.lettering,.ends{grid-template-columns:1fr}.ends figure{max-width:330px;margin:auto}}
+</style></head><body>
+<header id="top"><nav><a href="../#royal-duel">← &nbsp; Game Design</a><b>Meshi Malkin</b></nav><section class="pair"><div><small>Art direction &nbsp; / &nbsp; 2D animation &nbsp; / &nbsp; UI</small><h1>ROYAL <span>DUEL</span></h1><p>A slot battle where either fighter can attack on your turn. I designed four rivals and the way each one takes over the reels.</p>
+<a class="button" href="play/">▶ &nbsp; Play Game</a><a class="link" href="#studio">Explore the art ↓</a><p class="note">Unity WebGL · Touch or mouse · Best on desktop</p></div>
+<canvas id="cover" width="1120" height="1080" aria-label="Gorilla King, Little Devil, Lucy and Wind Monkey"></canvas></section></header>
+<div class="paper"><section class="pair"><div><small>01 &nbsp; / &nbsp; Art direction</small><h2>Designing for portrait</h2><p>I worked on animation and game integration for an unreleased POP! Slots concept. When I revisited it, the characters were squeezing the reels between them.</p><p>I moved the fight above the machine and reduced five reels to three. That gave the symbols the full width of the phone and left room for close-ups.</p><p>I wanted the rivalry to read even before the first spin. Gorilla King leads with his chin. Little Devil lounges on his throne, one cheek in his hand.</p></div><div><figure><img src="media/source.jpg" alt="Original POP! Slots landscape battle"><figcaption>Original concept · POP! Slots</figcaption></figure><figure><img src="media/C_PoseSketch_v02.png" alt="Pencil study with the fighters on either side of the five reels"><figcaption>Early composition · Five reels between the fighters</figcaption></figure>
+</div></section></div>
+<section id="studio"><small>02 &nbsp; / &nbsp; Character direction</small><h2>Four ways to fight</h2>
+<div class="switch" id="cast"></div><div class="bench"><div><div class="show"><canvas id="perform" width="960" height="768" aria-label="Character animation viewer"></canvas><button id="motion">Pause</button></div><div class="tools" id="acts"></div></div>
+<div><h3 id="name"></h3><p id="personality"></p><a class="model" id="sheet" href="media/Gorilla-King-Model.png">Open model sheet ↗</a><div class="rule"><small id="skill"></small><p id="power"></p></div></div></div></section>
+<section id="symbols"><small>03 &nbsp; / &nbsp; Symbol design</small><h2>Designing the reel symbols</h2><div class="split"><p>I tested each portrait at 48 pixels. The crown, curl, horns and fan had to identify the fighter before the player could read a facial expression.</p><button id="scale">See at 48 px</button></div>
+<div class="row" id="icons"></div><h3>Support symbols</h3><p>A heart restores health, a shield blocks damage and a snowflake buys another turn. I kept their outlines simple so players could spot a pair as the reels stopped.</p><div class="duelgrid glyphs"><figure><a href="play/sym4.webp"><img loading="lazy" src="play/sym4.webp" alt="Heal"></a><figcaption>Heal</figcaption></figure><figure><a href="play/sym5.webp"><img loading="lazy" src="play/sym5.webp" alt="Guard"></a><figcaption>Guard</figcaption></figure><figure><a href="media/snow.webp"><img loading="lazy" src="media/snow.webp" alt="Freeze"></a><figcaption>Freeze</figcaption></figure><figure><a href="play/sym0.webp"><img loading="lazy" src="play/sym0.webp" alt="Attack"></a><figcaption>Attack</figcaption></figure></div><div class="split"><p>For the collectible pins, I replaced the portraits with each fighter’s weapon or power and kept their colours.</p><small>Reward pins ↓</small></div><div id="badges" class="row"><figure><div class="pins"></div></figure><figure><div class="pins"></div></figure><figure><div class="pins"></div></figure><figure><div class="pins"></div></figure></div>
+</section>
+<div class="band"><section id="reels"><small>04 &nbsp; / &nbsp; Interface &amp; feedback</small><h2>How a spin becomes an attack</h2><p>The middle row decides who attacks. Two matching portraits deal 350 damage, even with a gap between them. Three deal 500. A pair of Little Devils can turn Gorilla King’s own spin against him.</p><div class="duelgrid details"><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/roll116.jpg" src="media/roll116.mp4" aria-label="01 · Matching symbols"></video></div><figcaption>01 · Matching symbols</figcaption><p>A frame closes around each winning tile.</p></figure><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/spin116.jpg" src="media/spin116.mp4" aria-label="02 · The spin button"></video></div><figcaption>02 · The spin button</figcaption><p>The button dips under a tap. On the opponent’s turn, the reels start on their own.</p></figure><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/cast116.jpg" src="media/cast116.mp4" aria-label="03 · Attack and reaction"></video></div><figcaption>03 · Attack and reaction</figcaption><p>Little Devil fires across the divide. The King recoils on contact.</p></figure><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/hp116.jpg" src="media/hp116.mp4" aria-label="04 · Health after impact"></video></div><figcaption>04 · Health after impact</figcaption><p>The King drops from 1,000 to 650. The divider slides towards him as his share of the bar shrinks.</p></figure></div><div class="chart"><div><img src="play/sym4.webp" alt="Healing heart"><b>Recover</b><p>Two hearts restore 150 HP. Three refill the bar.</p></div><div><img src="play/sym5.webp" alt="Shield"><b>Defend</b><p>Block two or four opposing turns. The rival still spins.</p></div><div><svg viewBox="0 0 100 100" aria-label="Ice"><g fill="none" stroke="#79ecff" stroke-width="7" stroke-linecap="round"><path id="arm" d="M50 50V7M38 17l12 11 12-11"/><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/></g></svg><b>Freeze</b><p>Take one or three extra spins. Frozen portraits cannot strike.</p></div></div></section></div>
+<section id="acting"><small>05 &nbsp; / &nbsp; Animation &amp; timing</small><h2>Character animation</h2><div class="split"><p>I checked the key poses in sequence before drawing the frames between them. The small movements came last, like the crown settling after a punch or the moment Wind Monkey peeks over his fan.</p><button id="pause">Pause clips</button></div>
+<div class="cuts" id="scenarios"></div>
+</section>
+<section id="callouts"><small>06 &nbsp; / &nbsp; Combat lettering</small><h2>Battle callouts</h2><p>Each callout appears as the move resolves. I gave the final blow the longest hold so the player can see what ended the fight.</p><div class="duelgrid lettering"><figure><canvas class="shout" width="1024" height="300" aria-label="Final blow"></canvas><figcaption>The last hit takes the opponent to zero.</figcaption></figure><figure><canvas class="shout" width="1024" height="300" aria-label="Shatter"></canvas><figcaption>Gorilla King breaks a shield.</figcaption></figure><figure><canvas class="shout" width="1024" height="300" aria-label="Combo"></canvas><figcaption>Wind Monkey pulls a third portrait into the row.</figcaption></figure><figure><canvas class="shout" width="1024" height="300" aria-label="Haunted"></canvas><figcaption>Lucy’s spirit takes over a symbol.</figcaption></figure></div><h3>Effects that last beyond the spin</h3><p>A counter beside the fighter tracks how many turns remain. The damage number appears briefly when the effect lands.</p><div class="duelgrid glyphs"><figure><a href="media/Badges1.webp"><img loading="lazy" src="media/Badges1.webp" alt="Protection"></a><figcaption>Protection</figcaption></figure><figure><a href="media/Badges6.webp"><img loading="lazy" src="media/Badges6.webp" alt="Frozen turns"></a><figcaption>Frozen turns</figcaption></figure><figure><a href="media/Badges8.webp"><img loading="lazy" src="media/Badges8.webp" alt="Burn"></a><figcaption>Burn</figcaption></figure><figure><a href="media/Badges13.webp"><img loading="lazy" src="media/Badges13.webp" alt="Damage"></a><figcaption>Damage</figcaption></figure></div></section><div class="paper"><section id="screens"><small>07 &nbsp; / &nbsp; Screen design</small><h2>The screens between battles</h2><p>Players can check a fighter’s power before committing. The draw reveals the opponent, then the diagonal split carries both fighters into battle.</p><div class="duelgrid"><figure><a href="media/0060.jpg"><img loading="lazy" src="media/0060.jpg" alt="Choose a fighter"></a><figcaption>Choose a fighter</figcaption></figure><figure><a href="media/ui3.webp"><img loading="lazy" src="media/ui3.webp" alt="Check the power"></a><figcaption>Check the power</figcaption></figure><figure><a href="media/ui4.4.webp"><img loading="lazy" src="media/ui4.4.webp" alt="Draw a rival"></a><figcaption>Draw a rival</figcaption></figure><figure><a href="media/ui6.5.webp"><img loading="lazy" src="media/ui6.5.webp" alt="Face-off"></a><figcaption>Face-off</figcaption></figure><figure><a href="media/board115.webp"><img loading="lazy" src="media/board115.webp" alt="Battle"></a><figcaption>Battle</figcaption></figure><figure><a href="media/ui71.6.webp"><img loading="lazy" src="media/ui71.6.webp" alt="Victory"></a><figcaption>Victory</figcaption></figure><figure><a href="media/defeat.webp"><img loading="lazy" src="media/defeat.webp" alt="Defeat"></a><figcaption>Defeat</figcaption></figure><figure><a href="media/ui73.6.webp"><img loading="lazy" src="media/ui73.6.webp" alt="Collect three stars"></a><figcaption>Collect three stars</figcaption></figure><figure><a href="media/ui76.5.webp"><img loading="lazy" src="media/ui76.5.webp" alt="Spend on a pin"></a><figcaption>Spend on a pin</figcaption></figure><figure><a href="media/ui77.4.webp"><img loading="lazy" src="media/ui77.4.webp" alt="Back to the roster"></a><figcaption>Back to the roster</figcaption></figure></div><div id="rewards"><h3>Victory and defeat</h3><div class="ends"><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/prize116.jpg" src="media/prize116.mp4" aria-label="Victory and three stars flying into the counter"></video></div><figcaption>Victory</figcaption><p>Tap to collect three stars. They fly into the counter one at a time, enough to buy a pin.</p></figure><figure><div class="focus"><video muted playsinline loop preload="none" poster="media/defeat116.jpg" src="media/defeat116.mp4" aria-label="The heart breaks and the rematch button appears"></video></div><figcaption>Defeat</figcaption><p>The heart cracks as the score reaches zero. A curved arrow offers a rematch.</p></figure></div><a class="model" style="color:#702184" href="media/outcomes.png">View all eight outcomes ↗</a></div></section></div><section class="pair" id="match"><div><small>08 &nbsp; / &nbsp; Unity capture</small><h2>A match in Unity</h2><p>This gameplay reel follows four matchups through to the rewards screen. Listen for the heartbeat below 250 HP.</p><div id="chapters"></div>
+<p>Play in your browser with a random opponent. The first match with each fighter takes a little longer to load.</p>
+<a class="button" href="play/">▶ &nbsp; Play Game</a>
+<details class="more" id="rematch"><summary>Earlier prototypes &amp; studies</summary>
+<a href="media/duel.mp4">Gorilla King vs. Little Devil · First unlock ↗</a><a href="media/wind-match.mp4">Wind Monkey vs. Lucy · Earlier rules ↗</a><a href="media/lucy-match.mp4">Lucy vs. Wind Monkey · Earlier rules ↗</a><a href="media/lucy116.mp4">Lucy and her spirit · Acting study ↗</a><a href="media/pins.mp4">Royal Pins · Reward flow ↗</a></details>
+<p class="note">Personal redesign · AI-assisted illustration and animation development.</p></div>
+<video id="movie" class="watch" controls playsinline preload="none" poster="media/smash.jpg" src="media/royal79.mp4" aria-label="Unity gameplay montage"></video></section>
+<footer><a href="../#royal-duel">← More game design</a><a href="#top">Back to top ↑</a></footer>
+<script src="case.js?v=116"></script></body></html>

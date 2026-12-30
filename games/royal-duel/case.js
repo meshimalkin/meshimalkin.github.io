@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),names=['Gorilla King','Little Devil','Lucy','Wind Monkey'],colors=['#8433ea','#e73248','#ba2bde','#018f94'],actions=['idle','atk','hit','heal','block','win','lose'],labels=['Idle','Attack','Hit','Heal','Blocked','Win','Loss'];
 const bios=[
-['His chin leads, the shoulders follow and the crown catches up last. I kept his head large through the punch so the fist could come forward without shrinking the King.','Shield breaker','The punch shatters a shield and still deals half damage. A blocked pair takes 175 HP.','Gorilla-King-Model'],
-['The throne stays put. The trident lifts before the charge arrives, then snaps out of his lap. His smirk comes back before the next spin.','Slow burn','The hit leaves two embers. Each of the next two rolls costs the rival 25 HP unless a shield stops the burn.','Prince-attack-v3'],
+['I kept the King’s head at a consistent scale as his fist came forward. His shoulders carry the punch and the crown bounces on the way back.','Shield breaker','The punch shatters a shield and still deals half damage. A blocked pair takes 175 HP.','Gorilla-King-Model'],
+['The throne stays put. The trident lifts before the charge arrives, then snaps out of his lap. His smirk comes back before the next spin.','Hellfire','The hit leaves two embers. Each of the next two rolls costs the rival 25 HP unless a shield stops the burn.','Prince-attack-v3'],
 ['She casts with an open hand. Her hair follows the turn, while her spirit waits for a glance before answering with a wink.','Possession','On the roll after a hit, three different symbols can still make a pair. If Lucy lands in the middle, her spirit takes the right tile.','lucy-sheet'],
 ['The fan is both a weapon and a hiding place. Keeping the grip fixed lets the eyes, beard and ribbon do the acting.','Gale combo','A pair shuffles all nine tiles. Pulling a third monkey in from another row adds 90 damage.','wind-sheet']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),cache=new Map();
@@ -46,18 +46,12 @@ fetch('play/states.json').then(r=>r.json()).then(data=>{meta=data;cover();choose
 new IntersectionObserver(([e])=>onscreen=e.isIntersecting).observe($('perform'))
 $('scale').onclick=()=>{let tiny=$('icons').classList.toggle('tiny');$('scale').textContent=tiny?'Enlarge symbols':'See at 48 px'}
 const stories=[
-['king-heal','A heart tap','The King brings his fist to his chest. His crown follows the lift, then settles.'],
-['spirit','A shared recovery','Lucy glances at the spirit. It winks back, then laughs twice.'],
-['haunt-Monkey','A narrow escape','One eye peeks over the fan. He ducks, waits, then looks again.'],
-['haunt-Devil','A moment of disbelief','Little Devil holds the wide-eyed stare long enough for the hit to register.']];
-for(let [file,title,body] of stories)$('scenarios').insertAdjacentHTML('beforeend','<figure><div class="focus"><video muted loop playsinline preload="none" poster="media/'+file+((file==='spirit'||file==='king-heal')?'.png':'.jpg')+'" src="media/'+file+'.mp4" aria-label="'+title+'"></video></div><h3>'+title+'</h3><p>'+body+'</p></figure>')
-const notes=[[$('headline').textContent,$('caption').textContent],['Lead with the trident.','Little Devil lifts the fork before his symbol reaches him. The flame lands first, then the King reacts.'],['Count the cost.','The divider moves with the score. Watch the King drop from 1,000 to 650. A shield stops the next burn tick.'],['Whose turn is it?','The player presses SPIN. On the rival’s turn the reels move without another button press.']];
-[...$('zoom').querySelectorAll('[data-view]')].forEach((b,i)=>b.onclick=()=>{mark('zoom',i);$('crop').className='focus '+b.dataset.view;[$('headline').textContent,$('caption').textContent]=notes[i]})
-document.querySelector('#scenarios figure:nth-child(2) video').poster='media/spirit.png'
+['king-heal','Gorilla King heals','He draws his fist to his chest. His crown bounces once as he settles.'],
+['lucy116','Lucy and her spirit','A glance from Lucy cues the little spirit to answer.'],
+['Monkey116','Wind Monkey hides','Watch the fan rise between Wind Monkey and Lucy’s spell.'],
+['Devil116','Little Devil gets hit','For a moment, the grin disappears. His throne stays perfectly still.']];
+for(let [file,title,body] of stories)$('scenarios').insertAdjacentHTML('beforeend','<figure><div class="focus"><video muted loop playsinline preload="none" poster="media/'+file+(file==='king-heal'?'.png':'.jpg')+'" src="media/'+file+'.mp4" aria-label="'+title+'"></video></div><h3>'+title+'</h3><p>'+body+'</p></figure>')
 const seen=new Set(),sync=()=>seen.forEach(v=>{if(still||document.hidden)v.pause();else v.play().catch(()=>{})});
-$('pauseReel').onclick=()=>{let v=$('crop').firstElementChild;if(v.paused){v.play();$('pauseReel').textContent='Pause'}else{v.pause();$('pauseReel').textContent='Play'}}
-$('crop').firstElementChild.onplay=()=>$('pauseReel').textContent='Pause'
-$('crop').firstElementChild.onpause=()=>$('pauseReel').textContent='Play'
 const observer=new IntersectionObserver(entries=>{for(let e of entries){let v=e.target.firstElementChild;if(e.intersectionRatio>.28)seen.add(v);else{seen.delete(v);v.pause()}}sync()},{threshold:[0,.3]});
 document.querySelectorAll('.focus').forEach(d=>observer.observe(d));
 $('pause').onclick=()=>{still=!still;sync();motion()};document.addEventListener('visibilitychange',sync)
@@ -67,3 +61,32 @@ let sections=[[0,'Fighters'],[12,'Shatter'],[23,'Burn'],[35,'Possess'],[48,'Shuf
 sections.forEach(([t,n])=>tab('chapters',n,()=>{movie.currentTime=t;movie.play();if(innerWidth<=760)movie.scrollIntoView({block:'center'})}));
 movie.ontimeupdate=()=>mark('chapters',sections.findLastIndex(a=>a[0]<=movie.currentTime))
 if(location.hash==='#powers')$('studio').scrollIntoView()
+// Reproduce Status115.shout114 in isolation from the board.
+const atlas=new Image(),shouts=[...document.querySelectorAll('.shout')];
+function ease(a,b,v){let t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+function stamp(canvas,row,f){
+ const c=canvas.getContext('2d'),stop=[75,47,47,36][row];
+ c.clearRect(0,0,1024,300);
+ if(f>=stop)return;
+ let rise=ease(0,6,f),end=ease(stop-8,stop,f),snap=2**(-(((f-6)*.32)**2)),span=[677,565,601,565][row],w=span*1.18,h=w/6,z=(.65+.35*rise+.095*snap)*(1-.26*end);
+ c.save();c.globalAlpha=ease(0,2,f)*(1-end);c.translate(512,150+22*(1-rise)-17*end);c.transform(z,-.036*z,0,z*(1-.1*snap),0,0);
+ c.drawImage(atlas,0,row*atlas.height/4,atlas.width,atlas.height/4,-w/2,-h/2,w,h);
+ let x=((f-5)/15-.5)*w,grad=c.createLinearGradient(x-w*.09,0,x+w*.09,0);
+ grad.addColorStop(0,'#fff0');grad.addColorStop(.5,'#fff9');grad.addColorStop(1,'#fff0');c.globalCompositeOperation='source-atop';c.fillStyle=grad;c.fillRect(-w/2,-h/2,w,h);c.globalCompositeOperation='source-over';
+ let flash=2**(-(((f-9)*.125)**2));
+ for(let sign of [-1,1]){
+ let edge=w*[.91,.8,.67,.8][row]/2;
+ for(let [dx,y,r] of [[18+flash*10,-7,(14+9*flash)*(sign<0?1:.85)],[41,16,10+4*flash]]){
+ c.save();c.translate(sign*(edge+dx),y);
+ for(let j=0;j<2;j++){c.fillStyle=j?'white':['#ffc628','#bf7dff','#20edff','#ff60cd'][row];c.beginPath();c.moveTo(-r,0);c.quadraticCurveTo(0,0,0,-r);c.quadraticCurveTo(0,0,r,0);c.quadraticCurveTo(0,0,0,r);c.quadraticCurveTo(0,0,-r,0);c.fill();r*=.58}c.restore()
+ }}
+ c.restore()
+}
+let clock=0,stampTime=0;
+function updateStamps(now){
+ if(!still&&!document.hidden)clock+=Math.min(60,now-stampTime)*.06;
+ stampTime=now;
+ shouts.forEach((canvas,i)=>{let r=canvas.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)stamp(canvas,i,still?23:clock%[79,51,51,40][i])});
+ requestAnimationFrame(updateStamps)
+}
+atlas.onload=()=>requestAnimationFrame(updateStamps);atlas.src='media/type-atlas.png'
