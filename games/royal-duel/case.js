@@ -106,9 +106,25 @@ document.querySelectorAll('.focus').forEach(d=>observer.observe(d));
 $('pause').onclick=()=>{still=!still;sync();motion()};document.addEventListener('visibilitychange',sync)
 reduce.onchange=()=>{still=reduce.matches;playing=!still;motion();sync()}
 let movie=$('movie');
-let sections=[[0,'Fighters'],[12,'Shatter'],[23,'Burn'],[35,'Possess'],[48,'Shuffle'],[65,'Last spin'],[71,'Pins']];
-sections.forEach(([t,n])=>tab('chapters',n,()=>{movie.currentTime=t;movie.play();if(innerWidth<=760)movie.scrollIntoView({block:'center'})}));
-movie.ontimeupdate=()=>mark('chapters',sections.findLastIndex(a=>a[0]<=movie.currentTime))
+const symbolCuts=[
+ [0,'Gorilla King',13.9,'I framed the jaw with broken rock so the King’s punch feels heavy before it lands.'],
+ [1,'Little Devil',25.25,'I swept the flames around his cheeks to keep the grin visible.'],
+ [2,'Lucy',41.9,'I kept Lucy’s white hair against deep purple so her profile stands out beside the King.'],
+ [3,'Wind Monkey',56.2,'The curl of the wind echoes his beard and hints at the circular shuffle.'],
+ [4,'Heal',20.55,'Little Devil already owns red. I added a white cross so the heart reads as healing at a glance.'],
+ [5,'Guard',10.5,'A gold rim keeps the blue shield separate from the dark board.'],
+ [6,'Freeze',32.9,'I spaced the branches apart so the snowflake stays open even while it spins.']
+];
+symbolCuts.forEach(([id,name,time,note],index)=>{
+ tab('chapters','<img loading="lazy" alt="" src="'+icon117(id)+'">'+name,()=>{
+  mark('chapters',index);
+  $('symbolNote').textContent=note;
+  movie.currentTime=time;
+  movie.play().catch(()=>{});
+  if(innerWidth<=760)movie.scrollIntoView({block:'center',behavior:'instant'});
+ });
+ $('chapters').lastElementChild.setAttribute('aria-controls','movie symbolNote')
+});
 if(location.hash==='#powers')$('studio').scrollIntoView()
 // Reproduce Status115.shout114 in isolation from the board.
 const atlas=new Image(),shouts=[...document.querySelectorAll('.shout')];
