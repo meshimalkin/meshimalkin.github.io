@@ -1,3 +1,16 @@
+// Forward a tap as a single mouse press outside Unity's WebAssembly touch callback.
+for (const type of ['touchstart','touchmove','touchend','touchcancel']) {
+ window.addEventListener(type,e=>{
+   if(e.target!==game)return;
+   e.stopImmediatePropagation();
+   if(e.cancelable)e.preventDefault();
+   if(type!=='touchstart'||e.touches.length!==1||!veil.hidden)return;
+   const {clientX,clientY}=e.changedTouches[0];
+   game.focus();
+   const send=(name,buttons)=>game.dispatchEvent(new MouseEvent(name,{bubbles:true,cancelable:true,view:window,clientX,clientY,button:0,buttons}));
+   send('mousemove',0);send('mousedown',1);setTimeout(()=>send('mouseup',0),85);
+ },{capture:true,passive:false});
+}
 'use strict';
 const game=document.querySelector('#game'),veil=document.querySelector('#veil'),label=document.querySelector('#status'),meter=document.querySelector('progress');
 function show(title,p){veil.hidden=false;meter.value=p;label.textContent=title+' '+Math.round(p*100)+'%'}
